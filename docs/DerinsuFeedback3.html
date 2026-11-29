@@ -144,10 +144,50 @@
     border-left: 6px solid #3498db;
   }
 
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    background: #f8fcff;
+    border: 1px solid #d5e5f5;
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.2rem 0;
+    font-size: 1rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 500;
+  }
+
+  .legend-arrow {
+    font-size: 1.4rem;
+    color: #123d72;
+    font-weight: 700;
+  }
+
+  .legend-question {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #e3efff;
+    border: 2px solid #3498db;
+    color: #123d72;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
   @media (max-width: 600px) {
     body { padding: 1rem; }
     .card { padding: 1.5rem; }
     h1 { font-size: 1.8rem; }
+    .legend { flex-direction: column; gap: 0.8rem; }
   }
 </style>
 </head>
@@ -160,6 +200,40 @@
     <strong>The Golden Rule:</strong> Imagine all source code is deleted and only Criterion C remains. Could another programmer rebuild the database, user interface, scheduling logic, progress tracking and report generation from your Criterion C? If not, more diagrams are needed.
   </div>
   <div class="quote">This project should start with modelling, not algorithms.</div>
+</div>
+
+<div class="card target" style="border-left:10px solid #3498db;">
+  <h2>📌 How to read the algorithm flowcharts</h2>
+  <p>Before you draw any algorithm, you need to know what the symbols mean. In every flowchart on this page you will see two kinds of steps:</p>
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-arrow">↓</span>
+      <span><strong>Straight arrow</strong> — a step that always happens. The program moves forward unconditionally.</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-question">?</span>
+      <span><strong>Question mark</strong> — a <strong>decision point</strong>. The program checks a condition and takes one of two paths, usually <strong>Yes / No</strong> or <strong>Pass / Fail</strong>.</span>
+    </div>
+  </div>
+  <p>In a real flowchart, a decision point is drawn as a <strong>diamond</strong> with two outgoing arrows labelled <strong>Yes</strong> and <strong>No</strong>. The question mark here is shorthand for that diamond.</p>
+  <div class="note">
+    <strong>Why this matters:</strong> Moderators want to see that you can model <strong>conditional logic</strong>, not just a straight sequence of steps. Every algorithm that contains validation, searching, or conflict checking must show these branches — otherwise it looks like the program never makes a decision.
+  </div>
+  <h3>Example — a decision point with both paths</h3>
+<pre>Input Age
+ ↓
+Age &gt; 100 ?
+ │
+ ├── YES → Reject
+ │
+ └── NO  → Continue</pre>
+  <p>In the short form used on this page, that same branch is written as:</p>
+<pre>Input Age
+ ↓
+Age &gt; 100 ?
+ ↓
+Reject / Continue</pre>
+  <p>Both mean the same thing. When you draw it for real, use the diamond and label the two arrows.</p>
 </div>
 
 <div class="card target" style="border-left:10px solid #3498db;">
@@ -308,23 +382,30 @@ Database Save</pre>
 <div class="card orange">
   <h2>⚠️ Section 2 — Algorithms (important ones, not every function)</h2>
   <p>Moderators award marks for important algorithms — not every function needs a flowchart.</p>
+  <div class="note">
+    <strong>Reminder:</strong> every <strong>?</strong> below is a decision point. When you redraw these as real flowcharts, use a <strong>diamond</strong> and label the two outgoing arrows <strong>Yes</strong> and <strong>No</strong>.
+  </div>
 
   <h3>Algorithm 1 — Client Validation</h3>
   <p>From <code>validate_client()</code></p>
 <pre>Input Data
  ↓
-Blank Name?
+Blank Name?          ← decision
  ↓
-Age Valid?
+Age Valid?           ← decision
  ↓
-Goal Valid?
+Goal Valid?          ← decision
  ↓
 Save Client</pre>
+  <p><em>Each decision has two paths:</em></p>
+<pre>Blank Name?
+ ├── YES → Reject (show error)
+ └── NO  → continue to Age Valid?</pre>
 
   <h3>Algorithm 2 — Search Algorithm</h3>
 <pre>Search Entered
  ↓
-Numeric?
+Numeric?             ← decision
  │
 YES → Search by ID
  │
@@ -368,13 +449,25 @@ Output %</pre>
   <h3>Algorithm 5 — Booking Conflict Detection (probably the most important algorithm)</h3>
 <pre>New Booking
  ↓
-Same Date?
+Same Date?                    ← decision
  ↓
-Existing Start &lt; New End?
+Existing Start &lt; New End?     ← decision
  ↓
-Existing End &gt; New Start?
+Existing End &gt; New Start?     ← decision
  ↓
-Conflict?</pre>
+Conflict?                     ← decision</pre>
+  <p><em>The three checks together decide one thing:</em></p>
+<pre>Same Date?
+ ├── NO  → No conflict
+ └── YES
+       ↓
+     Existing Start &lt; New End?
+       ├── NO  → No conflict
+       └── YES
+             ↓
+           Existing End &gt; New Start?
+             ├── NO  → No conflict
+             └── YES → CONFLICT → Reject</pre>
   <p><em>Example:</em></p>
 <pre>Existing 10:00–11:00
 New      10:30–11:30
@@ -479,7 +572,7 @@ T12–T15</pre>
 <div class="card blue">
   <h2>🧰 Free tools</h2>
   <ul>
-    <li><a href="https://app.diagrams.net" target="_blank">Draw.io</a> — site map, ERD, architecture, data flow</li>
+    <li><a href="https://app.diagrams.net" target="_blank">Draw.io</a> — site map, ERD, architecture, data flow, diamonds for decisions</li>
     <li><a href="https://mermaid.live" target="_blank">Mermaid Live Editor</a> — ERD, UML, flowcharts</li>
     <li><a href="https://mr-ellis.github.io/School/ia-resources.html" target="_blank">IA Resources Portal</a> — diagrams and flowchart sections</li>
   </ul>
@@ -492,7 +585,7 @@ T12–T15</pre>
   <div class="check"><input type="checkbox" id="c3"><label for="c3">System architecture diagram</label></div>
   <div class="check"><input type="checkbox" id="c4"><label for="c4">Data flow diagram including booking workflow</label></div>
   <div class="check"><input type="checkbox" id="c5"><label for="c5">Five annotated UI screens</label></div>
-  <div class="check"><input type="checkbox" id="c6"><label for="c6">Six algorithm flowcharts</label></div>
+  <div class="check"><input type="checkbox" id="c6"><label for="c6">Six algorithm flowcharts — decisions drawn as diamonds with Yes/No arrows</label></div>
   <div class="check"><input type="checkbox" id="c7"><label for="c7">Five test groups with evidence</label></div>
   <div class="check"><input type="checkbox" id="c8"><label for="c8">Coverage matrix (SC → diagram → algorithm → tests)</label></div>
   <div class="check"><input type="checkbox" id="c9"><label for="c9">Another programmer could rebuild the system from Criterion C alone</label></div>
