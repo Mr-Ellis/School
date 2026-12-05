@@ -1,1 +1,1281 @@
-j
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2 · CPU Performance & Buses</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0f4fb;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .nav {
+      background: #0b2a4a;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 8px 20px rgba(0,20,40,0.08);
+    }
+    .nav a {
+      color: #e6edf5;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a i { font-size: 0.9rem; opacity: 0.7; }
+    .nav a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+    .nav .brand {
+      margin-right: auto;
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+    }
+    .nav .brand i { margin-right: 8px; color: #7bb3ff; }
+
+    .main-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0b2a4a;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .main-title i { color: #2a6f97; font-size: 2.2rem; }
+    .subhead {
+      color: #475569;
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      border-left: 4px solid #2a6f97;
+      padding-left: 1.2rem;
+      font-weight: 400;
+      background: #e9eff8;
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+    }
+
+    .section-head {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin: 2.8rem 0 1.5rem 0;
+      padding-bottom: 0.25rem;
+      border-bottom: 4px solid #cbddee;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-head i { color: #1f6390; font-size: 1.8rem; width: 2.2rem; }
+
+    .lesson-content {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      margin-top: 1.5rem;
+      border: 1px solid #e5edf5;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.04);
+    }
+    .lesson-content h3 {
+      color: #0b2a4a;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lesson-content h3 i { color: #1f6390; }
+    .lesson-content h4 {
+      color: #1f6390;
+      font-size: 1.1rem;
+      margin: 1.8rem 0 0.5rem 0;
+    }
+    .lesson-content .key-point {
+      background: #e9eff8;
+      border-left: 4px solid #1f6390;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+    }
+    .lesson-content .key-point strong { color: #0b2a4a; }
+    .lesson-content ul {
+      padding-left: 1.5rem;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .lesson-content ul li { margin-bottom: 0.3rem; }
+    .lesson-content .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin: 1rem 0;
+    }
+    .lesson-content .device-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #e5edf5;
+    }
+    .lesson-content .device-card h5 {
+      color: #0b2a4a;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .lesson-content .device-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin: 0;
+    }
+    .lesson-content .device-card .tag {
+      display: inline-block;
+      background: #dceaf7;
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+      color: #13416b;
+      margin-top: 0.3rem;
+    }
+
+    .activity-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border: 2px solid #1f6390;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.06);
+    }
+    .activity-box strong { color: #0b2a4a; }
+    .activity-box .btn {
+      display: inline-block;
+      background: #1a5f87;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 0.3rem;
+    }
+    .activity-box .btn:hover { background: #134f75; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.6rem 1.5rem 1.8rem;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.04), 0 1px 3px rgba(0,0,0,0.02);
+      border: 1px solid #e5edf5;
+      transition: 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { border-color: #b6d0e8; box-shadow: 0 12px 28px rgba(0, 32, 64, 0.06); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .card-header h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.9rem;
+      margin: 0.4rem 0 0.6rem 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      align-items: center;
+      border-top: 1px solid #e8eff6;
+      padding-top: 0.9rem;
+    }
+    .card-actions .btn {
+      background: #ecf3fa;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #13416b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .card-actions .btn i { font-size: 0.8rem; }
+    .card-actions .btn:hover { background: #d6e4f2; border-color: #b6cfe5; }
+
+    .btn-theory {
+      background: #1a5f87 !important;
+      color: #fff !important;
+    }
+    .btn-theory:hover {
+      background: #134f75 !important;
+    }
+
+    .btn-locked {
+      background: #e8dfd0 !important;
+      color: #6a4e2e !important;
+      cursor: pointer;
+    }
+    .btn-locked i { color: #b8943e; }
+
+    .card-highlight {
+      border: 2px solid #f5b342;
+      background: #ffffff;
+      position: relative;
+    }
+    .card-highlight::after {
+      content: "⭐ Key Tool";
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      background: #f5b342;
+      color: #0b2a4a;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .card-highlight:hover { border-color: #e09d2a; }
+
+    .cover-section {
+      margin-top: 0.4rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid #eef2f6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cover-section input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #0b2a4a;
+      cursor: pointer;
+    }
+    .cover-section label {
+      cursor: pointer;
+      font-weight: 500;
+      color: #0b2a4a;
+    }
+    .cover-section .teacher-badge {
+      font-size: 0.65rem;
+      background: #cbd5e1;
+      color: #334155;
+      padding: 1px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .cover-section .teacher-edit {
+      font-size: 0.75rem;
+      color: #6b7f8f;
+      background: #edf2f7;
+      padding: 2px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+      margin-left: 6px;
+    }
+    .cover-section .teacher-edit:hover { background: #d5dce6; }
+
+    .divider-light { margin: 2.2rem 0 0.2rem; border: 0; height: 1px; background: linear-gradient(to right, #d4e0ec, transparent); }
+
+    .password-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .password-modal.active { display: flex; }
+    .password-box {
+      background: white;
+      border-radius: 40px;
+      padding: 2.5rem 2.8rem;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .password-box h3 { margin-bottom: 1rem; color: #0b2a4a; }
+    .password-box input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #d4e0ec;
+      border-radius: 60px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+    .password-box input:focus { border-color: #1f6390; }
+    .password-box .btn {
+      background: #1f6390;
+      color: white;
+      border: none;
+      padding: 0.6rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .password-box .btn:hover { background: #134f75; }
+    .password-box .error { color: #b13a3a; font-size: 0.85rem; margin-top: 0.5rem; min-height: 1.5rem; }
+
+    /* --- Interactive components --- */
+    .factor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin: 1.2rem 0;
+    }
+    .factor-card {
+      background: #f8fafc;
+      border: 2px solid #cbddee;
+      border-radius: 16px;
+      padding: 1.2rem;
+      transition: 0.2s;
+    }
+    .factor-card:hover {
+      border-color: #1f6390;
+      box-shadow: 0 4px 12px rgba(31, 99, 144, 0.1);
+    }
+    .factor-card .factor-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .factor-card h5 {
+      color: #0b2a4a;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .factor-card p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 0.5rem;
+    }
+    .factor-card .limit {
+      font-size: 0.8rem;
+      color: #b13a3a;
+      background: #fdeaea;
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Clock speed simulator */
+    .clock-sim {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .clock-display {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .clock-display .ghz {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #0b2a4a;
+      font-family: 'Courier New', monospace;
+    }
+    .clock-display .ghz span {
+      font-size: 1rem;
+      color: #475569;
+      font-weight: 400;
+    }
+    .clock-bar {
+      height: 30px;
+      background: #e2e8f0;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 0.8rem 0;
+      position: relative;
+    }
+    .clock-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #84cc16, #eab308, #f97316, #ef4444);
+      border-radius: 15px;
+      transition: width 0.3s ease;
+      width: 30%;
+    }
+    .clock-slider {
+      width: 100%;
+      margin: 0.5rem 0;
+      accent-color: #1f6390;
+    }
+    .clock-result {
+      font-size: 0.9rem;
+      color: #475569;
+      text-align: center;
+      min-height: 1.5rem;
+    }
+
+    /* Cache game */
+    .cache-game {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .cache-status {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .cache-badge {
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .cache-badge.hit { background: #dcfce7; color: #166534; }
+    .cache-badge.miss { background: #fee2e2; color: #991b1b; }
+    .cache-buttons {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .cache-buttons button {
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .cache-buttons .btn-access { background: #1f6390; color: white; }
+    .cache-buttons .btn-access:hover { background: #134f75; }
+    .cache-buttons .btn-reset { background: #e2e8f0; color: #334155; }
+    .cache-buttons .btn-reset:hover { background: #cbd5e1; }
+    .cache-explanation {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #475569;
+      text-align: center;
+      min-height: 2rem;
+    }
+
+    /* Cores comparison */
+    .cores-sim {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .cores-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .cores-row label {
+      min-width: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #0b2a4a;
+    }
+    .cores-row input[type="range"] {
+      flex: 1;
+      min-width: 120px;
+      accent-color: #1f6390;
+    }
+    .cores-row .core-count {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1f6390;
+      min-width: 30px;
+      text-align: center;
+    }
+    .cores-bar-container {
+      display: flex;
+      gap: 4px;
+      margin: 0.8rem 0;
+      height: 40px;
+    }
+    .core-bar {
+      flex: 1;
+      background: #1f6390;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      transition: 0.3s ease;
+      min-width: 20px;
+    }
+    .cores-result {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #475569;
+      margin-top: 0.5rem;
+      min-height: 1.5rem;
+    }
+
+    /* Bus matching game */
+    .bus-game {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .bus-match-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.6rem;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e5edf5;
+      flex-wrap: wrap;
+    }
+    .bus-match-row .bus-label {
+      font-weight: 700;
+      color: #0b2a4a;
+      min-width: 110px;
+    }
+    .bus-match-row select {
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: white;
+      cursor: pointer;
+      min-width: 180px;
+    }
+    .bus-match-row select:focus { outline: none; border-color: #1f6390; }
+    .bus-match-row .bus-fb {
+      font-weight: 600;
+      font-size: 0.85rem;
+      min-width: 60px;
+    }
+    .bus-match-row .bus-fb.good { color: #166534; }
+    .bus-match-row .bus-fb.bad { color: #991b1b; }
+    .bus-check-btn {
+      background: #1f6390;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.6rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 0.8rem;
+    }
+    .bus-check-btn:hover { background: #134f75; }
+
+    /* Quick quiz */
+    .quiz-q {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      margin: 0.8rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .quiz-q p { font-weight: 600; margin-bottom: 0.6rem; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+    .quiz-opt {
+      background: #fff;
+      border: 2px solid #d0ddeb;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .quiz-opt:hover { border-color: #1f6390; background: #e3eef8; }
+    .quiz-opt.correct { border-color: #22c55e; background: #dcfce7; }
+    .quiz-opt.incorrect { border-color: #ef4444; background: #fee2e2; }
+    .quiz-opt:disabled { cursor: default; opacity: 0.85; }
+    .quiz-fb { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; min-height: 1.2rem; }
+    .quiz-fb.good { color: #166534; }
+    .quiz-fb.bad { color: #991b1b; }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; }
+      .nav { flex-direction: column; align-items: flex-start; border-radius: 30px; gap: 0.6rem; }
+      .nav .brand { margin-right: 0; }
+      .main-title { font-size: 2rem; flex-wrap: wrap; }
+      .card-grid { grid-template-columns: 1fr; }
+      .password-box { padding: 1.8rem; }
+      .lesson-content { padding: 1.2rem; }
+      .activity-box { padding: 1rem; }
+      .lesson-content .device-grid { grid-template-columns: 1fr; }
+      .cores-row { flex-direction: column; align-items: stretch; }
+      .cores-row label { min-width: auto; }
+      .bus-match-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="password-modal">
+      <div class="password-box">
+        <h3><i class="fas fa-lock" style="color:#1f6390;"></i> Protected Resource</h3>
+        <p style="color:#3b5f7a; margin-bottom:1.2rem;">Enter password to access lesson plan</p>
+        <input type="password" id="pwdInput" placeholder="password" autocomplete="off">
+        <button class="btn" id="pwdSubmitBtn"><i class="fas fa-key"></i> Unlock</button>
+        <div class="error" id="pwdError"></div>
+      </div>
+    </div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav">
+        <span class="brand"><i class="fas fa-graduation-cap"></i> IGCSE CompSci</span>
+        <a href="../hardware-year9.html"><i class="fas fa-arrow-left"></i> Back to Hardware</a>
+        <a href="../year9.html"><i class="fas fa-arrow-left"></i> Year 9</a>
+    </nav>
+
+    <!-- ========== HEADER ========== -->
+    <div class="main-title">
+        <i class="fas fa-tachometer-alt"></i> CPU Performance &amp; Buses
+    </div>
+    <div class="subhead">
+        <i class="fas fa-check-circle" style="color:#1f7b4d; margin-right: 6px;"></i> 
+        Year 9 · Hardware · Cores, Cache, Clock &amp; Buses
+    </div>
+
+    <!-- ========== STARTER ACTIVITY ========== -->
+    <div class="activity-box" style="margin-top: 1.5rem;">
+        <strong>🎯 Starter Activity – Blooket Quiz</strong>
+        <p>Test your knowledge of CPU performance! Click the link below to join the live quiz.</p>
+        <a href="https://play.blooket.com/host/defense?id=63d2ad0e9ab102e328064ad6" target="_blank" class="btn"><i class="fas fa-rocket"></i> Launch Blooket Quiz</a>
+    </div>
+
+    <!-- ========== LESSON CONTENT ========== -->
+    <div class="lesson-content">
+
+        <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
+        <ul>
+            <li>Understand how <strong>cores</strong>, <strong>cache</strong>, and <strong>clock speed</strong> affect CPU performance</li>
+            <li>Explain the purpose and direction of the <strong>address</strong>, <strong>data</strong>, and <strong>control buses</strong></li>
+            <li>Describe the trade-offs and limits of each performance factor</li>
+            <li>Apply your knowledge to compare different CPU configurations</li>
+        </ul>
+
+        <h4>🚀 What makes a CPU fast?</h4>
+        <p>Three main factors determine how many instructions a CPU can process in a given time:</p>
+
+        <div class="factor-grid">
+            <div class="factor-card">
+                <div class="factor-icon">🖥️</div>
+                <h5>Number of Cores</h5>
+                <p>A <strong>core</strong> is a complete processing unit that can fetch, decode, and execute instructions on its own. A dual-core CPU has two cores; a quad-core has four.</p>
+                <div class="limit"><strong>Limit:</strong> Doubling cores does not double performance — software must split work between cores, and cores spend time communicating.</div>
+            </div>
+            <div class="factor-card">
+                <div class="factor-icon">⚡</div>
+                <h5>Cache Size</h5>
+                <p><strong>Cache</strong> is small, very fast memory inside or close to the CPU. It stores frequently used instructions and data so the CPU fetches from slower RAM less often.</p>
+                <div class="limit"><strong>Limit:</strong> Cache is expensive, and a larger cache takes slightly longer to search, so benefits diminish.</div>
+            </div>
+            <div class="factor-card">
+                <div class="factor-icon">⏱️</div>
+                <h5>Clock Speed</h5>
+                <p>The <strong>clock</strong> sends regular pulses that keep CPU operations in time. Clock speed is measured in hertz — a 3.5 GHz CPU has 3.5 billion cycles per second.</p>
+                <div class="limit"><strong>Limit:</strong> Higher clock speeds produce more heat, and other components (like RAM) may not keep up.</div>
+            </div>
+        </div>
+
+        <div class="key-point" style="background: #fffbeb; border-left-color: #f5b342;">
+            <strong>💡 Study Tip for the Exam:</strong><br>
+            <strong>Common Mistake:</strong> Students often say "more cores is always better."<br>
+            In reality, a dual-core CPU at 4 GHz may outperform a quad-core at 2 GHz for tasks that can't be split up. <strong>Software matters</strong>.
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <!-- ===== INTERACTIVE: CLOCK SPEED SIMULATOR ===== -->
+        <h4>⏱️ Interactive: Clock Speed Simulator</h4>
+        <p>Drag the slider to change the clock speed and see how it affects the number of cycles per second.</p>
+
+        <div class="clock-sim">
+            <div class="clock-display">
+                <div class="ghz" id="clockGhz">3.5 <span>GHz</span></div>
+            </div>
+            <div class="clock-bar">
+                <div class="clock-fill" id="clockFill"></div>
+            </div>
+            <input type="range" class="clock-slider" id="clockSlider" min="1" max="5" step="0.1" value="3.5">
+            <div class="clock-result" id="clockResult">3.5 GHz = 3,500,000,000 cycles per second.</div>
+        </div>
+
+        <!-- ===== INTERACTIVE: CACHE HIT/MISS GAME ===== -->
+        <h4>💾 Interactive: Cache Hit or Miss?</h4>
+        <p>Click "Access Data" to simulate the CPU requesting data. If the data is in the cache, it's a <strong>hit</strong> (fast). If not, it's a <strong>miss</strong> and the CPU must fetch from slower RAM.</p>
+
+        <div class="cache-game">
+            <div class="cache-status">
+                <span class="cache-badge hit" id="cacheHitBadge">Hits: 0</span>
+                <span class="cache-badge miss" id="cacheMissBadge">Misses: 0</span>
+            </div>
+            <div class="cache-buttons">
+                <button class="btn-access" id="cacheAccessBtn"><i class="fas fa-search"></i> Access Data</button>
+                <button class="btn-reset" id="cacheResetBtn"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+            <div class="cache-explanation" id="cacheExplanation">Click "Access Data" to begin.</div>
+        </div>
+
+        <!-- ===== INTERACTIVE: CORES COMPARISON ===== -->
+        <h4>🖥️ Interactive: Cores Comparison</h4>
+        <p>Adjust the number of cores and see how the theoretical performance changes. Remember: doubling cores does <strong>not</strong> double performance in real life.</p>
+
+        <div class="cores-sim">
+            <div class="cores-row">
+                <label>Number of cores:</label>
+                <input type="range" id="coresSlider" min="1" max="8" step="1" value="2">
+                <span class="core-count" id="coreCount">2</span>
+            </div>
+            <div class="cores-bar-container" id="coresBarContainer">
+                <div class="core-bar">Core 1</div>
+                <div class="core-bar">Core 2</div>
+            </div>
+            <div class="cores-result" id="coresResult">With 2 cores, two tasks can run in parallel — but real speedup is less than double.</div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <h4>🚌 The Buses</h4>
+        <p>Buses are sets of parallel wires that carry signals between the CPU and memory. There are three main buses you need to know:</p>
+
+        <div class="device-grid">
+            <div class="device-card">
+                <h5>Address Bus</h5>
+                <p>Carries memory addresses from the MAR to memory. It is <strong>unidirectional</strong> — signals only travel one way (from CPU to memory).</p>
+                <span class="tag">Unidirectional</span>
+            </div>
+            <div class="device-card">
+                <h5>Data Bus</h5>
+                <p>Carries data and instructions between the MDR and memory (and input/output devices). It is <strong>bidirectional</strong> — signals travel both ways.</p>
+                <span class="tag">Bidirectional</span>
+            </div>
+            <div class="device-card">
+                <h5>Control Bus</h5>
+                <p>Carries control signals from the Control Unit, such as read, write, and clock signals. It is <strong>bidirectional</strong>.</p>
+                <span class="tag">Bidirectional</span>
+            </div>
+        </div>
+
+        <div class="key-point">
+            <strong>📌 Key rule:</strong> The <strong>address bus</strong> only goes one way — the CPU tells memory <em>where</em> to read or write. The <strong>data bus</strong> and <strong>control bus</strong> go both ways.
+        </div>
+
+        <!-- ===== INTERACTIVE: BUS MATCHING GAME ===== -->
+        <h4>🧩 Interactive: Match the Bus to Its Description</h4>
+        <p>For each bus, select the correct description from the dropdown.</p>
+
+        <div class="bus-game">
+            <div class="bus-match-row" data-bus="address">
+                <span class="bus-label">Address Bus</span>
+                <select class="bus-select" data-correct="unidirectional">
+                    <option value="">-- Select --</option>
+                    <option value="unidirectional">Carries addresses, unidirectional</option>
+                    <option value="bidirectional-data">Carries data, bidirectional</option>
+                    <option value="bidirectional-control">Carries control signals, bidirectional</option>
+                </select>
+                <span class="bus-fb"></span>
+            </div>
+            <div class="bus-match-row" data-bus="data">
+                <span class="bus-label">Data Bus</span>
+                <select class="bus-select" data-correct="bidirectional-data">
+                    <option value="">-- Select --</option>
+                    <option value="unidirectional">Carries addresses, unidirectional</option>
+                    <option value="bidirectional-data">Carries data, bidirectional</option>
+                    <option value="bidirectional-control">Carries control signals, bidirectional</option>
+                </select>
+                <span class="bus-fb"></span>
+            </div>
+            <div class="bus-match-row" data-bus="control">
+                <span class="bus-label">Control Bus</span>
+                <select class="bus-select" data-correct="bidirectional-control">
+                    <option value="">-- Select --</option>
+                    <option value="unidirectional">Carries addresses, unidirectional</option>
+                    <option value="bidirectional-data">Carries data, bidirectional</option>
+                    <option value="bidirectional-control">Carries control signals, bidirectional</option>
+                </select>
+                <span class="bus-fb"></span>
+            </div>
+            <button class="bus-check-btn" id="busCheckBtn"><i class="fas fa-check"></i> Check Answers</button>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <!-- ===== QUICK QUIZ ===== -->
+        <h4>📝 Quick Check Quiz</h4>
+        <p>Test your understanding with these questions.</p>
+
+        <div class="quiz-q">
+            <p>Which factor affects CPU performance by storing frequently used data close to the CPU?</p>
+            <div class="quiz-opts" data-answer="b">
+                <button class="quiz-opt" data-opt="a">Clock speed</button>
+                <button class="quiz-opt" data-opt="b">Cache size</button>
+                <button class="quiz-opt" data-opt="c">Number of cores</button>
+                <button class="quiz-opt" data-opt="d">Address bus width</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>Which bus is unidirectional?</p>
+            <div class="quiz-opts" data-answer="a">
+                <button class="quiz-opt" data-opt="a">Address bus</button>
+                <button class="quiz-opt" data-opt="b">Data bus</button>
+                <button class="quiz-opt" data-opt="c">Control bus</button>
+                <button class="quiz-opt" data-opt="d">All of the above</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>What is a limitation of increasing clock speed?</p>
+            <div class="quiz-opts" data-answer="c">
+                <button class="quiz-opt" data-opt="a">It makes the CPU smaller</button>
+                <button class="quiz-opt" data-opt="b">It reduces the cache size</button>
+                <button class="quiz-opt" data-opt="c">It produces more heat</button>
+                <button class="quiz-opt" data-opt="d">It slows down the buses</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>Why does doubling the number of cores not double performance?</p>
+            <div class="quiz-opts" data-answer="b">
+                <button class="quiz-opt" data-opt="a">Cores cannot run in parallel</button>
+                <button class="quiz-opt" data-opt="b">Software must split work between cores, and cores communicate</button>
+                <button class="quiz-opt" data-opt="c">More cores always means lower clock speed</button>
+                <button class="quiz-opt" data-opt="d">The address bus becomes a bottleneck</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+    </div>
+
+    <!-- ========== KEY TOOLS CARDS ========== -->
+    <div class="card-grid" style="margin-top: 0.5rem;">
+
+        <!-- Lesson Presentation – KEY TOOL -->
+        <div class="card card-highlight">
+            <div class="card-header">
+                <h4>📊 Lesson Presentation</h4>
+            </div>
+            <p>Slides for the lesson – T2 CPU Performance and Buses.</p>
+            <div class="card-actions">
+                <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F3%2520Architecture-storage%2FT2%2520CPU%2520performance%2520and%2520buses.pptx&wdOrigin=BROWSELINK" target="_blank" class="btn btn-theory"><i class="fas fa-desktop"></i> Open Slides</a>
+            </div>
+        </div>
+
+        <!-- AI Guide – KEY TOOL -->
+        <div class="card card-highlight">
+            <div class="card-header">
+                <h4>🤖 AI Guide</h4>
+            </div>
+            <p><strong>Your personal tutor!</strong> Ask the AI any question about CPU performance or buses.</p>
+            <div class="card-actions">
+                <a href="https://chatgpt.com/g/g-hyr9cmYPE-igcse-a-level-computer-science-guide" target="_blank" class="btn btn-theory"><i class="fas fa-robot"></i> Open AI Guide</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== WORKSHEET & EXTENSIONS ========== -->
+    <div class="lesson-content" style="margin-top: 1.5rem;">
+
+        <!-- ===== WORKSHEET ===== -->
+        <div class="activity-box" style="border-color: #2d7d46;">
+            <strong>📝 Worksheet – CPU Performance &amp; Buses</strong>
+            <p>Follow the instructions in the lesson presentation to complete the worksheet on <strong>Schoolbox</strong>.</p>
+        </div>
+
+        <!-- ===== EXTENSION TASKS ===== -->
+        <h4>⭐ Extension Tasks</h4>
+        <ul>
+            <li><strong>Challenge 1:</strong> Research the difference between L1, L2, and L3 cache. Where are they located, and how do their sizes compare?</li>
+            <li><strong>Challenge 2:</strong> A computer has a quad-core CPU at 3.0 GHz and 8 MB of cache. Another has a dual-core CPU at 4.0 GHz and 16 MB of cache. Which would you choose for gaming? For video editing? Justify your answers.</li>
+            <li><strong>Challenge 3:</strong> Draw a diagram showing the three buses and the direction of data flow for each. Label which components are connected by which bus.</li>
+        </ul>
+
+        <!-- ===== PLENARY ===== -->
+        <h4>🔁 Plenary – Performance Factor Race</h4>
+        <ul>
+            <li>Your teacher will read out a scenario. You must identify which performance factor is most important and explain why.</li>
+            <li>Example: "Running a video editing program that exports 4K footage" → More cores (the work can be split into parallel tasks).</li>
+            <li>Example: "Running an old game that only uses one core" → Higher clock speed (the game can't use multiple cores, so faster single-core performance matters).</li>
+            <li>Justify your answer by explaining the trade-offs.</li>
+        </ul>
+
+        <div class="activity-box" style="border-color: #f5b342; background: #fffbeb; margin-top: 2rem;">
+            <strong>🏆 Finished Everything?</strong>
+            <p>If you have completed both the main worksheet and the extension worksheet, you may choose any of the activities on the homepage.</p>
+            <a href="https://mr-ellis.github.io/School/" target="_blank" class="btn" style="background:#f5b342; color: #0b2a4a;"><i class="fas fa-home"></i> Go to Homepage Resources</a>
+        </div>
+
+    </div>
+
+    <!-- ========== ADDITIONAL RESOURCES ========== -->
+    <div class="section-head">
+        <i class="fas fa-tools"></i> Additional Resources
+    </div>
+
+    <div class="card-grid">
+        <!-- Lesson Plan (Teacher only) -->
+        <div class="card">
+            <div class="card-header">
+                <h4>📋 Lesson Plan <span style="font-size:0.7rem; color:#6b7f8f; font-weight:400;">(Teacher only)</span></h4>
+            </div>
+            <p>Full lesson plan with starter, activities, and plenary.</p>
+            <div class="card-actions">
+                <button class="btn btn-locked unlock-btn" data-lesson="ARCH2"><i class="fas fa-lock"></i> Open Lesson Plan</button>
+            </div>
+            <div class="cover-section">
+                <input type="checkbox" class="cover-checkbox" data-lesson="ARCH2" id="cover-ARCH2">
+                <label for="cover-ARCH2">✓ Lesson delivered</label>
+                <span class="teacher-badge">Teacher only</span>
+                <span class="teacher-edit toggle-cover" data-lesson="ARCH2">(toggle)</span>
+            </div>
+        </div>
+
+        <!-- StudyThis Revision -->
+        <div class="card">
+            <div class="card-header">
+                <h4>📚 StudyThis Revision</h4>
+            </div>
+            <p>Revision notes for topic 3.1 Computer Architecture.</p>
+            <div class="card-actions">
+                <a href="https://studythis.co.uk/revision/computer_architecture.html" target="_blank" class="btn btn-theory"><i class="fas fa-book"></i> Revision Notes</a>
+            </div>
+        </div>
+
+        <!-- The Computer Science Lab -->
+        <div class="card">
+            <div class="card-header">
+                <h4>🔬 The Computer Science Lab</h4>
+            </div>
+            <p>Chapter 3: Hardware — additional explanations and exercises.</p>
+            <div class="card-actions">
+                <a href="https://www.thecomputersciencelab.com/chapter-3-hardware" target="_blank" class="btn btn-theory"><i class="fas fa-flask"></i> Visit Site</a>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider-light">
+    <div style="display: flex; justify-content: flex-end; font-size: 0.8rem; color: #5d7f9a; padding: 0.8rem 0;">
+        <i class="fas fa-save" style="margin-right: 8px;"></i> progress saved automatically in your browser
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== COVER CHECKBOXES ==========
+        const checkboxes = document.querySelectorAll('.cover-checkbox');
+        const GRADE_PREFIX = 'year9_';
+
+        checkboxes.forEach(function(cb) {
+            const lessonKey = cb.getAttribute('data-lesson');
+            const storageKey = GRADE_PREFIX + 'covered_' + lessonKey;
+            const card = cb.closest('.card');
+
+            if (localStorage.getItem(storageKey) === 'true') {
+                cb.checked = true;
+                if (card) card.style.background = '#e6f7e6';
+            }
+
+            const toggleSpan = document.querySelector('.toggle-cover[data-lesson="' + lessonKey + '"]');
+            if (toggleSpan) {
+                toggleSpan.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isChecked = !cb.checked;
+                    cb.checked = isChecked;
+                    localStorage.setItem(storageKey, isChecked ? 'true' : 'false');
+                    if (card) {
+                        if (isChecked) {
+                            card.style.background = '#e6f7e6';
+                        } else {
+                            card.style.background = '';
+                        }
+                    }
+                });
+            }
+
+            cb.addEventListener('change', function() {
+                localStorage.setItem(storageKey, this.checked ? 'true' : 'false');
+                if (card) {
+                    if (this.checked) {
+                        card.style.background = '#e6f7e6';
+                    } else {
+                        card.style.background = '';
+                    }
+                }
+            });
+        });
+
+        // ========== PASSWORD PROTECTION ==========
+        const modal = document.getElementById('passwordModal');
+        const pwdInput = document.getElementById('pwdInput');
+        const pwdError = document.getElementById('pwdError');
+        const pwdSubmitBtn = document.getElementById('pwdSubmitBtn');
+        let pendingPath = '';
+
+        const PDF_URLS = {
+            'ARCH2': 'https://mr-ellis.github.io/School/Resources/IGCSE%20Computer%20Science/3%20Architecture-storage/Lesson%20Plan%202.docx'
+        };
+
+        function openModal(path) {
+            pendingPath = path;
+            pwdInput.value = '';
+            pwdError.textContent = '';
+            modal.classList.add('active');
+            pwdInput.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            pendingPath = '';
+        }
+
+        function attemptUnlock() {
+            const entered = pwdInput.value.trim();
+            if (entered === 'teacher') {
+                if (pendingPath) {
+                    window.open(pendingPath, '_blank');
+                }
+                closeModal();
+            } else {
+                pwdError.textContent = '❌ Incorrect password. Try again.';
+                pwdInput.value = '';
+                pwdInput.focus();
+            }
+        }
+
+        document.querySelectorAll('.unlock-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const lesson = this.getAttribute('data-lesson');
+                const url = PDF_URLS[lesson];
+                if (url) {
+                    openModal(url);
+                } else {
+                    alert('No lesson plan found.');
+                }
+            });
+        });
+
+        pwdSubmitBtn.addEventListener('click', attemptUnlock);
+        pwdInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                attemptUnlock();
+            }
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // ========== CLOCK SPEED SIMULATOR ==========
+        const clockSlider = document.getElementById('clockSlider');
+        const clockGhz = document.getElementById('clockGhz');
+        const clockFill = document.getElementById('clockFill');
+        const clockResult = document.getElementById('clockResult');
+
+        function updateClock() {
+            const ghz = parseFloat(clockSlider.value);
+            const cycles = ghz * 1e9;
+            clockGhz.innerHTML = ghz.toFixed(1) + ' <span>GHz</span>';
+            clockFill.style.width = ((ghz - 1) / 4 * 100) + '%';
+            clockResult.textContent = ghz.toFixed(1) + ' GHz = ' + cycles.toLocaleString() + ' cycles per second.';
+        }
+
+        clockSlider.addEventListener('input', updateClock);
+        updateClock();
+
+        // ========== CACHE HIT/MISS GAME ==========
+        let hits = 0;
+        let misses = 0;
+        const cacheHitBadge = document.getElementById('cacheHitBadge');
+        const cacheMissBadge = document.getElementById('cacheMissBadge');
+        const cacheExplanation = document.getElementById('cacheExplanation');
+
+        document.getElementById('cacheAccessBtn').addEventListener('click', function() {
+            const isHit = Math.random() < 0.7;
+            if (isHit) {
+                hits++;
+                cacheHitBadge.textContent = 'Hits: ' + hits;
+                cacheExplanation.innerHTML = '✅ <strong>Cache hit!</strong> The data was found in the cache — fast access!';
+                cacheExplanation.style.color = '#166534';
+            } else {
+                misses++;
+                cacheMissBadge.textContent = 'Misses: ' + misses;
+                cacheExplanation.innerHTML = '❌ <strong>Cache miss.</strong> The data was not in the cache, so the CPU must fetch it from slower RAM.';
+                cacheExplanation.style.color = '#991b1b';
+            }
+        });
+
+        document.getElementById('cacheResetBtn').addEventListener('click', function() {
+            hits = 0;
+            misses = 0;
+            cacheHitBadge.textContent = 'Hits: 0';
+            cacheMissBadge.textContent = 'Misses: 0';
+            cacheExplanation.textContent = 'Click "Access Data" to begin.';
+            cacheExplanation.style.color = '#475569';
+        });
+
+        // ========== CORES COMPARISON ==========
+        const coresSlider = document.getElementById('coresSlider');
+        const coreCount = document.getElementById('coreCount');
+        const coresBarContainer = document.getElementById('coresBarContainer');
+        const coresResult = document.getElementById('coresResult');
+
+        function updateCores() {
+            const n = parseInt(coresSlider.value);
+            coreCount.textContent = n;
+            coresBarContainer.innerHTML = '';
+            for (let i = 0; i < n; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'core-bar';
+                bar.textContent = 'Core ' + (i + 1);
+                coresBarContainer.appendChild(bar);
+            }
+            if (n === 1) {
+                coresResult.textContent = 'With 1 core, instructions run one at a time — no parallelism.';
+            } else if (n === 2) {
+                coresResult.textContent = 'With 2 cores, two tasks can run in parallel — but real speedup is less than double due to communication overhead.';
+            } else if (n <= 4) {
+                coresResult.textContent = 'With ' + n + ' cores, more tasks can run in parallel, but software must be written to split the work.';
+            } else {
+                coresResult.textContent = 'With ' + n + ' cores, diminishing returns set in — many programs cannot use this many cores effectively.';
+            }
+        }
+
+        coresSlider.addEventListener('input', updateCores);
+        updateCores();
+
+        // ========== BUS MATCHING GAME ==========
+        document.getElementById('busCheckBtn').addEventListener('click', function() {
+            const rows = document.querySelectorAll('.bus-match-row');
+            let correct = 0;
+            rows.forEach(function(row) {
+                const select = row.querySelector('.bus-select');
+                const fb = row.querySelector('.bus-fb');
+                const correctVal = select.getAttribute('data-correct');
+                if (select.value === correctVal) {
+                    fb.textContent = '✅';
+                    fb.className = 'bus-fb good';
+                    correct++;
+                } else if (select.value === '') {
+                    fb.textContent = '—';
+                    fb.className = 'bus-fb';
+                } else {
+                    fb.textContent = '❌';
+                    fb.className = 'bus-fb bad';
+                }
+            });
+            if (correct === rows.length) {
+                alert('🎉 All correct! Well done.');
+            }
+        });
+
+        // ========== QUIZ HANDLER ==========
+        document.querySelectorAll('.quiz-q').forEach(function(q) {
+            const opts = q.querySelector('.quiz-opts');
+            if (!opts) return;
+            const answer = opts.getAttribute('data-answer');
+            const fb = q.querySelector('.quiz-fb');
+            const buttons = q.querySelectorAll('.quiz-opt');
+
+            buttons.forEach(function(b) {
+                b.addEventListener('click', function() {
+                    if (b.disabled) return;
+                    const chosen = b.getAttribute('data-opt');
+                    buttons.forEach(function(other) {
+                        other.disabled = true;
+                        if (other.getAttribute('data-opt') === answer) {
+                            other.classList.add('correct');
+                        }
+                    });
+                    if (chosen === answer) {
+                        b.classList.add('correct');
+                        fb.textContent = '✅ Correct!';
+                        fb.className = 'quiz-fb good';
+                    } else {
+                        b.classList.add('incorrect');
+                        fb.textContent = '❌ Not quite — the correct answer is highlighted in green.';
+                        fb.className = 'quiz-fb bad';
+                    }
+                });
+            });
+        });
+
+    })();
+</script>
+
+</body>
+</html>
