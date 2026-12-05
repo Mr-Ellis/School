@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B4.1.4 – Binary Search Trees (HL) Theory</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f3f6fc;
+      color: #1e2b3c;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+    .guide-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #d9e2ef;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 4px solid #ffc857;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a3e6b;
+      margin: 2.5rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 6px solid #ffc857;
+    }
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.8rem 0 0.8rem;
+    }
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.2rem 0 0.5rem;
+    }
+    .card {
+      background: #f9fbfe;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .objectives-box {
+      background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%);
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15);
+    }
+    .objectives-box h3 {
+      color: #fdbb2d;
+      margin-top: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+    .info-box {
+      background: #e8f4fd;
+      border-left: 5px solid #2a6f97;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: #1a5f87; }
+    .warn-box {
+      background: #fdeaea;
+      border-left: 5px solid #c62828;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .warn-box strong { color: #a13232; }
+    .success-box {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .success-box strong { color: #2e7d32; }
+    .tip-box {
+      background: #fff8e7;
+      border-left: 5px solid #ffc857;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .tip-box strong { color: #8a6d1f; }
+    code {
+      background: #eef2f7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b21f1f;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.8rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }
+    th { background: #0b2a4a; color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f7fafc; }
+    ul, ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.3rem; }
+    .analogy {
+      background: #eef6ff;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-style: italic;
+      color: #2c4b6e;
+      border-left: 4px solid #2a6f97;
+    }
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-presentation { background: #d97706; color: white; }
+    .btn-presentation:hover { background: #b45309; }
+    .btn-wiki { background: #2d8f2d; color: white; }
+    .btn-wiki:hover { background: #1f6b1f; }
+    .btn-ebook { background: #dc2626; color: white; }
+    .btn-ebook:hover { background: #b91c1c; }
+    .btn-quizlet { background: #4255ff; color: white; }
+    .btn-quizlet:hover { background: #2b3ac7; }
+    .reveal-btn {
+      background: #e9f0fa;
+      border: 1px solid #bed3ec;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f4973;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      transition: background 0.15s;
+    }
+    .reveal-btn:hover { background: #d4e3fc; }
+    .reveal-content {
+      display: none;
+      margin-top: 0.8rem;
+      background: white;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      border-left: 4px solid #ffc857;
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .reveal-content.show { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #b8cee8;
+      font-size: 0.9rem;
+      color: #4b6a8b;
+      text-align: center;
+    }
+    /* BST Visualizer */
+    .bst-visualizer {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .bst-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .bst-controls input {
+      padding: 0.6rem 1rem;
+      border: 2px solid #bed3ec;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      width: 150px;
+    }
+    .bst-controls input:focus { outline: none; border-color: #1a5f87; }
+    .bst-controls button {
+      background: #1a5f87;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .bst-controls button:hover { background: #134f75; }
+    .bst-controls button.reset { background: #dc2626; }
+    .bst-controls button.reset:hover { background: #b91c1c; }
+    .bst-display {
+      display: flex;
+      justify-content: center;
+      min-height: 280px;
+      position: relative;
+      overflow-x: auto;
+      padding: 1rem 0;
+      background: white;
+      border-radius: 0.8rem;
+      border: 1px dashed #cbd5e1;
+    }
+    .bst-node {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: #1a5f87;
+      color: white;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.95rem;
+      position: absolute;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .bst-node.highlight { background: #ffc857; color: #1e293b; transform: scale(1.15); }
+    .bst-edge {
+      position: absolute;
+      background: #94a3b8;
+      height: 2px;
+      transform-origin: 0 0;
+      transition: all 0.3s ease;
+    }
+    /* Terminology toolkit */
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .term-card {
+      background: white;
+      border: 1px solid #d0ddeb;
+      border-radius: 0.8rem;
+      padding: 1rem 1.2rem;
+    }
+    .term-card h4 {
+      color: #1a5f87;
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      font-size: 1rem;
+    }
+    .term-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 0.3rem;
+    }
+    .term-card .analogy {
+      font-size: 0.85rem;
+      padding: 0.6rem 1rem;
+      margin: 0.5rem 0 0;
+    }
+    /* Quiz */
+    .quiz-q {
+      background: #fff;
+      border-radius: 0.8rem;
+      padding: 1.2rem 1.4rem;
+      margin: 0.8rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .quiz-q p { font-weight: 600; margin-bottom: 0.6rem; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+    .quiz-opt {
+      background: #f0f4fb;
+      border: 2px solid #d0ddeb;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .quiz-opt:hover { border-color: #1a5f87; background: #e3eef8; }
+    .quiz-opt.correct { border-color: #4caf50; background: #e8f5e9; }
+    .quiz-opt.incorrect { border-color: #c62828; background: #fdeaea; }
+    .quiz-opt:disabled { cursor: default; opacity: 0.85; }
+    .quiz-fb { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; min-height: 1.2rem; }
+    .quiz-fb.good { color: #2e7d32; }
+    .quiz-fb.bad { color: #c62828; }
+    @media (max-width: 700px) {
+      .guide-container { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; flex-wrap: wrap; }
+      .button-grid { flex-direction: column; }
+      .bst-controls { flex-direction: column; align-items: stretch; }
+      .bst-controls input { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+
+    <a href="../B2-Programming.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B2 Programming
+    </a>
+
+    <h1>🌳 B4.1.4 – Binary Search Trees (HL)</h1>
+
+    <!-- LEARNING OBJECTIVES -->
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Learning Objectives</h3>
+      <ul>
+        <li>Explain the <strong>structure and properties</strong> of a Binary Search Tree (BST).</li>
+        <li>Describe how BSTs are used for <strong>data organization</strong>.</li>
+        <li>Trace the <strong>insert</strong>, <strong>delete</strong>, <strong>search</strong>, and <strong>traverse</strong> operations on a BST.</li>
+        <li>Sketch a BST as a <strong>tree diagram</strong> from a sequence of insertions.</li>
+        <li>Understand the impact of tree <strong>balance</strong> on performance (O(log n) vs O(n)).</li>
+      </ul>
+    </div>
+
+    <!-- INTERACTIVE BST VISUALIZER -->
+    <h2>🎮 Interactive BST Visualizer</h2>
+    <div class="card">
+      <h3>Insert Nodes and See the Tree Build</h3>
+      <p>Use this tool to see how a BST is constructed. Type a number and click <strong>Insert</strong>. The tree will arrange itself automatically based on the BST property (left child < parent < right child).</p>
+
+      <div class="bst-visualizer">
+        <div class="bst-controls">
+          <input type="number" id="bstInput" placeholder="Enter a number" min="0" max="999">
+          <button id="bstInsertBtn"><i class="fas fa-plus"></i> Insert</button>
+          <button id="bstResetBtn" class="reset"><i class="fas fa-trash"></i> Reset Tree</button>
+          <button id="bstInorderBtn"><i class="fas fa-list"></i> Show In-Order</button>
+        </div>
+        <div class="bst-display" id="bstDisplay">
+          <p style="color:#94a3b8; text-align:center; margin-top:2rem;">Tree is empty. Insert a number to begin.</p>
+        </div>
+        <div id="bstMessage" style="margin-top:0.8rem; font-size:0.9rem; color:#475569; min-height:1.2rem;"></div>
+      </div>
+    </div>
+
+    <!-- LESSON CONTENT -->
+    <h2>📖 Lesson Content</h2>
+
+    <!-- What is a BST? -->
+    <div class="card">
+      <h3>What is a Binary Search Tree?</h3>
+      <p>A <strong>Binary Search Tree (BST)</strong> is a hierarchical data structure where each <strong>node</strong> contains a key (a value) and has at most two children: a left child and a right child. The tree is organized so that searching, insertion, and deletion are efficient.</p>
+
+      <div class="analogy">
+        💡 <strong>Think of it like this:</strong> Imagine a filing cabinet. Each drawer has a label (the key). The left drawer always contains files with labels that come alphabetically <em>before</em> the current label, and the right drawer always contains files that come <em>after</em>. To find a file, you compare its label to the current drawer's label and decide whether to go left or right. This is exactly how a BST works.
+      </div>
+
+      <h4>The BST Property (The Golden Rule)</h4>
+      <div class="info-box">
+        <strong>🔑 The BST Property:</strong> For any node in the tree:
+        <ul style="margin-top:0.5rem;">
+          <li>All keys in the <strong>left subtree</strong> are <strong>less than</strong> the node's key.</li>
+          <li>All keys in the <strong>right subtree</strong> are <strong>greater than</strong> the node's key.</li>
+        </ul>
+        <p style="margin-top:0.5rem;">This property must hold for <em>every</em> node in the tree, not just the root.</p>
+      </div>
+
+      <h4>Example: A Simple BST</h4>
+      <p>For the insertion sequence <code>[50, 30, 70, 20, 40, 60, 80]</code>, the BST looks like:</p>
+      <pre><code>        50
+       /  \
+     30    70
+    / \    / \
+  20  40  60  80</code></pre>
+      <p>Notice how every node follows the BST property: 20 &lt; 30 &lt; 40 &lt; 50 &lt; 60 &lt; 70 &lt; 80.</p>
+
+      <div class="success-box">
+        <strong>✅ Key insight:</strong> If you read the nodes from left to right (in-order traversal), you get the numbers in sorted order. This is why BSTs are used for data organization — they keep data sorted automatically.
+      </div>
+    </div>
+
+    <!-- Terminology Toolkit -->
+    <div class="card">
+      <h3>🔑 Terminology Toolkit</h3>
+      <p>These are the terms you'll need to know and use correctly in the exam.</p>
+
+      <div class="term-grid">
+        <div class="term-card">
+          <h4>Node</h4>
+          <p>A single element in the tree that holds a key and pointers to its left and right children.</p>
+          <div class="analogy">Like a single file folder in a filing cabinet.</div>
+        </div>
+        <div class="term-card">
+          <h4>Root</h4>
+          <p>The topmost node in the tree. It has no parent. Every other node is a descendant of the root.</p>
+          <div class="analogy">The first drawer you open in the filing cabinet.</div>
+        </div>
+        <div class="term-card">
+          <h4>Leaf</h4>
+          <p>A node with no children. It's at the "bottom" of a branch.</p>
+          <div class="analogy">The last file in a chain of folders with nothing inside.</div>
+        </div>
+        <div class="term-card">
+          <h4>Subtree</h4>
+          <p>A node and all of its descendants. The left child of the root is the root of the left subtree.</p>
+          <div class="analogy">A drawer and everything inside it is a subtree of the whole cabinet.</div>
+        </div>
+        <div class="term-card">
+          <h4>Parent / Child</h4>
+          <p>A node directly above another is the parent. The nodes directly below are its children.</p>
+          <div class="analogy">Like a family tree — the parent is one level up.</div>
+        </div>
+        <div class="term-card">
+          <h4>In-order Traversal</h4>
+          <p>Visit left subtree, then the node, then the right subtree. This produces the keys in sorted order.</p>
+          <div class="analogy">Reading the cabinet left-to-right, top-to-bottom.</div>
+        </div>
+        <div class="term-card">
+          <h4>In-order Successor</h4>
+          <p>The node with the smallest key greater than a given node's key. Used when deleting a node with two children.</p>
+          <div class="analogy">The next file in alphabetical order.</div>
+        </div>
+        <div class="term-card">
+          <h4>Balanced Tree</h4>
+          <p>A tree where the left and right subtrees of every node have roughly equal height. Ensures O(log n) performance.</p>
+          <div class="analogy">A well-organized cabinet where no drawer is overloaded.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Operations -->
+    <div class="card">
+      <h3>🔧 BST Operations</h3>
+
+      <h4>1. Insert</h4>
+      <p>To insert a new key, start at the root and compare:</p>
+      <ul>
+        <li>If the new key is <strong>less than</strong> the current node, go to the left child.</li>
+        <li>If the new key is <strong>greater than</strong> the current node, go to the right child.</li>
+        <li>When you reach a <code>None</code> (empty spot), place the new node there.</li>
+      </ul>
+      <p><strong>Example:</strong> Inserting <code>45</code> into the tree above:</p>
+      <ul>
+        <li>45 &lt; 50 → go left to 30</li>
+        <li>45 &gt; 30 → go right to 40</li>
+        <li>45 &gt; 40 → go right to <code>None</code></li>
+        <li>Place 45 as the right child of 40.</li>
+      </ul>
+
+      <h4>2. Search</h4>
+      <p>Searching is almost identical to inserting, but you stop when you find the key or reach a <code>None</code> (not found).</p>
+      <p><strong>Example:</strong> Searching for <code>60</code>:</p>
+      <ul>
+        <li>60 &gt; 50 → go right to 70</li>
+        <li>60 &lt; 70 → go left to 60</li>
+        <li>Found!</li>
+      </ul>
+
+      <h4>3. Traversal (In-Order)</h4>
+      <p>In-order traversal visits nodes in this order: <strong>Left → Root → Right</strong>. For a BST, this produces sorted output.</p>
+      <p><strong>Example:</strong> For the tree above, in-order traversal gives: <code>20, 30, 40, 50, 60, 70, 80</code></p>
+
+      <h4>4. Delete (The Tricky One)</h4>
+      <p>Deleting a node has three cases:</p>
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Action</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Leaf node</strong> (no children)</td>
+            <td>Simply remove it.</td>
+            <td>Delete 20 → just remove it.</td>
+          </tr>
+          <tr>
+            <td><strong>One child</strong></td>
+            <td>Replace the node with its child.</td>
+            <td>Delete 30 (has child 40) → 40 takes its place.</td>
+          </tr>
+          <tr>
+            <td><strong>Two children</strong></td>
+            <td>Find the <strong>in-order successor</strong> (smallest node in the right subtree), copy its value to the node, then delete the successor.</td>
+            <td>Delete 50 → find 60 (smallest in right subtree), replace 50 with 60, then delete the original 60.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>📌 Exam tip:</strong> When tracing a deletion with two children, always state which node is the in-order successor. This is worth marks.
+      </div>
+    </div>
+
+    <!-- Complexity and Balance -->
+    <div class="card">
+      <h3>⚖️ Performance: Why Balance Matters</h3>
+
+      <p>The efficiency of a BST depends on its <strong>height</strong> (the longest path from root to leaf).</p>
+
+      <table>
+        <thead>
+          <tr><th>Tree Shape</th><th>Height</th><th>Search Time</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Balanced</strong></td>
+            <td>~log₂(n)</td>
+            <td>O(log n)</td>
+            <td>Inserting random values</td>
+          </tr>
+          <tr>
+            <td><strong>Unbalanced (degenerate)</strong></td>
+            <td>n−1</td>
+            <td>O(n)</td>
+            <td>Inserting sorted values (e.g., 1, 2, 3, 4, 5)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ Warning:</strong> If you insert already-sorted data into a BST, the tree becomes a "linked list" — each node only has a right child. Searching then takes O(n), which is no better than a linear search. This is why <strong>balanced BSTs</strong> (like AVL or Red-Black trees) exist — they automatically rebalance to keep height O(log n).
+      </div>
+
+      <div class="success-box">
+        <strong>✅ Exam tip:</strong> If asked "why is a BST efficient?", the answer is: "Because each comparison halves the search space — but only if the tree is balanced. An unbalanced tree degrades to O(n)."
+      </div>
+    </div>
+
+    <!-- Further Resources -->
+    <div class="card">
+      <h3>📚 Further Resources</h3>
+      <p>Use these to consolidate your understanding.</p>
+      <div class="button-grid">
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vRnyuF5DKLvzjomqfYvrnmYWbm5ScUcfeUpNrDBmfBlq2vlTKb_OrkBbAzG3Q3ZKw3w4TAC01DPW6FV/pub?start=false&loop=false&delayms=3000&slide=id.g3686b68e3e1_0_0" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Lesson Presentation
+        </a>
+        <a href="https://faq.computersciencewiki.org/index.php/home/article/b4.1.4-explain-the-structures-and-properties-of-bsts-hl-only" target="_blank" rel="noopener" class="btn btn-wiki">
+          <i class="fas fa-book-open" aria-hidden="true"></i> Wiki: BST Structures
+        </a>
+        <a href="https://quizlet.com/de/1069249333/b41-fundamentals-of-adts-hl-only-flash-cards/" target="_blank" rel="noopener" class="btn btn-quizlet">
+          <i class="fas fa-layer-group" aria-hidden="true"></i> Quizlet Flashcards
+        </a>
+      </div>
+    </div>
+
+    <!-- Common Confusions -->
+    <div class="card">
+      <h3>⚠️ Common Confusions (Read This Before the Exam)</h3>
+
+      <div class="warn-box">
+        <strong>❌ Confusion 1:</strong> "A BST is just a binary tree."
+        <p style="margin-top:0.5rem;"><strong>✅ Correction:</strong> A binary tree is any tree where each node has at most two children. A BST is a <em>special type</em> of binary tree with an additional ordering property (left &lt; parent &lt; right). Not all binary trees are BSTs.</p>
+      </div>
+
+      <div class="warn-box">
+        <strong>❌ Confusion 2:</strong> "In-order traversal is the only traversal."
+        <p style="margin-top:0.5rem;"><strong>✅ Correction:</strong> There are three main traversals: in-order (Left→Root→Right), pre-order (Root→Left→Right), and post-order (Left→Right→Root). Only in-order produces sorted output for a BST.</p>
+      </div>
+
+      <div class="warn-box">
+        <strong>❌ Confusion 3:</strong> "Deleting a node with two children is the same as deleting a leaf."
+        <p style="margin-top:0.5rem;"><strong>✅ Correction:</strong> Deleting a node with two children is the most complex case. You must find the in-order successor, copy its value, and then delete the successor (which has at most one child).</p>
+      </div>
+
+      <div class="warn-box">
+        <strong>❌ Confusion 4:</strong> "A BST is always O(log n)."
+        <p style="margin-top:0.5rem;"><strong>✅ Correction:</strong> A BST is O(log n) <em>only when it's balanced</em>. An unbalanced tree (e.g., from inserting sorted data) can degrade to O(n).</p>
+      </div>
+
+      <div class="warn-box">
+        <strong>❌ Confusion 5:</strong> "The root is always the smallest value."
+        <p style="margin-top:0.5rem;"><strong>✅ Correction:</strong> The root is just the first inserted value. The smallest value is the leftmost node in the tree.</p>
+      </div>
+    </div>
+
+    <!-- Quick Check Quiz -->
+    <div class="card">
+      <h3>📝 Quick Check Quiz</h3>
+      <p>Test your understanding with these questions.</p>
+
+      <div class="quiz-q">
+        <p>Which of these sequences produces the BST below?</p>
+        <pre><code>      4
+     / \
+    2   6
+   / \  /
+  1  3 5</code></pre>
+        <div class="quiz-opts" data-answer="b">
+          <button class="quiz-opt" data-opt="a">4, 2, 6, 1, 3, 5</button>
+          <button class="quiz-opt" data-opt="b">4, 2, 6, 1, 3, 5 (in this exact order)</button>
+          <button class="quiz-opt" data-opt="c">1, 2, 3, 4, 5, 6</button>
+          <button class="quiz-opt" data-opt="d">6, 4, 5, 2, 1, 3</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>What is the in-order traversal of the tree above?</p>
+        <div class="quiz-opts" data-answer="a">
+          <button class="quiz-opt" data-opt="a">1, 2, 3, 4, 5, 6</button>
+          <button class="quiz-opt" data-opt="b">4, 2, 1, 3, 6, 5</button>
+          <button class="quiz-opt" data-opt="c">1, 3, 2, 5, 6, 4</button>
+          <button class="quiz-opt" data-opt="d">4, 2, 6, 1, 3, 5</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>If you insert the numbers 1, 2, 3, 4, 5 into an empty BST in that order, what is the height of the tree?</p>
+        <div class="quiz-opts" data-answer="c">
+          <button class="quiz-opt" data-opt="a">2</button>
+          <button class="quiz-opt" data-opt="b">3</button>
+          <button class="quiz-opt" data-opt="c">4</button>
+          <button class="quiz-opt" data-opt="d">5</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>When deleting a node with two children, what replaces the deleted node?</p>
+        <div class="quiz-opts" data-answer="b">
+          <button class="quiz-opt" data-opt="a">The left child</button>
+          <button class="quiz-opt" data-opt="b">The in-order successor (smallest in right subtree)</button>
+          <button class="quiz-opt" data-opt="c">The right child</button>
+          <button class="quiz-opt" data-opt="d">The parent</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p>B4.1.4 – Binary Search Trees (HL) · Programming Unit B2</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Next step: complete the lab session to implement a BST in Python.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- Reveal buttons ----
+    document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        var isOpen = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
+    // ---- Multiple-choice quiz handler ----
+    document.querySelectorAll('.quiz-q').forEach(function (q) {
+      var opts = q.querySelector('.quiz-opts');
+      if (!opts) return;
+      var answer = opts.getAttribute('data-answer');
+      var fb = q.querySelector('.quiz-fb');
+      var buttons = q.querySelectorAll('.quiz-opt');
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          var chosen = b.getAttribute('data-opt');
+          buttons.forEach(function (other) {
+            other.disabled = true;
+            if (other.getAttribute('data-opt') === answer) {
+              other.classList.add('correct');
+            }
+          });
+          if (chosen === answer) {
+            b.classList.add('correct');
+            fb.textContent = '✅ Correct! Well done.';
+            fb.className = 'quiz-fb good';
+          } else {
+            b.classList.add('incorrect');
+            fb.textContent = '❌ Not quite — the correct answer is highlighted in green.';
+            fb.className = 'quiz-fb bad';
+          }
+        });
+      });
+    });
+
+    // ---- BST Visualizer ----
+    (function () {
+      let root = null;
+
+      function Node(key) {
+        return { key: key, left: null, right: null };
+      }
+
+      function insert(node, key) {
+        if (!node) return Node(key);
+        if (key < node.key) node.left = insert(node.left, key);
+        else if (key > node.key) node.right = insert(node.right, key);
+        return node;
+      }
+
+      function inorder(node, result) {
+        if (!node) return;
+        inorder(node.left, result);
+        result.push(node.key);
+        inorder(node.right, result);
+      }
+
+      function displayTree() {
+        const display = document.getElementById('bstDisplay');
+        const message = document.getElementById('bstMessage');
+        display.innerHTML = '';
+
+        if (!root) {
+          display.innerHTML = '<p style="color:#94a3b8; text-align:center; margin-top:2rem;">Tree is empty. Insert a number to begin.</p>';
+          return;
+        }
+
+        const positions = [];
+        const width = 800;
+        const height = 280;
+
+        // Calculate positions recursively
+        function calcPositions(node, x, y, xOffset) {
+          if (!node) return;
+          positions.push({ key: node.key, x: x, y: y });
+          calcPositions(node.left, x - xOffset, y + 60, xOffset / 2);
+          calcPositions(node.right, x + xOffset, y + 60, xOffset / 2);
+        }
+
+        calcPositions(root, width / 2, 30, width / 4);
+
+        // Draw edges
+        positions.forEach(function (pos) {
+          // Find the node in the tree to check for children
+          function findNode(node, key) {
+            if (!node) return null;
+            if (node.key === key) return node;
+            if (key < node.key) return findNode(node.left, key);
+            return findNode(node.right, key);
+          }
+          const node = findNode(root, pos.key);
+          if (node) {
+            [node.left, node.right].forEach(function (child) {
+              if (child) {
+                const childPos = positions.find(p => p.key === child.key);
+                if (childPos) {
+                  const edge = document.createElement('div');
+                  edge.className = 'bst-edge';
+                  const dx = childPos.x - pos.x;
+                  const dy = childPos.y - pos.y;
+                  const length = Math.sqrt(dx * dx + dy * dy);
+                  const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                  edge.style.width = length + 'px';
+                  edge.style.left = pos.x + 'px';
+                  edge.style.top = pos.y + 'px';
+                  edge.style.transform = 'rotate(' + angle + 'deg)';
+                  edge.style.transformOrigin = '0 0';
+                  display.appendChild(edge);
+                }
+              }
+            });
+          }
+        });
+
+        // Draw nodes
+        positions.forEach(function (pos) {
+          const node = document.createElement('div');
+          node.className = 'bst-node';
+          node.textContent = pos.key;
+          node.style.left = (pos.x - 22) + 'px';
+          node.style.top = (pos.y - 22) + 'px';
+          display.appendChild(node);
+        });
+      }
+
+      document.getElementById('bstInsertBtn').addEventListener('click', function () {
+        const input = document.getElementById('bstInput');
+        const key = parseInt(input.value);
+        if (isNaN(key)) {
+          document.getElementById('bstMessage').textContent = '⚠️ Please enter a valid number.';
+          return;
+        }
+        root = insert(root, key);
+        displayTree();
+        input.value = '';
+        document.getElementById('bstMessage').textContent = 'Inserted ' + key + ' into the tree.';
+      });
+
+      document.getElementById('bstResetBtn').addEventListener('click', function () {
+        root = null;
+        displayTree();
+        document.getElementById('bstMessage').textContent = 'Tree reset. Start again.';
+      });
+
+      document.getElementById('bstInorderBtn').addEventListener('click', function () {
+        const result = [];
+        inorder(root, result);
+        if (result.length === 0) {
+          document.getElementById('bstMessage').textContent = 'Tree is empty. No in-order traversal.';
+        } else {
+          document.getElementById('bstMessage').textContent = 'In-order traversal: ' + result.join(', ');
+        }
+      });
+
+      // Allow Enter key to trigger insert
+      document.getElementById('bstInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          document.getElementById('bstInsertBtn').click();
+        }
+      });
+
+      // Initialize with a sample tree
+      [50, 30, 70, 20, 40, 60, 80].forEach(function (k) {
+        root = insert(root, k);
+      });
+      displayTree();
+      document.getElementById('bstMessage').textContent = 'Sample tree loaded. Try inserting more numbers or click "Reset Tree".';
+    })();
+  </script>
+</body>
+</html>
