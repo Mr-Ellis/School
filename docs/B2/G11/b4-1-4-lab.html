@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B4.1.4 – Binary Search Trees (HL) Lab</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f3f6fc;
+      color: #1e2b3c;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+    .guide-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #d9e2ef;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 4px solid #ffc857;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a3e6b;
+      margin: 2.5rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 6px solid #ffc857;
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.5rem 0 0.6rem;
+    }
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1rem 0 0.4rem;
+    }
+    .card {
+      background: #f9fbfe;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .tip-box {
+      background: #fff8e7;
+      border-left: 5px solid #ffc857;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .tip-box strong { color: #8a6d1f; }
+    .warn-box {
+      background: #fdeaea;
+      border-left: 5px solid #c62828;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .warn-box strong { color: #a13232; }
+    .info-box {
+      background: #e8f4fd;
+      border-left: 5px solid #2a6f97;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: #1a5f87; }
+    .success-box {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .success-box strong { color: #2e7d32; }
+    .objectives-box {
+      background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%);
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15);
+    }
+    .objectives-box h3 {
+      color: #fdbb2d;
+      margin-top: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+    .challenge {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+      border-left: 5px solid #1a5f87;
+    }
+    .challenge h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .challenge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      background: #1a5f87;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .given-box {
+      background: #f0fdf4;
+      border-left: 5px solid #16a34a;
+      border-radius: 0.6rem;
+      padding: 0.8rem 1.2rem;
+      margin: 0.8rem 0;
+      font-size: 0.9rem;
+    }
+    .given-box strong { color: #15803d; }
+    .your-task-box {
+      background: #eff6ff;
+      border-left: 5px solid #2563eb;
+      border-radius: 0.6rem;
+      padding: 0.8rem 1.2rem;
+      margin: 0.8rem 0;
+      font-size: 0.9rem;
+    }
+    .your-task-box strong { color: #1d4ed8; }
+    code {
+      background: #eef2f7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b21f1f;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.8rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .ide-wrapper {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(11, 42, 74, 0.08);
+      margin-top: 1rem;
+      background: #1e293b;
+    }
+    .ide-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 520px;
+      border: none;
+    }
+    .ide-fallback {
+      padding: 1rem 1.4rem;
+      background: #fff8e7;
+      border-top: 1px solid #e8d9a8;
+      font-size: 0.9rem;
+      color: #6b5518;
+    }
+    .ide-fallback a { color: #1a5f87; font-weight: 600; }
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-python { background: #db2777; color: white; }
+    .btn-python:hover { background: #be185d; }
+    .btn-presentation { background: #d97706; color: white; }
+    .btn-presentation:hover { background: #b45309; }
+    .btn-learn { background: #2a6f97; color: white; }
+    .btn-learn:hover { background: #1a5f87; }
+    .reveal-btn {
+      background: #e9f0fa;
+      border: 1px solid #bed3ec;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f4973;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      transition: background 0.15s;
+    }
+    .reveal-btn:hover { background: #d4e3fc; }
+    .reveal-btn i { font-size: 0.8rem; }
+    .reveal-content {
+      display: none;
+      margin-top: 0.8rem;
+      background: #f8fafc;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      border-left: 4px solid #ffc857;
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .reveal-content.show { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }
+    th { background: #0b2a4a; color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f7fafc; }
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #b8cee8;
+      font-size: 0.9rem;
+      color: #4b6a8b;
+      text-align: center;
+    }
+    /* Interactive delete simulator */
+    .delete-sim {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .delete-sim .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .delete-sim input {
+      padding: 0.6rem 1rem;
+      border: 2px solid #bed3ec;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      width: 150px;
+    }
+    .delete-sim input:focus { outline: none; border-color: #1a5f87; }
+    .delete-sim button {
+      background: #1a5f87;
+      color: white;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .delete-sim button:hover { background: #134f75; }
+    .delete-sim button.reset { background: #dc2626; }
+    .delete-sim button.reset:hover { background: #b91c1c; }
+    .sim-display {
+      display: flex;
+      justify-content: center;
+      min-height: 240px;
+      position: relative;
+      overflow-x: auto;
+      padding: 1rem 0;
+      background: white;
+      border-radius: 0.8rem;
+      border: 1px dashed #cbd5e1;
+    }
+    .sim-node {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: #1a5f87;
+      color: white;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.9rem;
+      position: absolute;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .sim-node.highlight { background: #ffc857; color: #1e293b; transform: scale(1.15); }
+    .sim-node.removed { background: #dc2626; opacity: 0.5; }
+    .sim-edge {
+      position: absolute;
+      background: #94a3b8;
+      height: 2px;
+      transform-origin: 0 0;
+      transition: all 0.3s ease;
+    }
+    .sim-step {
+      background: white;
+      border: 1px solid #d0ddeb;
+      border-radius: 0.8rem;
+      padding: 0.8rem 1.2rem;
+      margin: 0.5rem 0;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .sim-step .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.7rem;
+      height: 1.7rem;
+      background: #1a5f87;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .sim-step.case-leaf { border-left: 4px solid #4caf50; }
+    .sim-step.case-one { border-left: 4px solid #ffc857; }
+    .sim-step.case-two { border-left: 4px solid #dc2626; }
+    @media (max-width: 700px) {
+      .guide-container { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; flex-wrap: wrap; }
+      .button-grid { flex-direction: column; }
+      .ide-wrapper iframe { height: 420px; }
+      .delete-sim .sim-controls { flex-direction: column; align-items: stretch; }
+      .delete-sim input { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+
+    <a href="../b4-1-4-theory.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B4.1.4 Theory
+    </a>
+
+    <h1>🌳 B4.1.4 – Binary Search Trees (HL) Lab</h1>
+
+    <!-- LAB OBJECTIVES -->
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Lab Objectives</h3>
+      <ul>
+        <li>Implement a BST in Python with <strong>insert</strong>, <strong>search</strong>, and <strong>traverse</strong>.</li>
+        <li><strong>Master the delete operation</strong> — all three cases: leaf, one child, two children.</li>
+        <li>Trace deletion step-by-step and explain the <strong>in-order successor</strong> logic.</li>
+        <li>Test your code on a variety of tree shapes.</li>
+        <li>Predict the output of deletions before running the code.</li>
+      </ul>
+    </div>
+
+    <!-- MAIN ACTIVITY -->
+    <h2>💻 Main Activity</h2>
+
+    <div class="card">
+      <h3>📝 Complete Your Theory Assessment</h3>
+      <p class="tip-box"><strong>📌 Reminder:</strong> If you haven't finished the assessment from the Theory lesson, complete it now. If you have already completed the assessment, move on to the practical coding challenges below.</p>
+      <div class="button-grid">
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vThO0Xhu19VEI4SB2Fsh_YJ9pCKmvtbEofui_2H5lD4ciByGVx5O91a-odV13XS4OnS37rUkW-JReq4/pub?start=false&loop=false&delayms=3000&slide=id.g3ab6a21291f_0_8" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-file-alt" aria-hidden="true"></i> View Theory Assessment
+        </a>
+      </div>
+    </div>
+
+    <!-- PYTHON CODE LAB (EMBEDDED) -->
+    <h2>🐍 Python Code Lab — Your IDE</h2>
+
+    <div class="card">
+      <h3>Write, Run, and Step Through Your Code</h3>
+      <p class="info-box"><strong>💡 How to use it:</strong> Write your code in the editor below, click <strong>Run</strong> to execute it, or use <strong>Step</strong> to trace through the program line by line. Test your BST deletion logic with different tree shapes and deletion targets.</p>
+
+      <div class="ide-wrapper">
+        <iframe
+          src="https://jamesabela.github.io/jsfun/pythoncopy?blank"
+          title="Python Code Lab — interactive IDE"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write"
+        ></iframe>
+        <div class="ide-fallback">
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          If the IDE doesn't load inside the page, open it in a new tab:
+          <a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank" rel="noopener">Python Code Lab →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CODING CHALLENGES -->
+    <h2>🧪 Coding Challenges</h2>
+
+    <div class="card">
+      <div class="warn-box" style="margin-top: 0;">
+        <strong>⚠️ Important:</strong> Try to write and run the code yourself <em>before</em> revealing the answer. Struggle is part of the learning process!
+      </div>
+
+      <p><strong>A note on terminology:</strong> In Python, we use <strong>objects</strong> (instances of a <code>Node</code> class) to build the tree. Each node has a <code>key</code>, a <code>left</code> pointer, and a <code>right</code> pointer. The parameter name <code>root</code> refers to the topmost node of the tree (or subtree).</p>
+
+      <!-- Challenge 1: Node and Insert -->
+      <div class="challenge">
+        <h4><span class="challenge-num">1</span> Node Class and Insert</h4>
+        <p>Write a <code>Node</code> class and an <code>insert</code> function for a BST. The insert function should place a new key in the correct position according to the BST property.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> After inserting <code>[50, 30, 70, 20, 40, 60, 80]</code>, an in-order traversal gives <code>20 30 40 50 60 70 80</code>.</p>
+
+        <button class="reveal-btn" data-target="ans1" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans1" class="reveal-content">
+          <pre><code>class Node:
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
+
+def insert(root, key):
+    if root is None:
+        return Node(key)
+    if key < root.key:
+        root.left = insert(root.left, key)
+    elif key > root.key:
+        root.right = insert(root.right, key)
+    return root
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.key, end=" ")
+        inorder(root.right)
+
+# Build the sample tree
+root = None
+for key in [50, 30, 70, 20, 40, 60, 80]:
+    root = insert(root, key)
+
+inorder(root)  # 20 30 40 50 60 70 80</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 2: Search -->
+      <div class="challenge">
+        <h4><span class="challenge-num">2</span> Search</h4>
+        <p>Write a <code>search</code> function that returns <code>True</code> if a key is in the BST, and <code>False</code> otherwise. Use the same comparison logic as insert.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> <code>search(root, 40)</code> returns <code>True</code>. <code>search(root, 90)</code> returns <code>False</code>.</p>
+
+        <button class="reveal-btn" data-target="ans2" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans2" class="reveal-content">
+          <pre><code>def search(root, key):
+    if root is None:
+        return False
+    if key == root.key:
+        return True
+    elif key < root.key:
+        return search(root.left, key)
+    else:
+        return search(root.right, key)
+
+print(search(root, 40))  # True
+print(search(root, 90))  # False</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 3: In-order Traversal -->
+      <div class="challenge">
+        <h4><span class="challenge-num">3</span> In-order Traversal</h4>
+        <p>Write an <code>inorder</code> function that returns a list of keys in sorted order. This will be your testing tool for the delete operation.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> <code>inorder(root)</code> returns <code>[20, 30, 40, 50, 60, 70, 80]</code> for the sample tree.</p>
+
+        <button class="reveal-btn" data-target="ans3" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans3" class="reveal-content">
+          <pre><code>def inorder(root):
+    result = []
+    if root:
+        result.extend(inorder(root.left))
+        result.append(root.key)
+        result.extend(inorder(root.right))
+    return result
+
+print(inorder(root))  # [20, 30, 40, 50, 60, 70, 80]</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 4: Delete - Leaf Node -->
+      <div class="challenge">
+        <h4><span class="challenge-num">4</span> Delete — Case 1: Leaf Node</h4>
+        <p>Write a <code>delete</code> function that handles the simplest case: deleting a <strong>leaf node</strong> (a node with no children).</p>
+
+        <div class="given-box">
+          <strong>✅ GIVEN — this is the skeleton. Fill in the leaf case.</strong>
+          <pre><code>def delete(root, key):
+    if root is None:
+        return root
+    if key < root.key:
+        root.left = delete(root.left, key)
+    elif key > root.key:
+        root.right = delete(root.right, key)
+    else:
+        # CASE 1: Leaf node — no children
+        # YOUR CODE GOES HERE
+        pass
+    return root</code></pre>
+        </div>
+
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK:</strong> Inside the <code>else</code> block, add the code to handle a leaf node. If both <code>root.left</code> and <code>root.right</code> are <code>None</code>, return <code>None</code> (which removes the node).
+        </div>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting <code>20</code> from the sample tree leaves <code>[30, 40, 50, 60, 70, 80]</code>.</p>
+
+        <button class="reveal-btn" data-target="ans4" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans4" class="reveal-content">
+          <pre><code>def delete(root, key):
+    if root is None:
+        return root
+    if key < root.key:
+        root.left = delete(root.left, key)
+    elif key > root.key:
+        root.right = delete(root.right, key)
+    else:
+        # CASE 1: Leaf node
+        if root.left is None and root.right is None:
+            return None
+        # (cases 2 and 3 will be added in the next challenges)
+    return root
+
+print(inorder(delete(root, 20)))  # [30, 40, 50, 60, 70, 80]</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 5: Delete - One Child -->
+      <div class="challenge">
+        <h4><span class="challenge-num">5</span> Delete — Case 2: One Child</h4>
+        <p>Now handle the case where the node has <strong>exactly one child</strong>. Replace the node with its child.</p>
+
+        <div class="given-box">
+          <strong>✅ GIVEN — extend your delete function. Add the one-child case.</strong>
+          <pre><code>def delete(root, key):
+    if root is None:
+        return root
+    if key < root.key:
+        root.left = delete(root.left, key)
+    elif key > root.key:
+        root.right = delete(root.right, key)
+    else:
+        # CASE 1: Leaf node
+        if root.left is None and root.right is None:
+            return None
+        # CASE 2: One child
+        # YOUR CODE GOES HERE
+    return root</code></pre>
+        </div>
+
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK:</strong> Add the code for the one-child case. If <code>root.left</code> is <code>None</code>, return <code>root.right</code> (the node has only a right child). If <code>root.right</code> is <code>None</code>, return <code>root.left</code> (the node has only a left child).
+        </div>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> In the tree below, deleting <code>30</code> (which has one child, 40) should make 40 take its place. After deleting 30, in-order traversal gives <code>[20, 40, 50, 60, 70, 80]</code>.</p>
+        <pre><code>        50
+       /  \
+     30    70
+    / \    / \
+  20  40  60  80
+       \
+       45</code></pre>
+
+        <button class="reveal-btn" data-target="ans5" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans5" class="reveal-content">
+          <pre><code>def delete(root, key):
+    if root is None:
+        return root
+    if key < root.key:
+        root.left = delete(root.left, key)
+    elif key > root.key:
+        root.right = delete(root.right, key)
+    else:
+        # CASE 1: Leaf node
+        if root.left is None and root.right is None:
+            return None
+        # CASE 2: One child
+        if root.left is None:
+            return root.right
+        elif root.right is None:
+            return root.left
+    return root</code></pre>
+          <p><strong>Trace:</strong> Deleting 30: 30 has left child 20 and right child 40. Wait — 30 has <em>two</em> children in the original tree. Let's use the modified tree above where 30 has only a right subtree (40 with child 45). In that case, <code>root.left</code> is 20, <code>root.right</code> is 40. Both are not None, so the one-child case does not apply. This is actually a two-child case.</p>
+          <p>For a true one-child case, consider deleting 40 from the modified tree: 40 has only a right child (45). Then <code>root.left</code> is None, so return <code>root.right</code> (45). 45 replaces 40.</p>
+        </div>
+      </div>
+
+      <!-- Challenge 6: Delete - Two Children -->
+      <div class="challenge">
+        <h4><span class="challenge-num">6</span> Delete — Case 3: Two Children (The Tricky One)</h4>
+        <p>This is the most complex case. When a node has <strong>two children</strong>:</p>
+        <ol>
+          <li>Find the <strong>in-order successor</strong> — the smallest key in the right subtree.</li>
+          <li>Copy the successor's key into the node being deleted.</li>
+          <li>Delete the successor from the right subtree (it has at most one child, so you can use case 1 or 2).</li>
+        </ol>
+
+        <div class="given-box">
+          <strong>✅ GIVEN — full delete function with leaf and one-child cases. Complete the two-child case.</strong>
+          <pre><code>def min_value_node(node):
+    """Find the node with the smallest key in a subtree."""
+    current = node
+    while current.left is not None:
+        current = current.left
+    return current
+
+def delete(root, key):
+    if root is None:
+        return root
+    if key < root.key:
+        root.left = delete(root.left, key)
+    elif key > root.key:
+        root.right = delete(root.right, key)
+    else:
+        # CASE 1: Leaf node
+        if root.left is None and root.right is None:
+            return None
+        # CASE 2: One child
+        if root.left is None:
+            return root.right
+        elif root.right is None:
+            return root.left
+        # CASE 3: Two children
+        # YOUR CODE GOES HERE
+    return root</code></pre>
+        </div>
+
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK:</strong> Inside the case 3 block:
+          <ol style="margin-top:0.5rem;">
+            <li>Find the in-order successor: <code>temp = min_value_node(root.right)</code></li>
+            <li>Copy its key: <code>root.key = temp.key</code></li>
+            <li>Delete the successor: <code>root.right = delete(root.right, temp.key)</code></li>
+          </ol>
+        </div>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting <code>50</code> from the sample tree finds the in-order successor <code>60</code>, replaces 50 with 60, and then deletes the original 60. In-order traversal after deletion: <code>[20, 30, 40, 60, 70, 80]</code>.</p>
+
+        <button class="reveal-btn" data-target="ans6" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans6" class="reveal-content">
+          <pre><code>def min_value_node(node):
+    current = node
+    while current.left is not None:
+        current = current.left
+    return current
+
+def delete(root, key):
+    if root is None:
+        return root
+    if key < root.key:
+        root.left = delete(root.left, key)
+    elif key > root.key:
+        root.right = delete(root.right, key)
+    else:
+        # CASE 1: Leaf node
+        if root.left is None and root.right is None:
+            return None
+        # CASE 2: One child
+        if root.left is None:
+            return root.right
+        elif root.right is None:
+            return root.left
+        # CASE 3: Two children
+        temp = min_value_node(root.right)   # in-order successor
+        root.key = temp.key                 # copy its value up
+        root.right = delete(root.right, temp.key)  # delete the successor
+    return root
+
+# Test: delete 50 from the sample tree
+print(inorder(delete(root, 50)))  # [20, 30, 40, 60, 70, 80]</code></pre>
+          <p><strong>Why this works:</strong> The in-order successor is the smallest value larger than the deleted node. Copying it up preserves the BST property (all left values are smaller, all right values are larger), and the successor has at most one child, so deleting it is easy.</p>
+        </div>
+      </div>
+
+      <!-- Challenge 7: Test All Cases -->
+      <div class="challenge">
+        <h4><span class="challenge-num">7</span> Test All Three Deletion Cases</h4>
+        <p>Write a test program that builds three different trees and deletes a node in each case. Print the in-order traversal before and after each deletion.</p>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> Your output clearly shows the tree changing correctly for each case.</p>
+
+        <button class="reveal-btn" data-target="ans7" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans7" class="reveal-content">
+          <pre><code>def build_tree(keys):
+    root = None
+    for key in keys:
+        root = insert(root, key)
+    return root
+
+print("=== CASE 1: Leaf node ===")
+root1 = build_tree([50, 30, 70, 20, 40, 60, 80])
+print("Before:", inorder(root1))
+root1 = delete(root1, 20)
+print("After deleting 20:", inorder(root1))
+# Expected: [30, 40, 50, 60, 70, 80]
+
+print("\n=== CASE 2: One child ===")
+root2 = build_tree([50, 30, 70, 20, 40, 60, 80, 45])
+print("Before:", inorder(root2))
+root2 = delete(root2, 40)  # 40 has one right child (45)
+print("After deleting 40:", inorder(root2))
+# Expected: [20, 30, 45, 50, 60, 70, 80]
+
+print("\n=== CASE 3: Two children ===")
+root3 = build_tree([50, 30, 70, 20, 40, 60, 80])
+print("Before:", inorder(root3))
+root3 = delete(root3, 50)  # 50 has two children
+print("After deleting 50:", inorder(root3))
+# Expected: [20, 30, 40, 60, 70, 80]</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 8: Predict the Output -->
+      <div class="challenge">
+        <h4><span class="challenge-num">8</span> Predict Before You Run</h4>
+        <p>For each sequence below, <strong>write down your prediction</strong> of the in-order traversal after the deletion, then run the code to check.</p>
+
+        <table>
+          <thead>
+            <tr><th>Tree (insert order)</th><th>Delete</th><th>Your prediction</th><th>Actual</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>3</td>
+              <td><input type="text" placeholder="e.g., 5, 7, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>[5, 7, 10, 12, 15, 20]</td>
+            </tr>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>7</td>
+              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>[3, 5, 10, 12, 15, 20]</td>
+            </tr>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>15</td>
+              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>[3, 5, 7, 10, 12, 20]</td>
+            </tr>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>10</td>
+              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>[3, 5, 7, 12, 15, 20]</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-box">
+          <strong>💡 Hint:</strong> For the last row (delete 10), 10 has two children. The in-order successor is 12 (smallest in the right subtree). So 12 replaces 10, and 12 is deleted from the right subtree.
+        </div>
+      </div>
+
+      <!-- Challenge 9: Interactive Delete Simulator -->
+      <div class="challenge">
+        <h4><span class="challenge-num">9</span> Interactive Delete Simulator</h4>
+        <p>Use this simulator to see the delete operation step-by-step on a sample tree. Type a number and click <strong>Delete</strong>. The simulator will tell you which case applies and show the tree after deletion.</p>
+
+        <div class="delete-sim">
+          <div class="sim-controls">
+            <input type="number" id="delInput" placeholder="Enter a number" min="0" max="999">
+            <button id="delBtn"><i class="fas fa-trash-alt"></i> Delete</button>
+            <button id="delResetBtn" class="reset"><i class="fas fa-undo"></i> Reset Tree</button>
+            <button id="delInorderBtn"><i class="fas fa-list"></i> In-Order</button>
+          </div>
+          <div class="sim-display" id="delDisplay">
+            <p style="color:#94a3b8; text-align:center; margin-top:2rem;">Loading sample tree...</p>
+          </div>
+          <div id="delSteps"></div>
+          <div id="delMessage" style="margin-top:0.8rem; font-size:0.9rem; color:#475569; min-height:1.2rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY OF DELETION CASES -->
+    <h2>📊 Deletion Cases — Quick Reference</h2>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Case</th><th>Condition</th><th>Action</th><th>Example</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Leaf</strong></td>
+            <td>No children</td>
+            <td>Remove the node (return <code>None</code>).</td>
+            <td>Delete 20 → 20 is removed.</td>
+          </tr>
+          <tr>
+            <td><strong>2. One child</strong></td>
+            <td>Exactly one child (left or right)</td>
+            <td>Replace the node with its child.</td>
+            <td>Delete 40 (has right child 45) → 45 takes its place.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Two children</strong></td>
+            <td>Both left and right children exist</td>
+            <td>Find in-order successor (smallest in right subtree), copy its key, delete the successor.</td>
+            <td>Delete 50 → find 60, copy 60 to 50's position, then delete 60.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="success-box">
+        <strong>✅ Exam tip:</strong> When asked to trace a deletion with two children, always explicitly state: "The in-order successor is X." This earns marks.
+      </div>
+    </div>
+
+    <!-- BLOOKET QUIZ -->
+    <h2>🎮 Blooket Quiz</h2>
+
+    <div class="card">
+      <h3>Test Your BST Knowledge</h3>
+      <p>Complete the Blooket quiz after you finish the coding challenges to reinforce BST structure, traversal, and deletion.</p>
+      <div class="button-grid">
+        <a href="https://play.blooket.com/host?id=68b03a08ddff7a4868b8d294" target="_blank" rel="noopener" class="btn btn-python">
+          <i class="fas fa-gamepad" aria-hidden="true"></i> Play Blooket
+        </a>
+      </div>
+    </div>
+
+    <!-- KEY TAKEAWAY -->
+    <h2>💡 Key Takeaway</h2>
+
+    <div class="card">
+      <p><em>"The delete operation is the hardest part of a BST because it has three cases. Leaf nodes are easy — just remove them. One-child nodes need you to reconnect the child to the grandparent. Two-child nodes require finding the in-order successor (the smallest node in the right subtree), copying its value into the node being deleted, and then deleting the successor from the right subtree. The in-order successor has at most one child, so its deletion reduces to case 1 or case 2. Always trace the successor carefully — it's worth marks in the exam."</em></p>
+    </div>
+
+    <div class="footer-note">
+      <p>B4.1.4 – Binary Search Trees (HL) Lab · Programming Unit B2</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Master the three deletion cases — they're the most common exam question on BSTs.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- Reveal buttons logic ----
+    document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        var isOpen = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        var icon = btn.querySelector('i');
+        if (isOpen) {
+          icon.className = 'fas fa-unlock';
+          icon.style.color = '#4caf50';
+          btn.style.borderColor = '#4caf50';
+          btn.style.backgroundColor = '#e8f5e9';
+        } else {
+          icon.className = 'fas fa-lock';
+          icon.style.color = '';
+          btn.style.borderColor = '';
+          btn.style.backgroundColor = '';
+        }
+      });
+    });
+
+    // ---- Interactive Delete Simulator ----
+    (function () {
+      let root = null;
+
+      function Node(key) {
+        return { key: key, left: null, right: null };
+      }
+
+      function insert(node, key) {
+        if (!node) return Node(key);
+        if (key < node.key) node.left = insert(node.left, key);
+        else if (key > node.key) node.right = insert(node.right, key);
+        return node;
+      }
+
+      function minValueNode(node) {
+        let current = node;
+        while (current.left) current = current.left;
+        return current;
+      }
+
+      function deleteNode(node, key) {
+        if (!node) return { node: null, steps: [], caseType: null };
+        if (key < node.key) {
+          const result = deleteNode(node.left, key);
+          node.left = result.node;
+          return { node: node, steps: result.steps, caseType: result.caseType };
+        } else if (key > node.key) {
+          const result = deleteNode(node.right, key);
+          node.right = result.node;
+          return { node: node, steps: result.steps, caseType: result.caseType };
+        } else {
+          // Found the node
+          const steps = [];
+          let caseType = '';
+
+          // Case 1: Leaf
+          if (!node.left && !node.right) {
+            caseType = 'leaf';
+            steps.push({ text: 'Node ' + key + ' is a leaf (no children). Simply remove it.', cls: 'case-leaf' });
+            return { node: null, steps: steps, caseType: caseType };
+          }
+          // Case 2: One child
+          else if (!node.left) {
+            caseType = 'one';
+            steps.push({ text: 'Node ' + key + ' has only a right child (' + node.right.key + '). Replace it with its right child.', cls: 'case-one' });
+            return { node: node.right, steps: steps, caseType: caseType };
+          } else if (!node.right) {
+            caseType = 'one';
+            steps.push({ text: 'Node ' + key + ' has only a left child (' + node.left.key + '). Replace it with its left child.', cls: 'case-one' });
+            return { node: node.left, steps: steps, caseType: caseType };
+          }
+          // Case 3: Two children
+          else {
+            caseType = 'two';
+            const successor = minValueNode(node.right);
+            steps.push({ text: 'Node ' + key + ' has TWO children. Find the in-order successor: the smallest node in the right subtree.', cls: 'case-two' });
+            steps.push({ text: 'In-order successor is ' + successor.key + ' (smallest in right subtree).', cls: 'case-two' });
+            steps.push({ text: 'Copy ' + successor.key + ' into the node being deleted. Now we need to delete the original ' + successor.key + '.', cls: 'case-two' });
+            const result = deleteNode(node.right, successor.key);
+            node.key = successor.key;
+            node.right = result.node;
+            return { node: node, steps: steps, caseType: caseType };
+          }
+        }
+      }
+
+      function buildSampleTree() {
+        root = null;
+        [50, 30, 70, 20, 40, 60, 80].forEach(function (k) {
+          root = insert(root, k);
+        });
+      }
+
+      function getInorder(node, result) {
+        if (!node) return result;
+        getInorder(node.left, result);
+        result.push(node.key);
+        getInorder(node.right, result);
+        return result;
+      }
+
+      function displayTree(displayId, node, highlightKey) {
+        const display = document.getElementById(displayId);
+        display.innerHTML = '';
+
+        if (!node) {
+          display.innerHTML = '<p style="color:#94a3b8; text-align:center; margin-top:2rem;">Tree is empty.</p>';
+          return;
+        }
+
+        const positions = [];
+        const width = 700;
+        const height = 240;
+
+        function calcPositions(n, x, y, xOffset) {
+          if (!n) return;
+          positions.push({ key: n.key, x: x, y: y });
+          calcPositions(n.left, x - xOffset, y + 55, xOffset / 2);
+          calcPositions(n.right, x + xOffset, y + 55, xOffset / 2);
+        }
+
+        calcPositions(node, width / 2, 25, width / 4);
+
+        positions.forEach(function (pos) {
+          function findNode(n, key) {
+            if (!n) return null;
+            if (n.key === key) return n;
+            if (key < n.key) return findNode(n.left, key);
+            return findNode(n.right, key);
+          }
+          const n = findNode(node, pos.key);
+          if (n) {
+            [n.left, n.right].forEach(function (child) {
+              if (child) {
+                const childPos = positions.find(p => p.key === child.key);
+                if (childPos) {
+                  const edge = document.createElement('div');
+                  edge.className = 'sim-edge';
+                  const dx = childPos.x - pos.x;
+                  const dy = childPos.y - pos.y;
+                  const length = Math.sqrt(dx * dx + dy * dy);
+                  const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                  edge.style.width = length + 'px';
+                  edge.style.left = pos.x + 'px';
+                  edge.style.top = pos.y + 'px';
+                  edge.style.transform = 'rotate(' + angle + 'deg)';
+                  edge.style.transformOrigin = '0 0';
+                  display.appendChild(edge);
+                }
+              }
+            });
+          }
+        });
+
+        positions.forEach(function (pos) {
+          const el = document.createElement('div');
+          el.className = 'sim-node';
+          if (highlightKey !== undefined && pos.key === highlightKey) {
+            el.classList.add('highlight');
+          }
+          el.textContent = pos.key;
+          el.style.left = (pos.x - 21) + 'px';
+          el.style.top = (pos.y - 21) + 'px';
+          display.appendChild(el);
+        });
+      }
+
+      document.getElementById('delBtn').addEventListener('click', function () {
+        const input = document.getElementById('delInput');
+        const key = parseInt(input.value);
+        if (isNaN(key)) {
+          document.getElementById('delMessage').textContent = '⚠️ Please enter a valid number.';
+          return;
+        }
+
+        const result = deleteNode(root, key);
+        root = result.node;
+
+        // Display tree
+        displayTree('delDisplay', root, key);
+
+        // Show steps
+        const stepsContainer = document.getElementById('delSteps');
+        stepsContainer.innerHTML = '';
+        if (result.steps.length === 0) {
+          stepsContainer.innerHTML = '<div class="sim-step">Key ' + key + ' not found in the tree.</div>';
+          document.getElementById('delMessage').textContent = 'Key ' + key + ' not found.';
+        } else {
+          result.steps.forEach(function (s, i) {
+            const div = document.createElement('div');
+            div.className = 'sim-step ' + s.cls;
+            div.innerHTML = '<span class="step-num">' + (i + 1) + '</span> ' + s.text;
+            stepsContainer.appendChild(div);
+          });
+          document.getElementById('delMessage').textContent = 'Deleted ' + key + ' (' + result.caseType + ' case).';
+        }
+
+        input.value = '';
+      });
+
+      document.getElementById('delResetBtn').addEventListener('click', function () {
+        buildSampleTree();
+        displayTree('delDisplay', root);
+        document.getElementById('delSteps').innerHTML = '';
+        document.getElementById('delMessage').textContent = 'Sample tree reset.';
+        document.getElementById('delInput').value = '';
+      });
+
+      document.getElementById('delInorderBtn').addEventListener('click', function () {
+        const result = getInorder(root, []);
+        document.getElementById('delMessage').textContent = 'In-order: ' + result.join(', ');
+      });
+
+      document.getElementById('delInput').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          document.getElementById('delBtn').click();
+        }
+      });
+
+      // Initialize
+      buildSampleTree();
+      displayTree('delDisplay', root);
+      document.getElementById('delMessage').textContent = 'Sample tree loaded. Enter a number to delete.';
+    })();
+  </script>
+</body>
+</html>
