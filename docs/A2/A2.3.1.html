@@ -362,6 +362,54 @@
         }
         .vlan-btn:hover { background: #134f75; }
 
+        /* Quick-fire game */
+        .quickfire-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .quickfire-ip {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            color: #0b2a4a;
+            background: #f1f6fc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .quickfire-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .quickfire-btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #1a5f87;
+            background: white;
+            color: #1a5f87;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .quickfire-btn:hover { background: #1a5f87; color: white; }
+        .quickfire-btn.correct { background: #d1fae5; border-color: #059669; color: #065f46; }
+        .quickfire-btn.incorrect { background: #ffe4e6; border-color: #e11d48; color: #9f1239; }
+        .quickfire-feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1rem;
+            min-height: 2rem;
+        }
+        .quickfire-score {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
         /* Quiz */
         .quiz-opt {
             display: block;
@@ -407,6 +455,7 @@
     <ul>
         <li><strong>Describe</strong> the distinction between IPv4 and IPv6 addressing</li>
         <li><strong>Describe</strong> the differences between public and private IP addresses, and between static and dynamic IP addresses</li>
+        <li><strong>Identify</strong> whether an IP address is local (private) or global (public) using the reserved ranges</li>
         <li><strong>Explain</strong> the role of Network Address Translation (NAT) in minimising the use of IP addresses and enabling communication between private networks and the public internet</li>
         <li>Apply IP addressing concepts to real-world scenarios</li>
     </ul>
@@ -431,8 +480,8 @@
             <tr><td><strong>IP Address</strong></td><td>A binary identifier assigned to devices participating in a network that uses the Internet Protocol. It functions as both a unique identifier (host identification) and a locator (network routing).</td></tr>
             <tr><td><strong>IPv4</strong></td><td>Internet Protocol version 4. A 32-bit address written in dotted-decimal notation (e.g., 192.0.2.14). Provides approximately 4.29 × 10⁹ unique addresses.</td></tr>
             <tr><td><strong>IPv6</strong></td><td>Internet Protocol version 6. A 128-bit address written in colon-hexadecimal notation (e.g., 2001:0db8:85a3::8a2e:0370:7334). Provides approximately 3.4 × 10³⁸ unique addresses.</td></tr>
-            <tr><td><strong>Public IP address</strong></td><td>A globally routable address assigned by Regional Internet Registries (RIRs). Must be unique across the entire Internet.</td></tr>
-            <tr><td><strong>Private IP address</strong></td><td>A locally significant address reserved by RFC 1918 (IPv4) or Unique-Local Addresses (IPv6). Not routable on the public Internet and meant to stay inside an organisation’s boundary.</td></tr>
+            <tr><td><strong>Public IP address</strong></td><td>A globally routable address assigned by Regional Internet Registries (RIRs). Must be unique across the entire Internet. Also called a <strong>global</strong> IP address.</td></tr>
+            <tr><td><strong>Private IP address</strong></td><td>A locally significant address reserved by RFC 1918 (IPv4) or Unique-Local Addresses (IPv6). Not routable on the public Internet and meant to stay inside an organisation’s boundary. Also called a <strong>local</strong> IP address.</td></tr>
             <tr><td><strong>Static IP address</strong></td><td>An address manually configured or permanently leased. The address remains fixed until an administrator changes it.</td></tr>
             <tr><td><strong>Dynamic IP address</strong></td><td>An address handed out automatically, usually by DHCP (IPv4) or SLAAC/DHCPv6 (IPv6). It is time-bound and may change when the client reconnects.</td></tr>
             <tr><td><strong>NAT</strong></td><td>Network Address Translation. A forwarding technique where a border device rewrites packet headers so that many private internal addresses appear to the Internet as one (or a few) public addresses.</td></tr>
@@ -450,7 +499,125 @@
         <p>An IP address is not just an identifier — it is also a locator. Routers use the address to decide where to forward packets. This dual role is why address types matter: public addresses must be globally unique for routing to work, while private addresses can be reused because they never leave the local network.</p>
     </div>
 
-    <!-- ===== VOCAB MATCH (DIFFERENTIATED TASK 1 - FOUNDATION) ===== -->
+    <!-- ===== NEW SECTION: HOW TO SPOT A PRIVATE IP ===== -->
+    <h2>🔍 How to Spot a Private (Local) IP Address</h2>
+
+    <p>This is the part most students find tricky: <strong>how do you actually know whether an IP address is local (private) or global (public)?</strong> You can't always tell by looking at it — but for IPv4, there is a fixed set of reserved ranges. If an address falls inside one of these ranges, it is <strong>private</strong>. If it doesn't, it is <strong>public</strong>.</p>
+
+    <div class="plain-box" style="background: #fff8e7; border-left-color: #d97706;">
+        <div class="plain-title" style="color: #8a5a0b;">The rule (IPv4 only)</div>
+        <p>There are exactly <strong>three</strong> private IPv4 ranges. Memorise the first number in each range — that's usually enough to spot a private address instantly.</p>
+        <table style="margin-top: 10px;">
+            <thead>
+                <tr><th>Range</th><th>Starts with</th><th>Example</th><th>How to spot it</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>10.0.0.0 – 10.255.255.255</strong></td>
+                    <td><code>10.</code></td>
+                    <td><code>10.0.0.1</code></td>
+                    <td>The first number is <strong>10</strong>.</td>
+                </tr>
+                <tr>
+                    <td><strong>172.16.0.0 – 172.31.255.255</strong></td>
+                    <td><code>172.16.</code> to <code>172.31.</code></td>
+                    <td><code>172.16.0.1</code></td>
+                    <td>The first number is <strong>172</strong> AND the second number is between <strong>16 and 31</strong>.</td>
+                </tr>
+                <tr>
+                    <td><strong>192.168.0.0 – 192.168.255.255</strong></td>
+                    <td><code>192.168.</code></td>
+                    <td><code>192.168.1.10</code></td>
+                    <td>The first two numbers are <strong>192.168</strong>.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">The quick check</div>
+        <p><strong>Step 1:</strong> Look at the first number.</p>
+        <p><strong>Step 2:</strong> If it's <strong>10</strong> → private. If it's <strong>192</strong> and the second number is <strong>168</strong> → private. If it's <strong>172</strong> and the second number is <strong>16–31</strong> → private.</p>
+        <p><strong>Step 3:</strong> Anything else → public (global).</p>
+    </div>
+
+    <h3>Worked examples</h3>
+    <table>
+        <thead>
+            <tr><th>Address</th><th>First number</th><th>Second number</th><th>Private or Public?</th><th>Reason</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>192.168.1.10</code></td>
+                <td>192</td>
+                <td>168</td>
+                <td><strong style="color: #059669;">Private</strong></td>
+                <td>Starts with 192.168.</td>
+            </tr>
+            <tr>
+                <td><code>10.0.0.1</code></td>
+                <td>10</td>
+                <td>0</td>
+                <td><strong style="color: #059669;">Private</strong></td>
+                <td>Starts with 10.</td>
+            </tr>
+            <tr>
+                <td><code>172.16.0.1</code></td>
+                <td>172</td>
+                <td>16</td>
+                <td><strong style="color: #059669;">Private</strong></td>
+                <td>Starts with 172.16 (between 16 and 31).</td>
+            </tr>
+            <tr>
+                <td><code>8.8.8.8</code></td>
+                <td>8</td>
+                <td>8</td>
+                <td><strong style="color: #b21f1f;">Public</strong></td>
+                <td>Not in any private range.</td>
+            </tr>
+            <tr>
+                <td><code>203.0.113.5</code></td>
+                <td>203</td>
+                <td>0</td>
+                <td><strong style="color: #b21f1f;">Public</strong></td>
+                <td>Not in any private range.</td>
+            </tr>
+            <tr>
+                <td><code>172.32.0.1</code></td>
+                <td>172</td>
+                <td>32</td>
+                <td><strong style="color: #b21f1f;">Public</strong></td>
+                <td>Starts with 172 but the second number is 32 — outside the 16–31 private range.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="plain-box" style="background: #fdeaea; border-left-color: #b21f1f;">
+        <div class="plain-title" style="color: #a13232;">⚠️ Common trap</div>
+        <p>Not every address starting with <strong>172</strong> is private! Only <strong>172.16.xxx.xxx</strong> through <strong>172.31.xxx.xxx</strong> are private. <strong>172.32.0.1</strong> is public. Always check the second number.</p>
+    </div>
+
+    <h3>What about IPv6?</h3>
+    <p>IPv6 private addresses are called <strong>Unique-Local Addresses</strong> and they all start with <code>fd</code> (or <code>fc</code>). For example: <code>fd12:3456:789a::1</code>. So the rule for IPv6 is simpler: <strong>if it starts with <code>fd</code> or <code>fc</code>, it's local</strong>. Everything else is global.</p>
+
+    <!-- ===== QUICK-FIRE IDENTIFICATION GAME ===== -->
+    <h2>⚡ Quick-Fire: Private or Public?</h2>
+    <p>You'll see an IP address. Decide whether it is <strong>private</strong> (local) or <strong>public</strong> (global). Use the rule from above.</p>
+
+    <div class="interactive-box">
+        <div class="quickfire-box">
+            <div class="quickfire-ip" id="quickfireIP">192.168.1.10</div>
+            <div class="quickfire-buttons">
+                <button class="quickfire-btn" id="btnPrivate" onclick="answerQuickfire('private')">🔒 Private (Local)</button>
+                <button class="quickfire-btn" id="btnPublic" onclick="answerQuickfire('public')">🌍 Public (Global)</button>
+            </div>
+            <div class="quickfire-feedback" id="quickfireFeedback"></div>
+            <div class="quickfire-score" id="quickfireScore">Score: 0 / 0</div>
+            <button class="vlan-btn" style="margin-top: 15px;" onclick="resetQuickfire()">Restart</button>
+        </div>
+    </div>
+
+    <!-- ===== VOCAB MATCH ===== -->
     <h2>🎯 Activity 1: Vocabulary Match (Foundation)</h2>
     <p>Match each key term with its correct definition. This is a quick check to make sure you understand the language before we dive deeper.</p>
 
@@ -505,7 +672,7 @@
         <div id="vocabResult" class="vocab-result"></div>
     </div>
 
-    <!-- ===== IP ADDRESS CLASSIFIER (DIFFERENTIATED TASK 2 - INTERMEDIATE) ===== -->
+    <!-- ===== IP ADDRESS CLASSIFIER ===== -->
     <h2>🏗️ Activity 2: Drag and Drop IP Address Classifier (Intermediate)</h2>
     <p>You are the network administrator for a company. Drag each IP address into the correct category to demonstrate your understanding of address types.</p>
 
@@ -550,7 +717,7 @@
         <div id="vlanFeedback" class="vlan-feedback"></div>
     </div>
 
-    <!-- ===== EXAM ANALYSIS (DIFFERENTIATED TASK 3 - ADVANCED) ===== -->
+    <!-- ===== EXAM ANALYSIS ===== -->
     <h2>🧠 Activity 3: Exam-Style Analysis (Advanced)</h2>
     <p>Read the scenario below and write a short answer. Click "Show Model Answer" to compare your response.</p>
 
@@ -644,6 +811,76 @@ function checkVocab() {
         result.style.color = '#b21f1f';
     }
 }
+
+// --- QUICK-FIRE GAME ---
+const quickfireAddresses = [
+    { ip: '192.168.1.10', answer: 'private', why: 'Starts with 192.168.' },
+    { ip: '8.8.8.8', answer: 'public', why: 'Not in any private range.' },
+    { ip: '10.0.0.1', answer: 'private', why: 'Starts with 10.' },
+    { ip: '203.0.113.5', answer: 'public', why: 'Not in any private range.' },
+    { ip: '172.16.0.1', answer: 'private', why: 'Starts with 172.16 (between 16 and 31).' },
+    { ip: '172.32.0.1', answer: 'public', why: 'Starts with 172 but second number is 32 — outside 16–31.' },
+    { ip: '192.168.255.255', answer: 'private', why: 'Starts with 192.168.' },
+    { ip: '1.1.1.1', answer: 'public', why: 'Not in any private range.' },
+    { ip: '172.20.5.5', answer: 'private', why: 'Starts with 172.20 (between 16 and 31).' },
+    { ip: '172.15.0.1', answer: 'public', why: 'Starts with 172 but second number is 15 — outside 16–31.' }
+];
+
+let quickfireIndex = 0;
+let quickfireScore = 0;
+let quickfireAnswered = false;
+
+function loadQuickfire() {
+    const item = quickfireAddresses[quickfireIndex];
+    document.getElementById('quickfireIP').textContent = item.ip;
+    document.getElementById('quickfireFeedback').textContent = '';
+    document.getElementById('quickfireFeedback').style.color = '';
+    document.getElementById('btnPrivate').className = 'quickfire-btn';
+    document.getElementById('btnPublic').className = 'quickfire-btn';
+    quickfireAnswered = false;
+    updateQuickfireScore();
+}
+
+function answerQuickfire(choice) {
+    if (quickfireAnswered) return;
+    quickfireAnswered = true;
+    const item = quickfireAddresses[quickfireIndex];
+    const fb = document.getElementById('quickfireFeedback');
+    if (choice === item.answer) {
+        quickfireScore++;
+        fb.innerHTML = '✅ Correct! ' + item.why;
+        fb.style.color = '#059669';
+    } else {
+        fb.innerHTML = '❌ Not quite. ' + item.why;
+        fb.style.color = '#b21f1f';
+    }
+    // Highlight the correct button
+    const correctBtn = item.answer === 'private' ? document.getElementById('btnPrivate') : document.getElementById('btnPublic');
+    correctBtn.classList.add('correct');
+    updateQuickfireScore();
+
+    // Move to next after a short delay
+    setTimeout(function() {
+        quickfireIndex++;
+        if (quickfireIndex >= quickfireAddresses.length) {
+            quickfireIndex = 0;
+            quickfireScore = 0;
+        }
+        loadQuickfire();
+    }, 1800);
+}
+
+function updateQuickfireScore() {
+    document.getElementById('quickfireScore').textContent = `Score: ${quickfireScore} / ${quickfireAddresses.length}`;
+}
+
+function resetQuickfire() {
+    quickfireIndex = 0;
+    quickfireScore = 0;
+    loadQuickfire();
+}
+
+loadQuickfire();
 
 // --- IP ADDRESS CLASSIFIER (DRAG & DROP) ---
 const devices = document.querySelectorAll('.device');
