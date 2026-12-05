@@ -347,7 +347,43 @@
       margin-top: 0.5rem;
     }
     .walkthrough .explain .placeholder { color: #94a3b8; font-style: italic; }
-    /* Delete simulator (simplified) */
+    /* Mini tree visual for walkthrough */
+    .mini-tree {
+      display: flex;
+      justify-content: center;
+      margin: 0.8rem 0;
+      padding: 0.5rem;
+      background: white;
+      border-radius: 0.6rem;
+      border: 1px dashed #cbd5e1;
+      min-height: 140px;
+      position: relative;
+      overflow-x: auto;
+    }
+    .mini-node {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: #1a5f87;
+      color: white;
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.75rem;
+      position: absolute;
+      transition: all 0.3s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+    .mini-node.highlight { background: #ffc857; color: #1e293b; transform: scale(1.2); }
+    .mini-node.visited { background: #94a3b8; }
+    .mini-edge {
+      position: absolute;
+      background: #cbd5e1;
+      height: 2px;
+      transform-origin: 0 0;
+    }
+    /* Delete simulator */
     .delete-sim {
       background: #f8fafc;
       border: 1px solid #d0ddeb;
@@ -472,7 +508,7 @@
     <div class="objectives-box">
       <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Lab Objectives</h3>
       <ul>
-        <li>Understand how a BST is built using a <strong>simple dictionary</strong> (no classes needed).</li>
+        <li>Understand how a BST is built using a <strong>simple dictionary</strong> for each node.</li>
         <li>Trace the <strong>insert</strong>, <strong>search</strong>, and <strong>traverse</strong> operations line by line.</li>
         <li><strong>Master the delete operation</strong> — all three cases: leaf, one child, two children.</li>
         <li>Use the interactive walkthroughs to see exactly what the code does at each step.</li>
@@ -516,11 +552,11 @@
     </div>
 
     <!-- HOW A BST IS STORED IN PYTHON -->
-    <h2>🧱 How a BST is Stored in Python (No Classes Needed)</h2>
+    <h2>🧱 How a BST is Stored in Python</h2>
 
     <div class="card">
       <p>In the theory lesson, you saw that a BST is made of <strong>nodes</strong>. Each node has a <strong>key</strong>, a <strong>left</strong> child, and a <strong>right</strong> child.</p>
-      <p>In Python, we can store a node as a simple <strong>dictionary</strong> like this:</p>
+      <p>In Python, we store a node as a simple <strong>dictionary</strong>:</p>
       <pre><code>node = { 'key': 50, 'left': None, 'right': None }</code></pre>
       <p>This means: "A node with key 50, no left child, and no right child."</p>
 
@@ -529,7 +565,7 @@
       <pre><code>        50
        /  \
      30    70</code></pre>
-      <p>In Python (using dictionaries):</p>
+      <p>In Python:</p>
       <pre><code>root = { 'key': 50, 'left': None, 'right': None }
 root['left'] = { 'key': 30, 'left': None, 'right': None }
 root['right'] = { 'key': 70, 'left': None, 'right': None }</code></pre>
@@ -537,24 +573,21 @@ root['right'] = { 'key': 70, 'left': None, 'right': None }</code></pre>
       <div class="success-box">
         <strong>✅ Key idea:</strong> A node is just a dictionary with three keys: <code>'key'</code>, <code>'left'</code>, and <code>'right'</code>. The left and right values are either another node (dictionary) or <code>None</code>.
       </div>
-
-      <div class="info-box">
-        <strong>💡 Why dictionaries?</strong> They are simple, visual, and require no knowledge of classes or object-oriented programming. You just use <code>node['key']</code> to get the value, <code>node['left']</code> to go left, and so on.
-      </div>
     </div>
 
     <!-- INTERACTIVE WALKTHROUGHS -->
     <h2>🔍 Interactive Walkthroughs — Click Through the Code</h2>
 
     <div class="card">
-      <p>These walkthroughs let you step through the code one line at a time. Click <strong>Next Line</strong> to see what happens at each step, and read the explanation below the code.</p>
+      <p>These walkthroughs let you step through the code one line at a time. Click <strong>Next Line</strong> to see what happens at each step. The tree diagram updates to show where you are.</p>
 
       <!-- Walkthrough 1: Insert -->
       <div class="challenge">
         <h4><span class="challenge-num">1</span> Walkthrough: Insert 40 into a BST</h4>
-        <p>This walkthrough shows the <code>insert</code> function step by step. We are inserting <strong>40</strong> into a tree that already contains 50, 30, 70, 20, 60, 80.</p>
+        <p>The tree below already contains 50, 30, 70, 20, 60, 80. We are inserting <strong>40</strong>. Follow the steps to see how the algorithm finds the right place for 40.</p>
 
         <div class="walkthrough" id="wt-insert">
+          <div class="mini-tree" id="wt-insert-tree"></div>
           <div class="code-lines" id="wt-insert-code">
             <span class="code-line" data-line="0"><span class="line-num">1</span>def insert(node, key):</span>
             <span class="code-line" data-line="1"><span class="line-num">2</span>    if node is None:</span>
@@ -575,18 +608,15 @@ root['right'] = { 'key': 70, 'left': None, 'right': None }</code></pre>
             <span class="placeholder">Click "Next Line" to start the walkthrough.</span>
           </div>
         </div>
-
-        <div class="info-box">
-          <strong>💡 How to read this:</strong> The code is shown line by line. Click "Next Line" to highlight the next line and see an explanation of what it does in this specific insertion. The explanation tells you the current node, the comparison, and where the algorithm goes next.
-        </div>
       </div>
 
       <!-- Walkthrough 2: Search -->
       <div class="challenge">
         <h4><span class="challenge-num">2</span> Walkthrough: Search for 60 in a BST</h4>
-        <p>This walkthrough shows the <code>search</code> function. We are searching for <strong>60</strong> in the tree.</p>
+        <p>The tree below contains 50, 30, 70, 20, 40, 60, 80. We are searching for <strong>60</strong>. Follow the steps to see how the algorithm finds it.</p>
 
         <div class="walkthrough" id="wt-search">
+          <div class="mini-tree" id="wt-search-tree"></div>
           <div class="code-lines" id="wt-search-code">
             <span class="code-line" data-line="0"><span class="line-num">1</span>def search(node, key):</span>
             <span class="code-line" data-line="1"><span class="line-num">2</span>    if node is None:</span>
@@ -613,9 +643,10 @@ root['right'] = { 'key': 70, 'left': None, 'right': None }</code></pre>
       <!-- Walkthrough 3: In-order Traversal -->
       <div class="challenge">
         <h4><span class="challenge-num">3</span> Walkthrough: In-Order Traversal</h4>
-        <p>This walkthrough shows the <code>inorder</code> function. We are traversing the tree and printing the keys in sorted order.</p>
+        <p>The tree below contains 50, 30, 70, 20, 40, 60, 80. The <code>inorder</code> function will print the keys in sorted order. Follow the steps to see the order of visits.</p>
 
         <div class="walkthrough" id="wt-inorder">
+          <div class="mini-tree" id="wt-inorder-tree"></div>
           <div class="code-lines" id="wt-inorder-code">
             <span class="code-line" data-line="0"><span class="line-num">1</span>def inorder(node):</span>
             <span class="code-line" data-line="1"><span class="line-num">2</span>    if node is None:</span>
@@ -636,7 +667,7 @@ root['right'] = { 'key': 70, 'left': None, 'right': None }</code></pre>
         </div>
 
         <div class="success-box">
-          <strong>✅ Output of this traversal:</strong> <code>20 30 50 60 70 80</code> — sorted order!
+          <strong>✅ Output of this traversal:</strong> <code>20 30 40 50 60 70 80</code> — sorted order!
         </div>
       </div>
     </div>
@@ -662,7 +693,6 @@ root['right'] = { 'key': 70, 'left': None, 'right': None }</code></pre>
         root = insert(root, key)
     return root
 
-# The insert function is below. You need to copy it too.
 def insert(node, key):
     if node is None:
         return { 'key': key, 'left': None, 'right': None }
@@ -794,61 +824,13 @@ inorder(tree)
         </div>
       </div>
 
-      <!-- Challenge 7: Delete - Two Children (the tricky one) -->
+      <!-- Challenge 7: Two-Child Delete — GUIDED TRACE (replaces writing task) -->
       <div class="challenge">
-        <h4><span class="challenge-num">7</span> Delete — Case 3: Two Children (The Tricky One)</h4>
-        <p>This is the hardest case. When a node has two children:</p>
-        <ol>
-          <li>Find the <strong>in-order successor</strong> — the smallest key in the right subtree.</li>
-          <li>Copy the successor's key into the node being deleted.</li>
-          <li>Delete the successor from the right subtree.</li>
-        </ol>
+        <h4><span class="challenge-num">7</span> Delete — Case 3: Two Children (Guided Trace)</h4>
+        <p>This is the hardest case. When a node has two children, we can't just remove it — we need to find a replacement. The replacement is the <strong>in-order successor</strong>: the smallest key in the right subtree.</p>
 
         <div class="given-box">
-          <strong>✅ GIVEN — the <code>min_value_node</code> helper function and the delete skeleton with cases 1 and 2. Complete case 3.</strong>
-          <pre><code>def min_value_node(node):
-    """Find the node with the smallest key in a subtree."""
-    current = node
-    while current['left'] is not None:
-        current = current['left']
-    return current
-
-def delete(node, key):
-    if node is None:
-        return None
-    if key < node['key']:
-        node['left'] = delete(node['left'], key)
-    elif key > node['key']:
-        node['right'] = delete(node['right'], key)
-    else:
-        # CASE 1: Leaf node
-        if node['left'] is None and node['right'] is None:
-            return None
-        # CASE 2: One child
-        if node['left'] is None:
-            return node['right']
-        if node['right'] is None:
-            return node['left']
-        # CASE 3: Two children
-        # YOUR CODE GOES HERE
-    return node</code></pre>
-        </div>
-
-        <div class="your-task-box">
-          <strong>🎯 YOUR TASK:</strong> Inside the case 3 block, add these three lines:
-          <ol style="margin-top:0.5rem;">
-            <li><code>successor = min_value_node(node['right'])</code></li>
-            <li><code>node['key'] = successor['key']</code></li>
-            <li><code>node['right'] = delete(node['right'], successor['key'])</code></li>
-          </ol>
-        </div>
-
-        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting 50 from the tree finds the in-order successor 60, replaces 50 with 60, and then deletes the original 60. In-order after deletion: <code>20 30 60 70 80</code>.</p>
-
-        <button class="reveal-btn" data-target="ans7" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans7" class="reveal-content">
+          <strong>✅ GIVEN — the complete working delete function. Do not change it.</strong>
           <pre><code>def min_value_node(node):
     current = node
     while current['left'] is not None:
@@ -876,6 +858,67 @@ def delete(node, key):
         node['key'] = successor['key']
         node['right'] = delete(node['right'], successor['key'])
     return node</code></pre>
+        </div>
+
+        <p><strong>Now trace what happens when we delete 50 from the tree below.</strong></p>
+        <pre><code>        50
+       /  \
+     30    70
+    / \    / \
+  20  40  60  80</code></pre>
+
+        <table>
+          <thead>
+            <tr><th>Step</th><th>What happens</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Find node 50. It has two children (30 and 70).</td>
+              <td>So case 3 applies.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Call <code>min_value_node(node['right'])</code> — start at 70 and go left as far as possible.</td>
+              <td>70 has a left child 60. 60 has no left child. So the smallest is <strong>60</strong>.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Copy 60 into the node being deleted. Node 50 now holds key 60.</td>
+              <td>Now the tree has two 60s: the original 50 position and the original 60 node.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Delete the original 60 from the right subtree.</td>
+              <td>60 is a leaf (no children) — so it's removed using case 1.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Done. The tree now has 60 at the root.</td>
+              <td>In-order: 20, 30, 40, 60, 70, 80.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK (no coding):</strong> Answer these three questions in the IDE or in your notes:
+          <ol style="margin-top:0.5rem;">
+            <li>Why is the in-order successor 60 and not 70?</li>
+            <li>After step 3, the tree has two nodes with key 60. Why is this not a problem for the BST property?</li>
+            <li>What would happen if we instead tried to replace 50 with 70 (the root of the right subtree)?</li>
+          </ol>
+        </div>
+
+        <button class="reveal-btn" data-target="ans7" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Show model answers
+        </button>
+        <div id="ans7" class="reveal-content">
+          <p><strong>Model answers:</strong></p>
+          <ol>
+            <li>60 is the <em>smallest</em> key in the right subtree. 70 is larger than 60, so 70 is not the in-order successor. The in-order successor is always the leftmost node in the right subtree.</li>
+            <li>It's a temporary state during the algorithm. We copy the successor's key up first, then delete the original successor node. After step 4, there is only one 60 left. The BST property is never permanently violated — at the moment we copy, the old 50 node now holds 60, and the right subtree still contains values greater than 60 (70, 80) and the left subtree contains values less than 60 (30, 40, 20).</li>
+            <li>If we replaced 50 with 70, the left subtree of the new 70 would contain 30, 40, 20 — all less than 70, which is fine — but the right subtree would contain 60, which is <em>less</em> than 70. That would violate the BST property (right subtree must be greater). So 70 is not a valid replacement.</li>
+          </ol>
         </div>
       </div>
 
@@ -1031,17 +1074,101 @@ def delete(node, key):
       });
     });
 
-    // ---- Interactive Walkthrough 1: Insert ----
+    // ---- Mini tree renderer (shared) ----
+    function renderMiniTree(containerId, node, highlightKey, visitedKeys) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      if (!node) return;
+
+      const positions = [];
+      const width = 600;
+      const height = 130;
+
+      function calcPositions(n, x, y, xOffset) {
+        if (!n) return;
+        positions.push({ key: n.key, x: x, y: y });
+        calcPositions(n.left, x - xOffset, y + 40, xOffset / 2);
+        calcPositions(n.right, x + xOffset, y + 40, xOffset / 2);
+      }
+
+      calcPositions(node, width / 2, 20, width / 4);
+
+      // Draw edges
+      positions.forEach(function (pos) {
+        function findNode(n, key) {
+          if (!n) return null;
+          if (n.key === key) return n;
+          if (key < n.key) return findNode(n.left, key);
+          return findNode(n.right, key);
+        }
+        const n = findNode(node, pos.key);
+        if (n) {
+          [n.left, n.right].forEach(function (child) {
+            if (child) {
+              const childPos = positions.find(p => p.key === child.key);
+              if (childPos) {
+                const edge = document.createElement('div');
+                edge.className = 'mini-edge';
+                const dx = childPos.x - pos.x;
+                const dy = childPos.y - pos.y;
+                const length = Math.sqrt(dx * dx + dy * dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                edge.style.width = length + 'px';
+                edge.style.left = pos.x + 'px';
+                edge.style.top = pos.y + 'px';
+                edge.style.transform = 'rotate(' + angle + 'deg)';
+                edge.style.transformOrigin = '0 0';
+                container.appendChild(edge);
+              }
+            }
+          });
+        }
+      });
+
+      // Draw nodes
+      positions.forEach(function (pos) {
+        const el = document.createElement('div');
+        el.className = 'mini-node';
+        if (highlightKey !== undefined && pos.key === highlightKey) {
+          el.classList.add('highlight');
+        } else if (visitedKeys && visitedKeys.includes(pos.key)) {
+          el.classList.add('visited');
+        }
+        el.textContent = pos.key;
+        el.style.left = (pos.x - 17) + 'px';
+        el.style.top = (pos.y - 17) + 'px';
+        container.appendChild(el);
+      });
+    }
+
+    // Build sample tree for mini visuals
+    function buildSampleTree() {
+      function insert(node, key) {
+        if (!node) return { key: key, left: null, right: null };
+        if (key < node.key) node.left = insert(node.left, key);
+        else if (key > node.key) node.right = insert(node.right, key);
+        return node;
+      }
+      let root = null;
+      [50, 30, 70, 20, 40, 60, 80].forEach(function (k) {
+        root = insert(root, k);
+      });
+      return root;
+    }
+
+    const sampleTree = buildSampleTree();
+
+    // ---- Walkthrough 1: Insert 40 ----
     (function () {
-      const lines = [
-        { text: "This is the insert function. It takes a node and a key, and returns the updated tree.", active: 0 },
-        { text: "Check if the current node is None. This means we've reached an empty spot where the new node should go.", active: 1 },
-        { text: "Create a new node (a dictionary) with the key, and empty left and right children. Return it.", active: 2 },
-        { text: "Compare the key we're inserting (40) with the current node's key. Is 40 < 50? Yes. So we go left.", active: 3 },
-        { text: "Recursively insert into the left subtree. This is the node with key 30.", active: 4 },
-        { text: "At node 30: is 40 > 30? Yes. So we go right.", active: 5 },
-        { text: "Recursively insert into the right subtree of 30. That subtree is empty (None).", active: 6 },
-        { text: "At the empty spot, create a new node with key 40. Return it. The tree now has 40 as the right child of 30.", active: 7 }
+      const steps = [
+        { line: 0, highlight: 50, visited: [], text: "We start at the root of the tree. The root has key <strong>50</strong>. We're inserting <strong>40</strong>." },
+        { line: 1, highlight: 50, visited: [], text: "Check if the current node is <code>None</code>. The root is not None, so we continue." },
+        { line: 2, highlight: 50, visited: [], text: "This line only runs if the node is None — we skip it for now." },
+        { line: 3, highlight: 50, visited: [], text: "Compare <strong>40</strong> with the current node's key (<strong>50</strong>). Is 40 &lt; 50? <strong>Yes</strong>. So we go LEFT." },
+        { line: 4, highlight: 30, visited: [50], text: "Recursively insert into the left subtree. Now we're at node <strong>30</strong>." },
+        { line: 5, highlight: 30, visited: [50], text: "At node 30: is 40 &gt; 30? <strong>Yes</strong>. So we go RIGHT." },
+        { line: 6, highlight: null, visited: [50, 30], text: "Recursively insert into the right subtree of 30. That subtree is empty (None)." },
+        { line: 7, highlight: 40, visited: [50, 30], text: "We've reached an empty spot. Create a new node with key <strong>40</strong> and place it here. 40 is now the right child of 30. The tree is complete." }
       ];
       let step = 0;
       const codeLines = document.querySelectorAll('#wt-insert-code .code-line');
@@ -1050,46 +1177,59 @@ def delete(node, key):
       const prevBtn = document.getElementById('wt-insert-prev');
       const nextBtn = document.getElementById('wt-insert-next');
 
+      // Build tree with 40 inserted for final step
+      function insert40(tree) {
+        function insert(node, key) {
+          if (!node) return { key: key, left: null, right: null };
+          if (key < node.key) node.left = insert(node.left, key);
+          else if (key > node.key) node.right = insert(node.right, key);
+          return node;
+        }
+        return insert(tree, 40);
+      }
+
       function update() {
         codeLines.forEach(function (l, i) {
-          l.classList.toggle('active', i === lines[step].active);
+          l.classList.toggle('active', i === steps[step].line);
         });
-        explain.innerHTML = lines[step].text;
-        counter.textContent = 'Step ' + (step + 1) + ' / ' + lines.length;
+        const treeToShow = step === steps.length - 1 ? insert40(JSON.parse(JSON.stringify(sampleTree))) : sampleTree;
+        renderMiniTree('wt-insert-tree', treeToShow, steps[step].highlight, steps[step].visited);
+        explain.innerHTML = steps[step].text;
+        counter.textContent = 'Step ' + (step + 1) + ' / ' + steps.length;
         prevBtn.disabled = step === 0;
-        nextBtn.disabled = step === lines.length - 1;
+        nextBtn.disabled = step === steps.length - 1;
       }
 
       prevBtn.addEventListener('click', function () { if (step > 0) { step--; update(); } });
-      nextBtn.addEventListener('click', function () { if (step < lines.length - 1) { step++; update(); } });
+      nextBtn.addEventListener('click', function () { if (step < steps.length - 1) { step++; update(); } });
       document.getElementById('wt-insert-reset').addEventListener('click', function () {
         step = 0;
-        update();
-        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        renderMiniTree('wt-insert-tree', sampleTree, undefined, undefined);
         codeLines.forEach(function (l) { l.classList.remove('active'); });
-        counter.textContent = 'Step 0 / ' + lines.length;
+        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        counter.textContent = 'Step 0 / ' + steps.length;
         prevBtn.disabled = true;
         nextBtn.disabled = false;
       });
-      update();
+      renderMiniTree('wt-insert-tree', sampleTree, undefined, undefined);
       explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
       codeLines.forEach(function (l) { l.classList.remove('active'); });
-      counter.textContent = 'Step 0 / ' + lines.length;
+      counter.textContent = 'Step 0 / ' + steps.length;
       prevBtn.disabled = true;
     })();
 
-    // ---- Interactive Walkthrough 2: Search ----
+    // ---- Walkthrough 2: Search 60 ----
     (function () {
-      const lines = [
-        { text: "This is the search function. It takes a node and a key, and returns True or False.", active: 0 },
-        { text: "Check if the current node is None. If so, the key is not in the tree — return False.", active: 1 },
-        { text: "Return False — key not found.", active: 2 },
-        { text: "Compare the key we're searching for (60) with the current node's key (50). Is 60 == 50? No.", active: 3 },
-        { text: "Return True if they match. (They don't in this step.)", active: 4 },
-        { text: "Is 60 < 50? No. So we go right.", active: 5 },
-        { text: "Recursively search the right subtree. That's the node with key 70.", active: 6 },
-        { text: "At node 70: is 60 < 70? Yes. So we go left.", active: 7 },
-        { text: "Recursively search the left subtree of 70. That's the node with key 60.", active: 8 }
+      const steps = [
+        { line: 0, highlight: 50, visited: [], text: "We start at the root of the tree. The root has key <strong>50</strong>. We're searching for <strong>60</strong>." },
+        { line: 1, highlight: 50, visited: [], text: "Check if the current node is <code>None</code>. The root is not None, so we continue." },
+        { line: 2, highlight: 50, visited: [], text: "This line only runs if the node is None — we skip it." },
+        { line: 3, highlight: 50, visited: [], text: "Compare <strong>60</strong> with the current node's key (<strong>50</strong>). Is 60 == 50? <strong>No</strong>." },
+        { line: 4, highlight: 50, visited: [], text: "This line only runs if the keys are equal — we skip it." },
+        { line: 5, highlight: 50, visited: [], text: "Is 60 &lt; 50? <strong>No</strong>. So we go RIGHT (the else branch)." },
+        { line: 6, highlight: 70, visited: [50], text: "The else branch is skipped because 60 is not less than 50." },
+        { line: 7, highlight: 70, visited: [50], text: "We take the else branch. Recursively search the right subtree. Now we're at node <strong>70</strong>." },
+        { line: 8, highlight: 60, visited: [50, 70], text: "At node 70: is 60 &lt; 70? <strong>Yes</strong>. So we go LEFT. Now we're at node <strong>60</strong>. Is 60 == 60? <strong>Yes</strong> → return True." }
       ];
       let step = 0;
       const codeLines = document.querySelectorAll('#wt-search-code .code-line');
@@ -1100,41 +1240,42 @@ def delete(node, key):
 
       function update() {
         codeLines.forEach(function (l, i) {
-          l.classList.toggle('active', i === lines[step].active);
+          l.classList.toggle('active', i === steps[step].line);
         });
-        explain.innerHTML = lines[step].text;
-        counter.textContent = 'Step ' + (step + 1) + ' / ' + lines.length;
+        renderMiniTree('wt-search-tree', sampleTree, steps[step].highlight, steps[step].visited);
+        explain.innerHTML = steps[step].text;
+        counter.textContent = 'Step ' + (step + 1) + ' / ' + steps.length;
         prevBtn.disabled = step === 0;
-        nextBtn.disabled = step === lines.length - 1;
+        nextBtn.disabled = step === steps.length - 1;
       }
 
       prevBtn.addEventListener('click', function () { if (step > 0) { step--; update(); } });
-      nextBtn.addEventListener('click', function () { if (step < lines.length - 1) { step++; update(); } });
+      nextBtn.addEventListener('click', function () { if (step < steps.length - 1) { step++; update(); } });
       document.getElementById('wt-search-reset').addEventListener('click', function () {
         step = 0;
-        update();
-        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        renderMiniTree('wt-search-tree', sampleTree, undefined, undefined);
         codeLines.forEach(function (l) { l.classList.remove('active'); });
-        counter.textContent = 'Step 0 / ' + lines.length;
+        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        counter.textContent = 'Step 0 / ' + steps.length;
         prevBtn.disabled = true;
         nextBtn.disabled = false;
       });
-      update();
+      renderMiniTree('wt-search-tree', sampleTree, undefined, undefined);
       explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
       codeLines.forEach(function (l) { l.classList.remove('active'); });
-      counter.textContent = 'Step 0 / ' + lines.length;
+      counter.textContent = 'Step 0 / ' + steps.length;
       prevBtn.disabled = true;
     })();
 
-    // ---- Interactive Walkthrough 3: In-order ----
+    // ---- Walkthrough 3: In-order ----
     (function () {
-      const lines = [
-        { text: "This is the inorder function. It prints the keys in sorted order.", active: 0 },
-        { text: "Check if the current node is None. If so, return (do nothing).", active: 1 },
-        { text: "Return — empty subtree, nothing to do.", active: 2 },
-        { text: "Recursively traverse the left subtree first. This visits all smaller keys.", active: 3 },
-        { text: "Print the current node's key. This is the 'root' step of in-order.", active: 4 },
-        { text: "Recursively traverse the right subtree. This visits all larger keys.", active: 5 }
+      const steps = [
+        { line: 0, highlight: 50, visited: [], text: "We start at the root (50). The <code>inorder</code> function visits left, then root, then right." },
+        { line: 1, highlight: 50, visited: [], text: "Check if the node is None. It's not, so we continue." },
+        { line: 2, highlight: 50, visited: [], text: "This line only runs if the node is None — skip it." },
+        { line: 3, highlight: 20, visited: [50, 30], text: "First, recursively traverse the left subtree. This goes all the way to the leftmost node, <strong>20</strong>." },
+        { line: 4, highlight: 20, visited: [50, 30], text: "Print the current node's key. The first key printed is <strong>20</strong>." },
+        { line: 5, highlight: 20, visited: [50, 30, 20], text: "Then recursively traverse the right subtree of 20. It's empty, so we return. The traversal continues with 30, then 40, then 50, then 60, 70, 80." }
       ];
       let step = 0;
       const codeLines = document.querySelectorAll('#wt-inorder-code .code-line');
@@ -1145,29 +1286,30 @@ def delete(node, key):
 
       function update() {
         codeLines.forEach(function (l, i) {
-          l.classList.toggle('active', i === lines[step].active);
+          l.classList.toggle('active', i === steps[step].line);
         });
-        explain.innerHTML = lines[step].text;
-        counter.textContent = 'Step ' + (step + 1) + ' / ' + lines.length;
+        renderMiniTree('wt-inorder-tree', sampleTree, steps[step].highlight, steps[step].visited);
+        explain.innerHTML = steps[step].text;
+        counter.textContent = 'Step ' + (step + 1) + ' / ' + steps.length;
         prevBtn.disabled = step === 0;
-        nextBtn.disabled = step === lines.length - 1;
+        nextBtn.disabled = step === steps.length - 1;
       }
 
       prevBtn.addEventListener('click', function () { if (step > 0) { step--; update(); } });
-      nextBtn.addEventListener('click', function () { if (step < lines.length - 1) { step++; update(); } });
+      nextBtn.addEventListener('click', function () { if (step < steps.length - 1) { step++; update(); } });
       document.getElementById('wt-inorder-reset').addEventListener('click', function () {
         step = 0;
-        update();
-        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        renderMiniTree('wt-inorder-tree', sampleTree, undefined, undefined);
         codeLines.forEach(function (l) { l.classList.remove('active'); });
-        counter.textContent = 'Step 0 / ' + lines.length;
+        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        counter.textContent = 'Step 0 / ' + steps.length;
         prevBtn.disabled = true;
         nextBtn.disabled = false;
       });
-      update();
+      renderMiniTree('wt-inorder-tree', sampleTree, undefined, undefined);
       explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
       codeLines.forEach(function (l) { l.classList.remove('active'); });
-      counter.textContent = 'Step 0 / ' + lines.length;
+      counter.textContent = 'Step 0 / ' + steps.length;
       prevBtn.disabled = true;
     })();
 
