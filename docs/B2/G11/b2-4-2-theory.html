@@ -528,9 +528,70 @@
       </div>
     </div>
 
-    <!-- SECTION 3: TRACING -->
+    <!-- SECTION 3: MIDPOINT SELECTION (NEW SECTION) -->
     <div class="card">
-      <h3>3. Tracing the Algorithms</h3>
+      <h3>3. How Does Binary Search Pick the Midpoint?</h3>
+      <p>The formula <code>mid = (low + high) // 2</code> uses <strong>integer division</strong> (floor division) in Python. This means the result is always rounded <strong>down</strong> to the nearest whole number.</p>
+
+      <div class="success-box">
+        <strong>✅ The key rule:</strong> When there are an <strong>even</strong> number of elements, there is no single middle element. The formula <code>(low + high) // 2</code> always picks the <strong>left-hand</strong> of the two middle elements. This is a convention — it doesn't matter whether you pick the left or right middle, as long as you're consistent, but exams and mark schemes usually expect the <strong>left</strong> one (because of how integer division works).
+      </div>
+
+      <h4>Odd number of elements — one clear middle</h4>
+      <p><strong>List:</strong> <code>[10, 20, 30, 40, 50]</code> (n = 5)</p>
+      <p><code>low = 0</code>, <code>high = 4</code></p>
+      <p><code>mid = (0 + 4) // 2 = 4 // 2 = 2</code></p>
+      <p>The element at index 2 is <code>30</code> — exactly the middle element. Easy!</p>
+
+      <h4>Even number of elements — two middle elements</h4>
+      <p><strong>List:</strong> <code>[10, 20, 30, 40, 50, 60]</code> (n = 6)</p>
+      <p><code>low = 0</code>, <code>high = 5</code></p>
+      <p><code>mid = (0 + 5) // 2 = 5 // 2 = 2</code> (because 5 // 2 = 2, not 2.5)</p>
+      <p>The element at index 2 is <code>30</code>. But index 3 (<code>40</code>) is also a "middle" element. The formula picks <strong>index 2</strong> — the <strong>left</strong> middle — because integer division rounds down.</p>
+
+      <div class="info-box">
+        <strong>🔍 What if we used the right middle instead?</strong> If we used <code>mid = (low + high + 1) // 2</code>, we'd get index 3 (value 40) for the even list. Both choices are valid binary search implementations — they just take slightly different paths. But for exams, stick with the standard <code>(low + high) // 2</code> that rounds <strong>down</strong>.
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ Common mistake:</strong> Students often worry that picking the "wrong" middle breaks the algorithm. It doesn't — as long as you always narrow to the correct half, the search still works. The important thing is to be <strong>consistent</strong> in your trace and to show your calculation clearly.
+      </div>
+
+      <h4>Even-length trace example</h4>
+      <p><strong>List:</strong> <code>[2, 5, 8, 12, 16, 23, 38, 56]</code> (n = 8) &nbsp; <strong>Target:</strong> <code>23</code></p>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>low</th><th>high</th><th>mid = (low+high)//2</th><th>arr[mid]</th><th>Match?</th><th>Next step</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0</td><td>7</td><td>(0+7)//2 = 3</td><td>12</td><td>No</td><td>23 &gt; 12 → low = 4</td></tr>
+          <tr><td>2</td><td>4</td><td>7</td><td>(4+7)//2 = 5</td><td>23</td><td>Yes ✓</td><td>Found at index 5</td></tr>
+        </tbody>
+      </table>
+      <p>Notice in step 2: <code>(4 + 7) // 2 = 11 // 2 = 5</code>. There are two middle elements in the range [4..7] — index 5 (value 23) and index 6 (value 38). The formula picks the <strong>left</strong> one (index 5), and luckily that's our target!</p>
+
+      <button class="reveal-btn" data-target="reveal-even" aria-expanded="false">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i> What happens if the target is the right-hand middle element?
+      </button>
+      <div id="reveal-even" class="reveal-content">
+        <p><strong>💡 Try it:</strong> Using the same list <code>[2, 5, 8, 12, 16, 23, 38, 56]</code>, search for <code>38</code>.</p>
+        <table>
+          <thead>
+            <tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Match?</th><th>Next step</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td>7</td><td>3</td><td>12</td><td>No</td><td>38 &gt; 12 → low = 4</td></tr>
+            <tr><td>2</td><td>4</td><td>7</td><td>5</td><td>23</td><td>No</td><td>38 &gt; 23 → low = 6</td></tr>
+            <tr><td>3</td><td>6</td><td>7</td><td>6</td><td>38</td><td>Yes ✓</td><td>Found at index 6</td></tr>
+          </tbody>
+        </table>
+        <p>Even though 38 was the <em>right-hand</em> middle element at step 2, the algorithm didn't stop there — it narrowed the search to the right half and found 38 in the next step. That's the beauty of binary search: it doesn't matter which middle you pick, because you'll still find the target (or correctly determine it's missing) in O(log n) steps.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 4: TRACING (renumbered from 3) -->
+    <div class="card">
+      <h3>4. Tracing the Algorithms</h3>
       <p>Tracing means following the algorithm step by step, recording the values of variables at each step. This is a crucial exam skill.</p>
 
       <h4>Linear Search Trace Example</h4>
@@ -548,8 +609,8 @@
       </table>
       <p><strong>Result:</strong> Found at index <code>3</code>. (Took 4 comparisons.)</p>
 
-      <h4>Binary Search Trace Example</h4>
-      <p><strong>List:</strong> <code>[1, 3, 5, 7, 9, 11, 13]</code> &nbsp; <strong>Target:</strong> <code>9</code></p>
+      <h4>Binary Search Trace Example (odd-length list)</h4>
+      <p><strong>List:</strong> <code>[1, 3, 5, 7, 9, 11, 13]</code> (n = 7) &nbsp; <strong>Target:</strong> <code>9</code></p>
       <table>
         <thead>
           <tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Match?</th><th>Next step</th></tr>
@@ -574,9 +635,9 @@
       </div>
     </div>
 
-    <!-- SECTION 4: EFFICIENCY COMPARISON -->
+    <!-- SECTION 5: EFFICIENCY COMPARISON (renumbered from 4) -->
     <div class="card">
-      <h3>4. Efficiency Comparison</h3>
+      <h3>5. Efficiency Comparison</h3>
 
       <table>
         <thead>
@@ -610,9 +671,9 @@
       </div>
     </div>
 
-    <!-- SECTION 5: CHOOSING THE RIGHT ALGORITHM -->
+    <!-- SECTION 6: CHOOSING THE RIGHT ALGORITHM (renumbered from 5) -->
     <div class="card">
-      <h3>5. Choosing the Right Algorithm</h3>
+      <h3>6. Choosing the Right Algorithm</h3>
 
       <h4>Example Use Case 1: Searching a phone number by name</h4>
       <ul>
@@ -761,6 +822,24 @@
       <div id="ans4" class="reveal-content">
         Linear search is a better choice when the data is not sorted and only a single search is needed. In this case, sorting the data first (which takes at least O(n log n) time) would cost more than just performing a linear search (O(n)). For example, if you are searching an unsorted guest list for a name once, linear search is simpler and likely faster overall.
       </div>
+
+      <h4>Question 5 (3 marks) — even-length list</h4>
+      <p>Trace a binary search for the target <code>16</code> in the sorted list <code>[2, 5, 8, 12, 16, 23, 38, 56]</code>. Show the values of <code>low</code>, <code>high</code>, <code>mid</code>, and <code>arr[mid]</code> at each step.</p>
+      <button class="reveal-btn" data-target="ans5"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans5" class="reveal-content">
+        <p><strong>List:</strong> [2, 5, 8, 12, 16, 23, 38, 56] &nbsp; <strong>Target:</strong> 16</p>
+        <table>
+          <thead>
+            <tr><th>Step</th><th>low</th><th>high</th><th>mid = (low+high)//2</th><th>arr[mid]</th><th>Match?</th><th>Next step</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td>7</td><td>(0+7)//2 = 3</td><td>12</td><td>No</td><td>16 &gt; 12 → low = 4</td></tr>
+            <tr><td>2</td><td>4</td><td>7</td><td>(4+7)//2 = 5</td><td>23</td><td>No</td><td>16 &lt; 23 → high = 4</td></tr>
+            <tr><td>3</td><td>4</td><td>4</td><td>(4+4)//2 = 4</td><td>16</td><td>Yes ✓</td><td>Found at index 4</td></tr>
+          </tbody>
+        </table>
+        <p>Marks: 1 for correct first mid (index 3, value 12), 1 for correct second mid (index 5, value 23), 1 for correct final step (index 4, value 16). Notice that in step 2, <code>(4+7)//2 = 5</code> — the left-hand middle of the two middle elements in that range.</p>
+      </div>
     </div>
 
     <!-- MAIN TASK / ASSESSMENT -->
@@ -850,11 +929,22 @@
         </div>
         <div class="quiz-fb" aria-live="polite"></div>
       </div>
+
+      <div class="quiz-q">
+        <p>For an even-length list, the formula <code>mid = (low + high) // 2</code> picks:</p>
+        <div class="quiz-opts" data-answer="a">
+          <button class="quiz-opt" data-opt="a">The left-hand of the two middle elements</button>
+          <button class="quiz-opt" data-opt="b">The right-hand of the two middle elements</button>
+          <button class="quiz-opt">It randomly picks one</button>
+          <button class="quiz-opt">It throws an error</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
     </div>
 
     <div class="footer-note">
       <p>B2.4.2 – Linear &amp; Binary Search (Theory) · Programming Unit B2</p>
-      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Remember: linear search checks every item — binary search halves the problem. Choose wisely based on whether your data is sorted.</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Remember: linear search checks every item — binary search halves the problem. For even-length lists, integer division picks the left middle.</p>
     </div>
 
   </div>
