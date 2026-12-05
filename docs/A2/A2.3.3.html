@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2.3.3 – Explain how packet switching is used to send data across a network</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 20px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .command-term {
+            background: #ebf4ff;
+            border-left: 5px solid #0b2a4a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        /* Starter / activity box */
+        .blooket-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .blooket-box .blooket-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            display: inline-block;
+        }
+        .blooket-box .blooket-btn a {
+            color: white;
+            border-bottom: none;
+        }
+        .blooket-box .blooket-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        /* Task styles */
+        .task-block {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 6px 0;
+            margin: 12px 0;
+        }
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8eef4;
+            gap: 12px;
+        }
+        .task-row:last-child { border-bottom: none; }
+        .task-step {
+            font-weight: 700;
+            color: #0b2a4a;
+            background: #dce8f5;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            min-width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .task-row .task-desc { flex: 1; }
+        .task-row .task-desc a { border-bottom: 1px dotted #b21f1f; }
+
+        .task-row.task-starter {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            margin: 4px 0;
+        }
+        .task-row.task-starter .task-desc strong { color: #1a6b33; }
+
+        .task-1-resources {
+            background: #f1f6fc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+        }
+        .task-1-resources .pill {
+            background: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #dce4ed;
+            font-size: 0.85rem;
+        }
+
+        .code-lab-link {
+            background: #1a5f87;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 4px 0;
+        }
+        .code-lab-link a {
+            color: white;
+            border-bottom: 1px solid rgba(255,255,255,0.4);
+        }
+        .code-lab-link a:hover { border-bottom: 2px solid white; color: #fdbb2d; }
+
+        /* Plain-language explainer box */
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        /* Interactive Tools */
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        /* Packet journey animation */
+        .packet-journey {
+            background: #f8fafc;
+            border: 1px solid #d0ddeb;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+        }
+        .journey-stage {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 1.2rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e5edf5;
+            margin-bottom: 0.6rem;
+            transition: 0.3s;
+            opacity: 0.4;
+        }
+        .journey-stage.active {
+            opacity: 1;
+            border-color: #1a5f87;
+            background: #e8f4fd;
+            box-shadow: 0 4px 12px rgba(31, 99, 144, 0.12);
+        }
+        .journey-stage .stage-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+        .journey-stage .stage-text {
+            flex: 1;
+            font-size: 0.95rem;
+        }
+        .journey-stage .stage-text strong {
+            color: #0b2a4a;
+        }
+        .journey-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .journey-controls button {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .journey-btn-play { background: #1f6390; color: white; }
+        .journey-btn-play:hover { background: #134f75; }
+        .journey-btn-reset { background: #e2e8f0; color: #334155; }
+        .journey-btn-reset:hover { background: #cbd5e1; }
+
+        /* Switch vs Router comparison */
+        .device-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .device-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 16px;
+            padding: 1.2rem;
+        }
+        .device-card h5 {
+            color: #0b2a4a;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .device-card .device-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+        .device-card ul {
+            padding-left: 1.2rem;
+            font-size: 0.9rem;
+            color: #475569;
+            margin: 0.5rem 0;
+        }
+        .device-card ul li { margin-bottom: 0.3rem; }
+
+        /* Vocabulary Match */
+        .vocab-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        .vocab-term {
+            font-weight: bold;
+            color: #0b2a4a;
+            width: 30%;
+            font-size: 0.95rem;
+        }
+        .vocab-select {
+            width: 65%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+        .vocab-result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #0b2a4a;
+        }
+
+        /* Quiz */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+
+        @media (max-width: 640px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .task-1-resources { flex-direction: column; align-items: flex-start; }
+            .blooket-box { flex-direction: column; align-items: flex-start; }
+            .device-compare { grid-template-columns: 1fr; }
+            .vocab-row { flex-direction: column; align-items: flex-start; }
+            .vocab-term { width: 100%; }
+            .vocab-select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="index.html">← Back to A2 Unit</a>
+
+    <h1>A2.3.3 – Explain how packet switching is used to send data across a network</h1>
+
+    <h2>📌 Learning Objective</h2>
+    <p>By the end of this lesson, you will be able to:</p>
+    <ul>
+        <li><strong>Explain</strong> the process of segmenting data into packets with a routing header attached</li>
+        <li><strong>Describe</strong> how packets are transmitted independently and reassembled at the destination</li>
+        <li><strong>Explain</strong> the role that switches and routers play in packet switching</li>
+        <li><strong>Apply</strong> packet switching concepts to real-world network scenarios</li>
+    </ul>
+
+    <h2>🎯 IB Command Term: <span class="badge">Explain</span></h2>
+    <div class="command-term">
+        <strong>Explain</strong> – <em>“Give a detailed account including reasons or causes.”</em><br><br>
+        Explaining packet switching means you must describe <em>how</em> it works and <em>why</em> it works that way. Do not just list steps — state the reason behind each step (e.g., <em>why</em> packets are sent independently, <em>why</em> routers are needed, <em>why</em> sequence numbers matter).
+    </div>
+
+    <div class="blooket-box">
+        <span style="font-weight:700; color:#0b2a4a;">🎮 Starter Activity – Blooket</span>
+        <span style="color:#3d5f7a;">Warm up your brain before we break data into packets.</span>
+        <span class="blooket-btn"><a href="https://play.blooket.com/host/fish?id=68b0382eddff7a4868b8d267" target="_blank">🚀 Launch Blooket</a></span>
+    </div>
+
+    <!-- ===== KEY TERMS ===== -->
+    <h2>🔑 Key Terms</h2>
+    <table>
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Packet</strong></td><td>A finite block of user data (the payload) encapsulated with a header that carries control fields such as source and destination addresses, sequence/fragment numbers, time-to-live (TTL), and protocol identifiers.</td></tr>
+            <tr><td><strong>Packet switching</strong></td><td>A store-and-forward forwarding method in which each packet is routed hop-by-hop, independently of others, based solely on the information in its header and the router's forwarding table.</td></tr>
+            <tr><td><strong>Segmentation</strong></td><td>The process of breaking a large data stream into smaller packets that can be transmitted independently.</td></tr>
+            <tr><td><strong>Header</strong></td><td>Control information attached to each packet, including source/destination addresses, sequence numbers, and TTL.</td></tr>
+            <tr><td><strong>Payload</strong></td><td>The actual user data carried inside a packet.</td></tr>
+            <tr><td><strong>Router</strong></td><td>A Layer-3 device that forwards packets between different networks using IP addresses and a routing table.</td></tr>
+            <tr><td><strong>Switch</strong></td><td>A Layer-2 device that forwards frames within a local network using MAC addresses.</td></tr>
+            <tr><td><strong>Reassembly</strong></td><td>The process at the destination of using sequence numbers to put packets back in the correct order.</td></tr>
+        </tbody>
+    </table>
+
+    <!-- ===== THE BIG IDEA ===== -->
+    <h2>💡 The Big Idea: Break, Send, Reassemble</h2>
+    <p>Packet switching is the organising principle that breaks a large data stream into small, individually addressed packets, lets each packet find its own way through a mesh of routers and switches, and re-assembles the original stream at the destination. By treating every packet as an autonomous unit with its own header, the network can statistically share links among many conversations, maximise utilisation, and survive link or node failures without session teardown.</p>
+
+    <div class="plain-box">
+        <div class="plain-title">The one rule you must never break</div>
+        <p>Packets are <strong>independent</strong>. Each packet carries its own destination address and makes its own way through the network. They may take different paths, arrive out of order, or even be duplicated. The destination host is responsible for putting them back in order using <strong>sequence numbers</strong>.</p>
+    </div>
+
+    <!-- ===== HOW PACKET SWITCHING WORKS ===== -->
+    <h2>📦 How Packet Switching Works</h2>
+
+    <h3>1. Segmentation (Encapsulation)</h3>
+    <p>An application hands a byte stream (e.g., 2 MB of a video frame) to the transport layer. The transport layer (TCP or UDP) chops the stream into segments and appends transport-layer headers that hold port numbers, sequence numbers, and checksums. The network layer (IPv4/IPv6) adds its header — source/destination IP, TTL/Hop Limit, protocol number. The data-link layer (Ethernet, Wi-Fi) adds a frame header/trailer for intra-hop delivery.</p>
+    <p><strong>Result:</strong> a hierarchy of headers, each wrapping the payload like nested envelopes.</p>
+
+    <h3>2. Independent Forwarding</h3>
+    <ul>
+        <li><strong>Store-and-forward:</strong> At each hop, the switch/router receives the entire frame, checks its integrity (CRC), and either drops it or forwards it according to its lookup table.</li>
+        <li><strong>Hop-wise routing decisions:</strong> Routers do not keep track of outstanding segments of the same flow; each packet's destination IP is matched to the longest-prefix entry in the forwarding information base (FIB).</li>
+        <li><strong>Out-of-order possibility:</strong> Because different packets may traverse different paths, they can arrive out of order or even be duplicated.</li>
+    </ul>
+
+    <h3>3. Control Information for Reliable Delivery</h3>
+    <ul>
+        <li><strong>Sequence numbers/Fragment offsets:</strong> Allow the destination host to place packets back in the original order and detect missing fragments.</li>
+        <li><strong>Acknowledgements (TCP):</strong> The receiver advertises the next expected sequence number; lost packets are retransmitted.</li>
+        <li><strong>TTL/Hop-Limit:</strong> Prevents routing loops by limiting lifetimes.</li>
+        <li><strong>Checksums:</strong> At multiple layers detect corruption and trigger retransmission or discarding.</li>
+    </ul>
+
+    <h3>4. Reassembly at the Destination</h3>
+    <p>The transport layer buffers incoming segments, uses sequence numbers to reorder them, requests retransmission if gaps persist, and eventually delivers an error-free, in-order byte stream to the application.</p>
+
+    <!-- ===== PACKET JOURNEY ANIMATION ===== -->
+    <h2>🎬 Interactive: The Journey of a Packet</h2>
+    <p>Click "Play" to step through the journey of a packet from sender to receiver. Watch how the packet is built, forwarded, and reassembled.</p>
+
+    <div class="interactive-box">
+        <div class="packet-journey">
+            <div class="journey-stage" id="stage-0">
+                <span class="stage-icon">💻</span>
+                <span class="stage-text"><strong>Sender:</strong> The application hands a large file to the transport layer.</span>
+            </div>
+            <div class="journey-stage" id="stage-1">
+                <span class="stage-icon">✂️</span>
+                <span class="stage-text"><strong>Segmentation:</strong> The file is chopped into small packets. Each packet gets a header with source/destination IP, sequence number, and TTL.</span>
+            </div>
+            <div class="journey-stage" id="stage-2">
+                <span class="stage-icon">📤</span>
+                <span class="stage-text"><strong>Transmission:</strong> Packets are sent out onto the network. Each packet is independent — they may take different paths.</span>
+            </div>
+            <div class="journey-stage" id="stage-3">
+                <span class="stage-icon">🔀</span>
+                <span class="stage-text"><strong>Switch:</strong> A Layer-2 switch forwards packets within the local network using MAC addresses. It does not look at IP addresses.</span>
+            </div>
+            <div class="journey-stage" id="stage-4">
+                <span class="stage-icon">🌐</span>
+                <span class="stage-text"><strong>Router:</strong> A Layer-3 router forwards packets between networks using IP addresses and a routing table. It chooses the best path for each packet.</span>
+            </div>
+            <div class="journey-stage" id="stage-5">
+                <span class="stage-icon">📥</span>
+                <span class="stage-text"><strong>Receiver:</strong> Packets arrive at the destination — possibly out of order.</span>
+            </div>
+            <div class="journey-stage" id="stage-6">
+                <span class="stage-icon">🧩</span>
+                <span class="stage-text"><strong>Reassembly:</strong> The transport layer uses sequence numbers to put the packets back in the correct order and delivers the complete file to the application.</span>
+            </div>
+            <div class="journey-controls">
+                <button class="journey-btn-play" id="journeyPlayBtn" onclick="playJourney()">▶ Play</button>
+                <button class="journey-btn-reset" id="journeyResetBtn" onclick="resetJourney()">↺ Reset</button>
+                <span id="journeyStepLabel" style="font-size: 0.85rem; color: #475569; font-weight: 600;">Step 0 / 7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SWITCH VS ROUTER ===== -->
+    <h2>🔀 Switch vs Router: What's the Difference?</h2>
+    <p>Both switches and routers forward data, but they work at different layers and use different information to make decisions.</p>
+
+    <div class="device-compare">
+        <div class="device-card">
+            <div class="device-icon">🔀</div>
+            <h5>Layer-2 Switch</h5>
+            <ul>
+                <li><strong>Layer:</strong> Data-link (Ethernet MAC)</li>
+                <li><strong>Forwarding basis:</strong> 48-bit MAC addresses</li>
+                <li><strong>Function:</strong> Sorts frames within a local segment (same VLAN); uses a CAM table learned from source MACs; offers micro-segmentation and full-duplex, but is transparent to IP routing decisions.</li>
+            </ul>
+        </div>
+        <div class="device-card">
+            <div class="device-icon">🌐</div>
+            <h5>Router / Layer-3 Switch</h5>
+            <ul>
+                <li><strong>Layer:</strong> Network</li>
+                <li><strong>Forwarding basis:</strong> 32-bit IPv4 or 128-bit IPv6 addresses + longest-prefix match</li>
+                <li><strong>Function:</strong> Maintains routing tables; makes per-packet path choices across subnets; performs fragmentation (IPv4) or drops oversize packets (IPv6); optionally runs NAT, ACLs, QoS, tunnelling.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="plain-box" style="background: #fff8e7; border-left-color: #d97706;">
+        <div class="plain-title" style="color: #8a5a0b;">Exam tip</div>
+        <p>When asked to explain the role of switches and routers, always state <strong>which layer</strong> they work at and <strong>what information</strong> they use to forward data. Switches use MAC addresses (Layer 2); routers use IP addresses (Layer 3). This distinction earns marks.</p>
+    </div>
+
+    <!-- ===== VOCAB MATCH ===== -->
+    <h2>🎯 Activity 1: Vocabulary Match (Foundation)</h2>
+    <p>Match each key term with its correct definition.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Match the Terms</div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Packet</div>
+            <select class="vocab-select" data-answer="packet">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="packet">A block of data with a header containing addresses and control information</option>
+                <option value="switching">A method where each packet is routed independently based on its header</option>
+                <option value="router">A Layer-3 device that forwards packets between networks using IP addresses</option>
+                <option value="reassembly">The process of putting packets back in order at the destination</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Packet switching</div>
+            <select class="vocab-select" data-answer="switching">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="packet">A block of data with a header containing addresses and control information</option>
+                <option value="switching">A method where each packet is routed independently based on its header</option>
+                <option value="router">A Layer-3 device that forwards packets between networks using IP addresses</option>
+                <option value="reassembly">The process of putting packets back in order at the destination</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Router</div>
+            <select class="vocab-select" data-answer="router">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="packet">A block of data with a header containing addresses and control information</option>
+                <option value="switching">A method where each packet is routed independently based on its header</option>
+                <option value="router">A Layer-3 device that forwards packets between networks using IP addresses</option>
+                <option value="reassembly">The process of putting packets back in order at the destination</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Reassembly</div>
+            <select class="vocab-select" data-answer="reassembly">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="packet">A block of data with a header containing addresses and control information</option>
+                <option value="switching">A method where each packet is routed independently based on its header</option>
+                <option value="router">A Layer-3 device that forwards packets between networks using IP addresses</option>
+                <option value="reassembly">The process of putting packets back in order at the destination</option>
+            </select>
+        </div>
+
+        <button class="vocab-btn" onclick="checkVocab()">Check Answers</button>
+        <div id="vocabResult" class="vocab-result"></div>
+    </div>
+
+    <!-- ===== EXAM ANALYSIS ===== -->
+    <h2>🧠 Activity 2: Exam-Style Analysis (Advanced)</h2>
+    <p>Read the scenario below and write a short answer. Click "Show Model Answer" to compare your response.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">A student in Melbourne is downloading a 50 MB video file from a server in London. The file is broken into packets and sent across the internet.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Explain how packet switching allows the video file to reach the student, even though the packets may take different paths. (6 marks)</p>
+
+        <button class="vlan-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            The 50 MB file is first <strong>segmented</strong> into many small packets. Each packet is given a <strong>header</strong> containing the source IP address (the London server), the destination IP address (the student's computer), a <strong>sequence number</strong>, and a <strong>time-to-live (TTL)</strong> value.<br><br>
+            Each packet is then sent <strong>independently</strong>. As packets travel through the network, <strong>routers</strong> examine each packet's destination IP address and forward it along the best available path. Because different packets may take different routes, they can arrive <strong>out of order</strong>.<br><br>
+            At the student's computer, the <strong>transport layer</strong> uses the sequence numbers in each packet's header to <strong>reassemble</strong> the packets in the correct order. If any packets are missing, the receiver can request retransmission (using TCP acknowledgements). The complete, error-free file is then delivered to the video player.<br><br>
+            This works because packet switching allows links to be shared among many users, and because the network can route around failures — if one path goes down, packets can take another route.
+        </div>
+    </div>
+
+    <!-- ===== TASKS ===== -->
+    <h2>📖 Your Tasks</h2>
+    <div class="task-block">
+        <div class="task-row">
+            <span class="task-step">1</span>
+            <span class="task-desc">
+                <strong>Read &amp; Learn</strong> — Use the resources below to build your understanding of packet switching.
+                <div class="task-1-resources">
+                    <span class="pill"><a href="https://faq.computersciencewiki.org/index.php/home/article/a2.3.3-explain-how-packet-switching-is-used-to-send-data-across-a-network" target="_blank">🌐 CS Wiki (A2.3.3)</a></span>
+                    <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vTX1Uz4TyXQuzviik7PQwTC6PhsgtFijmbl_7Y5_vfjocrfv_hWkxNuOEk1hb5oVaIXAz_-JMeNhJot/pub?start=false&loop=false&delayms=3000&slide=id.p1" target="_blank">📊 Lesson Slides</a></span>
+                    <span class="pill"><a href="https://brookebit.com/packs" target="_blank">🎮 Brookebit Packet Switching</a></span>
+                    <span class="pill"><a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/DP%20Computer%20Science_%20A%202.3.3.pdf" target="_blank">📄 Lesson Plan (A2.3.3)</a></span>
+                    <span class="pill"><a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/ebooks/DP%20Computer%20Science_%20A%202.3.3.pdf" target="_blank">📖 eBook (A2.3.3)</a></span>
+                </div>
+                <span style="font-size:0.9rem; color:#4a6a85; display:block; margin-top:8px;">Focus on the <em>mechanism</em>: how are packets created? How do they travel? How are they reassembled? What role do switches and routers play?</span>
+            </span>
+        </div>
+        <div class="task-row task-starter">
+            <span class="task-step">2</span>
+            <span class="task-desc">
+                <strong>Complete the Starter Activity</strong> — Work through the <strong>Explain</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vTX1Uz4TyXQuzviik7PQwTC6PhsgtFijmbl_7Y5_vfjocrfv_hWkxNuOEk1hb5oVaIXAz_-JMeNhJot/pub?start=false&loop=false&delayms=3000&slide=id.p1" target="_blank">Lesson Slides</a>.<br>
+                Use <span class="code-lab-link"><a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank">🐍 Python Code Lab</a></span> to write your answers in a text file.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">3</span>
+            <span class="task-desc">
+                <strong>Deliberate Practice</strong> — Write an <strong>Explain</strong> answer to this question:<br>
+                <em>“Explain the role of routers in packet switching and why packets may arrive out of order at the destination.”</em><br><br>
+                Your answer should mention: <em>how routers decide where to forward packets</em>, <em>why different packets can take different paths</em>, and <em>how the destination handles out-of-order packets</em>.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">4</span>
+            <span class="task-desc"><strong>Plenary</strong> — Test yourself with the <a href="https://quizlet.com/de/1069250598/a23-data-transmissions-flash-cards/?funnelUUID=ccf3d867-6675-467e-b95a-31c1a494a20d" target="_blank">Quizlet flashcards</a>, then try the quiz below.</span>
+        </div>
+    </div>
+
+    <div class="interactive-box">
+        <h3 style="margin-top:0;">Self-Marking Quiz</h3>
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 6</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="A2.3.2.html">← Previous: A2.3.2</a>
+        <a href="A2.4.1.html">Next: A2.4.1 →</a>
+    </div>
+
+    <div class="footer-meta">
+        A2.3.3 – Explain how packet switching is used to send data across a network • IB Computer Science • Year 12
+    </div>
+</div>
+
+<script>
+// --- VOCAB MATCH ---
+function checkVocab() {
+    const selects = document.querySelectorAll('.vocab-select');
+    let score = 0;
+    selects.forEach(select => {
+        const answer = select.getAttribute('data-answer');
+        if (select.value === answer) {
+            select.style.borderColor = '#059669';
+            select.style.backgroundColor = '#d1fae5';
+            score++;
+        } else {
+            select.style.borderColor = '#e11d48';
+            select.style.backgroundColor = '#ffe4e6';
+        }
+    });
+    const result = document.getElementById('vocabResult');
+    result.textContent = `You scored ${score} / ${selects.length}.`;
+    if (score === selects.length) {
+        result.style.color = '#059669';
+    } else {
+        result.style.color = '#b21f1f';
+    }
+}
+
+// --- PACKET JOURNEY ANIMATION ---
+let journeyStep = 0;
+const journeyStages = document.querySelectorAll('.journey-stage');
+const journeyStepLabel = document.getElementById('journeyStepLabel');
+let journeyTimer = null;
+
+function updateJourney() {
+    journeyStages.forEach((stage, i) => {
+        stage.classList.toggle('active', i === journeyStep);
+    });
+    journeyStepLabel.textContent = 'Step ' + (journeyStep + 1) + ' / ' + journeyStages.length;
+}
+
+function playJourney() {
+    if (journeyTimer) {
+        clearInterval(journeyTimer);
+        journeyTimer = null;
+    }
+    journeyStep = 0;
+    updateJourney();
+    journeyTimer = setInterval(function() {
+        journeyStep++;
+        if (journeyStep >= journeyStages.length) {
+            clearInterval(journeyTimer);
+            journeyTimer = null;
+            journeyStepLabel.textContent = 'Journey complete!';
+            return;
+        }
+        updateJourney();
+    }, 1200);
+}
+
+function resetJourney() {
+    if (journeyTimer) {
+        clearInterval(journeyTimer);
+        journeyTimer = null;
+    }
+    journeyStep = 0;
+    journeyStages.forEach(stage => stage.classList.remove('active'));
+    journeyStepLabel.textContent = 'Step 0 / 7';
+}
+
+// --- EXAM MODEL ANSWER ---
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// --- QUIZ ---
+const QUIZ = [
+    {
+        q: "What is a packet?",
+        opts: ["A physical cable used in networks", "A block of data with a header containing addresses and control information", "A type of router", "A protocol for wireless transmission"],
+        a: 1,
+        why: "A packet is a block of user data (the payload) encapsulated with a header that carries control fields such as source and destination addresses, sequence numbers, and TTL."
+    },
+    {
+        q: "Why are packets sent independently in packet switching?",
+        opts: ["Because it is faster to send them all at once", "Because each packet carries its own destination address and can take its own path", "Because routers require all packets to follow the same path", "Because packets are too large to send together"],
+        a: 1,
+        why: "Each packet has its own header with the destination address. Routers forward each packet independently, so packets may take different paths and arrive out of order."
+    },
+    {
+        q: "What is the role of a router in packet switching?",
+        opts: ["To forward packets within a local network using MAC addresses", "To forward packets between networks using IP addresses and a routing table", "To encrypt all network traffic", "To assign IP addresses to devices"],
+        a: 1,
+        why: "Routers work at Layer 3 and use IP addresses to make per-packet forwarding decisions across different networks."
+    },
+    {
+        q: "What is the role of a switch in packet switching?",
+        opts: ["To forward packets between different networks", "To forward frames within a local network using MAC addresses", "To assign IP addresses to devices", "To encrypt all network traffic"],
+        a: 1,
+        why: "Switches work at Layer 2 and use MAC addresses to forward frames within a local network (same VLAN)."
+    },
+    {
+        q: "What is the purpose of sequence numbers in packet headers?",
+        opts: ["To encrypt the packet", "To allow the destination to reassemble packets in the correct order", "To increase the speed of transmission", "To prevent packets from being lost"],
+        a: 1,
+        why: "Sequence numbers allow the destination host to place packets back in the original order and detect missing fragments."
+    },
+    {
+        q: "What happens at the destination during reassembly?",
+        opts: ["Packets are discarded if they arrive out of order", "Packets are put back in order using sequence numbers", "Packets are re-encrypted", "Packets are sent back to the source"],
+        a: 1,
+        why: "The transport layer buffers incoming segments, uses sequence numbers to reorder them, and delivers an error-free, in-order byte stream to the application."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
