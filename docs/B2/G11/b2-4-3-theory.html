@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2.4.3 – Bubble & Selection Sort</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f3f6fc;
+      color: #1e2b3c;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+
+    .guide-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #d9e2ef;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 4px solid #ffc857;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a3e6b;
+      margin: 2.5rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 6px solid #ffc857;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.5rem 0 0.6rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1rem 0 0.4rem;
+    }
+
+    .card {
+      background: #f9fbfe;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+    }
+
+    .tip-box {
+      background: #fff8e7;
+      border-left: 5px solid #ffc857;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .tip-box strong { color: #8a6d1f; }
+
+    .warn-box {
+      background: #fdeaea;
+      border-left: 5px solid #c62828;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .warn-box strong { color: #a13232; }
+
+    .info-box {
+      background: #e8f4fd;
+      border-left: 5px solid #2a6f97;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: #1a5f87; }
+
+    .success-box {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .success-box strong { color: #2e7d32; }
+
+    .objectives-box {
+      background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%);
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15);
+    }
+    .objectives-box h3 {
+      color: #fdbb2d;
+      margin-top: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+
+    .reveal-btn {
+      background: #e9f0fa;
+      border: 1px solid #bed3ec;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f4973;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      transition: background 0.15s;
+    }
+    .reveal-btn:hover { background: #d4e3fc; }
+    .reveal-btn i { font-size: 0.8rem; }
+
+    .reveal-content {
+      display: none;
+      margin-top: 0.8rem;
+      background: white;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      border-left: 4px solid #ffc857;
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .reveal-content.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-q {
+      background: #fff;
+      border-radius: 0.8rem;
+      padding: 1.2rem 1.4rem;
+      margin: 0.8rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .quiz-q p { font-weight: 600; margin-bottom: 0.6rem; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+    .quiz-opt {
+      background: #f0f4fb;
+      border: 2px solid #d0ddeb;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .quiz-opt:hover { border-color: #1a5f87; background: #e3eef8; }
+    .quiz-opt.correct { border-color: #4caf50; background: #e8f5e9; }
+    .quiz-opt.incorrect { border-color: #c62828; background: #fdeaea; }
+    .quiz-opt:disabled { cursor: default; opacity: 0.85; }
+    .quiz-fb { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; min-height: 1.2rem; }
+    .quiz-fb.good { color: #2e7d32; }
+    .quiz-fb.bad { color: #c62828; }
+
+    .match-game {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 0.5rem; }
+    .match-item {
+      background: #f0f4fb;
+      border: 2px solid #d0ddeb;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .match-item:hover { border-color: #1a5f87; background: #e3eef8; }
+    .match-item.selected { border-color: #1a5f87; background: #d4e3fc; box-shadow: 0 0 0 3px rgba(26,95,135,0.15); }
+    .match-item.matched { border-color: #4caf50; background: #e8f5e9; cursor: default; opacity: 0.75; }
+    .match-item.matched:hover { border-color: #4caf50; background: #e8f5e9; }
+    .match-item.incorrect {
+      border-color: #c62828 !important;
+      background: #fdeaea !important;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .match-feedback { margin-top: 1rem; font-weight: 600; font-size: 0.9rem; min-height: 1.4rem; }
+    .match-feedback.good { color: #2e7d32; }
+    .match-feedback.bad { color: #c62828; }
+
+    code {
+      background: #eef2f7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b21f1f;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.8rem 0;
+    }
+
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #0b2a4a; color: #fff; font-weight: 600; }
+
+    tr:nth-child(even) td { background: #f7fafc; }
+
+    ul, ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.3rem; }
+
+    .analogy {
+      background: #eef6ff;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-style: italic;
+      color: #2c4b6e;
+      border-left: 4px solid #2a6f97;
+    }
+
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-blooket { background: #1a5f87; color: white; }
+    .btn-blooket:hover { background: #134f75; }
+    .btn-presentation { background: #d97706; color: white; }
+    .btn-presentation:hover { background: #b45309; }
+    .btn-wiki { background: #2d8f2d; color: white; }
+    .btn-wiki:hover { background: #1f6b1f; }
+    .btn-ebook { background: #dc2626; color: white; }
+    .btn-ebook:hover { background: #b91c1c; }
+    .btn-dojo { background: #7c3aed; color: white; }
+    .btn-dojo:hover { background: #6d28d9; }
+    .btn-parsons { background: #0f766e; color: white; }
+    .btn-parsons:hover { background: #115e59; }
+    .btn-green { background: #22c55e; color: white; }
+    .btn-green:hover { background: #16a34a; }
+    .btn-quizlet { background: #4255ff; color: white; }
+    .btn-quizlet:hover { background: #2b3ac7; }
+
+    .task-box {
+      background: #f8fafc;
+      border-left: 6px solid #ef4444;
+      border-radius: 0.8rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .task-box h4 {
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .task-box .task-subtitle {
+      font-weight: 600;
+      color: #475569;
+      margin-top: 0.5rem;
+    }
+    .task-box ol {
+      margin-top: 1rem;
+      padding-left: 1.5rem;
+    }
+    .task-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #b8cee8;
+      font-size: 0.9rem;
+      color: #4b6a8b;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .guide-container { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; flex-wrap: wrap; }
+      .button-grid { flex-direction: column; }
+      .match-game { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+
+    <a href="../B2-Programming.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B2 Programming
+    </a>
+
+    <h1>🔄 B2.4.3 – Bubble &amp; Selection Sort</h1>
+
+    <!-- LEARNING OBJECTIVES -->
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Learning Objectives</h3>
+      <ul>
+        <li>Explain how <strong>bubble sort</strong> and <strong>selection sort</strong> work.</li>
+        <li>Trace both algorithms step by step on a given list.</li>
+        <li>State the <strong>time and space complexity</strong> of each algorithm using Big O notation.</li>
+        <li>Compare their advantages and disadvantages.</li>
+        <li>Choose the right sorting algorithm for a given scenario.</li>
+      </ul>
+    </div>
+
+    <!-- STARTER ACTIVITY -->
+    <h2>🎯 Starter Activity</h2>
+
+    <div class="card">
+      <h3>🎮 Blooket Quiz</h3>
+      <p>Test your prior knowledge of sorting and algorithms with this Blooket quiz.</p>
+      <div class="button-grid">
+        <a href="https://play.blooket.com/host?id=68b03a08ddff7a4868b8d294" target="_blank" rel="noopener" class="btn btn-blooket">
+          <i class="fas fa-gamepad" aria-hidden="true"></i> Play Blooket
+        </a>
+        <a href="https://quizlet.com/de/1069247474/b24-programming-algorithms-flash-cards/?funnelUUID=c94fdc28-7c14-4d19-8b9f-de1cbc08358d" target="_blank" rel="noopener" class="btn btn-quizlet">
+          <i class="fas fa-layer-group" aria-hidden="true"></i> Quizlet Flashcards
+        </a>
+      </div>
+    </div>
+
+    <!-- LESSON CONTENT -->
+    <h2>📖 Lesson Content</h2>
+
+    <div class="card">
+      <h3>The Big Idea (in plain English)</h3>
+      <p>Imagine you have a hand of playing cards and you want to arrange them in order:</p>
+      <ul>
+        <li><strong>Bubble sort:</strong> You compare neighbouring cards and swap them if they're in the wrong order. You repeat this until the whole hand is sorted. The largest card "bubbles" to the end with each pass.</li>
+        <li><strong>Selection sort:</strong> You find the smallest card in your hand and move it to the front. Then you find the next smallest and put it second, and so on — building up a sorted section from the left.</li>
+      </ul>
+      <p>Both methods work. Both are <strong>O(n²)</strong> — which means they're fine for small lists but slow for large ones. But they're excellent for learning how algorithms work and how we measure efficiency.</p>
+
+      <p class="tip-box"><strong>📚 Further reading:</strong> Course companion pages 385–396. See also the <a href="https://faq.computersciencewiki.org/index.php/home/article/b2.4.3-construct-and-trace-algorithms-to-implement-bubble-sort-and-selection-sort-evaluating-their-time-and-space-complexities" target="_blank" rel="noopener">Computer Science Wiki page on bubble and selection sort</a>.</p>
+
+      <div class="analogy">
+        💡 <strong>Simple analogy:</strong> Bubble sort is like repeatedly comparing neighbours in a queue and swapping them if the taller person is in front — the tallest person "bubbles" to the back. Selection sort is like scanning the whole queue to find the shortest person and moving them to the front, then repeating for the next shortest.
+      </div>
+
+      <div class="button-grid">
+        <a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/ebooks/DP%20Computer%20Science_%20B%202.4.3.pdf" target="_blank" rel="noopener" class="btn btn-ebook">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i> Course eBook (PDF)
+        </a>
+        <a href="https://faq.computersciencewiki.org/index.php/home/article/b2.4.3-construct-and-trace-algorithms-to-implement-bubble-sort-and-selection-sort-evaluating-their-time-and-space-complexities" target="_blank" rel="noopener" class="btn btn-wiki">
+          <i class="fas fa-book-open" aria-hidden="true"></i> Wiki: Sorting Algorithms
+        </a>
+        <a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/DP%20Computer%20Science_%20B%202.4.3.pdf" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-file-alt" aria-hidden="true"></i> Lesson Notes (PDF)
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 1: BUBBLE SORT -->
+    <div class="card">
+      <h3>1. Bubble Sort</h3>
+      <p><strong>Bubble sort</strong> repeatedly compares <strong>adjacent pairs</strong> of elements and swaps them if they are in the wrong order. With each full pass through the list, the largest unsorted value "bubbles up" to its correct position at the end.</p>
+
+      <h4>How it works</h4>
+      <ol>
+        <li>Start at the beginning of the list.</li>
+        <li>Compare the first two elements. If the first is bigger, swap them.</li>
+        <li>Move to the next pair and repeat.</li>
+        <li>After one full pass, the largest element is at the end.</li>
+        <li>Repeat the process for the remaining unsorted part, ignoring the last <code>i</code> elements each time (they're already sorted).</li>
+      </ol>
+
+      <h4>Pseudocode</h4>
+      <pre><code>for i from 0 to n - 1:
+    for j from 0 to n - i - 2:
+        if array[j] > array[j + 1]:
+            swap array[j] and array[j + 1]</code></pre>
+
+      <h4>Python Example</h4>
+      <pre><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr</code></pre>
+
+      <h4>Worked Example: <code>[5, 3, 8, 4, 2]</code></h4>
+      <ul>
+        <li><strong>Pass 1:</strong> Compare 5 and 3 → swap. Compare 5 and 8 → no swap. Compare 8 and 4 → swap. Compare 8 and 2 → swap. Result: <code>[3, 5, 4, 2, 8]</code></li>
+        <li><strong>Pass 2:</strong> Compare 3 and 5 → no swap. Compare 5 and 4 → swap. Compare 5 and 2 → swap. (8 is now ignored.) Result: <code>[3, 4, 2, 5, 8]</code></li>
+        <li><strong>Pass 3:</strong> Compare 3 and 4 → no swap. Compare 4 and 2 → swap. Result: <code>[3, 2, 4, 5, 8]</code></li>
+        <li><strong>Pass 4:</strong> Compare 3 and 2 → swap. Result: <code>[2, 3, 4, 5, 8]</code> ✓</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>🔍 Key idea:</strong> The outer loop controls how many passes we make. After <code>i</code> passes, the last <code>i</code> elements are in their final positions — so the inner loop only needs to check up to <code>n - i - 1</code>.
+      </div>
+
+      <h4>Time Complexity</h4>
+      <ul>
+        <li><strong>Best case:</strong> <code>O(n)</code> — only when the list is already sorted <em>and</em> we use an optimisation (a swap flag). Without that optimisation, it's still O(n²).</li>
+        <li><strong>Average case:</strong> <code>O(n²)</code> — nested loops.</li>
+        <li><strong>Worst case:</strong> <code>O(n²)</code> — reverse-sorted list.</li>
+        <li><strong>Space complexity:</strong> <code>O(1)</code> — sorts in place, no extra memory.</li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>⚠️ Common mistake:</strong> Students often say bubble sort is always O(n²). That's true for the standard version. But if you add a <code>swapped</code> flag that breaks out early when no swaps happen, the best case becomes O(n). Exam questions usually expect you to know both versions.
+      </div>
+
+      <button class="reveal-btn" data-target="reveal-bubble-opt" aria-expanded="false">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i> What does the optimised bubble sort look like?
+      </button>
+      <div id="reveal-bubble-opt" class="reveal-content">
+        <p><strong>💡 Optimised version:</strong> Add a <code>swapped</code> flag. If a full pass makes no swaps, the list must already be sorted — so we can stop early.</p>
+        <pre><code>def bubble_sort_optimised(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swapped = True
+        if not swapped:
+            break   # already sorted — stop early
+    return arr</code></pre>
+        <p>With this version, an already-sorted list like <code>[1, 2, 3, 4, 5]</code> takes just <strong>one pass</strong> — O(n) — because the first pass makes zero swaps and the loop breaks.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 2: SELECTION SORT -->
+    <div class="card">
+      <h3>2. Selection Sort</h3>
+      <p><strong>Selection sort</strong> divides the list into a <strong>sorted region</strong> (on the left) and an <strong>unsorted region</strong> (on the right). It repeatedly finds the smallest element in the unsorted region and swaps it with the leftmost unsorted element.</p>
+
+      <h4>How it works</h4>
+      <ol>
+        <li>Start with the whole list considered unsorted.</li>
+        <li>Find the smallest element in the unsorted region.</li>
+        <li>Swap it with the first element of the unsorted region.</li>
+        <li>The sorted region grows by one element.</li>
+        <li>Repeat until the whole list is sorted.</li>
+      </ol>
+
+      <h4>Pseudocode</h4>
+      <pre><code>for i from 0 to n - 1:
+    min_index = i
+    for j from i + 1 to n - 1:
+        if array[j] < array[min_index]:
+            min_index = j
+    swap array[i] and array[min_index]</code></pre>
+
+      <h4>Python Example</h4>
+      <pre><code>def selection_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        min_index = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr</code></pre>
+
+      <h4>Worked Example: <code>[5, 3, 8, 4, 2]</code></h4>
+      <ul>
+        <li><strong>Pass 1 (i=0):</strong> Find the smallest in <code>[5, 3, 8, 4, 2]</code> → 2 at index 4. Swap with index 0. Result: <code>[2, 3, 8, 4, 5]</code></li>
+        <li><strong>Pass 2 (i=1):</strong> Find the smallest in <code>[3, 8, 4, 5]</code> → 3 at index 1. No swap needed (it's already in place). Result: <code>[2, 3, 8, 4, 5]</code></li>
+        <li><strong>Pass 3 (i=2):</strong> Find the smallest in <code>[8, 4, 5]</code> → 4 at index 3. Swap with index 2. Result: <code>[2, 3, 4, 8, 5]</code></li>
+        <li><strong>Pass 4 (i=3):</strong> Find the smallest in <code>[8, 5]</code> → 5 at index 4. Swap with index 3. Result: <code>[2, 3, 4, 5, 8]</code> ✓</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>🔍 Key idea:</strong> Selection sort always does the <strong>same number of comparisons</strong> — about n²/2 — regardless of whether the list is already sorted. But it performs at most <strong>n−1 swaps</strong>, which is fewer than bubble sort on average. That makes it useful when swapping is expensive.
+      </div>
+
+      <h4>Time Complexity</h4>
+      <ul>
+        <li><strong>Best case:</strong> <code>O(n²)</code> — even a sorted list requires all the comparisons.</li>
+        <li><strong>Average case:</strong> <code>O(n²)</code> — nested loops.</li>
+        <li><strong>Worst case:</strong> <code>O(n²)</code> — reverse-sorted list.</li>
+        <li><strong>Space complexity:</strong> <code>O(1)</code> — sorts in place, no extra memory.</li>
+      </ul>
+
+      <div class="warn-box">
+        <strong>⚠️ Common mistake:</strong> Students sometimes think selection sort can be O(n) on an already-sorted list. It can't — the inner loop still scans the entire unsorted region every time, even if nothing needs swapping. Selection sort is <strong>always</strong> O(n²) comparisons.
+      </div>
+
+      <div class="success-box">
+        <strong>✅ Stability:</strong> Selection sort is <strong>not stable</strong>. When you swap the minimum element into place, you can change the relative order of equal elements. Bubble sort <em>is</em> stable (when implemented with a strict <code>&gt;</code> comparison).
+      </div>
+    </div>
+
+    <!-- SECTION 3: TRACING -->
+    <div class="card">
+      <h3>3. Tracing the Algorithms</h3>
+      <p>Tracing means following the algorithm step by step, recording the array state after each comparison and swap. This is a crucial exam skill — you need to be able to reproduce a trace table for either algorithm.</p>
+
+      <h4>Bubble Sort Trace: <code>[5, 3, 8, 4, 2]</code></h4>
+      <table>
+        <thead>
+          <tr><th>Pass (i)</th><th>j</th><th>Comparison</th><th>Action</th><th>Array State</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0</td><td>5 &gt; 3</td><td>Swap</td><td>[3, 5, 8, 4, 2]</td></tr>
+          <tr><td>1</td><td>1</td><td>5 &gt; 8</td><td>No swap</td><td>[3, 5, 8, 4, 2]</td></tr>
+          <tr><td>1</td><td>2</td><td>8 &gt; 4</td><td>Swap</td><td>[3, 5, 4, 8, 2]</td></tr>
+          <tr><td>1</td><td>3</td><td>8 &gt; 2</td><td>Swap</td><td>[3, 5, 4, 2, 8]</td></tr>
+          <tr><td>2</td><td>0</td><td>3 &gt; 5</td><td>No swap</td><td>[3, 5, 4, 2, 8]</td></tr>
+          <tr><td>2</td><td>1</td><td>5 &gt; 4</td><td>Swap</td><td>[3, 4, 5, 2, 8]</td></tr>
+          <tr><td>2</td><td>2</td><td>5 &gt; 2</td><td>Swap</td><td>[3, 4, 2, 5, 8]</td></tr>
+          <tr><td>3</td><td>0</td><td>3 &gt; 4</td><td>No swap</td><td>[3, 4, 2, 5, 8]</td></tr>
+          <tr><td>3</td><td>1</td><td>4 &gt; 2</td><td>Swap</td><td>[3, 2, 4, 5, 8]</td></tr>
+          <tr><td>4</td><td>0</td><td>3 &gt; 2</td><td>Swap</td><td>[2, 3, 4, 5, 8]</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Result:</strong> <code>[2, 3, 4, 5, 8]</code> — sorted in 4 passes.</p>
+
+      <h4>Selection Sort Trace: <code>[5, 3, 8, 4, 2]</code></h4>
+      <table>
+        <thead>
+          <tr><th>Pass (i)</th><th>Unsorted region</th><th>Minimum found</th><th>Swap with index</th><th>Array State</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>[5, 3, 8, 4, 2]</td><td>2 (index 4)</td><td>Swap with index 0</td><td>[2, 3, 8, 4, 5]</td></tr>
+          <tr><td>2</td><td>[3, 8, 4, 5]</td><td>3 (index 1)</td><td>Already in place</td><td>[2, 3, 8, 4, 5]</td></tr>
+          <tr><td>3</td><td>[8, 4, 5]</td><td>4 (index 3)</td><td>Swap with index 2</td><td>[2, 3, 4, 8, 5]</td></tr>
+          <tr><td>4</td><td>[8, 5]</td><td>5 (index 4)</td><td>Swap with index 3</td><td>[2, 3, 4, 5, 8]</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Result:</strong> <code>[2, 3, 4, 5, 8]</code> — sorted in 4 passes.</p>
+
+      <div class="success-box">
+        <strong>✅ Tracing checklist:</strong>
+        <ol style="margin:0.4rem 0 0;">
+          <li>Write out the list clearly.</li>
+          <li>For bubble sort: record each comparison and swap, showing the array after each step.</li>
+          <li>For selection sort: record the minimum found and where it's swapped to.</li>
+          <li>Track the loop counters <code>i</code> and <code>j</code> so you don't lose your place.</li>
+          <li>State the final sorted array.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- SECTION 4: COMPLEXITY COMPARISON -->
+    <div class="card">
+      <h3>4. Time &amp; Space Complexity</h3>
+
+      <table>
+        <thead>
+          <tr><th>Algorithm</th><th>Best Case</th><th>Average Case</th><th>Worst Case</th><th>Space</th><th>Stable?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Bubble Sort</strong></td><td><code>O(n)</code>*</td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>Yes</td></tr>
+          <tr><td><strong>Selection Sort</strong></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(n²)</code></td><td><code>O(1)</code></td><td>No</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem; color:#475569;">* Only with the swap-flag optimisation. The standard bubble sort is O(n²) in all cases.</p>
+
+      <h4>What does this mean in practice?</h4>
+      <table>
+        <thead>
+          <tr><th>List size (n)</th><th>Bubble/Selection comparisons (roughly)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10</td><td>~45</td></tr>
+          <tr><td>100</td><td>~4,950</td></tr>
+          <tr><td>1,000</td><td>~499,500</td></tr>
+          <tr><td>10,000</td><td>~49,995,000</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>🔍 Key insight:</strong> Both algorithms are O(n²) — doubling the list size <strong>quadruples</strong> the work. That's why they're only suitable for small datasets. For large data, algorithms like merge sort (O(n log n)) are far better.
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ Space complexity:</strong> Both bubble sort and selection sort are <code>O(1)</code> space — they sort <strong>in place</strong>, meaning they don't need any extra memory beyond a few temporary variables for swapping. This is their one advantage over merge sort, which needs O(n) extra space.
+      </div>
+    </div>
+
+    <!-- SECTION 5: ADVANTAGES & DISADVANTAGES -->
+    <div class="card">
+      <h3>5. Advantages &amp; Disadvantages</h3>
+
+      <table>
+        <thead>
+          <tr><th>Algorithm</th><th>Advantages</th><th>Disadvantages</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bubble Sort</strong></td>
+            <td>
+              <ul style="margin:0;">
+                <li>Very simple to understand and implement.</li>
+                <li>Can detect an already-sorted list early (with optimisation).</li>
+                <li>Stable — equal elements keep their relative order.</li>
+                <li>Sorts in place (O(1) space).</li>
+              </ul>
+            </td>
+            <td>
+              <ul style="margin:0;">
+                <li>Very inefficient on large lists — O(n²).</li>
+                <li>Performs many unnecessary comparisons and swaps even on nearly-sorted data (without optimisation).</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Selection Sort</strong></td>
+            <td>
+              <ul style="margin:0;">
+                <li>Simple logic — find the minimum, swap it into place.</li>
+                <li>Performs at most <strong>n−1 swaps</strong> — fewer than bubble sort.</li>
+                <li>Useful when swapping is expensive (e.g., large records).</li>
+                <li>Sorts in place (O(1) space).</li>
+              </ul>
+            </td>
+            <td>
+              <ul style="margin:0;">
+                <li>Always O(n²) comparisons — no benefit for sorted or nearly-sorted data.</li>
+                <li>Not stable — equal elements can be reordered.</li>
+                <li>Still too slow for large datasets.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>📝 When would you use each?</strong> If the data is <em>nearly sorted</em> and you want to detect that quickly, use <strong>optimised bubble sort</strong> (best case O(n)). If swaps are expensive (e.g., swapping large objects in memory) and you want to minimise them, use <strong>selection sort</strong> (at most n−1 swaps). For any large dataset, use neither — use a faster algorithm like merge sort.
+      </div>
+    </div>
+
+    <!-- SECTION 6: CHOOSING THE RIGHT SORT -->
+    <div class="card">
+      <h3>6. Choosing the Right Sort</h3>
+
+      <h4>Scenario 1: Small list of exam scores (20 students)</h4>
+      <ul>
+        <li><strong>Data:</strong> Small, could be unsorted.</li>
+        <li><strong>Choice:</strong> Either — bubble sort or selection sort is fine.</li>
+        <li><strong>Why:</strong> At n=20, even O(n²) is only ~400 comparisons — instantaneous.</li>
+      </ul>
+
+      <h4>Scenario 2: Nearly sorted list of 10,000 records</h4>
+      <ul>
+        <li><strong>Data:</strong> Large, almost sorted.</li>
+        <li><strong>Choice:</strong> <strong>Optimised bubble sort</strong>.</li>
+        <li><strong>Why:</strong> It can detect the list is nearly sorted after a few passes and stop early — approaching O(n). Selection sort would still do all ~50 million comparisons.</li>
+      </ul>
+
+      <h4>Scenario 3: Large list of objects where swaps are expensive</h4>
+      <ul>
+        <li><strong>Data:</strong> Large, each element is a big record.</li>
+        <li><strong>Choice:</strong> <strong>Selection sort</strong>.</li>
+        <li><strong>Why:</strong> It performs at most n−1 swaps, while bubble sort can perform O(n²) swaps. If swapping is costly, selection sort wins.</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>🔍 Decision rule:</strong> For <em>small</em> data, either works. For <em>nearly sorted</em> data, optimised bubble sort. For <em>expensive swaps</em>, selection sort. For <em>large</em> data, neither — use merge sort or another O(n log n) algorithm.
+      </div>
+    </div>
+
+    <!-- INTERACTIVE: SPOT THE ALGORITHM -->
+    <div class="card">
+      <h3>🔍 Interactive: Which Sort Is This?</h3>
+      <p>Read the code and click the correct answer.</p>
+
+      <div class="quiz-q">
+        <pre><code>for i in range(n - 1):
+    for j in range(n - i - 1):
+        if arr[j] > arr[j + 1]:
+            arr[j], arr[j + 1] = arr[j + 1], arr[j]</code></pre>
+        <p>Which sorting algorithm is this?</p>
+        <div class="quiz-opts" data-answer="a">
+          <button class="quiz-opt" data-opt="a">Bubble sort</button>
+          <button class="quiz-opt" data-opt="b">Selection sort</button>
+          <button class="quiz-opt" data-opt="c">Merge sort</button>
+          <button class="quiz-opt" data-opt="d">Insertion sort</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <pre><code>for i in range(n - 1):
+    min_index = i
+    for j in range(i + 1, n):
+        if arr[j] < arr[min_index]:
+            min_index = j
+    arr[i], arr[min_index] = arr[min_index], arr[i]</code></pre>
+        <p>Which sorting algorithm is this?</p>
+        <div class="quiz-opts" data-answer="b">
+          <button class="quiz-opt" data-opt="a">Bubble sort</button>
+          <button class="quiz-opt" data-opt="b">Selection sort</button>
+          <button class="quiz-opt" data-opt="c">Merge sort</button>
+          <button class="quiz-opt" data-opt="d">Insertion sort</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>Which sorting algorithm always performs exactly the same number of comparisons, regardless of the input order?</p>
+        <div class="quiz-opts" data-answer="b">
+          <button class="quiz-opt" data-opt="a">Bubble sort</button>
+          <button class="quiz-opt" data-opt="b">Selection sort</button>
+          <button class="quiz-opt" data-opt="c">Both</button>
+          <button class="quiz-opt" data-opt="d">Neither</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE: MATCHING GAME -->
+    <div class="card">
+      <h3>🧩 Interactive: Match the Sorting Term</h3>
+      <p>Click a term on the left, then click its matching description on the right.</p>
+
+      <div class="match-game">
+        <div class="match-col" id="matchTerms">
+          <button class="match-item" data-key="bubble">Bubble sort</button>
+          <button class="match-item" data-key="selection">Selection sort</button>
+          <button class="match-item" data-key="bubbleO">Bubble sort complexity</button>
+          <button class="match-item" data-key="selectionO">Selection sort complexity</button>
+          <button class="match-item" data-key="stable">Stable</button>
+          <button class="match-item" data-key="inplace">In place</button>
+          <button class="match-item" data-key="swap">Swap</button>
+        </div>
+        <div class="match-col" id="matchDefs">
+          <button class="match-item" data-key="selection">Finds the minimum and swaps it to the front</button>
+          <button class="match-item" data-key="bubbleO">O(n²) average and worst case (O(n) best with optimisation)</button>
+          <button class="match-item" data-key="inplace">Sorts without extra memory — O(1) space</button>
+          <button class="match-item" data-key="bubble">Compares adjacent pairs and swaps if out of order</button>
+          <button class="match-item" data-key="selectionO">O(n²) in all cases</button>
+          <button class="match-item" data-key="stable">Equal elements keep their relative order</button>
+          <button class="match-item" data-key="swap">Exchanging two elements in the array</button>
+        </div>
+      </div>
+      <div class="match-feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- EXAM-STYLE PRACTICE -->
+    <div class="card">
+      <h3>📝 Exam-Style Practice</h3>
+      <p>Answer these in full sentences. Then reveal the model answers to check your work.</p>
+
+      <h4>Question 1 (3 marks)</h4>
+      <p>Describe how bubble sort sorts a list of numbers.</p>
+      <button class="reveal-btn" data-target="ans1"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans1" class="reveal-content">
+        Bubble sort repeatedly compares adjacent pairs of elements. If the first element is greater than the second, they are swapped. This process is repeated for each pair in the list, moving from left to right. After one full pass, the largest element has "bubbled" to the end of the list. The algorithm then repeats for the remaining unsorted elements, ignoring the last <code>i</code> elements each time because they are already in their final positions. This continues until no swaps are needed in a full pass, meaning the list is sorted.
+      </div>
+
+      <h4>Question 2 (4 marks)</h4>
+      <p>Trace a selection sort on the list <code>[7, 2, 9, 4, 1]</code>. Show the array state after each pass.</p>
+      <button class="reveal-btn" data-target="ans2"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans2" class="reveal-content">
+        <p><strong>Initial:</strong> [7, 2, 9, 4, 1]</p>
+        <table>
+          <thead>
+            <tr><th>Pass</th><th>Unsorted region</th><th>Minimum</th><th>Swap</th><th>Array after pass</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>[7, 2, 9, 4, 1]</td><td>1 (index 4)</td><td>Swap with index 0</td><td>[1, 2, 9, 4, 7]</td></tr>
+            <tr><td>2</td><td>[2, 9, 4, 7]</td><td>2 (index 1)</td><td>Already in place</td><td>[1, 2, 9, 4, 7]</td></tr>
+            <tr><td>3</td><td>[9, 4, 7]</td><td>4 (index 3)</td><td>Swap with index 2</td><td>[1, 2, 4, 9, 7]</td></tr>
+            <tr><td>4</td><td>[9, 7]</td><td>7 (index 4)</td><td>Swap with index 3</td><td>[1, 2, 4, 7, 9]</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Result:</strong> [1, 2, 4, 7, 9]. Marks: 1 for correct first pass, 1 for correct second pass, 1 for correct third pass, 1 for correct final result.</p>
+      </div>
+
+      <h4>Question 3 (3 marks)</h4>
+      <p>State the worst-case time complexity and space complexity of bubble sort and selection sort. Explain your answer.</p>
+      <button class="reveal-btn" data-target="ans3"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans3" class="reveal-content">
+        <p>Both bubble sort and selection sort have a worst-case time complexity of <strong>O(n²)</strong>. This is because both use two nested loops: the outer loop runs n−1 times, and the inner loop runs up to n−1 times for each outer iteration. This gives roughly n × n = n² comparisons.</p>
+        <p>The space complexity of both is <strong>O(1)</strong> because they sort the list <em>in place</em> — they only use a few temporary variables (such as a swap variable or a min_index) and do not require any additional arrays or data structures proportional to the input size.</p>
+      </div>
+
+      <h4>Question 4 (2 marks)</h4>
+      <p>Give one advantage of selection sort over bubble sort, and one disadvantage.</p>
+      <button class="reveal-btn" data-target="ans4"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans4" class="reveal-content">
+        <p><strong>Advantage:</strong> Selection sort performs at most n−1 swaps, which is fewer than bubble sort on average. This makes it useful when swapping elements is expensive (e.g., large records).</p>
+        <p><strong>Disadvantage:</strong> Selection sort is not stable — equal elements may be reordered by the swaps. Bubble sort is stable. Also, selection sort is always O(n²) comparisons even on already-sorted data, while optimised bubble sort can be O(n) on sorted data.</p>
+      </div>
+
+      <h4>Question 5 (3 marks)</h4>
+      <p>Trace a bubble sort on the list <code>[4, 1, 3, 2]</code>. Show the comparisons and swaps for the first pass only.</p>
+      <button class="reveal-btn" data-target="ans5"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans5" class="reveal-content">
+        <p><strong>Initial:</strong> [4, 1, 3, 2]</p>
+        <table>
+          <thead>
+            <tr><th>j</th><th>Comparison</th><th>Action</th><th>Array</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>4 &gt; 1</td><td>Swap</td><td>[1, 4, 3, 2]</td></tr>
+            <tr><td>1</td><td>4 &gt; 3</td><td>Swap</td><td>[1, 3, 4, 2]</td></tr>
+            <tr><td>2</td><td>4 &gt; 2</td><td>Swap</td><td>[1, 3, 2, 4]</td></tr>
+          </tbody>
+        </table>
+        <p>After pass 1, the array is <code>[1, 3, 2, 4]</code> — the largest element (4) has bubbled to the end. Marks: 1 for correct first comparison/swap, 1 for correct second, 1 for correct third and final array state.</p>
+      </div>
+    </div>
+
+    <!-- MAIN TASK / ASSESSMENT -->
+    <h2>📊 Task: Assessment</h2>
+
+    <div class="task-box">
+      <h4><i class="fas fa-laptop-code" aria-hidden="true"></i> Task: Assessment</h4>
+      <p class="task-subtitle">B2.4 Question Slides – Written Assessment</p>
+      <p>Review the B2.4 question slides. For each question, write your answers using the Python Copy tool below.</p>
+      
+      <p style="margin-top: 1rem;"><strong>Instructions:</strong></p>
+      <ol>
+        <li>Open the <strong>B2.4 Question Slides</strong> link below.</li>
+        <li>Work through each question on the slides.</li>
+        <li>Write your answers using the <strong>Python Copy</strong> tool.</li>
+        <li>Save your work as a <code>.txt</code> file and submit to <strong>Schoolbox</strong>.</li>
+      </ol>
+
+      <div class="button-grid" style="margin-top:1.5rem;">
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vThO0Xhu19VEI4SB2Fsh_YJ9pCKmvtbEofui_2H5lD4ciByGVx5O91a-odV13XS4OnS37rUkW-JReq4/pub?start=false&loop=false&delayms=3000&slide=id.g3ab6a21291f_0_8" target="_blank" rel="noopener" class="btn btn-blooket">
+          <i class="fas fa-file-alt" aria-hidden="true"></i> B2.4 Question Slides
+        </a>
+        <a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank" rel="noopener" class="btn btn-green">
+          <i class="fas fa-laptop-code" aria-hidden="true"></i> Python Copy Tool
+        </a>
+      </div>
+    </div>
+
+    <!-- EXTENSION TASK -->
+    <div class="card">
+      <h3>🚀 Extension: Parsons Game</h3>
+      <p>Put scrambled Python into the right order, collect stars, and light the path to the Robot Citadel. Use this to practise the order of loops and swaps in sorting algorithms.</p>
+      <div class="button-grid">
+        <a href="https://jamesabela.github.io/jsfun/parsonsgame.html" target="_blank" rel="noopener" class="btn btn-parsons">
+          <i class="fas fa-puzzle-piece" aria-hidden="true"></i> Parsons Game
+        </a>
+      </div>
+    </div>
+
+    <!-- REVISIONDOJO -->
+    <h2>🧠 RevisionDojo "Teach the AI"</h2>
+
+    <div class="card">
+      <h3>Consolidate Your Understanding</h3>
+      <p>Explain what you have learned about bubble sort and selection sort to the AI. Teaching a concept in your own words is one of the most effective ways to consolidate your understanding.</p>
+      <div class="button-grid">
+        <a href="https://www.revisiondojo.com/teach-jojo?subjectId=292&classroomId=7d9d7fc0-cf13-42eb-a277-77d2b675cb6a" target="_blank" rel="noopener" class="btn btn-dojo">
+          <i class="fas fa-robot" aria-hidden="true"></i> Teach the AI
+        </a>
+      </div>
+    </div>
+
+    <!-- PLENARY -->
+    <h2>🧠 Plenary</h2>
+
+    <div class="card">
+      <h3>Quick Check</h3>
+      <div class="quiz-q">
+        <p>Which sorting algorithm compares adjacent pairs of elements?</p>
+        <div class="quiz-opts" data-answer="a">
+          <button class="quiz-opt" data-opt="a">Bubble sort</button>
+          <button class="quiz-opt" data-opt="b">Selection sort</button>
+          <button class="quiz-opt" data-opt="c">Both</button>
+          <button class="quiz-opt" data-opt="d">Neither</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>What is the worst-case time complexity of selection sort?</p>
+        <div class="quiz-opts" data-answer="c">
+          <button class="quiz-opt" data-opt="a">O(1)</button>
+          <button class="quiz-opt" data-opt="b">O(n)</button>
+          <button class="quiz-opt" data-opt="c">O(n²)</button>
+          <button class="quiz-opt" data-opt="d">O(log n)</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>Which sorting algorithm is stable?</p>
+        <div class="quiz-opts" data-answer="a">
+          <button class="quiz-opt" data-opt="a">Bubble sort</button>
+          <button class="quiz-opt" data-opt="b">Selection sort</button>
+          <button class="quiz-opt" data-opt="c">Both</button>
+          <button class="quiz-opt" data-opt="d">Neither</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>What is the space complexity of bubble sort and selection sort?</p>
+        <div class="quiz-opts" data-answer="a">
+          <button class="quiz-opt" data-opt="a">O(1) — sorts in place</button>
+          <button class="quiz-opt" data-opt="b">O(n) — needs a second array</button>
+          <button class="quiz-opt" data-opt="c">O(n²) — needs a 2D array</button>
+          <button class="quiz-opt" data-opt="d">O(log n) — uses recursion</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p>B2.4.3 – Bubble &amp; Selection Sort (Theory) · Programming Unit B2</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Remember: both algorithms are O(n²) — fine for small lists, too slow for large ones. Bubble sort can be O(n) on sorted data with optimisation; selection sort always does the same comparisons but minimises swaps.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- Reveal buttons ----
+    document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        var isOpen = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
+    // ---- Multiple-choice quiz handler ----
+    document.querySelectorAll('.quiz-q').forEach(function (q) {
+      var opts = q.querySelector('.quiz-opts');
+      if (!opts) return;
+      var answer = opts.getAttribute('data-answer');
+      var fb = q.querySelector('.quiz-fb');
+      var buttons = q.querySelectorAll('.quiz-opt');
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          var chosen = b.getAttribute('data-opt');
+          buttons.forEach(function (other) {
+            other.disabled = true;
+            if (other.getAttribute('data-opt') === answer) {
+              other.classList.add('correct');
+            }
+          });
+          if (chosen === answer) {
+            b.classList.add('correct');
+            fb.textContent = '✅ Correct! Well done.';
+            fb.className = 'quiz-fb good';
+          } else {
+            b.classList.add('incorrect');
+            fb.textContent = '❌ Not quite — the correct answer is highlighted in green.';
+            fb.className = 'quiz-fb bad';
+          }
+        });
+      });
+    });
+
+    // ---- Matching game ----
+    (function () {
+      var terms = document.querySelectorAll('#matchTerms .match-item');
+      var defs = document.querySelectorAll('#matchDefs .match-item');
+      var feedback = document.querySelector('.match-feedback');
+      var selectedTerm = null;
+      var matchedCount = 0;
+      var totalPairs = terms.length;
+
+      function clearSelection() {
+        terms.forEach(function (t) { t.classList.remove('selected'); });
+        selectedTerm = null;
+      }
+
+      terms.forEach(function (term) {
+        term.addEventListener('click', function () {
+          if (term.classList.contains('matched')) return;
+          clearSelection();
+          selectedTerm = term;
+          term.classList.add('selected');
+        });
+      });
+
+      defs.forEach(function (def) {
+        def.addEventListener('click', function () {
+          if (def.classList.contains('matched')) return;
+          if (!selectedTerm) {
+            feedback.textContent = '👈 Pick a term on the left first.';
+            feedback.className = 'match-feedback bad';
+            return;
+          }
+          var termKey = selectedTerm.getAttribute('data-key');
+          var defKey = def.getAttribute('data-key');
+
+          if (termKey === defKey) {
+            selectedTerm.classList.remove('selected');
+            selectedTerm.classList.add('matched');
+            def.classList.add('matched');
+            matchedCount++;
+            feedback.textContent = '✅ Correct match!';
+            feedback.className = 'match-feedback good';
+            selectedTerm = null;
+            if (matchedCount === totalPairs) {
+              feedback.textContent = '🎉 All pairs matched — excellent work!';
+              feedback.className = 'match-feedback good';
+            }
+          } else {
+            def.classList.add('incorrect');
+            feedback.textContent = '❌ That\'s not the right match — try again.';
+            feedback.className = 'match-feedback bad';
+            var wrongDef = def;
+            setTimeout(function () {
+              wrongDef.classList.remove('incorrect');
+            }, 400);
+            clearSelection();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
