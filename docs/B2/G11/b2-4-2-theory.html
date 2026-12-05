@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2.4.2 – Linear & Binary Search</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f3f6fc;
+      color: #1e2b3c;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+
+    .guide-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #d9e2ef;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 4px solid #ffc857;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a3e6b;
+      margin: 2.5rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 6px solid #ffc857;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.5rem 0 0.6rem;
+    }
+
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1rem 0 0.4rem;
+    }
+
+    .card {
+      background: #f9fbfe;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+    }
+
+    .tip-box {
+      background: #fff8e7;
+      border-left: 5px solid #ffc857;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .tip-box strong { color: #8a6d1f; }
+
+    .warn-box {
+      background: #fdeaea;
+      border-left: 5px solid #c62828;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .warn-box strong { color: #a13232; }
+
+    .info-box {
+      background: #e8f4fd;
+      border-left: 5px solid #2a6f97;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: #1a5f87; }
+
+    .success-box {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .success-box strong { color: #2e7d32; }
+
+    .objectives-box {
+      background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%);
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15);
+    }
+    .objectives-box h3 {
+      color: #fdbb2d;
+      margin-top: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+
+    .reveal-btn {
+      background: #e9f0fa;
+      border: 1px solid #bed3ec;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f4973;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      transition: background 0.15s;
+    }
+    .reveal-btn:hover { background: #d4e3fc; }
+    .reveal-btn i { font-size: 0.8rem; }
+
+    .reveal-content {
+      display: none;
+      margin-top: 0.8rem;
+      background: white;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      border-left: 4px solid #ffc857;
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .reveal-content.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .quiz-q {
+      background: #fff;
+      border-radius: 0.8rem;
+      padding: 1.2rem 1.4rem;
+      margin: 0.8rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .quiz-q p { font-weight: 600; margin-bottom: 0.6rem; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+    .quiz-opt {
+      background: #f0f4fb;
+      border: 2px solid #d0ddeb;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .quiz-opt:hover { border-color: #1a5f87; background: #e3eef8; }
+    .quiz-opt.correct { border-color: #4caf50; background: #e8f5e9; }
+    .quiz-opt.incorrect { border-color: #c62828; background: #fdeaea; }
+    .quiz-opt:disabled { cursor: default; opacity: 0.85; }
+    .quiz-fb { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; min-height: 1.2rem; }
+    .quiz-fb.good { color: #2e7d32; }
+    .quiz-fb.bad { color: #c62828; }
+
+    .match-game {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .match-col { display: flex; flex-direction: column; gap: 0.5rem; }
+    .match-item {
+      background: #f0f4fb;
+      border: 2px solid #d0ddeb;
+      border-radius: 8px;
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .match-item:hover { border-color: #1a5f87; background: #e3eef8; }
+    .match-item.selected { border-color: #1a5f87; background: #d4e3fc; box-shadow: 0 0 0 3px rgba(26,95,135,0.15); }
+    .match-item.matched { border-color: #4caf50; background: #e8f5e9; cursor: default; opacity: 0.75; }
+    .match-item.matched:hover { border-color: #4caf50; background: #e8f5e9; }
+    .match-item.incorrect {
+      border-color: #c62828 !important;
+      background: #fdeaea !important;
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .match-feedback { margin-top: 1rem; font-weight: 600; font-size: 0.9rem; min-height: 1.4rem; }
+    .match-feedback.good { color: #2e7d32; }
+    .match-feedback.bad { color: #c62828; }
+
+    code {
+      background: #eef2f7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b21f1f;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.8rem 0;
+    }
+
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.6rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #0b2a4a; color: #fff; font-weight: 600; }
+
+    tr:nth-child(even) td { background: #f7fafc; }
+
+    ul, ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.3rem; }
+
+    .analogy {
+      background: #eef6ff;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-style: italic;
+      color: #2c4b6e;
+      border-left: 4px solid #2a6f97;
+    }
+
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-blooket { background: #1a5f87; color: white; }
+    .btn-blooket:hover { background: #134f75; }
+    .btn-presentation { background: #d97706; color: white; }
+    .btn-presentation:hover { background: #b45309; }
+    .btn-wiki { background: #2d8f2d; color: white; }
+    .btn-wiki:hover { background: #1f6b1f; }
+    .btn-ebook { background: #dc2626; color: white; }
+    .btn-ebook:hover { background: #b91c1c; }
+    .btn-dojo { background: #7c3aed; color: white; }
+    .btn-dojo:hover { background: #6d28d9; }
+    .btn-parsons { background: #0f766e; color: white; }
+    .btn-parsons:hover { background: #115e59; }
+    .btn-green { background: #22c55e; color: white; }
+    .btn-green:hover { background: #16a34a; }
+    .btn-quizlet { background: #4255ff; color: white; }
+    .btn-quizlet:hover { background: #2b3ac7; }
+
+    .task-box {
+      background: #f8fafc;
+      border-left: 6px solid #ef4444;
+      border-radius: 0.8rem;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .task-box h4 {
+      font-size: 1.3rem;
+      color: #1e3a8a;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .task-box .task-subtitle {
+      font-weight: 600;
+      color: #475569;
+      margin-top: 0.5rem;
+    }
+    .task-box ol {
+      margin-top: 1rem;
+      padding-left: 1.5rem;
+    }
+    .task-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #b8cee8;
+      font-size: 0.9rem;
+      color: #4b6a8b;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .guide-container { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; flex-wrap: wrap; }
+      .button-grid { flex-direction: column; }
+      .match-game { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+
+    <a href="../B2-Programming.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B2 Programming
+    </a>
+
+    <h1>🔍 B2.4.2 – Linear &amp; Binary Search</h1>
+
+    <!-- LEARNING OBJECTIVES -->
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Learning Objectives</h3>
+      <ul>
+        <li>Explain how <strong>linear search</strong> and <strong>binary search</strong> work.</li>
+        <li>Trace both algorithms step by step on a given list.</li>
+        <li>Compare their <strong>efficiency</strong> using Big O notation.</li>
+        <li>Choose the right search algorithm for a given scenario.</li>
+      </ul>
+    </div>
+
+    <!-- STARTER ACTIVITY -->
+    <h2>🎯 Starter Activity</h2>
+
+    <div class="card">
+      <h3>🎮 Blooket Quiz</h3>
+      <p>Test your prior knowledge of searching and efficiency with this Blooket quiz.</p>
+      <div class="button-grid">
+        <a href="https://play.blooket.com/host?id=68b03a08ddff7a4868b8d294" target="_blank" rel="noopener" class="btn btn-blooket">
+          <i class="fas fa-gamepad" aria-hidden="true"></i> Play Blooket
+        </a>
+        <a href="https://quizlet.com/de/1069247474/b24-programming-algorithms-flash-cards/?funnelUUID=c94fdc28-7c14-4d19-8b9f-de1cbc08358d" target="_blank" rel="noopener" class="btn btn-quizlet">
+          <i class="fas fa-layer-group" aria-hidden="true"></i> Quizlet Flashcards
+        </a>
+      </div>
+    </div>
+
+    <!-- LESSON CONTENT -->
+    <h2>📖 Lesson Content</h2>
+
+    <div class="card">
+      <h3>The Big Idea (in plain English)</h3>
+      <p>Imagine you're looking for a specific book in a library:</p>
+      <ul>
+        <li><strong>Linear search:</strong> You walk along the shelves, checking every single book one by one until you find it.</li>
+        <li><strong>Binary search:</strong> The library is perfectly sorted. You go to the middle shelf, check if your book is before or after, and keep halving the remaining shelves.</li>
+      </ul>
+      <p>Both methods work. But binary search is <em>much</em> faster for a large library — as long as the books are already sorted!</p>
+
+      <p class="tip-box"><strong>📚 Further reading:</strong> Course companion pages 380–385. See also the <a href="https://faq.computersciencewiki.org/index.php/home/article/b2.4.2-construct-and-trace-algorithms-to-implement-a-linear-search-and-a-binary-search-for-data-retrieval" target="_blank" rel="noopener">Computer Science Wiki page on linear and binary search</a>.</p>
+
+      <div class="analogy">
+        💡 <strong>Simple analogy:</strong> Linear search is like reading a whole dictionary page by page to find a word. Binary search is like using the alphabet to jump straight to the right section. Both find the word — but one is far quicker for large books.
+      </div>
+
+      <div class="button-grid">
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vThO0Xhu19VEI4SB2Fsh_YJ9pCKmvtbEofui_2H5lD4ciByGVx5O91a-odV13XS4OnS37rUkW-JReq4/pub?start=false&loop=false&delayms=3000&slide=id.g3ab6a21291f_0_8" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Lesson Presentation
+        </a>
+        <a href="https://faq.computersciencewiki.org/index.php/home/article/b2.4.2-construct-and-trace-algorithms-to-implement-a-linear-search-and-a-binary-search-for-data-retrieval" target="_blank" rel="noopener" class="btn btn-wiki">
+          <i class="fas fa-book-open" aria-hidden="true"></i> Wiki: Searching Algorithms
+        </a>
+        <a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/ebooks/DP%20Computer%20Science_%20B%202.4.2.pdf" target="_blank" rel="noopener" class="btn btn-ebook">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i> Course eBook (PDF)
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 1: LINEAR SEARCH -->
+    <div class="card">
+      <h3>1. Linear Search</h3>
+      <p><strong>Linear search</strong> (also called sequential search) checks each element in the list, one by one, from the start to the end. It stops when it finds the target or reaches the end of the list.</p>
+
+      <h4>How it works</h4>
+      <ol>
+        <li>Start at the first element.</li>
+        <li>Compare the current element with the target.</li>
+        <li>If they match, return the index.</li>
+        <li>If not, move to the next element.</li>
+        <li>Repeat until found or the list ends.</li>
+      </ol>
+
+      <h4>Python Example</h4>
+      <pre><code>def linear_search(arr, target):
+    for index in range(len(arr)):
+        if arr[index] == target:
+            return index
+    return -1</code></pre>
+
+      <h4>Time Complexity</h4>
+      <ul>
+        <li><strong>Best case:</strong> <code>O(1)</code> — target is the first element.</li>
+        <li><strong>Average case:</strong> <code>O(n)</code> — target is somewhere in the middle.</li>
+        <li><strong>Worst case:</strong> <code>O(n)</code> — target is at the end or not in the list.</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>🔍 Key idea:</strong> Linear search works on <strong>any</strong> list, sorted or unsorted. It makes no assumptions about the data.
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ Common mistake:</strong> Don't confuse the <em>index</em> of an element with its <em>value</em>. In the trace table, we record the index being checked and the value at that index.
+      </div>
+    </div>
+
+    <!-- SECTION 2: BINARY SEARCH -->
+    <div class="card">
+      <h3>2. Binary Search</h3>
+      <p><strong>Binary search</strong> is a much faster algorithm — but it only works on a <strong>sorted</strong> list. It works by repeatedly dividing the search space in half.</p>
+
+      <h4>How it works</h4>
+      <ol>
+        <li>Set <code>low = 0</code> and <code>high = len(arr) - 1</code>.</li>
+        <li>Calculate the middle index: <code>mid = (low + high) // 2</code>.</li>
+        <li>If <code>arr[mid] == target</code>, return <code>mid</code>.</li>
+        <li>If <code>arr[mid] &lt; target</code>, set <code>low = mid + 1</code> (search the right half).</li>
+        <li>If <code>arr[mid] &gt; target</code>, set <code>high = mid - 1</code> (search the left half).</li>
+        <li>Repeat while <code>low &lt;= high</code>. If the loop ends, the target is not in the list.</li>
+      </ol>
+
+      <h4>Python Example</h4>
+      <pre><code>def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1</code></pre>
+
+      <h4>Time Complexity</h4>
+      <ul>
+        <li><strong>Best case:</strong> <code>O(1)</code> — target is exactly at the midpoint.</li>
+        <li><strong>Average case:</strong> <code>O(log n)</code> — each step halves the remaining search space.</li>
+        <li><strong>Worst case:</strong> <code>O(log n)</code> — the target is found after about log₂(n) steps, or not found.</li>
+      </ul>
+
+      <div class="tip-box">
+        <strong>📝 Remember:</strong> Binary search requires the list to be <strong>sorted</strong> in advance. Sorting takes time (at least <code>O(n log n)</code> for comparison-based sorts), so binary search is only faster if the data is already sorted or if you plan to search many times.
+      </div>
+
+      <button class="reveal-btn" data-target="reveal-binary" aria-expanded="false">
+        <i class="fas fa-lightbulb" aria-hidden="true"></i> Why is binary search O(log n)?
+      </button>
+      <div id="reveal-binary" class="reveal-content">
+        <p><strong>💡 Simple explanation:</strong> Each time binary search checks the middle element, it eliminates half of the remaining list. Starting with n elements, after 1 step you have n/2 left, after 2 steps n/4, after 3 steps n/8, and so on. You keep halving until only 1 element remains. The number of halvings needed is log₂(n). For example, for 1,000,000 items, log₂(1,000,000) ≈ 20 — so binary search takes at most about 20 steps!</p>
+      </div>
+    </div>
+
+    <!-- SECTION 3: TRACING -->
+    <div class="card">
+      <h3>3. Tracing the Algorithms</h3>
+      <p>Tracing means following the algorithm step by step, recording the values of variables at each step. This is a crucial exam skill.</p>
+
+      <h4>Linear Search Trace Example</h4>
+      <p><strong>List:</strong> <code>[4, 7, 2, 9, 5]</code> &nbsp; <strong>Target:</strong> <code>9</code></p>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>Index Checked</th><th>Value</th><th>Match?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0</td><td>4</td><td>No</td></tr>
+          <tr><td>2</td><td>1</td><td>7</td><td>No</td></tr>
+          <tr><td>3</td><td>2</td><td>2</td><td>No</td></tr>
+          <tr><td>4</td><td>3</td><td>9</td><td>Yes ✓</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Result:</strong> Found at index <code>3</code>. (Took 4 comparisons.)</p>
+
+      <h4>Binary Search Trace Example</h4>
+      <p><strong>List:</strong> <code>[1, 3, 5, 7, 9, 11, 13]</code> &nbsp; <strong>Target:</strong> <code>9</code></p>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Match?</th><th>Next step</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>0</td><td>6</td><td>3</td><td>7</td><td>No</td><td>9 &gt; 7 → search right half</td></tr>
+          <tr><td>2</td><td>4</td><td>6</td><td>5</td><td>11</td><td>No</td><td>9 &lt; 11 → search left half</td></tr>
+          <tr><td>3</td><td>4</td><td>4</td><td>4</td><td>9</td><td>Yes ✓</td><td>Done</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Result:</strong> Found at index <code>4</code>. (Took only 3 comparisons — versus 5 if we had used linear search on the same list.)</p>
+
+      <div class="success-box">
+        <strong>✅ Tracing checklist:</strong>
+        <ol style="margin:0.4rem 0 0;">
+          <li>Write out the list and the target clearly.</li>
+          <li>For linear search: record each index and value checked.</li>
+          <li>For binary search: record <code>low</code>, <code>high</code>, <code>mid</code>, and <code>arr[mid]</code> at each step.</li>
+          <li>Show the decision made at each step (go left, go right, or found).</li>
+          <li>State the final result (index found, or "not found").</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- SECTION 4: EFFICIENCY COMPARISON -->
+    <div class="card">
+      <h3>4. Efficiency Comparison</h3>
+
+      <table>
+        <thead>
+          <tr><th>Criterion</th><th>Linear Search</th><th>Binary Search</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Time complexity</td><td><code>O(n)</code></td><td><code>O(log n)</code></td></tr>
+          <tr><td>Data requirement</td><td>Any list (sorted or not)</td><td>Must be <strong>sorted</strong></td></tr>
+          <tr><td>Memory usage</td><td><code>O(1)</code></td><td><code>O(1)</code></td></tr>
+          <tr><td>Code simplicity</td><td>Very simple</td><td>Slightly more complex</td></tr>
+          <tr><td>Best for</td><td>Small or unsorted datasets</td><td>Large, sorted datasets</td></tr>
+          <tr><td>Predictability</td><td>Linear performance</td><td>Performance varies by position</td></tr>
+        </tbody>
+      </table>
+
+      <h4>How the work grows (comparisons needed)</h4>
+      <table>
+        <thead>
+          <tr><th>Input size (n)</th><th>Linear search (worst case)</th><th>Binary search (worst case)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>10</td><td>10</td><td>~4</td></tr>
+          <tr><td>100</td><td>100</td><td>~7</td></tr>
+          <tr><td>1,000</td><td>1,000</td><td>~10</td></tr>
+          <tr><td>1,000,000</td><td>1,000,000</td><td>~20</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ Important:</strong> Binary search is only faster if the list is <em>already sorted</em>. If you have to sort the list first, the total time is <code>O(n log n)</code> for sorting plus <code>O(log n)</code> for searching. For a <em>single</em> search on unsorted data, linear search is often the better choice. Binary search shines when you search a sorted list <em>many times</em>.
+      </div>
+    </div>
+
+    <!-- SECTION 5: CHOOSING THE RIGHT ALGORITHM -->
+    <div class="card">
+      <h3>5. Choosing the Right Algorithm</h3>
+
+      <h4>Example Use Case 1: Searching a phone number by name</h4>
+      <ul>
+        <li><strong>Data:</strong> Sorted list of names (e.g., a phone book).</li>
+        <li><strong>Goal:</strong> Find a name quickly.</li>
+        <li><strong>Use:</strong> <strong>Binary search</strong> — fast lookup on sorted data.</li>
+      </ul>
+
+      <h4>Example Use Case 2: Searching a name by phone number</h4>
+      <ul>
+        <li><strong>Data:</strong> Unsorted list of phone numbers (no order).</li>
+        <li><strong>Goal:</strong> Identify the caller.</li>
+        <li><strong>Use:</strong> <strong>Linear search</strong> — no assumption about order.</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>🔍 Decision rule:</strong> Ask two questions: (1) Is the data sorted? (2) Will I search it many times? If the answer to both is "yes", binary search is almost certainly the right choice.
+      </div>
+    </div>
+
+    <!-- INTERACTIVE: SPOT THE COMPLEXITY -->
+    <div class="card">
+      <h3>🔍 Interactive: What's the Search?</h3>
+      <p>Read the code and click the correct answer.</p>
+
+      <div class="quiz-q">
+        <pre><code>def find(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1</code></pre>
+        <p>Which algorithm is this, and what is its worst-case time complexity?</p>
+        <div class="quiz-opts" data-answer="c">
+          <button class="quiz-opt" data-opt="a">Binary search, O(log n)</button>
+          <button class="quiz-opt" data-opt="b">Binary search, O(n)</button>
+          <button class="quiz-opt" data-opt="c">Linear search, O(n)</button>
+          <button class="quiz-opt" data-opt="d">Linear search, O(1)</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <pre><code>def find2(arr, target):
+    low = 0
+    high = len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1</code></pre>
+        <p>Which algorithm is this, and what is its worst-case time complexity?</p>
+        <div class="quiz-opts" data-answer="b">
+          <button class="quiz-opt" data-opt="a">Linear search, O(n)</button>
+          <button class="quiz-opt" data-opt="b">Binary search, O(log n)</button>
+          <button class="quiz-opt" data-opt="c">Binary search, O(n)</button>
+          <button class="quiz-opt" data-opt="d">Linear search, O(log n)</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>You have an unsorted list of 1,000 items and need to find one item. Which algorithm should you use?</p>
+        <div class="quiz-opts" data-answer="a">
+          <button class="quiz-opt" data-opt="a">Linear search — the list is unsorted.</button>
+          <button class="quiz-opt" data-opt="b">Binary search — it's always faster.</button>
+          <button class="quiz-opt" data-opt="c">Binary search — sort the list first, then search.</button>
+          <button class="quiz-opt" data-opt="d">Either works equally well.</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE: MATCHING GAME -->
+    <div class="card">
+      <h3>🧩 Interactive: Match the Search</h3>
+      <p>Click a term on the left, then click its matching description on the right.</p>
+
+      <div class="match-game">
+        <div class="match-col" id="matchTerms">
+          <button class="match-item" data-key="linear">Linear search</button>
+          <button class="match-item" data-key="binary">Binary search</button>
+          <button class="match-item" data-key="linO">Linear search time complexity</button>
+          <button class="match-item" data-key="binO">Binary search time complexity</button>
+          <button class="match-item" data-key="sorted">Requirement for binary search</button>
+          <button class="match-item" data-key="trace">Tracing</button>
+          <button class="match-item" data-key="useLin">When to use linear search</button>
+        </div>
+        <div class="match-col" id="matchDefs">
+          <button class="match-item" data-key="binary">Repeatedly halves the sorted search space</button>
+          <button class="match-item" data-key="linO">O(n) — checks each item in turn</button>
+          <button class="match-item" data-key="useLin">Small or unsorted datasets</button>
+          <button class="match-item" data-key="linear">Checks each element one by one</button>
+          <button class="match-item" data-key="sorted">The list must be in order</button>
+          <button class="match-item" data-key="binO">O(log n) — halves the data each step</button>
+          <button class="match-item" data-key="trace">Following an algorithm step by step</button>
+        </div>
+      </div>
+      <div class="match-feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- EXAM-STYLE PRACTICE -->
+    <div class="card">
+      <h3>📝 Exam-Style Practice</h3>
+      <p>Answer these in full sentences. Then reveal the model answers to check your work.</p>
+
+      <h4>Question 1 (2 marks)</h4>
+      <p>Describe how a linear search finds a target value in a list.</p>
+      <button class="reveal-btn" data-target="ans1"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans1" class="reveal-content">
+        A linear search starts at the first element of the list and compares each element with the target value, one by one. If the current element matches the target, the search stops and returns its position. If the search reaches the end of the list without finding the target, it returns a value (such as -1) to indicate that the target is not present.
+      </div>
+
+      <h4>Question 2 (3 marks)</h4>
+      <p>Explain why binary search is more efficient than linear search for large, sorted datasets.</p>
+      <button class="reveal-btn" data-target="ans2"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans2" class="reveal-content">
+        <p>Binary search is more efficient because it halves the search space at each step. It begins by checking the middle element and then discards the half of the list that cannot contain the target. This means that for a list of n items, the number of comparisons needed is at most about log₂(n).</p>
+        <p>Linear search, by contrast, may need to check every element, giving O(n) comparisons. For example, for 1,000,000 items, binary search needs about 20 comparisons, while linear search may need up to 1,000,000. So binary search scales much better with large datasets — provided the list is already sorted.</p>
+      </div>
+
+      <h4>Question 3 (4 marks)</h4>
+      <p>Trace a binary search for the target <code>23</code> in the sorted list <code>[3, 8, 12, 17, 23, 29, 34, 41]</code>. Show the values of <code>low</code>, <code>high</code>, <code>mid</code>, and <code>arr[mid]</code> at each step.</p>
+      <button class="reveal-btn" data-target="ans3"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans3" class="reveal-content">
+        <p><strong>List:</strong> [3, 8, 12, 17, 23, 29, 34, 41] &nbsp; <strong>Target:</strong> 23</p>
+        <table>
+          <thead>
+            <tr><th>Step</th><th>low</th><th>high</th><th>mid</th><th>arr[mid]</th><th>Match?</th><th>Next step</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>0</td><td>7</td><td>3</td><td>17</td><td>No</td><td>23 &gt; 17 → low = 4</td></tr>
+            <tr><td>2</td><td>4</td><td>7</td><td>5</td><td>29</td><td>No</td><td>23 &lt; 29 → high = 4</td></tr>
+            <tr><td>3</td><td>4</td><td>4</td><td>4</td><td>23</td><td>Yes ✓</td><td>Found at index 4</td></tr>
+          </tbody>
+        </table>
+        <p>Marks: 1 for correct initial low/high, 1 for correct mid calculations, 1 for correct direction decisions, 1 for final answer (index 4).</p>
+      </div>
+
+      <h4>Question 4 (2 marks)</h4>
+      <p>Give one situation where linear search is a better choice than binary search, and explain why.</p>
+      <button class="reveal-btn" data-target="ans4"><i class="fas fa-eye" aria-hidden="true"></i> Show model answer</button>
+      <div id="ans4" class="reveal-content">
+        Linear search is a better choice when the data is not sorted and only a single search is needed. In this case, sorting the data first (which takes at least O(n log n) time) would cost more than just performing a linear search (O(n)). For example, if you are searching an unsorted guest list for a name once, linear search is simpler and likely faster overall.
+      </div>
+    </div>
+
+    <!-- MAIN TASK / ASSESSMENT -->
+    <h2>📊 Task: Assessment</h2>
+
+    <div class="task-box">
+      <h4><i class="fas fa-laptop-code" aria-hidden="true"></i> Task: Assessment</h4>
+      <p class="task-subtitle">B2.4 Question Slides – Written Assessment</p>
+      <p>Review the B2.4 question slides. For each question, write your answers using the Python Copy tool below.</p>
+      
+      <p style="margin-top: 1rem;"><strong>Instructions:</strong></p>
+      <ol>
+        <li>Open the <strong>B2.4 Question Slides</strong> link below.</li>
+        <li>Work through each question on the slides.</li>
+        <li>Write your answers using the <strong>Python Copy</strong> tool.</li>
+        <li>Save your work as a <code>.txt</code> file and submit to <strong>Schoolbox</strong>.</li>
+      </ol>
+
+      <div class="button-grid" style="margin-top:1.5rem;">
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vThO0Xhu19VEI4SB2Fsh_YJ9pCKmvtbEofui_2H5lD4ciByGVx5O91a-odV13XS4OnS37rUkW-JReq4/pub?start=false&loop=false&delayms=3000&slide=id.g3ab6a21291f_0_8" target="_blank" rel="noopener" class="btn btn-blooket">
+          <i class="fas fa-file-alt" aria-hidden="true"></i> B2.4 Question Slides
+        </a>
+        <a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank" rel="noopener" class="btn btn-green">
+          <i class="fas fa-laptop-code" aria-hidden="true"></i> Python Copy Tool
+        </a>
+      </div>
+    </div>
+
+    <!-- EXTENSION TASK -->
+    <div class="card">
+      <h3>🚀 Extension: Parsons Game</h3>
+      <p>Put scrambled Python into the right order, collect stars, and light the path to the Robot Citadel.</p>
+      <div class="button-grid">
+        <a href="https://jamesabela.github.io/jsfun/parsonsgame.html" target="_blank" rel="noopener" class="btn btn-parsons">
+          <i class="fas fa-puzzle-piece" aria-hidden="true"></i> Parsons Game
+        </a>
+      </div>
+    </div>
+
+    <!-- REVISIONDOJO -->
+    <h2>🧠 RevisionDojo "Teach the AI"</h2>
+
+    <div class="card">
+      <h3>Consolidate Your Understanding</h3>
+      <p>Explain what you have learned about linear and binary search to the AI. Teaching a concept in your own words is one of the most effective ways to consolidate your understanding.</p>
+      <div class="button-grid">
+        <a href="https://www.revisiondojo.com/teach-jojo?subjectId=292&classroomId=7d9d7fc0-cf13-42eb-a277-77d2b675cb6a" target="_blank" rel="noopener" class="btn btn-dojo">
+          <i class="fas fa-robot" aria-hidden="true"></i> Teach the AI
+        </a>
+      </div>
+    </div>
+
+    <!-- PLENARY -->
+    <h2>🧠 Plenary</h2>
+
+    <div class="card">
+      <h3>Quick Check</h3>
+      <div class="quiz-q">
+        <p>Which search algorithm requires the list to be sorted?</p>
+        <div class="quiz-opts" data-answer="b">
+          <button class="quiz-opt" data-opt="a">Linear search</button>
+          <button class="quiz-opt" data-opt="b">Binary search</button>
+          <button class="quiz-opt" data-opt="c">Both</button>
+          <button class="quiz-opt" data-opt="d">Neither</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>What is the worst-case time complexity of linear search?</p>
+        <div class="quiz-opts" data-answer="c">
+          <button class="quiz-opt" data-opt="a">O(1)</button>
+          <button class="quiz-opt" data-opt="b">O(log n)</button>
+          <button class="quiz-opt" data-opt="c">O(n)</button>
+          <button class="quiz-opt" data-opt="d">O(n²)</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p>In a binary search, after checking the middle element and going right, what happens to <code>low</code>?</p>
+        <div class="quiz-opts" data-answer="b">
+          <button class="quiz-opt" data-opt="a">It stays the same</button>
+          <button class="quiz-opt" data-opt="b">It becomes mid + 1</button>
+          <button class="quiz-opt" data-opt="c">It becomes mid - 1</button>
+          <button class="quiz-opt" data-opt="d">It becomes high</button>
+        </div>
+        <div class="quiz-fb" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p>B2.4.2 – Linear &amp; Binary Search (Theory) · Programming Unit B2</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Remember: linear search checks every item — binary search halves the problem. Choose wisely based on whether your data is sorted.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- Reveal buttons ----
+    document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        var isOpen = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+    });
+
+    // ---- Multiple-choice quiz handler ----
+    document.querySelectorAll('.quiz-q').forEach(function (q) {
+      var opts = q.querySelector('.quiz-opts');
+      if (!opts) return;
+      var answer = opts.getAttribute('data-answer');
+      var fb = q.querySelector('.quiz-fb');
+      var buttons = q.querySelectorAll('.quiz-opt');
+
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (b.disabled) return;
+          var chosen = b.getAttribute('data-opt');
+          buttons.forEach(function (other) {
+            other.disabled = true;
+            if (other.getAttribute('data-opt') === answer) {
+              other.classList.add('correct');
+            }
+          });
+          if (chosen === answer) {
+            b.classList.add('correct');
+            fb.textContent = '✅ Correct! Well done.';
+            fb.className = 'quiz-fb good';
+          } else {
+            b.classList.add('incorrect');
+            fb.textContent = '❌ Not quite — the correct answer is highlighted in green.';
+            fb.className = 'quiz-fb bad';
+          }
+        });
+      });
+    });
+
+    // ---- Matching game ----
+    (function () {
+      var terms = document.querySelectorAll('#matchTerms .match-item');
+      var defs = document.querySelectorAll('#matchDefs .match-item');
+      var feedback = document.querySelector('.match-feedback');
+      var selectedTerm = null;
+      var matchedCount = 0;
+      var totalPairs = terms.length;
+
+      function clearSelection() {
+        terms.forEach(function (t) { t.classList.remove('selected'); });
+        selectedTerm = null;
+      }
+
+      terms.forEach(function (term) {
+        term.addEventListener('click', function () {
+          if (term.classList.contains('matched')) return;
+          clearSelection();
+          selectedTerm = term;
+          term.classList.add('selected');
+        });
+      });
+
+      defs.forEach(function (def) {
+        def.addEventListener('click', function () {
+          if (def.classList.contains('matched')) return;
+          if (!selectedTerm) {
+            feedback.textContent = '👈 Pick a term on the left first.';
+            feedback.className = 'match-feedback bad';
+            return;
+          }
+          var termKey = selectedTerm.getAttribute('data-key');
+          var defKey = def.getAttribute('data-key');
+
+          if (termKey === defKey) {
+            selectedTerm.classList.remove('selected');
+            selectedTerm.classList.add('matched');
+            def.classList.add('matched');
+            matchedCount++;
+            feedback.textContent = '✅ Correct match!';
+            feedback.className = 'match-feedback good';
+            selectedTerm = null;
+            if (matchedCount === totalPairs) {
+              feedback.textContent = '🎉 All pairs matched — excellent work!';
+              feedback.className = 'match-feedback good';
+            }
+          } else {
+            def.classList.add('incorrect');
+            feedback.textContent = '❌ That\'s not the right match — try again.';
+            feedback.className = 'match-feedback bad';
+            var wrongDef = def;
+            setTimeout(function () {
+              wrongDef.classList.remove('incorrect');
+            }, 400);
+            clearSelection();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
