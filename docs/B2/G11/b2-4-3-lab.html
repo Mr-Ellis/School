@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2.4.3 – Bubble & Selection Sort Lab</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f3f6fc;
+      color: #1e2b3c;
+      padding: 2rem 1rem;
+      line-height: 1.6;
+    }
+
+    .guide-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #d9e2ef;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 4px solid #ffc857;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a3e6b;
+      margin: 2.5rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 6px solid #ffc857;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.5rem 0 0.6rem;
+    }
+
+    .card {
+      background: #f9fbfe;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+    }
+
+    .tip-box {
+      background: #fff8e7;
+      border-left: 5px solid #ffc857;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .tip-box strong { color: #8a6d1f; }
+
+    .warn-box {
+      background: #fdeaea;
+      border-left: 5px solid #c62828;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .warn-box strong { color: #a13232; }
+
+    .info-box {
+      background: #e8f4fd;
+      border-left: 5px solid #2a6f97;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: #1a5f87; }
+
+    .success-box {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .success-box strong { color: #2e7d32; }
+
+    .mistake-box {
+      background: #fff5f5;
+      border-left: 5px solid #e53e3e;
+      border-radius: 0.8rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border: 1px solid #fecaca;
+    }
+    .mistake-box h4 {
+      color: #991b1b;
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .mistake-box p { margin-bottom: 0.5rem; font-size: 0.95rem; }
+    .mistake-box ul { padding-left: 1.5rem; margin: 0.5rem 0; }
+    .mistake-box li { margin-bottom: 0.4rem; font-size: 0.93rem; }
+
+    .objectives-box {
+      background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%);
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15);
+    }
+    .objectives-box h3 {
+      color: #fdbb2d;
+      margin-top: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+
+    .challenge {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+      border-left: 5px solid #1a5f87;
+    }
+    .challenge h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .challenge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      background: #1a5f87;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    code {
+      background: #eef2f7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b21f1f;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.8rem 0;
+    }
+
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    .ide-wrapper {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(11, 42, 74, 0.08);
+      margin-top: 1rem;
+      background: #1e293b;
+    }
+    .ide-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 520px;
+      border: none;
+    }
+    .ide-fallback {
+      padding: 1rem 1.4rem;
+      background: #fff8e7;
+      border-top: 1px solid #e8d9a8;
+      font-size: 0.9rem;
+      color: #6b5518;
+    }
+    .ide-fallback a { color: #1a5f87; font-weight: 600; }
+
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-python { background: #db2777; color: white; }
+    .btn-python:hover { background: #be185d; }
+    .btn-presentation { background: #d97706; color: white; }
+    .btn-presentation:hover { background: #b45309; }
+    .btn-learn { background: #2a6f97; color: white; }
+    .btn-learn:hover { background: #1a5f87; }
+
+    .reveal-btn {
+      background: #e9f0fa;
+      border: 1px solid #bed3ec;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f4973;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      transition: background 0.15s;
+    }
+    .reveal-btn:hover { background: #d4e3fc; }
+    .reveal-btn i { font-size: 0.8rem; }
+
+    .reveal-content {
+      display: none;
+      margin-top: 0.8rem;
+      background: #f8fafc;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      border-left: 4px solid #ffc857;
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .reveal-content.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }
+    th { background: #0b2a4a; color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f7fafc; }
+
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #b8cee8;
+      font-size: 0.9rem;
+      color: #4b6a8b;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      .guide-container { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; flex-wrap: wrap; }
+      .button-grid { flex-direction: column; }
+      .ide-wrapper iframe { height: 420px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+
+    <a href="../b2-4-3-theory.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B2.4.3 Theory
+    </a>
+
+    <h1>🔄 B2.4.3 – Bubble &amp; Selection Sort Lab</h1>
+
+    <!-- LAB OBJECTIVES -->
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Lab Objectives</h3>
+      <ul>
+        <li>Implement <strong>bubble sort</strong> and <strong>selection sort</strong> in Python.</li>
+        <li>Add counters to trace the number of comparisons and swaps.</li>
+        <li>Compare the performance of both algorithms on different lists.</li>
+        <li>Explain the O(n²) time complexity and O(1) space complexity in practice.</li>
+        <li>Choose the right sorting algorithm for a given scenario.</li>
+      </ul>
+    </div>
+
+    <!-- MAIN ACTIVITY -->
+    <h2>💻 Main Activity</h2>
+
+    <div class="card">
+      <h3>📝 Complete Your Theory Assessment</h3>
+      <p class="tip-box"><strong>📌 Reminder:</strong> If you haven't finished the assessment from the Theory lesson, complete it now. If you have already completed the assessment, move on to the practical coding challenges below.</p>
+      <div class="button-grid">
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vThO0Xhu19VEI4SB2Fsh_YJ9pCKmvtbEofui_2H5lD4ciByGVx5O91a-odV13XS4OnS37rUkW-JReq4/pub?start=false&loop=false&delayms=3000&slide=id.g3ab6a21291f_0_8" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-file-alt" aria-hidden="true"></i> View Theory Assessment
+        </a>
+      </div>
+    </div>
+
+    <!-- PYTHON CODE LAB (EMBEDDED) -->
+    <h2>🐍 Python Code Lab — Your IDE</h2>
+
+    <div class="card">
+      <h3>Write, Run, and Step Through Your Code</h3>
+      <p class="info-box"><strong>💡 How to use it:</strong> Write your code in the editor below, click <strong>Run</strong> to execute it, or use <strong>Step</strong> to trace through the program line by line. Add comparison and swap counters to your sorting functions so you can see how the work grows.</p>
+
+      <div class="ide-wrapper">
+        <iframe
+          src="https://jamesabela.github.io/jsfun/pythoncopy?blank"
+          title="Python Code Lab — interactive IDE"
+          loading="lazy"
+          allow="clipboard-read; clipboard-write"
+        ></iframe>
+        <div class="ide-fallback">
+          <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+          If the IDE doesn't load inside the page, open it in a new tab:
+          <a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank" rel="noopener">Python Code Lab →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CODING CHALLENGES -->
+    <h2>🧪 Coding Challenges</h2>
+
+    <div class="card">
+      <div class="warn-box" style="margin-top: 0;">
+        <strong>⚠️ Important:</strong> Try to write and run the code yourself <em>before</em> revealing the answer. Struggle is part of the learning process!
+      </div>
+
+      <p><strong>A note on terminology:</strong> In Python, we use <strong>lists</strong> to store ordered collections of data — for example <code>[5, 3, 8, 4, 2]</code>. In other languages, these are often called <strong>arrays</strong>. We'll use both words interchangeably in this lab; the parameter name <code>arr</code> is short for "array" but always holds a Python list.</p>
+
+      <!-- Challenge 1: Bubble Sort Basic -->
+      <div class="challenge">
+        <h4><span class="challenge-num">1</span> Bubble Sort — Basic Implementation</h4>
+        <p>Write a function called <code>bubble_sort</code> that takes a list and sorts it in ascending order using the bubble sort algorithm. Return the sorted list.</p>
+        <p><strong>What to do:</strong> Use two nested loops. The outer loop controls the number of passes, and the inner loop compares neighbouring elements and swaps them if they are out of order.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> <code>bubble_sort([5, 3, 8, 4, 2])</code> returns <code>[2, 3, 4, 5, 8]</code>. <code>bubble_sort([1, 2, 3, 4, 5])</code> returns <code>[1, 2, 3, 4, 5]</code>.</p>
+
+        <button class="reveal-btn" data-target="ans1" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans1" class="reveal-content">
+          <pre><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+print(bubble_sort([5, 3, 8, 4, 2]))   # [2, 3, 4, 5, 8]
+print(bubble_sort([1, 2, 3, 4, 5]))   # [1, 2, 3, 4, 5]</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 2: Bubble Sort with Counters -->
+      <div class="challenge">
+        <h4><span class="challenge-num">2</span> Bubble Sort — Count Comparisons and Swaps</h4>
+        <p>Modify your <code>bubble_sort</code> so it also returns the <strong>number of comparisons</strong> and the <strong>number of swaps</strong> it made. This helps you see the O(n²) growth.</p>
+        <p><strong>What to do:</strong> Add two counters: <code>comparisons</code> (increments every time you check <code>arr[j] > arr[j+1]</code>) and <code>swaps</code> (increments every time you swap). Return a tuple <code>(sorted_list, comparisons, swaps)</code>.</p>
+
+        <div class="info-box">
+          <strong>🔍 Before you run it, predict the answers:</strong>
+          <ul>
+            <li>For <code>[5, 3, 8, 4, 2]</code> (5 elements), how many comparisons in total? (Hint: sum of <code>4 + 3 + 2 + 1</code>.)</li>
+            <li>For an already-sorted list like <code>[1, 2, 3, 4, 5]</code>, how many swaps?</li>
+            <li>For a reverse-sorted list like <code>[5, 4, 3, 2, 1]</code>, how many swaps?</li>
+          </ul>
+          <p style="margin-top:0.5rem;"><strong>The big idea:</strong> Bubble sort always does the same number of comparisons for a given list size (without the swap flag optimisation), but the number of swaps depends on how "out of order" the list is.</p>
+        </div>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> <code>bubble_sort_count([5, 3, 8, 4, 2])</code> returns <code>([2, 3, 4, 5, 8], 10, 6)</code> — 10 comparisons and 6 swaps. <code>bubble_sort_count([1, 2, 3, 4, 5])</code> returns <code>([1, 2, 3, 4, 5], 10, 0)</code> — 10 comparisons, 0 swaps.</p>
+
+        <button class="reveal-btn" data-target="ans2" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans2" class="reveal-content">
+          <pre><code>def bubble_sort_count(arr):
+    """Returns (sorted_list, comparisons, swaps). O(n²)."""
+    n = len(arr)
+    comparisons = 0
+    swaps = 0
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            comparisons += 1
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swaps += 1
+    return arr, comparisons, swaps
+
+result, comps, swaps = bubble_sort_count([5, 3, 8, 4, 2])
+print(f"Sorted: {result}, Comparisons: {comps}, Swaps: {swaps}")
+# Sorted: [2, 3, 4, 5, 8], Comparisons: 10, Swaps: 6
+
+result, comps, swaps = bubble_sort_count([1, 2, 3, 4, 5])
+print(f"Sorted: {result}, Comparisons: {comps}, Swaps: {swaps}")
+# Sorted: [1, 2, 3, 4, 5], Comparisons: 10, Swaps: 0
+
+result, comps, swaps = bubble_sort_count([5, 4, 3, 2, 1])
+print(f"Sorted: {result}, Comparisons: {comps}, Swaps: {swaps}")
+# Sorted: [1, 2, 3, 4, 5], Comparisons: 10, Swaps: 10</code></pre>
+          <p><strong>Notice:</strong> The number of comparisons is always 10 for a 5-element list (4+3+2+1), regardless of the data. The number of swaps changes: 0 for sorted, 10 for reverse-sorted. That's the key difference between best and worst case for swaps.</p>
+        </div>
+      </div>
+
+      <!-- Challenge 3: Selection Sort Basic -->
+      <div class="challenge">
+        <h4><span class="challenge-num">3</span> Selection Sort — Basic Implementation</h4>
+        <p>Write a function called <code>selection_sort</code> that takes a list and sorts it in ascending order using the selection sort algorithm. Return the sorted list.</p>
+        <p><strong>What to do:</strong> For each position <code>i</code>, find the smallest element in the unsorted part of the list (from <code>i</code> onwards) and swap it into position <code>i</code>.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> <code>selection_sort([5, 3, 8, 4, 2])</code> returns <code>[2, 3, 4, 5, 8]</code>. <code>selection_sort([1, 2, 3, 4, 5])</code> returns <code>[1, 2, 3, 4, 5]</code>.</p>
+
+        <button class="reveal-btn" data-target="ans3" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans3" class="reveal-content">
+          <pre><code>def selection_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        min_index = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr
+
+print(selection_sort([5, 3, 8, 4, 2]))   # [2, 3, 4, 5, 8]
+print(selection_sort([1, 2, 3, 4, 5]))   # [1, 2, 3, 4, 5]</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 4: Selection Sort with Counters -->
+      <div class="challenge">
+        <h4><span class="challenge-num">4</span> Selection Sort — Count Comparisons and Swaps</h4>
+        <p>Modify your <code>selection_sort</code> so it also returns the <strong>number of comparisons</strong> and the <strong>number of swaps</strong> it made.</p>
+        <p><strong>What to do:</strong> Add a <code>comparisons</code> counter (increments for every <code>arr[j] &lt; arr[min_index]</code> check) and a <code>swaps</code> counter (increments when you swap). Return <code>(sorted_list, comparisons, swaps)</code>.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> <code>selection_sort_count([5, 3, 8, 4, 2])</code> returns <code>([2, 3, 4, 5, 8], 10, 3)</code> — 10 comparisons and only 3 swaps! <code>selection_sort_count([1, 2, 3, 4, 5])</code> returns <code>([1, 2, 3, 4, 5], 10, 0)</code>.</p>
+
+        <button class="reveal-btn" data-target="ans4" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans4" class="reveal-content">
+          <pre><code>def selection_sort_count(arr):
+    """Returns (sorted_list, comparisons, swaps). O(n²)."""
+    n = len(arr)
+    comparisons = 0
+    swaps = 0
+    for i in range(n - 1):
+        min_index = i
+        for j in range(i + 1, n):
+            comparisons += 1
+            if arr[j] < arr[min_index]:
+                min_index = j
+        if min_index != i:
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+            swaps += 1
+    return arr, comparisons, swaps
+
+result, comps, swaps = selection_sort_count([5, 3, 8, 4, 2])
+print(f"Sorted: {result}, Comparisons: {comps}, Swaps: {swaps}")
+# Sorted: [2, 3, 4, 5, 8], Comparisons: 10, Swaps: 3
+
+result, comps, swaps = selection_sort_count([1, 2, 3, 4, 5])
+print(f"Sorted: {result}, Comparisons: {comps}, Swaps: {swaps}")
+# Sorted: [1, 2, 3, 4, 5], Comparisons: 10, Swaps: 0</code></pre>
+          <p><strong>Notice:</strong> Selection sort makes the same number of comparisons as bubble sort (10 for a 5-element list), but far fewer swaps (3 vs 6). That's because selection sort only swaps once per pass, while bubble sort can swap many times per pass.</p>
+        </div>
+      </div>
+
+      <!-- Challenge 5: Side-by-Side Comparison -->
+      <div class="challenge">
+        <h4><span class="challenge-num">5</span> Side-by-Side Comparison</h4>
+        <p>Write a program that runs both sorting algorithms on the same lists and prints the comparison and swap counts side by side.</p>
+        <p><strong>What to do:</strong> Use three test lists: <code>[5, 3, 8, 4, 2]</code>, <code>[1, 2, 3, 4, 5]</code> (already sorted), and <code>[5, 4, 3, 2, 1]</code> (reverse sorted). For each list, run both algorithms and print a formatted comparison.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> The output clearly shows that selection sort performs the same number of comparisons as bubble sort but fewer swaps in almost every case.</p>
+
+        <button class="reveal-btn" data-target="ans5" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans5" class="reveal-content">
+          <pre><code>def bubble_sort_count(arr):
+    n = len(arr)
+    comparisons = 0
+    swaps = 0
+    for i in range(n - 1):
+        for j in range(n - i - 1):
+            comparisons += 1
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swaps += 1
+    return arr, comparisons, swaps
+
+def selection_sort_count(arr):
+    n = len(arr)
+    comparisons = 0
+    swaps = 0
+    for i in range(n - 1):
+        min_index = i
+        for j in range(i + 1, n):
+            comparisons += 1
+            if arr[j] < arr[min_index]:
+                min_index = j
+        if min_index != i:
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+            swaps += 1
+    return arr, comparisons, swaps
+
+test_lists = [
+    [5, 3, 8, 4, 2],
+    [1, 2, 3, 4, 5],
+    [5, 4, 3, 2, 1]
+]
+
+for lst in test_lists:
+    original = lst.copy()
+    bubble_result, bubble_comps, bubble_swaps = bubble_sort_count(lst.copy())
+    selection_result, selection_comps, selection_swaps = selection_sort_count(lst.copy())
+    print(f"\nOriginal: {original}")
+    print(f"  Bubble:    {bubble_result} | Comparisons: {bubble_comps:3} | Swaps: {bubble_swaps:3}")
+    print(f"  Selection: {selection_result} | Comparisons: {selection_comps:3} | Swaps: {selection_swaps:3}")</code></pre>
+          <p><strong>Expected output:</strong></p>
+          <pre>
+Original: [5, 3, 8, 4, 2]
+  Bubble:    [2, 3, 4, 5, 8] | Comparisons:  10 | Swaps:   6
+  Selection: [2, 3, 4, 5, 8] | Comparisons:  10 | Swaps:   3
+
+Original: [1, 2, 3, 4, 5]
+  Bubble:    [1, 2, 3, 4, 5] | Comparisons:  10 | Swaps:   0
+  Selection: [1, 2, 3, 4, 5] | Comparisons:  10 | Swaps:   0
+
+Original: [5, 4, 3, 2, 1]
+  Bubble:    [1, 2, 3, 4, 5] | Comparisons:  10 | Swaps:  10
+  Selection: [1, 2, 3, 4, 5] | Comparisons:  10 | Swaps:   2</pre>
+          <p><strong>Notice:</strong> Selection sort's swap count is much lower (3, 0, 2) compared to bubble sort's (6, 0, 10). This is why selection sort is preferred when swapping is expensive.</p>
+        </div>
+      </div>
+
+      <!-- Challenge 6: Trace Bubble Sort Manually -->
+      <div class="challenge">
+        <h4><span class="challenge-num">6</span> Trace a Bubble Sort Manually</h4>
+        <p>Run a bubble sort on the list <code>[4, 2, 7, 1]</code> and print the list after every comparison. This should match the trace table from your theory notes.</p>
+        <p><strong>What to do:</strong> Add a <code>print</code> statement inside the inner loop (after the swap check) to show the current state of the list. Add a print statement at the end of each pass.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> The output matches the theory trace: pass 1 after step 1 is <code>[2, 4, 7, 1]</code>, after step 2 is <code>[2, 4, 7, 1]</code>, after step 3 is <code>[2, 4, 1, 7]</code>.</p>
+
+        <button class="reveal-btn" data-target="ans6" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans6" class="reveal-content">
+          <pre><code>def bubble_sort_trace(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        print(f"\n--- Pass {i + 1} ---")
+        for j in range(n - i - 1):
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+            print(f"  After comparing indices {j} and {j+1}: {arr}")
+    return arr
+
+bubble_sort_trace([4, 2, 7, 1])</code></pre>
+          <p><strong>Expected output:</strong></p>
+          <pre>
+--- Pass 1 ---
+  After comparing indices 0 and 1: [2, 4, 7, 1]
+  After comparing indices 1 and 2: [2, 4, 7, 1]
+  After comparing indices 2 and 3: [2, 4, 1, 7]
+
+--- Pass 2 ---
+  After comparing indices 0 and 1: [2, 4, 1, 7]
+  After comparing indices 1 and 2: [2, 1, 4, 7]
+
+--- Pass 3 ---
+  After comparing indices 0 and 1: [1, 2, 4, 7]</pre>
+        </div>
+      </div>
+
+      <!-- Challenge 7: Trace Selection Sort Manually -->
+      <div class="challenge">
+        <h4><span class="challenge-num">7</span> Trace a Selection Sort Manually</h4>
+        <p>Run a selection sort on the list <code>[4, 2, 7, 1]</code> and print the list after each pass. Also print the minimum index found in each pass.</p>
+        <p><strong>What to do:</strong> Add <code>print</code> statements after the inner loop to show <code>min_index</code> and the list after the swap.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> The output matches the theory trace: pass 1 finds minimum at index 3 (value 1), swaps to get <code>[1, 2, 7, 4]</code>. Pass 2 finds minimum at index 1 (value 2), no swap. Pass 3 finds minimum at index 3 (value 4), swaps to get <code>[1, 2, 4, 7]</code>.</p>
+
+        <button class="reveal-btn" data-target="ans7" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans7" class="reveal-content">
+          <pre><code>def selection_sort_trace(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        min_index = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_index]:
+                min_index = j
+        print(f"Pass {i + 1}: minimum at index {min_index} (value {arr[min_index]})")
+        if min_index != i:
+            arr[i], arr[min_index] = arr[min_index], arr[i]
+        print(f"  List after: {arr}")
+    return arr
+
+selection_sort_trace([4, 2, 7, 1])</code></pre>
+          <p><strong>Expected output:</strong></p>
+          <pre>
+Pass 1: minimum at index 3 (value 1)
+  List after: [1, 2, 7, 4]
+Pass 2: minimum at index 1 (value 2)
+  List after: [1, 2, 7, 4]
+Pass 3: minimum at index 3 (value 4)
+  List after: [1, 2, 4, 7]</pre>
+        </div>
+      </div>
+
+      <!-- Challenge 8: Bubble Sort Optimisation (Swap Flag) -->
+      <div class="challenge">
+        <h4><span class="challenge-num">8</span> Extension — Bubble Sort with Swap Flag</h4>
+        <p>Modify your bubble sort to include the <strong>swap flag optimisation</strong>. If a full pass makes no swaps, the list is sorted and you can stop early. This gives O(n) best-case time.</p>
+        <p><strong>What to do:</strong> Add a boolean variable <code>swapped</code> that starts as <code>False</code> at the beginning of each pass. Set it to <code>True</code> whenever a swap happens. If it's still <code>False</code> after a full pass, break out of the outer loop.</p>
+        <p class="success-box"><strong>✅ Success criteria:</strong> For <code>[1, 2, 3, 4, 5]</code> (already sorted), the function should only do one pass (4 comparisons, 0 swaps) instead of 10 comparisons. For an unsorted list, the result should be the same as before.</p>
+
+        <button class="reveal-btn" data-target="ans8" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans8" class="reveal-content">
+          <pre><code>def bubble_sort_optimised(arr):
+    """Bubble sort with early exit if already sorted. O(n) best case."""
+    n = len(arr)
+    comparisons = 0
+    swaps = 0
+    for i in range(n - 1):
+        swapped = False
+        for j in range(n - i - 1):
+            comparisons += 1
+            if arr[j] > arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+                swaps += 1
+                swapped = True
+        if not swapped:
+            break
+    return arr, comparisons, swaps
+
+result, comps, swaps = bubble_sort_optimised([1, 2, 3, 4, 5])
+print(f"Sorted: {result}, Comparisons: {comps}, Swaps: {swaps}")
+# Sorted: [1, 2, 3, 4, 5], Comparisons: 4, Swaps: 0
+
+result, comps, swaps = bubble_sort_optimised([5, 3, 8, 4, 2])
+print(f"Sorted: {result}, Comparisons: {comps}, Swaps: {swaps}")
+# Sorted: [2, 3, 4, 5, 8], Comparisons: 10, Swaps: 6</code></pre>
+          <p><strong>Notice:</strong> The sorted list only takes 4 comparisons (one pass) instead of 10. This is the O(n) best case. The unsorted list still takes 10 comparisons because it needs all passes.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMON MISTAKES SECTION -->
+    <h2>⚠️ Common Mistakes Students Make</h2>
+
+    <div class="card">
+      <p>These are the mistakes that trip students up most often in exams and coding tasks. Read them carefully — each one is easy to fix once you know about it.</p>
+
+      <div class="mistake-box">
+        <h4><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Mistake 1 — Confusing the outer and inner loop bounds</h4>
+        <p>In bubble sort, the inner loop should get <strong>shorter</strong> each pass. The largest elements "bubble" to the end and don't need to be checked again.</p>
+        <p><strong>Wrong:</strong> <code>for j in range(n - 1):</code> inside the outer loop — this checks the entire list every pass, wasting comparisons.</p>
+        <p><strong>Correct:</strong> <code>for j in range(n - i - 1):</code> — this shrinks the unsorted region by one each pass.</p>
+        <p>In selection sort, the inner loop starts at <code>i + 1</code>, not at 0. The first <code>i</code> elements are already sorted.</p>
+      </div>
+
+      <div class="mistake-box">
+        <h4><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Mistake 2 — Off-by-one errors in the swap condition</h4>
+        <p>Bubble sort compares <code>arr[j]</code> with <code>arr[j + 1]</code>. If you write <code>arr[j + 1] &gt; arr[j + 2]</code> or use <code>arr[j] &gt; arr[j - 1]</code>, you'll get an <code>IndexError</code> or wrong results.</p>
+        <p><strong>Rule:</strong> The inner loop must stop at <code>n - i - 1</code> so that <code>j + 1</code> never exceeds <code>n - 1</code>.</p>
+      </div>
+
+      <div class="mistake-box">
+        <h4><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Mistake 3 — Swapping incorrectly</h4>
+        <p>In selection sort, you must swap <code>arr[i]</code> with <code>arr[min_index]</code> <strong>after</strong> the inner loop finishes finding the minimum. If you swap inside the inner loop, you'll mess up the list.</p>
+        <pre><code># Correct:
+for j in range(i + 1, n):
+    if arr[j] < arr[min_index]:
+        min_index = j
+arr[i], arr[min_index] = arr[min_index], arr[i]   # after the loop
+
+# Wrong:
+for j in range(i + 1, n):
+    if arr[j] < arr[i]:
+        arr[i], arr[j] = arr[j], arr[i]   # swapping too early!</code></pre>
+        <p>The "wrong" version is actually a different algorithm (a broken variant) and doesn't correctly find the minimum.</p>
+      </div>
+
+      <div class="mistake-box">
+        <h4><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Mistake 4 — Thinking selection sort always does fewer comparisons</h4>
+        <p>Selection sort does the <strong>same number of comparisons</strong> as bubble sort without the swap flag: roughly n²/2. The difference is in <strong>swaps</strong>, not comparisons.</p>
+        <p>Selection sort makes at most <strong>n−1 swaps</strong>, while bubble sort can make up to n²/2 swaps (worst case). That's why selection sort is better when swapping is expensive.</p>
+      </div>
+
+      <div class="mistake-box">
+        <h4><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Mistake 5 — Forgetting that bubble sort is stable, selection sort is not</h4>
+        <p><strong>Stable</strong> means equal items keep their original relative order. Bubble sort only swaps adjacent items when the left is strictly greater, so equal items never swap past each other — it's stable.</p>
+        <p>Selection sort swaps the minimum into position <code>i</code>, which can jump an item over equal items far away — making it <strong>unstable</strong>.</p>
+        <p>If you need to sort records by one field but preserve the order of equal items, use bubble sort (or a stable algorithm like merge sort).</p>
+      </div>
+
+      <div class="mistake-box">
+        <h4><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Mistake 6 — Thinking O(n²) means exactly n² operations</h4>
+        <p>O(n²) is an <strong>upper bound</strong> that describes how the runtime grows. For a 5-element list, bubble sort does 10 comparisons (n(n-1)/2), not 25. For a 100-element list, it does 4,950 comparisons, not 10,000.</p>
+        <p>The key point is that doubling the list size <strong>quadruples</strong> the work — that's what O(n²) means in practice.</p>
+      </div>
+
+      <div class="mistake-box">
+        <h4><i class="fas fa-exclamation-circle" aria-hidden="true"></i> Mistake 7 — Using bubble sort when a faster algorithm is available</h4>
+        <p>Bubble sort and selection sort are O(n²) — fine for teaching and tiny lists (n &lt; 50), but too slow for real data. Python's built-in <code>sorted()</code> uses Timsort (O(n log n)) and is vastly faster on large lists.</p>
+        <p>In an exam, you may be asked to trace or compare them, but in real code, use <code>sorted()</code> or <code>list.sort()</code>.</p>
+      </div>
+    </div>
+
+    <!-- SORTING COMPARISON TABLE -->
+    <h2>📈 Bubble vs Selection Sort — Quick Reference</h2>
+
+    <div class="card">
+      <h3>How the Number of Comparisons and Swaps Grows</h3>
+      <p>This table shows roughly how many operations each algorithm needs for a list of size n in the worst case.</p>
+
+      <table>
+        <thead>
+          <tr><th>List size (n)</th><th>Bubble comparisons (≈ n²/2)</th><th>Selection comparisons (≈ n²/2)</th><th>Bubble swaps (worst)</th><th>Selection swaps (max)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>5</td><td>10</td><td>10</td><td>10</td><td>4</td></tr>
+          <tr><td>10</td><td>45</td><td>45</td><td>45</td><td>9</td></tr>
+          <tr><td>100</td><td>4,950</td><td>4,950</td><td>4,950</td><td>99</td></tr>
+          <tr><td>1,000</td><td>499,500</td><td>499,500</td><td>499,500</td><td>999</td></tr>
+          <tr><td>10,000</td><td>~50,000,000</td><td>~50,000,000</td><td>~50,000,000</td><td>9,999</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box">
+        <strong>💡 Key insight:</strong> For 10,000 items, both algorithms do ~50 million comparisons — far too slow for real-time use. But selection sort does only 9,999 swaps vs bubble sort's possible 50 million. That's why selection sort is chosen when swapping is expensive (e.g., swapping large records in memory).
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ Remember:</strong> Both algorithms are O(n²) in time. In Python, use <code>sorted()</code> for real code — it's O(n log n). Learn these algorithms for exams and to understand how sorting works, not for production use.
+      </div>
+    </div>
+
+    <!-- PARSONS GAME -->
+    <h2>🧩 Parsons Game — Turn Code into Adventure</h2>
+
+    <div class="card">
+      <h3>Practise Code Ordering</h3>
+      <p>Put scrambled Python into the right order, collect stars, and light the path to the Robot Citadel. Use this to practise the order of nested loops, swap operations, and the selection sort's minimum-finding logic before you attempt the sorting challenges.</p>
+      <div class="button-grid">
+        <a href="https://jamesabela.github.io/jsfun/parsonsgame.html" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-puzzle-piece" aria-hidden="true"></i> Open Parsons Game
+        </a>
+      </div>
+    </div>
+
+    <!-- BLOOKET QUIZ -->
+    <h2>🎮 Blooket Quiz</h2>
+
+    <div class="card">
+      <h3>Test Your Sorting Knowledge</h3>
+      <p>Complete the Blooket quiz after you finish the coding challenges to reinforce bubble sort, selection sort, tracing, and complexity.</p>
+      <div class="button-grid">
+        <a href="https://play.blooket.com/host?id=68b03a08ddff7a4868b8d294" target="_blank" rel="noopener" class="btn btn-python">
+          <i class="fas fa-gamepad" aria-hidden="true"></i> Play Blooket
+        </a>
+      </div>
+    </div>
+
+    <!-- KEY TAKEAWAY -->
+    <h2>💡 Key Takeaway</h2>
+
+    <div class="card">
+      <p><em>"Bubble sort compares neighbours and swaps them if they're out of order — after each pass, the largest unsorted item bubbles to the end. Selection sort finds the smallest item in the unsorted region and swaps it to the front — it makes at most n−1 swaps, far fewer than bubble sort. Both are O(n²) in time and O(1) in space. Bubble sort is stable; selection sort is not. Use selection sort when swapping is expensive, and bubble sort (with the swap flag) when the data is nearly sorted. But for real code, reach for Python's sorted() — it's O(n log n) and much faster on large lists."</em></p>
+    </div>
+
+    <div class="footer-note">
+      <p>B2.4.3 – Bubble &amp; Selection Sort Lab · Programming Unit B2</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Add comparison and swap counters to both sorts — seeing the numbers side by side is the best way to understand the difference.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- Reveal buttons logic ----
+    document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        
+        var isOpen = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        
+        // Update the icon and text based on state
+        var icon = btn.querySelector('i');
+        if (isOpen) {
+          icon.className = 'fas fa-unlock';
+          icon.style.color = '#4caf50';
+          btn.style.borderColor = '#4caf50';
+          btn.style.backgroundColor = '#e8f5e9';
+        } else {
+          icon.className = 'fas fa-lock';
+          icon.style.color = '';
+          btn.style.borderColor = '';
+          btn.style.backgroundColor = '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
