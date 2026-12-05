@@ -518,7 +518,49 @@
     return arr</code></pre>
 
       <div class="info-box">
-        <strong>🔍 Why two loops?</strong> The <strong>outer loop</strong> repeats the passes. The <strong>inner loop</strong> does the comparing and swapping. After <code>i</code> passes, the last <code>i</code> numbers are sorted, so the inner loop only goes up to <code>n - i - 1</code>.
+        <strong>🔍 What's happening in the swap line?</strong>
+        <p>Let's look at the two lines that do the swapping:</p>
+        <pre><code>if arr[j] > arr[j + 1]:
+    arr[j], arr[j + 1] = arr[j + 1], arr[j]</code></pre>
+        <ul>
+          <li><code>arr[j]</code> means "the item at position <code>j</code>".</li>
+          <li><code>arr[j + 1]</code> means "the item at the next position".</li>
+          <li>So <code>if arr[j] > arr[j + 1]</code> asks: <strong>"Is the left item bigger than the right item?"</strong></li>
+          <li>If yes, we swap them using the clever Python line: <code>arr[j], arr[j + 1] = arr[j + 1], arr[j]</code>.</li>
+        </ul>
+        <p>That line means: <strong>"Put the right item into the left position, and put the left item into the right position — both at the same time."</strong> It's a shortcut for using a temporary variable:</p>
+        <pre><code>temp = arr[j]
+arr[j] = arr[j + 1]
+arr[j + 1] = temp</code></pre>
+        <p><strong>Example:</strong> if <code>arr = [5, 3]</code> and <code>j = 0</code>:</p>
+        <ul>
+          <li><code>arr[0]</code> is <code>5</code>, <code>arr[1]</code> is <code>3</code>.</li>
+          <li><code>5 > 3</code> is True, so we swap.</li>
+          <li>After the swap: <code>arr = [3, 5]</code>.</li>
+        </ul>
+      </div>
+
+      <div class="success-box">
+        <strong>✅ Why does the range shrink by 1 each pass?</strong>
+        <p>The inner loop uses <code>range(n - i - 1)</code>. Here's why it gets shorter each time:</p>
+        <ul>
+          <li>After <strong>pass 0</strong> (the first pass), the <strong>biggest</strong> item has bubbled to the last position. It's sorted — we don't need to check it again.</li>
+          <li>After <strong>pass 1</strong>, the <strong>second biggest</strong> is now in the second-to-last position. Also sorted.</li>
+          <li>After <strong>pass 2</strong>, the <strong>third biggest</strong> is in place. And so on.</li>
+        </ul>
+        <p>So each pass, the "unsorted region" shrinks by one from the right:</p>
+        <table style="margin-top:0.6rem;">
+          <thead>
+            <tr><th>Pass (<code>i</code>)</th><th><code>range(n - i - 1)</code></th><th><code>j</code> values</th><th>Unsorted region</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td><code>range(4)</code></td><td>0, 1, 2, 3</td><td>positions 0–4 (all 5 items)</td></tr>
+            <tr><td>1</td><td><code>range(3)</code></td><td>0, 1, 2</td><td>positions 0–3 (last item sorted)</td></tr>
+            <tr><td>2</td><td><code>range(2)</code></td><td>0, 1</td><td>positions 0–2 (last 2 sorted)</td></tr>
+            <tr><td>3</td><td><code>range(1)</code></td><td>0</td><td>positions 0–1 (last 3 sorted)</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:0.5rem;">The <code>- 1</code> at the end is a separate thing: the inner loop compares <code>arr[j]</code> with <code>arr[j+1]</code>, so <code>j</code> must stop one before the end. Otherwise you'd get an <code>IndexError</code> trying to access <code>arr[n]</code>.</p>
       </div>
 
       <h4>Time complexity</h4>
