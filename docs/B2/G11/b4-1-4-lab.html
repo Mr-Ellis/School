@@ -241,8 +241,6 @@
     .btn-python:hover { background: #be185d; }
     .btn-presentation { background: #d97706; color: white; }
     .btn-presentation:hover { background: #b45309; }
-    .btn-learn { background: #2a6f97; color: white; }
-    .btn-learn:hover { background: #1a5f87; }
     .reveal-btn {
       background: #e9f0fa;
       border: 1px solid #bed3ec;
@@ -287,7 +285,69 @@
       color: #4b6a8b;
       text-align: center;
     }
-    /* Interactive delete simulator */
+    /* Interactive line-by-line walkthrough */
+    .walkthrough {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 1rem;
+      padding: 1.2rem;
+      margin: 1rem 0;
+    }
+    .walkthrough .code-lines {
+      background: #1e293b;
+      padding: 0.6rem 0.4rem;
+      border-radius: 8px;
+    }
+    .walkthrough .code-line {
+      display: block;
+      color: #e2e8f0;
+      font-family: 'Consolas', monospace;
+      font-size: 0.85rem;
+      line-height: 1.75;
+      padding: 1px 8px;
+      border-radius: 4px;
+      white-space: pre;
+      transition: background 0.15s;
+    }
+    .walkthrough .code-line.active { background: #ffc857; color: #1e293b; font-weight: 600; }
+    .walkthrough .code-line .line-num { color: #64748b; margin-right: 12px; user-select: none; }
+    .walkthrough .code-line.active .line-num { color: #1e293b; }
+    .walkthrough .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0;
+      align-items: center;
+    }
+    .walkthrough .controls button {
+      background: #1a5f87;
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .walkthrough .controls button:hover { background: #134f75; }
+    .walkthrough .controls button:disabled { background: #cbd5e1; cursor: default; }
+    .walkthrough .controls .step-counter {
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .walkthrough .explain {
+      background: white;
+      border-left: 4px solid #ffc857;
+      border-radius: 0.6rem;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.9rem;
+      min-height: 4rem;
+      margin-top: 0.5rem;
+    }
+    .walkthrough .explain .placeholder { color: #94a3b8; font-style: italic; }
+    /* Delete simulator (simplified) */
     .delete-sim {
       background: #f8fafc;
       border: 1px solid #d0ddeb;
@@ -326,7 +386,7 @@
     .sim-display {
       display: flex;
       justify-content: center;
-      min-height: 240px;
+      min-height: 220px;
       position: relative;
       overflow-x: auto;
       padding: 1rem 0;
@@ -338,19 +398,18 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       background: #1a5f87;
       color: white;
       border-radius: 50%;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       position: absolute;
       transition: all 0.3s ease;
       box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     }
     .sim-node.highlight { background: #ffc857; color: #1e293b; transform: scale(1.15); }
-    .sim-node.removed { background: #dc2626; opacity: 0.5; }
     .sim-edge {
       position: absolute;
       background: #94a3b8;
@@ -364,7 +423,7 @@
       border-radius: 0.8rem;
       padding: 0.8rem 1.2rem;
       margin: 0.5rem 0;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: flex-start;
       gap: 0.8rem;
@@ -374,12 +433,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.7rem;
-      height: 1.7rem;
+      width: 1.6rem;
+      height: 1.6rem;
       background: #1a5f87;
       color: white;
       border-radius: 50%;
-      font-size: 0.75rem;
+      font-size: 0.7rem;
       font-weight: 700;
       flex-shrink: 0;
       margin-top: 2px;
@@ -413,10 +472,10 @@
     <div class="objectives-box">
       <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Lab Objectives</h3>
       <ul>
-        <li>Implement a BST in Python with <strong>insert</strong>, <strong>search</strong>, and <strong>traverse</strong>.</li>
+        <li>Understand how a BST is built using a <strong>simple dictionary</strong> (no classes needed).</li>
+        <li>Trace the <strong>insert</strong>, <strong>search</strong>, and <strong>traverse</strong> operations line by line.</li>
         <li><strong>Master the delete operation</strong> — all three cases: leaf, one child, two children.</li>
-        <li>Trace deletion step-by-step and explain the <strong>in-order successor</strong> logic.</li>
-        <li>Test your code on a variety of tree shapes.</li>
+        <li>Use the interactive walkthroughs to see exactly what the code does at each step.</li>
         <li>Predict the output of deletions before running the code.</li>
       </ul>
     </div>
@@ -439,7 +498,7 @@
 
     <div class="card">
       <h3>Write, Run, and Step Through Your Code</h3>
-      <p class="info-box"><strong>💡 How to use it:</strong> Write your code in the editor below, click <strong>Run</strong> to execute it, or use <strong>Step</strong> to trace through the program line by line. Test your BST deletion logic with different tree shapes and deletion targets.</p>
+      <p class="info-box"><strong>💡 How to use it:</strong> Write your code in the editor below, click <strong>Run</strong> to execute it. Use the walkthroughs in this page to understand the code before you write your own.</p>
 
       <div class="ide-wrapper">
         <iframe
@@ -456,389 +515,374 @@
       </div>
     </div>
 
+    <!-- HOW A BST IS STORED IN PYTHON -->
+    <h2>🧱 How a BST is Stored in Python (No Classes Needed)</h2>
+
+    <div class="card">
+      <p>In the theory lesson, you saw that a BST is made of <strong>nodes</strong>. Each node has a <strong>key</strong>, a <strong>left</strong> child, and a <strong>right</strong> child.</p>
+      <p>In Python, we can store a node as a simple <strong>dictionary</strong> like this:</p>
+      <pre><code>node = { 'key': 50, 'left': None, 'right': None }</code></pre>
+      <p>This means: "A node with key 50, no left child, and no right child."</p>
+
+      <h4>Building a small tree</h4>
+      <p>If we insert 50, then 30, then 70, the tree looks like this:</p>
+      <pre><code>        50
+       /  \
+     30    70</code></pre>
+      <p>In Python (using dictionaries):</p>
+      <pre><code>root = { 'key': 50, 'left': None, 'right': None }
+root['left'] = { 'key': 30, 'left': None, 'right': None }
+root['right'] = { 'key': 70, 'left': None, 'right': None }</code></pre>
+
+      <div class="success-box">
+        <strong>✅ Key idea:</strong> A node is just a dictionary with three keys: <code>'key'</code>, <code>'left'</code>, and <code>'right'</code>. The left and right values are either another node (dictionary) or <code>None</code>.
+      </div>
+
+      <div class="info-box">
+        <strong>💡 Why dictionaries?</strong> They are simple, visual, and require no knowledge of classes or object-oriented programming. You just use <code>node['key']</code> to get the value, <code>node['left']</code> to go left, and so on.
+      </div>
+    </div>
+
+    <!-- INTERACTIVE WALKTHROUGHS -->
+    <h2>🔍 Interactive Walkthroughs — Click Through the Code</h2>
+
+    <div class="card">
+      <p>These walkthroughs let you step through the code one line at a time. Click <strong>Next Line</strong> to see what happens at each step, and read the explanation below the code.</p>
+
+      <!-- Walkthrough 1: Insert -->
+      <div class="challenge">
+        <h4><span class="challenge-num">1</span> Walkthrough: Insert 40 into a BST</h4>
+        <p>This walkthrough shows the <code>insert</code> function step by step. We are inserting <strong>40</strong> into a tree that already contains 50, 30, 70, 20, 60, 80.</p>
+
+        <div class="walkthrough" id="wt-insert">
+          <div class="code-lines" id="wt-insert-code">
+            <span class="code-line" data-line="0"><span class="line-num">1</span>def insert(node, key):</span>
+            <span class="code-line" data-line="1"><span class="line-num">2</span>    if node is None:</span>
+            <span class="code-line" data-line="2"><span class="line-num">3</span>        return { 'key': key, 'left': None, 'right': None }</span>
+            <span class="code-line" data-line="3"><span class="line-num">4</span>    if key &lt; node['key']:</span>
+            <span class="code-line" data-line="4"><span class="line-num">5</span>        node['left'] = insert(node['left'], key)</span>
+            <span class="code-line" data-line="5"><span class="line-num">6</span>    elif key &gt; node['key']:</span>
+            <span class="code-line" data-line="6"><span class="line-num">7</span>        node['right'] = insert(node['right'], key)</span>
+            <span class="code-line" data-line="7"><span class="line-num">8</span>    return node</span>
+          </div>
+          <div class="controls">
+            <button id="wt-insert-prev" disabled><i class="fas fa-arrow-left"></i> Previous</button>
+            <button id="wt-insert-next">Next Line <i class="fas fa-arrow-right"></i></button>
+            <span class="step-counter" id="wt-insert-counter">Step 0 / 8</span>
+            <button id="wt-insert-reset"><i class="fas fa-undo"></i> Reset</button>
+          </div>
+          <div class="explain" id="wt-insert-explain">
+            <span class="placeholder">Click "Next Line" to start the walkthrough.</span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>💡 How to read this:</strong> The code is shown line by line. Click "Next Line" to highlight the next line and see an explanation of what it does in this specific insertion. The explanation tells you the current node, the comparison, and where the algorithm goes next.
+        </div>
+      </div>
+
+      <!-- Walkthrough 2: Search -->
+      <div class="challenge">
+        <h4><span class="challenge-num">2</span> Walkthrough: Search for 60 in a BST</h4>
+        <p>This walkthrough shows the <code>search</code> function. We are searching for <strong>60</strong> in the tree.</p>
+
+        <div class="walkthrough" id="wt-search">
+          <div class="code-lines" id="wt-search-code">
+            <span class="code-line" data-line="0"><span class="line-num">1</span>def search(node, key):</span>
+            <span class="code-line" data-line="1"><span class="line-num">2</span>    if node is None:</span>
+            <span class="code-line" data-line="2"><span class="line-num">3</span>        return False</span>
+            <span class="code-line" data-line="3"><span class="line-num">4</span>    if key == node['key']:</span>
+            <span class="code-line" data-line="4"><span class="line-num">5</span>        return True</span>
+            <span class="code-line" data-line="5"><span class="line-num">6</span>    elif key &lt; node['key']:</span>
+            <span class="code-line" data-line="6"><span class="line-num">7</span>        return search(node['left'], key)</span>
+            <span class="code-line" data-line="7"><span class="line-num">8</span>    else:</span>
+            <span class="code-line" data-line="8"><span class="line-num">9</span>        return search(node['right'], key)</span>
+          </div>
+          <div class="controls">
+            <button id="wt-search-prev" disabled><i class="fas fa-arrow-left"></i> Previous</button>
+            <button id="wt-search-next">Next Line <i class="fas fa-arrow-right"></i></button>
+            <span class="step-counter" id="wt-search-counter">Step 0 / 9</span>
+            <button id="wt-search-reset"><i class="fas fa-undo"></i> Reset</button>
+          </div>
+          <div class="explain" id="wt-search-explain">
+            <span class="placeholder">Click "Next Line" to start the walkthrough.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Walkthrough 3: In-order Traversal -->
+      <div class="challenge">
+        <h4><span class="challenge-num">3</span> Walkthrough: In-Order Traversal</h4>
+        <p>This walkthrough shows the <code>inorder</code> function. We are traversing the tree and printing the keys in sorted order.</p>
+
+        <div class="walkthrough" id="wt-inorder">
+          <div class="code-lines" id="wt-inorder-code">
+            <span class="code-line" data-line="0"><span class="line-num">1</span>def inorder(node):</span>
+            <span class="code-line" data-line="1"><span class="line-num">2</span>    if node is None:</span>
+            <span class="code-line" data-line="2"><span class="line-num">3</span>        return</span>
+            <span class="code-line" data-line="3"><span class="line-num">4</span>    inorder(node['left'])</span>
+            <span class="code-line" data-line="4"><span class="line-num">5</span>    print(node['key'], end=' ')</span>
+            <span class="code-line" data-line="5"><span class="line-num">6</span>    inorder(node['right'])</span>
+          </div>
+          <div class="controls">
+            <button id="wt-inorder-prev" disabled><i class="fas fa-arrow-left"></i> Previous</button>
+            <button id="wt-inorder-next">Next Line <i class="fas fa-arrow-right"></i></button>
+            <span class="step-counter" id="wt-inorder-counter">Step 0 / 6</span>
+            <button id="wt-inorder-reset"><i class="fas fa-undo"></i> Reset</button>
+          </div>
+          <div class="explain" id="wt-inorder-explain">
+            <span class="placeholder">Click "Next Line" to start the walkthrough.</span>
+          </div>
+        </div>
+
+        <div class="success-box">
+          <strong>✅ Output of this traversal:</strong> <code>20 30 50 60 70 80</code> — sorted order!
+        </div>
+      </div>
+    </div>
+
     <!-- CODING CHALLENGES -->
     <h2>🧪 Coding Challenges</h2>
 
     <div class="card">
       <div class="warn-box" style="margin-top: 0;">
-        <strong>⚠️ Important:</strong> Try to write and run the code yourself <em>before</em> revealing the answer. Struggle is part of the learning process!
+        <strong>⚠️ Important:</strong> Try to write and run the code yourself <em>before</em> revealing the answer. These challenges are scaffolded — you are given most of the code and only need to fill in small parts.
       </div>
 
-      <p><strong>A note on terminology:</strong> In Python, we use <strong>objects</strong> (instances of a <code>Node</code> class) to build the tree. Each node has a <code>key</code>, a <code>left</code> pointer, and a <code>right</code> pointer. The parameter name <code>root</code> refers to the topmost node of the tree (or subtree).</p>
-
-      <!-- Challenge 1: Node and Insert -->
+      <!-- Challenge 4: Build a Tree -->
       <div class="challenge">
-        <h4><span class="challenge-num">1</span> Node Class and Insert</h4>
-        <p>Write a <code>Node</code> class and an <code>insert</code> function for a BST. The insert function should place a new key in the correct position according to the BST property.</p>
-        <p class="success-box"><strong>✅ Success criteria:</strong> After inserting <code>[50, 30, 70, 20, 40, 60, 80]</code>, an in-order traversal gives <code>20 30 40 50 60 70 80</code>.</p>
-
-        <button class="reveal-btn" data-target="ans1" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans1" class="reveal-content">
-          <pre><code>class Node:
-    def __init__(self, key):
-        self.key = key
-        self.left = None
-        self.right = None
-
-def insert(root, key):
-    if root is None:
-        return Node(key)
-    if key < root.key:
-        root.left = insert(root.left, key)
-    elif key > root.key:
-        root.right = insert(root.right, key)
-    return root
-
-def inorder(root):
-    if root:
-        inorder(root.left)
-        print(root.key, end=" ")
-        inorder(root.right)
-
-# Build the sample tree
-root = None
-for key in [50, 30, 70, 20, 40, 60, 80]:
-    root = insert(root, key)
-
-inorder(root)  # 20 30 40 50 60 70 80</code></pre>
-        </div>
-      </div>
-
-      <!-- Challenge 2: Search -->
-      <div class="challenge">
-        <h4><span class="challenge-num">2</span> Search</h4>
-        <p>Write a <code>search</code> function that returns <code>True</code> if a key is in the BST, and <code>False</code> otherwise. Use the same comparison logic as insert.</p>
-        <p class="success-box"><strong>✅ Success criteria:</strong> <code>search(root, 40)</code> returns <code>True</code>. <code>search(root, 90)</code> returns <code>False</code>.</p>
-
-        <button class="reveal-btn" data-target="ans2" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans2" class="reveal-content">
-          <pre><code>def search(root, key):
-    if root is None:
-        return False
-    if key == root.key:
-        return True
-    elif key < root.key:
-        return search(root.left, key)
-    else:
-        return search(root.right, key)
-
-print(search(root, 40))  # True
-print(search(root, 90))  # False</code></pre>
-        </div>
-      </div>
-
-      <!-- Challenge 3: In-order Traversal -->
-      <div class="challenge">
-        <h4><span class="challenge-num">3</span> In-order Traversal</h4>
-        <p>Write an <code>inorder</code> function that returns a list of keys in sorted order. This will be your testing tool for the delete operation.</p>
-        <p class="success-box"><strong>✅ Success criteria:</strong> <code>inorder(root)</code> returns <code>[20, 30, 40, 50, 60, 70, 80]</code> for the sample tree.</p>
-
-        <button class="reveal-btn" data-target="ans3" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans3" class="reveal-content">
-          <pre><code>def inorder(root):
-    result = []
-    if root:
-        result.extend(inorder(root.left))
-        result.append(root.key)
-        result.extend(inorder(root.right))
-    return result
-
-print(inorder(root))  # [20, 30, 40, 50, 60, 70, 80]</code></pre>
-        </div>
-      </div>
-
-      <!-- Challenge 4: Delete - Leaf Node -->
-      <div class="challenge">
-        <h4><span class="challenge-num">4</span> Delete — Case 1: Leaf Node</h4>
-        <p>Write a <code>delete</code> function that handles the simplest case: deleting a <strong>leaf node</strong> (a node with no children).</p>
+        <h4><span class="challenge-num">4</span> Build a Tree from a List</h4>
+        <p>Write a function <code>build_tree(keys)</code> that takes a list of numbers and returns the root node of a BST.</p>
 
         <div class="given-box">
-          <strong>✅ GIVEN — this is the skeleton. Fill in the leaf case.</strong>
-          <pre><code>def delete(root, key):
-    if root is None:
-        return root
-    if key < root.key:
-        root.left = delete(root.left, key)
-    elif key > root.key:
-        root.right = delete(root.right, key)
-    else:
-        # CASE 1: Leaf node — no children
-        # YOUR CODE GOES HERE
-        pass
-    return root</code></pre>
-        </div>
-
-        <div class="your-task-box">
-          <strong>🎯 YOUR TASK:</strong> Inside the <code>else</code> block, add the code to handle a leaf node. If both <code>root.left</code> and <code>root.right</code> are <code>None</code>, return <code>None</code> (which removes the node).
-        </div>
-
-        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting <code>20</code> from the sample tree leaves <code>[30, 40, 50, 60, 70, 80]</code>.</p>
-
-        <button class="reveal-btn" data-target="ans4" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans4" class="reveal-content">
-          <pre><code>def delete(root, key):
-    if root is None:
-        return root
-    if key < root.key:
-        root.left = delete(root.left, key)
-    elif key > root.key:
-        root.right = delete(root.right, key)
-    else:
-        # CASE 1: Leaf node
-        if root.left is None and root.right is None:
-            return None
-        # (cases 2 and 3 will be added in the next challenges)
-    return root
-
-print(inorder(delete(root, 20)))  # [30, 40, 50, 60, 70, 80]</code></pre>
-        </div>
-      </div>
-
-      <!-- Challenge 5: Delete - One Child -->
-      <div class="challenge">
-        <h4><span class="challenge-num">5</span> Delete — Case 2: One Child</h4>
-        <p>Now handle the case where the node has <strong>exactly one child</strong>. Replace the node with its child.</p>
-
-        <div class="given-box">
-          <strong>✅ GIVEN — extend your delete function. Add the one-child case.</strong>
-          <pre><code>def delete(root, key):
-    if root is None:
-        return root
-    if key < root.key:
-        root.left = delete(root.left, key)
-    elif key > root.key:
-        root.right = delete(root.right, key)
-    else:
-        # CASE 1: Leaf node
-        if root.left is None and root.right is None:
-            return None
-        # CASE 2: One child
-        # YOUR CODE GOES HERE
-    return root</code></pre>
-        </div>
-
-        <div class="your-task-box">
-          <strong>🎯 YOUR TASK:</strong> Add the code for the one-child case. If <code>root.left</code> is <code>None</code>, return <code>root.right</code> (the node has only a right child). If <code>root.right</code> is <code>None</code>, return <code>root.left</code> (the node has only a left child).
-        </div>
-
-        <p class="success-box"><strong>✅ Success criteria:</strong> In the tree below, deleting <code>30</code> (which has one child, 40) should make 40 take its place. After deleting 30, in-order traversal gives <code>[20, 40, 50, 60, 70, 80]</code>.</p>
-        <pre><code>        50
-       /  \
-     30    70
-    / \    / \
-  20  40  60  80
-       \
-       45</code></pre>
-
-        <button class="reveal-btn" data-target="ans5" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans5" class="reveal-content">
-          <pre><code>def delete(root, key):
-    if root is None:
-        return root
-    if key < root.key:
-        root.left = delete(root.left, key)
-    elif key > root.key:
-        root.right = delete(root.right, key)
-    else:
-        # CASE 1: Leaf node
-        if root.left is None and root.right is None:
-            return None
-        # CASE 2: One child
-        if root.left is None:
-            return root.right
-        elif root.right is None:
-            return root.left
-    return root</code></pre>
-          <p><strong>Trace:</strong> Deleting 30: 30 has left child 20 and right child 40. Wait — 30 has <em>two</em> children in the original tree. Let's use the modified tree above where 30 has only a right subtree (40 with child 45). In that case, <code>root.left</code> is 20, <code>root.right</code> is 40. Both are not None, so the one-child case does not apply. This is actually a two-child case.</p>
-          <p>For a true one-child case, consider deleting 40 from the modified tree: 40 has only a right child (45). Then <code>root.left</code> is None, so return <code>root.right</code> (45). 45 replaces 40.</p>
-        </div>
-      </div>
-
-      <!-- Challenge 6: Delete - Two Children -->
-      <div class="challenge">
-        <h4><span class="challenge-num">6</span> Delete — Case 3: Two Children (The Tricky One)</h4>
-        <p>This is the most complex case. When a node has <strong>two children</strong>:</p>
-        <ol>
-          <li>Find the <strong>in-order successor</strong> — the smallest key in the right subtree.</li>
-          <li>Copy the successor's key into the node being deleted.</li>
-          <li>Delete the successor from the right subtree (it has at most one child, so you can use case 1 or 2).</li>
-        </ol>
-
-        <div class="given-box">
-          <strong>✅ GIVEN — full delete function with leaf and one-child cases. Complete the two-child case.</strong>
-          <pre><code>def min_value_node(node):
-    """Find the node with the smallest key in a subtree."""
-    current = node
-    while current.left is not None:
-        current = current.left
-    return current
-
-def delete(root, key):
-    if root is None:
-        return root
-    if key < root.key:
-        root.left = delete(root.left, key)
-    elif key > root.key:
-        root.right = delete(root.right, key)
-    else:
-        # CASE 1: Leaf node
-        if root.left is None and root.right is None:
-            return None
-        # CASE 2: One child
-        if root.left is None:
-            return root.right
-        elif root.right is None:
-            return root.left
-        # CASE 3: Two children
-        # YOUR CODE GOES HERE
-    return root</code></pre>
-        </div>
-
-        <div class="your-task-box">
-          <strong>🎯 YOUR TASK:</strong> Inside the case 3 block:
-          <ol style="margin-top:0.5rem;">
-            <li>Find the in-order successor: <code>temp = min_value_node(root.right)</code></li>
-            <li>Copy its key: <code>root.key = temp.key</code></li>
-            <li>Delete the successor: <code>root.right = delete(root.right, temp.key)</code></li>
-          </ol>
-        </div>
-
-        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting <code>50</code> from the sample tree finds the in-order successor <code>60</code>, replaces 50 with 60, and then deletes the original 60. In-order traversal after deletion: <code>[20, 30, 40, 60, 70, 80]</code>.</p>
-
-        <button class="reveal-btn" data-target="ans6" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans6" class="reveal-content">
-          <pre><code>def min_value_node(node):
-    current = node
-    while current.left is not None:
-        current = current.left
-    return current
-
-def delete(root, key):
-    if root is None:
-        return root
-    if key < root.key:
-        root.left = delete(root.left, key)
-    elif key > root.key:
-        root.right = delete(root.right, key)
-    else:
-        # CASE 1: Leaf node
-        if root.left is None and root.right is None:
-            return None
-        # CASE 2: One child
-        if root.left is None:
-            return root.right
-        elif root.right is None:
-            return root.left
-        # CASE 3: Two children
-        temp = min_value_node(root.right)   # in-order successor
-        root.key = temp.key                 # copy its value up
-        root.right = delete(root.right, temp.key)  # delete the successor
-    return root
-
-# Test: delete 50 from the sample tree
-print(inorder(delete(root, 50)))  # [20, 30, 40, 60, 70, 80]</code></pre>
-          <p><strong>Why this works:</strong> The in-order successor is the smallest value larger than the deleted node. Copying it up preserves the BST property (all left values are smaller, all right values are larger), and the successor has at most one child, so deleting it is easy.</p>
-        </div>
-      </div>
-
-      <!-- Challenge 7: Test All Cases -->
-      <div class="challenge">
-        <h4><span class="challenge-num">7</span> Test All Three Deletion Cases</h4>
-        <p>Write a test program that builds three different trees and deletes a node in each case. Print the in-order traversal before and after each deletion.</p>
-
-        <p class="success-box"><strong>✅ Success criteria:</strong> Your output clearly shows the tree changing correctly for each case.</p>
-
-        <button class="reveal-btn" data-target="ans7" aria-expanded="false">
-          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
-        </button>
-        <div id="ans7" class="reveal-content">
+          <strong>✅ GIVEN — this code works. Copy it into the IDE and run it.</strong>
           <pre><code>def build_tree(keys):
     root = None
     for key in keys:
         root = insert(root, key)
     return root
 
-print("=== CASE 1: Leaf node ===")
-root1 = build_tree([50, 30, 70, 20, 40, 60, 80])
-print("Before:", inorder(root1))
-root1 = delete(root1, 20)
-print("After deleting 20:", inorder(root1))
-# Expected: [30, 40, 50, 60, 70, 80]
+# The insert function is below. You need to copy it too.
+def insert(node, key):
+    if node is None:
+        return { 'key': key, 'left': None, 'right': None }
+    if key < node['key']:
+        node['left'] = insert(node['left'], key)
+    elif key > node['key']:
+        node['right'] = insert(node['right'], key)
+    return node
 
-print("\n=== CASE 2: One child ===")
-root2 = build_tree([50, 30, 70, 20, 40, 60, 80, 45])
-print("Before:", inorder(root2))
-root2 = delete(root2, 40)  # 40 has one right child (45)
-print("After deleting 40:", inorder(root2))
-# Expected: [20, 30, 45, 50, 60, 70, 80]
+def inorder(node):
+    if node is None:
+        return
+    inorder(node['left'])
+    print(node['key'], end=' ')
+    inorder(node['right'])
 
-print("\n=== CASE 3: Two children ===")
-root3 = build_tree([50, 30, 70, 20, 40, 60, 80])
-print("Before:", inorder(root3))
-root3 = delete(root3, 50)  # 50 has two children
-print("After deleting 50:", inorder(root3))
-# Expected: [20, 30, 40, 60, 70, 80]</code></pre>
+# Test
+tree = build_tree([50, 30, 70, 20, 60, 80])
+inorder(tree)
+# Expected: 20 30 50 60 70 80</code></pre>
+        </div>
+
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK:</strong> Copy the code into the IDE and run it. Change the list of keys and see how the tree changes. The in-order traversal should always be sorted.
         </div>
       </div>
 
-      <!-- Challenge 8: Predict the Output -->
+      <!-- Challenge 5: Delete - Leaf Node -->
       <div class="challenge">
-        <h4><span class="challenge-num">8</span> Predict Before You Run</h4>
-        <p>For each sequence below, <strong>write down your prediction</strong> of the in-order traversal after the deletion, then run the code to check.</p>
+        <h4><span class="challenge-num">5</span> Delete — Case 1: Leaf Node (Guided)</h4>
+        <p>Deleting a leaf node is easy — just remove it. This is the skeleton for the <code>delete</code> function. We'll start with only the leaf case.</p>
 
-        <table>
-          <thead>
-            <tr><th>Tree (insert order)</th><th>Delete</th><th>Your prediction</th><th>Actual</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>[10, 5, 15, 3, 7, 12, 20]</td>
-              <td>3</td>
-              <td><input type="text" placeholder="e.g., 5, 7, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
-              <td>[5, 7, 10, 12, 15, 20]</td>
-            </tr>
-            <tr>
-              <td>[10, 5, 15, 3, 7, 12, 20]</td>
-              <td>7</td>
-              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
-              <td>[3, 5, 10, 12, 15, 20]</td>
-            </tr>
-            <tr>
-              <td>[10, 5, 15, 3, 7, 12, 20]</td>
-              <td>15</td>
-              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
-              <td>[3, 5, 7, 10, 12, 20]</td>
-            </tr>
-            <tr>
-              <td>[10, 5, 15, 3, 7, 12, 20]</td>
-              <td>10</td>
-              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
-              <td>[3, 5, 7, 12, 15, 20]</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="given-box">
+          <strong>✅ GIVEN — the delete function skeleton. Fill in the leaf case.</strong>
+          <pre><code>def delete(node, key):
+    if node is None:
+        return None
+    if key < node['key']:
+        node['left'] = delete(node['left'], key)
+    elif key > node['key']:
+        node['right'] = delete(node['right'], key)
+    else:
+        # CASE 1: Leaf node — no children
+        # YOUR CODE GOES HERE
+        pass
+    return node</code></pre>
+        </div>
 
-        <div class="info-box">
-          <strong>💡 Hint:</strong> For the last row (delete 10), 10 has two children. The in-order successor is 12 (smallest in the right subtree). So 12 replaces 10, and 12 is deleted from the right subtree.
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK:</strong> Inside the <code>else</code> block, check if both <code>node['left']</code> and <code>node['right']</code> are <code>None</code>. If they are, return <code>None</code> (this removes the node).
+          <p style="margin-top:0.5rem;"><strong>Hint:</strong> <code>if node['left'] is None and node['right'] is None: return None</code></p>
+        </div>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting 20 from the tree gives in-order: <code>30 50 60 70 80</code>.</p>
+
+        <button class="reveal-btn" data-target="ans5" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans5" class="reveal-content">
+          <pre><code>def delete(node, key):
+    if node is None:
+        return None
+    if key < node['key']:
+        node['left'] = delete(node['left'], key)
+    elif key > node['key']:
+        node['right'] = delete(node['right'], key)
+    else:
+        # CASE 1: Leaf node
+        if node['left'] is None and node['right'] is None:
+            return None
+    return node</code></pre>
         </div>
       </div>
 
-      <!-- Challenge 9: Interactive Delete Simulator -->
+      <!-- Challenge 6: Delete - One Child -->
       <div class="challenge">
-        <h4><span class="challenge-num">9</span> Interactive Delete Simulator</h4>
-        <p>Use this simulator to see the delete operation step-by-step on a sample tree. Type a number and click <strong>Delete</strong>. The simulator will tell you which case applies and show the tree after deletion.</p>
+        <h4><span class="challenge-num">6</span> Delete — Case 2: One Child (Guided)</h4>
+        <p>Now add the one-child case. If the node has only a left child, replace it with the left child. If it has only a right child, replace it with the right child.</p>
+
+        <div class="given-box">
+          <strong>✅ GIVEN — add the one-child case below the leaf case.</strong>
+          <pre><code>def delete(node, key):
+    if node is None:
+        return None
+    if key < node['key']:
+        node['left'] = delete(node['left'], key)
+    elif key > node['key']:
+        node['right'] = delete(node['right'], key)
+    else:
+        # CASE 1: Leaf node
+        if node['left'] is None and node['right'] is None:
+            return None
+        # CASE 2: One child
+        # YOUR CODE GOES HERE
+    return node</code></pre>
+        </div>
+
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK:</strong> Add the one-child case. Use two <code>if</code> statements:
+          <ul style="margin-top:0.5rem;">
+            <li>If <code>node['left'] is None</code>, return <code>node['right']</code>.</li>
+            <li>If <code>node['right'] is None</code>, return <code>node['left']</code>.</li>
+          </ul>
+        </div>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting 40 from a tree where 40 has only a right child (45) makes 45 take its place.</p>
+
+        <button class="reveal-btn" data-target="ans6" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans6" class="reveal-content">
+          <pre><code>def delete(node, key):
+    if node is None:
+        return None
+    if key < node['key']:
+        node['left'] = delete(node['left'], key)
+    elif key > node['key']:
+        node['right'] = delete(node['right'], key)
+    else:
+        # CASE 1: Leaf node
+        if node['left'] is None and node['right'] is None:
+            return None
+        # CASE 2: One child
+        if node['left'] is None:
+            return node['right']
+        if node['right'] is None:
+            return node['left']
+    return node</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 7: Delete - Two Children (the tricky one) -->
+      <div class="challenge">
+        <h4><span class="challenge-num">7</span> Delete — Case 3: Two Children (The Tricky One)</h4>
+        <p>This is the hardest case. When a node has two children:</p>
+        <ol>
+          <li>Find the <strong>in-order successor</strong> — the smallest key in the right subtree.</li>
+          <li>Copy the successor's key into the node being deleted.</li>
+          <li>Delete the successor from the right subtree.</li>
+        </ol>
+
+        <div class="given-box">
+          <strong>✅ GIVEN — the <code>min_value_node</code> helper function and the delete skeleton with cases 1 and 2. Complete case 3.</strong>
+          <pre><code>def min_value_node(node):
+    """Find the node with the smallest key in a subtree."""
+    current = node
+    while current['left'] is not None:
+        current = current['left']
+    return current
+
+def delete(node, key):
+    if node is None:
+        return None
+    if key < node['key']:
+        node['left'] = delete(node['left'], key)
+    elif key > node['key']:
+        node['right'] = delete(node['right'], key)
+    else:
+        # CASE 1: Leaf node
+        if node['left'] is None and node['right'] is None:
+            return None
+        # CASE 2: One child
+        if node['left'] is None:
+            return node['right']
+        if node['right'] is None:
+            return node['left']
+        # CASE 3: Two children
+        # YOUR CODE GOES HERE
+    return node</code></pre>
+        </div>
+
+        <div class="your-task-box">
+          <strong>🎯 YOUR TASK:</strong> Inside the case 3 block, add these three lines:
+          <ol style="margin-top:0.5rem;">
+            <li><code>successor = min_value_node(node['right'])</code></li>
+            <li><code>node['key'] = successor['key']</code></li>
+            <li><code>node['right'] = delete(node['right'], successor['key'])</code></li>
+          </ol>
+        </div>
+
+        <p class="success-box"><strong>✅ Success criteria:</strong> Deleting 50 from the tree finds the in-order successor 60, replaces 50 with 60, and then deletes the original 60. In-order after deletion: <code>20 30 60 70 80</code>.</p>
+
+        <button class="reveal-btn" data-target="ans7" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Try it first! Click to reveal answer
+        </button>
+        <div id="ans7" class="reveal-content">
+          <pre><code>def min_value_node(node):
+    current = node
+    while current['left'] is not None:
+        current = current['left']
+    return current
+
+def delete(node, key):
+    if node is None:
+        return None
+    if key < node['key']:
+        node['left'] = delete(node['left'], key)
+    elif key > node['key']:
+        node['right'] = delete(node['right'], key)
+    else:
+        # CASE 1: Leaf node
+        if node['left'] is None and node['right'] is None:
+            return None
+        # CASE 2: One child
+        if node['left'] is None:
+            return node['right']
+        if node['right'] is None:
+            return node['left']
+        # CASE 3: Two children
+        successor = min_value_node(node['right'])
+        node['key'] = successor['key']
+        node['right'] = delete(node['right'], successor['key'])
+    return node</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 8: Interactive Delete Simulator -->
+      <div class="challenge">
+        <h4><span class="challenge-num">8</span> Interactive Delete Simulator</h4>
+        <p>Use this simulator to see the delete operation step-by-step. Type a number and click <strong>Delete</strong>. The simulator will tell you which case applies and show the tree after deletion.</p>
 
         <div class="delete-sim">
           <div class="sim-controls">
@@ -852,6 +896,52 @@ print("After deleting 50:", inorder(root3))
           </div>
           <div id="delSteps"></div>
           <div id="delMessage" style="margin-top:0.8rem; font-size:0.9rem; color:#475569; min-height:1.2rem;"></div>
+        </div>
+
+        <div class="info-box">
+          <strong>💡 Try this:</strong> Delete 20 (leaf case), then delete 30 (one child case), then delete 50 (two children case). Watch how the tree changes each time.
+        </div>
+      </div>
+
+      <!-- Challenge 9: Predict the Output -->
+      <div class="challenge">
+        <h4><span class="challenge-num">9</span> Predict Before You Run</h4>
+        <p>For each sequence below, <strong>write down your prediction</strong> of the in-order traversal after the deletion, then run the code to check.</p>
+
+        <table>
+          <thead>
+            <tr><th>Tree (insert order)</th><th>Delete</th><th>Your prediction</th><th>Actual</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>3</td>
+              <td><input type="text" placeholder="e.g., 5, 7, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>5, 7, 10, 12, 15, 20</td>
+            </tr>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>7</td>
+              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>3, 5, 10, 12, 15, 20</td>
+            </tr>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>15</td>
+              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>3, 5, 7, 10, 12, 20</td>
+            </tr>
+            <tr>
+              <td>[10, 5, 15, 3, 7, 12, 20]</td>
+              <td>10</td>
+              <td><input type="text" placeholder="e.g., 3, 5, 10..." style="width:100%; border:1px solid #bed3ec; border-radius:20px; padding:0.3rem 0.8rem; font-size:0.85rem;"></td>
+              <td>3, 5, 7, 12, 15, 20</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="info-box">
+          <strong>💡 Hint:</strong> For the last row (delete 10), 10 has two children. The in-order successor is 12 (smallest in the right subtree). So 12 replaces 10, and 12 is deleted from the right subtree.
         </div>
       </div>
     </div>
@@ -941,6 +1031,146 @@ print("After deleting 50:", inorder(root3))
       });
     });
 
+    // ---- Interactive Walkthrough 1: Insert ----
+    (function () {
+      const lines = [
+        { text: "This is the insert function. It takes a node and a key, and returns the updated tree.", active: 0 },
+        { text: "Check if the current node is None. This means we've reached an empty spot where the new node should go.", active: 1 },
+        { text: "Create a new node (a dictionary) with the key, and empty left and right children. Return it.", active: 2 },
+        { text: "Compare the key we're inserting (40) with the current node's key. Is 40 < 50? Yes. So we go left.", active: 3 },
+        { text: "Recursively insert into the left subtree. This is the node with key 30.", active: 4 },
+        { text: "At node 30: is 40 > 30? Yes. So we go right.", active: 5 },
+        { text: "Recursively insert into the right subtree of 30. That subtree is empty (None).", active: 6 },
+        { text: "At the empty spot, create a new node with key 40. Return it. The tree now has 40 as the right child of 30.", active: 7 }
+      ];
+      let step = 0;
+      const codeLines = document.querySelectorAll('#wt-insert-code .code-line');
+      const explain = document.getElementById('wt-insert-explain');
+      const counter = document.getElementById('wt-insert-counter');
+      const prevBtn = document.getElementById('wt-insert-prev');
+      const nextBtn = document.getElementById('wt-insert-next');
+
+      function update() {
+        codeLines.forEach(function (l, i) {
+          l.classList.toggle('active', i === lines[step].active);
+        });
+        explain.innerHTML = lines[step].text;
+        counter.textContent = 'Step ' + (step + 1) + ' / ' + lines.length;
+        prevBtn.disabled = step === 0;
+        nextBtn.disabled = step === lines.length - 1;
+      }
+
+      prevBtn.addEventListener('click', function () { if (step > 0) { step--; update(); } });
+      nextBtn.addEventListener('click', function () { if (step < lines.length - 1) { step++; update(); } });
+      document.getElementById('wt-insert-reset').addEventListener('click', function () {
+        step = 0;
+        update();
+        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        codeLines.forEach(function (l) { l.classList.remove('active'); });
+        counter.textContent = 'Step 0 / ' + lines.length;
+        prevBtn.disabled = true;
+        nextBtn.disabled = false;
+      });
+      update();
+      explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+      codeLines.forEach(function (l) { l.classList.remove('active'); });
+      counter.textContent = 'Step 0 / ' + lines.length;
+      prevBtn.disabled = true;
+    })();
+
+    // ---- Interactive Walkthrough 2: Search ----
+    (function () {
+      const lines = [
+        { text: "This is the search function. It takes a node and a key, and returns True or False.", active: 0 },
+        { text: "Check if the current node is None. If so, the key is not in the tree — return False.", active: 1 },
+        { text: "Return False — key not found.", active: 2 },
+        { text: "Compare the key we're searching for (60) with the current node's key (50). Is 60 == 50? No.", active: 3 },
+        { text: "Return True if they match. (They don't in this step.)", active: 4 },
+        { text: "Is 60 < 50? No. So we go right.", active: 5 },
+        { text: "Recursively search the right subtree. That's the node with key 70.", active: 6 },
+        { text: "At node 70: is 60 < 70? Yes. So we go left.", active: 7 },
+        { text: "Recursively search the left subtree of 70. That's the node with key 60.", active: 8 }
+      ];
+      let step = 0;
+      const codeLines = document.querySelectorAll('#wt-search-code .code-line');
+      const explain = document.getElementById('wt-search-explain');
+      const counter = document.getElementById('wt-search-counter');
+      const prevBtn = document.getElementById('wt-search-prev');
+      const nextBtn = document.getElementById('wt-search-next');
+
+      function update() {
+        codeLines.forEach(function (l, i) {
+          l.classList.toggle('active', i === lines[step].active);
+        });
+        explain.innerHTML = lines[step].text;
+        counter.textContent = 'Step ' + (step + 1) + ' / ' + lines.length;
+        prevBtn.disabled = step === 0;
+        nextBtn.disabled = step === lines.length - 1;
+      }
+
+      prevBtn.addEventListener('click', function () { if (step > 0) { step--; update(); } });
+      nextBtn.addEventListener('click', function () { if (step < lines.length - 1) { step++; update(); } });
+      document.getElementById('wt-search-reset').addEventListener('click', function () {
+        step = 0;
+        update();
+        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        codeLines.forEach(function (l) { l.classList.remove('active'); });
+        counter.textContent = 'Step 0 / ' + lines.length;
+        prevBtn.disabled = true;
+        nextBtn.disabled = false;
+      });
+      update();
+      explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+      codeLines.forEach(function (l) { l.classList.remove('active'); });
+      counter.textContent = 'Step 0 / ' + lines.length;
+      prevBtn.disabled = true;
+    })();
+
+    // ---- Interactive Walkthrough 3: In-order ----
+    (function () {
+      const lines = [
+        { text: "This is the inorder function. It prints the keys in sorted order.", active: 0 },
+        { text: "Check if the current node is None. If so, return (do nothing).", active: 1 },
+        { text: "Return — empty subtree, nothing to do.", active: 2 },
+        { text: "Recursively traverse the left subtree first. This visits all smaller keys.", active: 3 },
+        { text: "Print the current node's key. This is the 'root' step of in-order.", active: 4 },
+        { text: "Recursively traverse the right subtree. This visits all larger keys.", active: 5 }
+      ];
+      let step = 0;
+      const codeLines = document.querySelectorAll('#wt-inorder-code .code-line');
+      const explain = document.getElementById('wt-inorder-explain');
+      const counter = document.getElementById('wt-inorder-counter');
+      const prevBtn = document.getElementById('wt-inorder-prev');
+      const nextBtn = document.getElementById('wt-inorder-next');
+
+      function update() {
+        codeLines.forEach(function (l, i) {
+          l.classList.toggle('active', i === lines[step].active);
+        });
+        explain.innerHTML = lines[step].text;
+        counter.textContent = 'Step ' + (step + 1) + ' / ' + lines.length;
+        prevBtn.disabled = step === 0;
+        nextBtn.disabled = step === lines.length - 1;
+      }
+
+      prevBtn.addEventListener('click', function () { if (step > 0) { step--; update(); } });
+      nextBtn.addEventListener('click', function () { if (step < lines.length - 1) { step++; update(); } });
+      document.getElementById('wt-inorder-reset').addEventListener('click', function () {
+        step = 0;
+        update();
+        explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+        codeLines.forEach(function (l) { l.classList.remove('active'); });
+        counter.textContent = 'Step 0 / ' + lines.length;
+        prevBtn.disabled = true;
+        nextBtn.disabled = false;
+      });
+      update();
+      explain.innerHTML = '<span class="placeholder">Click "Next Line" to start the walkthrough.</span>';
+      codeLines.forEach(function (l) { l.classList.remove('active'); });
+      counter.textContent = 'Step 0 / ' + lines.length;
+      prevBtn.disabled = true;
+    })();
+
     // ---- Interactive Delete Simulator ----
     (function () {
       let root = null;
@@ -973,17 +1203,14 @@ print("After deleting 50:", inorder(root3))
           node.right = result.node;
           return { node: node, steps: result.steps, caseType: result.caseType };
         } else {
-          // Found the node
           const steps = [];
           let caseType = '';
 
-          // Case 1: Leaf
           if (!node.left && !node.right) {
             caseType = 'leaf';
             steps.push({ text: 'Node ' + key + ' is a leaf (no children). Simply remove it.', cls: 'case-leaf' });
             return { node: null, steps: steps, caseType: caseType };
           }
-          // Case 2: One child
           else if (!node.left) {
             caseType = 'one';
             steps.push({ text: 'Node ' + key + ' has only a right child (' + node.right.key + '). Replace it with its right child.', cls: 'case-one' });
@@ -993,7 +1220,6 @@ print("After deleting 50:", inorder(root3))
             steps.push({ text: 'Node ' + key + ' has only a left child (' + node.left.key + '). Replace it with its left child.', cls: 'case-one' });
             return { node: node.left, steps: steps, caseType: caseType };
           }
-          // Case 3: Two children
           else {
             caseType = 'two';
             const successor = minValueNode(node.right);
@@ -1034,7 +1260,7 @@ print("After deleting 50:", inorder(root3))
 
         const positions = [];
         const width = 700;
-        const height = 240;
+        const height = 220;
 
         function calcPositions(n, x, y, xOffset) {
           if (!n) return;
@@ -1083,8 +1309,8 @@ print("After deleting 50:", inorder(root3))
             el.classList.add('highlight');
           }
           el.textContent = pos.key;
-          el.style.left = (pos.x - 21) + 'px';
-          el.style.top = (pos.y - 21) + 'px';
+          el.style.left = (pos.x - 20) + 'px';
+          el.style.top = (pos.y - 20) + 'px';
           display.appendChild(el);
         });
       }
@@ -1100,10 +1326,8 @@ print("After deleting 50:", inorder(root3))
         const result = deleteNode(root, key);
         root = result.node;
 
-        // Display tree
         displayTree('delDisplay', root, key);
 
-        // Show steps
         const stepsContainer = document.getElementById('delSteps');
         stepsContainer.innerHTML = '';
         if (result.steps.length === 0) {
@@ -1141,7 +1365,6 @@ print("After deleting 50:", inorder(root3))
         }
       });
 
-      // Initialize
       buildSampleTree();
       displayTree('delDisplay', root);
       document.getElementById('delMessage').textContent = 'Sample tree loaded. Enter a number to delete.';
