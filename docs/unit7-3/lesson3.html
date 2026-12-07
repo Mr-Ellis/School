@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7.3 Lesson 3 · Encryption, Data Errors & AI Search</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0f4fb;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      padding: 2rem 1.5rem;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .nav {
+      background: #0b2a4a;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0,20,40,0.08);
+    }
+    .nav a {
+      color: #e6edf5;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a i { font-size: 0.9rem; opacity: 0.7; }
+    .nav a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+    .nav .brand {
+      margin-right: auto;
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+    }
+    .nav .brand i { margin-right: 8px; color: #7bb3ff; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .page-header { margin-bottom: 2rem; }
+    .page-header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #0b2a4a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-header h1 i { color: #2a6f97; font-size: 2rem; }
+    .page-header .sub {
+      color: #475569;
+      font-size: 1rem;
+      background: #e9eff8;
+      display: inline-block;
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      margin-top: 0.3rem;
+    }
+
+    .lesson-content {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      border: 1px solid #e5edf5;
+      box-shadow: 0 4px 14px rgba(0, 20, 40, 0.04);
+    }
+    .lesson-content h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin: 1.8rem 0 0.8rem 0;
+      border-left: 5px solid #2a6f97;
+      padding-left: 15px;
+    }
+    .lesson-content h2:first-of-type { margin-top: 0; }
+    .lesson-content h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin: 1.2rem 0 0.4rem 0;
+    }
+    .lesson-content p { margin-bottom: 0.6rem; }
+    .lesson-content ul, .lesson-content ol {
+      padding-left: 1.6rem;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .lesson-content li { margin-bottom: 0.25rem; }
+
+    .objectives-box {
+      background: #eef6fc;
+      border-radius: 16px;
+      padding: 0.8rem 1.4rem;
+      margin: 0.5rem 0 1.2rem 0;
+      border-left: 4px solid #2a6f97;
+    }
+    .objectives-box strong { color: #0b2a4a; }
+    .objectives-box ul {
+      margin: 0.2rem 0 0 1.2rem;
+      padding-left: 0.5rem;
+    }
+    .objectives-box ul li { list-style-type: disc; font-size: 0.95rem; }
+
+    .highlight-box {
+      background: #eef6fc;
+      padding: 1rem 1.6rem;
+      border-radius: 16px;
+      border-left: 5px solid #2a6f97;
+      margin: 1rem 0;
+    }
+    .highlight-box strong { color: #0b2a4a; }
+    .highlight-box.green {
+      border-left-color: #4caf50;
+      background: #edf7ed;
+    }
+    .highlight-box.amber {
+      border-left-color: #f9a825;
+      background: #fff8e1;
+    }
+    .highlight-box.purple {
+      border-left-color: #8e24aa;
+      background: #f7edfa;
+    }
+
+    /* ===== STARTER CALLOUT ===== */
+    .starter-callout {
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      border: 2px solid #e65100;
+      border-radius: 20px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .starter-callout .badge {
+      background: #e65100;
+      color: white;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .starter-callout h3 {
+      margin-top: 0;
+      color: #7a3300;
+      font-size: 1.15rem;
+    }
+    .starter-callout p { margin-bottom: 0.3rem; color: #5a2900; }
+    .starter-callout a {
+      color: #e65100;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid #e65100;
+    }
+    .starter-callout a:hover { color: #7a3300; }
+
+    /* ===== MAIN TASK CALLOUT ===== */
+    .main-task {
+      background: linear-gradient(135deg, #fff8e1, #ffecb3);
+      border: 2px solid #f9a825;
+      border-radius: 20px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .main-task .badge {
+      background: #f9a825;
+      color: #4a2c00;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .main-task h3 {
+      margin-top: 0;
+      color: #7a4b00;
+      font-size: 1.15rem;
+    }
+    .main-task p { margin-bottom: 0.3rem; color: #5a3a00; }
+
+    /* ===== COMPARISON GRID ===== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .compare-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #dceaf7;
+      display: flex;
+      flex-direction: column;
+    }
+    .compare-card h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+
+    /* ===== INTERACTIVE MATCH GAME ===== */
+    .match-game {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .match-game h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .match-game .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+      align-items: center;
+      min-height: 60px;
+    }
+    .match-game .match-row .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      border: 2.5px solid #b6cfe5;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .match-game .match-row .chip:hover { transform: translateY(-2px); border-color: #7bb3ff; }
+    .match-game .match-row .chip.selected {
+      box-shadow: 0 0 0 3px #2a6f97;
+      border-color: #2a6f97;
+    }
+
+    .match-game .drop-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .match-game .drop-zone .slot {
+      flex: 1;
+      min-width: 130px;
+      padding: 0.7rem 1rem;
+      border: 2px dashed #b6cfe5;
+      border-radius: 12px;
+      background: white;
+      font-size: 0.82rem;
+      color: #64748b;
+      text-align: center;
+      transition: 0.2s;
+      cursor: pointer;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .match-game .drop-zone .slot:hover { border-color: #7bb3ff; background: #f0f7ff; }
+    .match-game .drop-zone .slot.correct {
+      background: #c8e6c9;
+      border-color: #2d8f2d;
+      border-style: solid;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+    .match-game .drop-zone .slot.incorrect {
+      background: #ffcdd2;
+      border-color: #e53935;
+      color: #b71c1c;
+      animation: shake 0.4s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .match-game .feedback {
+      margin-top: 0.8rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 1.4rem;
+    }
+    .match-game .feedback.ok { color: #2d8f2d; }
+    .match-game .feedback.no { color: #b71c1c; }
+
+    .btn {
+      background: linear-gradient(135deg, #1f6390, #0b2a4a);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(11,42,74,0.3); }
+    .btn.secondary {
+      background: white;
+      color: #1f6390;
+      border: 2px solid #b6cfe5;
+    }
+    .btn.secondary:hover { background: #f0f7ff; box-shadow: none; }
+
+    /* ===== SELF-CHECK QUIZ ===== */
+    .quiz {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .quiz h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz .q {
+      margin: 1rem 0;
+      padding: 0.9rem 1.2rem;
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #e5edf5;
+    }
+    .quiz .q p { font-weight: 600; margin-bottom: 0.6rem; }
+    .quiz .q button {
+      background: #eef6fc;
+      border: 1.5px solid #d4e3f0;
+      color: #0b2a4a;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin: 0.2rem 0.3rem 0.2rem 0;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+    .quiz .q button:hover { background: #dbeafe; border-color: #7bb3ff; }
+    .quiz .q button.correct { background: #c8e6c9; border-color: #2d8f2d; color: #1b5e20; font-weight: 700; }
+    .quiz .q button.incorrect { background: #ffcdd2; border-color: #e53935; color: #b71c1c; }
+    .quiz .q .answer-feedback { font-size: 0.82rem; margin-top: 0.4rem; min-height: 1.2rem; font-weight: 500; }
+    .quiz .q .answer-feedback.ok { color: #2d8f2d; }
+    .quiz .q .answer-feedback.no { color: #b71c1c; }
+
+    /* ===== CIPHER DEMO ===== */
+    .cipher-demo {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .cipher-demo h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cipher-demo .cipher-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+      align-items: center;
+    }
+    .cipher-demo input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.7rem 1.2rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+      background: white;
+      font-family: monospace;
+    }
+    .cipher-demo input[type="text"]:focus {
+      border-color: #1f6390;
+      box-shadow: 0 0 0 4px rgba(31, 99, 144, 0.15);
+    }
+    .cipher-demo .cipher-result {
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 1.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      background: #eef6fc;
+      font-family: monospace;
+    }
+
+    .resource-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      background: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #d4e3f0;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    .resource-bar a {
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .resource-bar a:hover { text-decoration: underline; }
+    .resource-bar .label {
+      font-weight: 600;
+      color: #0b2a4a;
+      font-size: 0.85rem;
+    }
+
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      background: #f1f6fc;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .keyword-row span {
+      background: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid #dce4ed;
+      font-size: 0.85rem;
+    }
+
+    .divider { margin: 2.5rem 0 0.5rem; border: 0; height: 1px; background: linear-gradient(to right, #d4e0ec, transparent); }
+
+    /* ===== EXTENSION TASKS ===== */
+    .extension-card {
+      background: linear-gradient(135deg, #eef6fc, #dbeafe);
+      border: 2px solid #2a6f97;
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      margin: 1.2rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+    .extension-card .ext-icon {
+      font-size: 2rem;
+      color: #1f6390;
+      flex-shrink: 0;
+    }
+    .extension-card h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin-bottom: 0.4rem;
+    }
+    .extension-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 0.8rem;
+    }
+    .extension-card a.ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1f6390;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .extension-card a.ext-link:hover {
+      background: #0b2a4a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(11,42,74,0.3);
+    }
+
+    /* ===== SCAVENGER HUNT ===== */
+    .scavenger-hunt {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .scavenger-hunt h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hunt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+    .hunt-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.7rem 1rem;
+      background: white;
+      border-radius: 12px;
+      border: 1px solid #e5edf5;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .hunt-item:hover { border-color: #7bb3ff; background: #f0f7ff; }
+    .hunt-item.checked {
+      background: #edf7ed;
+      border-color: #4caf50;
+    }
+    .hunt-item .check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #b6cfe5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: transparent;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+    .hunt-item.checked .check-icon {
+      background: #4caf50;
+      border-color: #4caf50;
+      color: white;
+    }
+    .hunt-item .hunt-text { font-size: 0.9rem; color: #1e293b; }
+    .hunt-item.checked .hunt-text { text-decoration: line-through; color: #64748b; }
+    .hunt-feedback {
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 1.4rem;
+      margin-top: 0.4rem;
+    }
+    .hunt-feedback.ok { color: #2d8f2d; }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; }
+      .nav { flex-direction: column; align-items: flex-start; border-radius: 30px; gap: 0.6rem; }
+      .nav .brand { margin-right: 0; }
+      .page-header h1 { font-size: 1.8rem; flex-wrap: wrap; }
+      .lesson-content { padding: 1.2rem 1.4rem; }
+      .resource-bar { flex-direction: column; align-items: flex-start; border-radius: 24px; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .main-task, .starter-callout { flex-direction: column; gap: 0.6rem; }
+      .extension-card { flex-direction: column; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <span class="brand"><i class="fas fa-graduation-cap"></i> IGCSE CompSci</span>
+    <a href="../year7-units.html"><i class="fas fa-arrow-left"></i> Year 7 Units</a>
+    <a href="../unit7-3-Accessing-the-Internet.html"><i class="fas fa-globe"></i> 7.3 Accessing the Internet</a>
+  </nav>
+
+  <a href="../unit7-3-Accessing-the-Internet.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to 7.3 Accessing the Internet</a>
+
+  <!-- ===== HEADER ===== -->
+  <div class="page-header">
+    <h1><i class="fas fa-lock"></i> Lesson 3 · Encryption, Data Errors &amp; AI Search</h1>
+    <div class="sub"><i class="fas fa-arrow-right" style="margin-right:6px;"></i> Student's Book pages 100–108</div>
+  </div>
+
+  <!-- ===== RESOURCE BAR ===== -->
+  <div class="resource-bar">
+    <span class="label"><i class="fas fa-tools"></i> Tools:</span>
+    <a href="https://www.dcode.fr/caesar-cipher" target="_blank"><i class="fas fa-key"></i> Caesar Cipher Tool</a>
+    <a href="https://images.google.com" target="_blank"><i class="fas fa-image"></i> Google Reverse Image Search</a>
+    <a href="https://www.cloudflare.com/learning/ssl/what-is-encryption/" target="_blank"><i class="fas fa-shield-halved"></i> What is Encryption? (Cloudflare)</a>
+  </div>
+
+  <!-- ===== LESSON CONTENT ===== -->
+  <div class="lesson-content">
+
+    <!-- Learning Objectives -->
+    <div class="objectives-box">
+      <strong><i class="fas fa-bullseye" style="color:#1f6390; margin-right:6px;"></i> Learning Objectives:</strong>
+      <ul>
+        <li>Explain how <strong>encryption</strong> protects information online.</li>
+        <li>Encode and decode secret messages using <strong>ciphers</strong>.</li>
+        <li>Understand why <strong>data errors</strong> happen during transmission.</li>
+        <li>Use <strong>AI-powered search engines</strong> and reverse image search effectively.</li>
+      </ul>
+    </div>
+
+    <!-- ===== STARTER ===== -->
+    <div class="starter-callout">
+      <span class="badge">🔥 Starter</span>
+      <div>
+        <h3>Quick Think: Secret Messages</h3>
+        <p>Have you ever sent a secret message to a friend using a code? Maybe you shifted letters in the alphabet or used a symbol for each letter.</p>
+        <p>Now imagine you are sending your password or bank details over the internet. How can you stop someone who intercepts the message from reading it? Discuss with a partner: why is it important that data is <strong>scrambled</strong> before it travels across the internet?</p>
+      </div>
+    </div>
+
+    <!-- ===== ENCRYPTION ===== -->
+    <h2>🔐 Encryption: Keeping Data Secure</h2>
+    <p><strong>Encryption</strong> is the process of scrambling data so that only the intended person can read it. It is used everywhere: online banking, secure websites, private messaging, and more.</p>
+
+    <div class="highlight-box">
+      <i class="fas fa-lightbulb" style="color:#1f6390; margin-right:8px;"></i>
+      <strong>Key Terms:</strong>
+      <ul style="margin-top:0.4rem;">
+        <li><strong>Plaintext</strong> — the original, readable message.</li>
+        <li><strong>Ciphertext</strong> — the scrambled message that looks like nonsense.</li>
+        <li><strong>Cipher</strong> — the method or rule used to scramble and unscramble the message.</li>
+      </ul>
+    </div>
+
+    <h3>How Ciphers Work</h3>
+    <p>A <strong>Caesar cipher</strong> shifts each letter in the alphabet by a fixed number of places. For example, a right shift of 3 turns <code>A → D</code>, <code>B → E</code>, and so on. A <strong>substitution cipher</strong> replaces each letter with a different letter using a secret grid or key.</p>
+
+    <div class="highlight-box amber">
+      <i class="fas fa-triangle-exclamation" style="color:#b45309; margin-right:8px;"></i>
+      <strong>Why it matters:</strong> If someone intercepts an encrypted message, they only see ciphertext — not your passwords, messages, or personal details.
+    </div>
+
+    <!-- ===== INTERACTIVE: CAESAR CIPHER DEMO ===== -->
+    <div class="cipher-demo" id="cipherDemo">
+      <h3><i class="fas fa-key" style="color:#2a6f97;"></i> Interactive: Caesar Cipher Encoder</h3>
+      <p style="font-size:0.9rem; color:#475569;">Type a message and choose a shift to see the encrypted result. Try a right shift of 3 to see how it works!</p>
+
+      <div class="cipher-input-row">
+        <input type="text" id="cipherInput" placeholder="Type a message (letters only)..." value="HELLO">
+        <label style="font-size:0.85rem; font-weight:600; color:#0b2a4a;">Shift:</label>
+        <input type="number" id="cipherShift" value="3" min="1" max="25" style="width:70px; padding:0.7rem 1rem; border:2px solid #e2e8f0; border-radius:40px; font-size:0.95rem; outline:none; background:white; font-family:monospace;">
+        <button class="btn" id="encodeBtn"><i class="fas fa-lock"></i> Encode</button>
+      </div>
+      <div class="cipher-result" id="cipherResult">Result will appear here...</div>
+    </div>
+
+    <!-- ===== DATA ERRORS ===== -->
+    <h2>⚠️ Why Errors Happen in Data Transmission</h2>
+    <p>Data travels across networks as binary (1s and 0s). Sometimes, a bit can <strong>flip</strong> (1 → 0 or 0 → 1) during transmission. This is called a <strong>data error</strong>.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card" style="background:#fff3e0;">
+        <h3><i class="fas fa-bolt" style="color:#e65100;"></i> Power Surges</h3>
+        <p style="font-size:0.85rem;">A sudden spike in electricity can disrupt the signal.</p>
+      </div>
+      <div class="compare-card" style="background:#fff3e0;">
+        <h3><i class="fas fa-plug" style="color:#e65100;"></i> Damaged Cables</h3>
+        <p style="font-size:0.85rem;">Physical damage to wires can break the connection.</p>
+      </div>
+      <div class="compare-card" style="background:#fff3e0;">
+        <h3><i class="fas fa-broadcast-tower" style="color:#e65100;"></i> Interference</h3>
+        <p style="font-size:0.85rem;">Other electronic devices or weather can disrupt wireless signals.</p>
+      </div>
+      <div class="compare-card" style="background:#fff3e0;">
+        <h3><i class="fas fa-user-secret" style="color:#e65100;"></i> Hacking</h3>
+        <p style="font-size:0.85rem;">A malicious attacker could deliberately corrupt data.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box green">
+      <i class="fas fa-check-circle" style="color:#2d8f2d; margin-right:8px;"></i>
+      <strong>How to Check If Data is Safe:</strong>
+      <ul style="margin-top:0.4rem;">
+        <li>Look for <strong>https://</strong> and a <strong>padlock icon</strong> in the address bar.</li>
+        <li><strong>SSL certificates</strong> mean the connection is encrypted.</li>
+        <li>Always check before entering personal information.</li>
+      </ul>
+    </div>
+
+    <!-- ===== AI SEARCH ===== -->
+    <h2>🤖 Intelligent Search Engines &amp; AI</h2>
+    <p>Search engines scan huge databases of websites using <strong>keywords</strong>. <strong>AI (Artificial Intelligence)</strong> makes searches smarter and faster by learning patterns from the data.</p>
+
+    <h3>Keywords Matter</h3>
+    <ul>
+      <li>Good keywords = faster and better results.</li>
+      <li>Instead of typing a long question, pick out the most important words.</li>
+    </ul>
+
+    <h3>Reverse Image Search</h3>
+    <p>Instead of typing words, you upload an image and the AI finds similar images online. It compares shapes, colours, and patterns.</p>
+    <ul>
+      <li>Useful for finding where a photo was taken.</li>
+      <li>Can help identify objects, plants, or animals.</li>
+      <li>Used by Google Images and other search tools.</li>
+    </ul>
+
+    <div class="highlight-box purple">
+      <i class="fas fa-robot" style="color:#8e24aa; margin-right:8px;"></i>
+      <strong>Real-Life AI Examples:</strong>
+      <ul style="margin-top:0.4rem;">
+        <li>Voice assistants (Siri, Alexa).</li>
+        <li>Image recognition apps.</li>
+        <li>Recommendation systems (Netflix, YouTube).</li>
+      </ul>
+    </div>
+
+    <!-- ===== INTERACTIVE: KEYWORD MATCH ===== -->
+    <div class="match-game" id="keywordMatchGame">
+      <h3><i class="fas fa-puzzle-piece" style="color:#2a6f97;"></i> Interactive: Match the Search Phrase to the Best Keywords</h3>
+      <p style="font-size:0.9rem; color:#475569;">Click a search phrase chip, then click the matching keyword slot. Get all three right to win!</p>
+
+      <div class="match-row" id="keywordChips">
+        <div class="chip" data-answer="cars">Pictures of fast red cars driving</div>
+        <div class="chip" data-answer="gadgets">A website with lots of information about the coolest gadgets</div>
+        <div class="chip" data-answer="songs">Find me the top new songs that I can play</div>
+      </div>
+
+      <div class="drop-zone" id="keywordDropZone">
+        <div class="slot" data-slot="cars"><span>fast red cars driving</span></div>
+        <div class="slot" data-slot="gadgets"><span>coolest gadgets information</span></div>
+        <div class="slot" data-slot="songs"><span>top new songs play</span></div>
+      </div>
+
+      <div class="feedback" id="keywordMatchFeedback"></div>
+      <button class="btn secondary" id="resetKeywordMatch" style="margin-top:0.8rem;"><i class="fas fa-rotate-left"></i> Reset</button>
+    </div>
+
+    <!-- ===== CLASS ACTIVITIES ===== -->
+    <h2>📝 Class Activities</h2>
+    <ul>
+      <li><strong>Worksheet 3</strong> — Complete the cipher tasks and the reverse image search activity.</li>
+      <li><strong>Cipher Practice</strong> — Encode and decode messages using the Caesar cipher tool above.</li>
+      <li><strong>Search Engine Challenge</strong> — Use a search engine to find information about a topic. Identify the keywords you would use.</li>
+    </ul>
+
+    <!-- ===== MAIN TASK ===== -->
+    <div class="main-task">
+      <span class="badge">⭐ Main Task</span>
+      <div>
+        <h3>📝 Worksheet 3 — the focus of today's lesson</h3>
+        <p>Complete <strong>Worksheet 3</strong> to review encryption, ciphers, data errors, and AI search. Use the interactive tools above to help you.</p>
+        <p>These are the primary assessed tasks for this lesson — everything else on this page supports them.</p>
+      </div>
+    </div>
+
+    <!-- ===== EXTENSION TASKS ===== -->
+    <h2>🚀 Extension Tasks</h2>
+    <p>Finished early? Visit the link below and choose any resource from the <strong>Mr. Ellis School useful resources</strong> page to explore further. Pick something that interests you!</p>
+
+    <div class="extension-card">
+      <div class="ext-icon"><i class="fas fa-rocket"></i></div>
+      <div>
+        <h4>Choose Your Own Extension</h4>
+        <p>Explore AI, build games, practise Python, design databases, and much more. The choice is yours — pick an activity that sparks your curiosity.</p>
+        <a href="https://mr-ellis.github.io/School/" target="_blank" class="ext-link">
+          <i class="fas fa-arrow-up-right-from-square"></i> Open Mr. Ellis School Resources
+        </a>
+      </div>
+    </div>
+
+    <div class="highlight-box green">
+      <i class="fas fa-lightbulb" style="color:#2d8f2d; margin-right:8px;"></i>
+      <strong>Extension Discussion:</strong> After trying one of the resources, discuss with a partner: How does the activity you chose connect to what we have learned about encryption, data errors, or AI search?
+    </div>
+
+    <!-- ===== QUICK RECAP ===== -->
+    <h2>⚡ Quick Recap</h2>
+    <ul>
+      <li><strong>Encryption</strong> = scrambles data so only the intended person can read it.</li>
+      <li><strong>Plaintext</strong> = original message; <strong>Ciphertext</strong> = scrambled message.</li>
+      <li><strong>Caesar cipher</strong> = shifts letters in the alphabet by a fixed number.</li>
+      <li><strong>Data errors</strong> = happen when a bit flips due to interference, power surges, or hacking.</li>
+      <li><strong>AI search</strong> = uses keywords and machine learning to find results faster.</li>
+      <li><strong>Reverse image search</strong> = uses AI to find similar images online.</li>
+    </ul>
+
+    <!-- ===== SELF-CHECK QUIZ ===== -->
+    <div class="quiz" id="quiz">
+      <h3><i class="fas fa-circle-question" style="color:#2a6f97;"></i> Quick Self-Check</h3>
+      <p style="font-size:0.9rem; color:#475569;">Click an answer to see if you're right. This is just for you — no marks are recorded.</p>
+
+      <div class="q" data-correct="b">
+        <p>1. What is the original, readable message called before encryption?</p>
+        <button data-opt="a">A. Ciphertext</button>
+        <button data-opt="b">B. Plaintext</button>
+        <button data-opt="c">C. Encrypted text</button>
+        <button data-opt="d">D. Cipher</button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="c">
+        <p>2. In a Caesar cipher with a right shift of 2, what does 'A' become?</p>
+        <button data-opt="a">A. A</button>
+        <button data-opt="b">B. B</button>
+        <button data-opt="c">C. C</button>
+        <button data-opt="d">D. D</button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="d">
+        <p>3. Which of these can cause a data error during transmission?</p>
+        <button data-opt="a">A. Using a strong password</button>
+        <button data-opt="b">B. Turning off the monitor</button>
+        <button data-opt="c">C. Using a wireless mouse</button>
+        <button data-opt="d">D. Electrical interference</button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="a">
+        <p>4. What does AI use to make search results smarter and faster?</p>
+        <button data-opt="a">A. Learning patterns from data</button>
+        <button data-opt="b">B. Guessing randomly</button>
+        <button data-opt="c">C. Asking the user for answers</button>
+        <button data-opt="d">D. Slowing down the search</button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="b">
+        <p>5. What is reverse image search useful for?</p>
+        <button data-opt="a">A. Editing photos</button>
+        <button data-opt="b">B. Finding similar images online</button>
+        <button data-opt="c">C. Sending encrypted messages</button>
+        <button data-opt="d">D. Fixing data errors</button>
+        <div class="answer-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ===== KEYWORDS ===== -->
+    <h2>🔑 Keywords</h2>
+    <div class="keyword-row">
+      <span>encryption</span>
+      <span>plaintext</span>
+      <span>ciphertext</span>
+      <span>cipher</span>
+      <span>Caesar cipher</span>
+      <span>substitution cipher</span>
+      <span>data error</span>
+      <span>bit flip</span>
+      <span>interference</span>
+      <span>AI</span>
+      <span>keywords</span>
+      <span>reverse image search</span>
+      <span>SSL certificate</span>
+      <span>HTTPS</span>
+      <span>padlock</span>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <hr class="divider" />
+  <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #5d7f9a; padding: 0.5rem 0; flex-wrap: wrap; gap: 0.5rem;">
+    <span><i class="fas fa-arrow-left" style="margin-right: 6px;"></i><a href="../unit7-3-Accessing-the-Internet.html" style="color: #1f6390; text-decoration: none;">Back to 7.3 Accessing the Internet</a></span>
+    <span>7.3 Lesson 3 · Encryption, Data Errors &amp; AI Search</span>
+  </div>
+
+</div>
+
+<script>
+  // ===== CAESAR CIPHER DEMO =====
+  (function() {
+    const input = document.getElementById('cipherInput');
+    const shiftInput = document.getElementById('cipherShift');
+    const result = document.getElementById('cipherResult');
+    const encodeBtn = document.getElementById('encodeBtn');
+
+    function caesarEncode(text, shift) {
+      return text.toUpperCase().replace(/[A-Z]/g, function(ch) {
+        var code = ch.charCodeAt(0) - 65;
+        var shifted = (code + shift) % 26;
+        return String.fromCharCode(shifted + 65);
+      });
+    }
+
+    function updateResult() {
+      var text = input.value.trim();
+      var shift = parseInt(shiftInput.value) || 3;
+      if (shift < 1) shift = 1;
+      if (shift > 25) shift = 25;
+      shiftInput.value = shift;
+      if (text === '') {
+        result.textContent = 'Type a message to see the result...';
+      } else {
+        result.textContent = caesarEncode(text, shift);
+      }
+    }
+
+    encodeBtn.addEventListener('click', updateResult);
+    input.addEventListener('input', updateResult);
+    shiftInput.addEventListener('input', updateResult);
+
+    // Initial run
+    updateResult();
+  })();
+
+  // ===== KEYWORD MATCH GAME =====
+  (function() {
+    const chips = document.querySelectorAll('#keywordChips .chip');
+    const slots = document.querySelectorAll('#keywordDropZone .slot');
+    const feedback = document.getElementById('keywordMatchFeedback');
+    const resetBtn = document.getElementById('resetKeywordMatch');
+    let selectedChip = null;
+
+    function clearSelection() {
+      chips.forEach(c => c.classList.remove('selected'));
+      selectedChip = null;
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (chip.style.display === 'none') return;
+        clearSelection();
+        selectedChip = chip;
+        chip.classList.add('selected');
+      });
+    });
+
+    slots.forEach(slot => {
+      slot.addEventListener('click', () => {
+        if (slot.classList.contains('correct')) return;
+
+        if (!selectedChip) {
+          feedback.textContent = '👆 Pick a phrase first, then click a slot.';
+          feedback.className = 'feedback no';
+          return;
+        }
+
+        const chipAnswer = selectedChip.getAttribute('data-answer');
+        const slotAnswer = slot.getAttribute('data-slot');
+        const slotLabel = slot.querySelector('span') ? slot.querySelector('span').textContent : slot.textContent;
+        const chipLabel = selectedChip.textContent.trim();
+
+        if (chipAnswer === slotAnswer) {
+          slot.classList.add('correct');
+          slot.classList.remove('incorrect');
+          slot.innerHTML = '<span style="font-weight:700;">✅ ' + slotLabel + '</span>';
+          selectedChip.style.display = 'none';
+          clearSelection();
+          feedback.textContent = '✅ Correct!';
+          feedback.className = 'feedback ok';
+        } else {
+          slot.classList.add('incorrect');
+          feedback.textContent = '❌ Not quite — try again.';
+          feedback.className = 'feedback no';
+          setTimeout(() => slot.classList.remove('incorrect'), 800);
+          clearSelection();
+        }
+
+        const allFilled = document.querySelectorAll('#keywordDropZone .slot.correct').length === 3;
+        if (allFilled) {
+          feedback.textContent = '🎉 All matched! Great work.';
+          feedback.className = 'feedback ok';
+        }
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      slots.forEach(s => {
+        s.classList.remove('correct', 'incorrect');
+        const slotKey = s.getAttribute('data-slot');
+        const label = slotKey === 'cars' ? 'fast red cars driving'
+          : slotKey === 'gadgets' ? 'coolest gadgets information'
+          : 'top new songs play';
+        s.innerHTML = '<span>' + label + '</span>';
+      });
+      chips.forEach(c => { c.style.display = ''; c.classList.remove('selected'); });
+      feedback.textContent = '';
+      clearSelection();
+    });
+  })();
+
+  // ===== QUIZ =====
+  (function() {
+    const questions = document.querySelectorAll('#quiz .q');
+    questions.forEach(q => {
+      const correct = q.getAttribute('data-correct');
+      const buttons = q.querySelectorAll('button');
+      const fb = q.querySelector('.answer-feedback');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('correct', 'incorrect'));
+          const chosen = btn.getAttribute('data-opt');
+          if (chosen === correct) {
+            btn.classList.add('correct');
+            fb.textContent = '✅ Correct!';
+            fb.className = 'answer-feedback ok';
+          } else {
+            btn.classList.add('incorrect');
+            fb.textContent = '❌ Not quite. Try again.';
+            fb.className = 'answer-feedback no';
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
