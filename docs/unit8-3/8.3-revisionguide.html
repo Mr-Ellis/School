@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8.3 Revision Guide · Software, Binary, Logic &amp; Memory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255, 200, 120, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(120, 200, 255, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(200, 160, 255, 0.10) 0%, transparent 60%),
+                linear-gradient(135deg, #fef9f3 0%, #eef6fb 50%, #f5f0fc 100%);
+            color: #1a2639;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 1.2rem; margin-bottom: 2.2rem;
+            background: linear-gradient(120deg, #1b3a5c 0%, #2a6f97 45%, #6a4c93 100%);
+            border-radius: 32px; padding: 1.8rem 2rem;
+            box-shadow: 0 14px 36px -10px rgba(20, 50, 90, 0.35);
+            position: relative; overflow: hidden;
+        }
+        .header::after {
+            content: ""; position: absolute; top: -50%; right: -10%;
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .header-left h1 {
+            font-size: 2.4rem; font-weight: 700; letter-spacing: -0.02em;
+            color: #fff; display: flex; align-items: center; gap: 14px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .header-left h1 i { color: #ffd166; font-size: 2.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+        .header-left .subhead {
+            color: rgba(255,255,255,0.9); font-size: 0.98rem;
+            margin-top: 0.4rem; padding-left: 0.2rem;
+            display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+        }
+        .header-left .subhead span {
+            background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.82rem; font-weight: 500; color: #fff;
+        }
+        .progress-wrap {
+            background: rgba(255,255,255,0.95); border-radius: 60px;
+            padding: 0.6rem 1.4rem 0.6rem 1rem;
+            box-shadow: 0 6px 18px rgba(0,20,40,0.12);
+            display: flex; align-items: center; gap: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.6); position: relative; z-index: 1;
+        }
+        .progress-label { font-size: 0.85rem; font-weight: 600; color: #1b3a5c; white-space: nowrap; }
+        .progress-bar-bg { width: 140px; height: 10px; background: #e2ebf5; border-radius: 20px; overflow: hidden; }
+        .progress-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #ef476f, #ffd166, #06d6a0, #118ab2, #6a4c93);
+            background-size: 300% 100%; border-radius: 20px;
+            transition: width 0.4s ease;
+            animation: rainbowShift 4s linear infinite;
+        }
+        @keyframes rainbowShift { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+        .progress-pct { font-size: 0.85rem; font-weight: 700; color: #6a4c93; min-width: 36px; text-align: right; }
+
+        /* ---------- GRID ---------- */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 0.5rem; }
+        .card {
+            background: #fff; border-radius: 24px;
+            padding: 1.6rem 1.6rem 1.8rem 1.6rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
+            position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+            background: var(--accent, #2a6f97); border-radius: 24px 24px 0 0;
+        }
+        .card[data-card="1"] { --accent: #ef476f; --accent-light: #fde2e8; }
+        .card[data-card="2"] { --accent: #f78c6b; --accent-light: #fde6db; }
+        .card[data-card="3"] { --accent: #ffd166; --accent-light: #fff3d6; }
+        .card[data-card="4"] { --accent: #06d6a0; --accent-light: #d9f7ec; }
+        .card[data-card="5"] { --accent: #118ab2; --accent-light: #d7eef6; }
+        .card[data-card="6"] { --accent: #e63946; --accent-light: #fbdde0; }
+        .card[data-card="7"] { --accent: #2a9d8f; --accent-light: #d8f0ec; }
+        .card[data-card="8"] { --accent: #6a4c93; --accent-light: #e8def4; }
+        .card[data-card="9"] { --accent: #ff8fab; --accent-light: #ffe2eb; }
+        .card[data-card="10"] { --accent: #457b9d; --accent-light: #dceaf2; }
+        .card[data-card="11"] { --accent: #e76f51; --accent-light: #fce4dc; }
+        .card[data-card="12"] { --accent: #2a9d8f; --accent-light: #d8f0ec; }
+        .card:hover {
+            box-shadow: 0 18px 36px -12px rgba(20,60,100,0.18), 0 2px 8px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+        .card-full { grid-column: 1 / -1; }
+
+        /* ---------- CARD HEADER / TOGGLE ---------- */
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 0.8rem; cursor: pointer; user-select: none;
+            border-bottom: 2px solid #eef2f8;
+            padding-bottom: 0.6rem; margin-bottom: 1.1rem;
+        }
+        .card-head h2 {
+            font-size: 1.25rem; font-weight: 600; color: #1f3b5c;
+            display: flex; align-items: center; gap: 0.7rem;
+            margin: 0; padding: 0; border: none;
+        }
+        .card-head h2 .num {
+            background: var(--accent, #2a6f97); color: #fff;
+            font-size: 0.8rem; font-weight: 700;
+            width: 1.9rem; height: 1.9rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 50%; flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        }
+        .card-head .toggle-icon {
+            color: #8aa2bc; font-size: 1rem;
+            transition: transform 0.25s ease; flex-shrink: 0;
+        }
+        .card.collapsed .card-head .toggle-icon { transform: rotate(-90deg); }
+        .card-body {
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.25s ease;
+            max-height: 5000px; opacity: 1;
+        }
+        .card.collapsed .card-body { max-height: 0; opacity: 0; pointer-events: none; }
+
+        /* ---------- TABLES ---------- */
+        table {
+            width: 100%; border-collapse: collapse; font-size: 0.9rem;
+            margin: 0.8rem 0 0.6rem 0; border-radius: 14px;
+            overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        }
+        th {
+            background: var(--accent-light, #e9f1f9); color: #0b2b4b;
+            font-weight: 600; text-align: left;
+            padding: 0.65rem 0.8rem; font-size: 0.83rem; letter-spacing: 0.02em;
+        }
+        td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #f1f5fa; vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+
+        /* ---------- TEXT ELEMENTS ---------- */
+        h3 { font-size: 1.02rem; font-weight: 600; color: #1e3f60; margin: 1.2rem 0 0.5rem 0; }
+        h3:first-of-type { margin-top: 0.2rem; }
+        ul, ol { padding-left: 1.5rem; margin: 0.5rem 0 0.7rem 0; }
+        li { margin-bottom: 0.3rem; }
+        .note {
+            background: var(--accent-light, #eef4fa);
+            border-left: 6px solid var(--accent, #2a6f97);
+            padding: 0.9rem 1.1rem; border-radius: 12px;
+            margin: 1rem 0 0.4rem 0; font-size: 0.9rem; color: #17324d;
+        }
+        .note strong { color: #0b2b4b; }
+        code {
+            background: #f0f4f8; padding: 0.1rem 0.4rem; border-radius: 6px;
+            font-family: 'Courier New', monospace; font-size: 0.88rem;
+            color: #b5305a; font-weight: 600;
+        }
+        pre {
+            background: #1e2a3a; color: #e8eef7;
+            padding: 1rem 1.2rem; border-radius: 14px;
+            overflow-x: auto; font-family: 'Courier New', monospace;
+            font-size: 0.85rem; line-height: 1.6;
+            margin: 0.8rem 0;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+        }
+        pre .kw { color: #ff9eb5; }
+        pre .fn { color: #7ee0c0; }
+        pre .str { color: #ffd166; }
+        pre .num { color: #a8d8ff; }
+        pre .com { color: #7f9ab5; font-style: italic; }
+
+        /* ---------- SELF CHECK ---------- */
+        .self-check {
+            margin-top: 1.2rem; border-top: 1px dashed #cbddee; padding-top: 0.9rem;
+        }
+        .self-check-btn {
+            background: #f5f9fe; border: 1px solid var(--accent, #c7d9ea);
+            color: #1f4a73; font-weight: 600; font-size: 0.85rem;
+            padding: 0.4rem 1.2rem; border-radius: 40px;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: background 0.15s ease, border-color 0.15s ease;
+            font-family: inherit;
+        }
+        .self-check-btn:hover { background: var(--accent-light, #d9e6f2); border-color: var(--accent, #9bb8d4); }
+        .self-check-btn i { font-size: 0.8rem; transition: transform 0.2s ease; }
+        .self-check-btn.open i { transform: rotate(90deg); }
+        .self-check-content {
+            display: none;
+            margin-top: 0.7rem;
+            background: #f9fbfe; border-radius: 12px;
+            padding: 0.8rem 1rem; border: 1px solid var(--accent-light, #e0ecf8);
+        }
+        .self-check-content.open { display: block; }
+        .self-check-content p { font-size: 0.88rem; color: #2c3e50; margin-bottom: 0.4rem; }
+        .self-check-content p:last-child { margin-bottom: 0; }
+
+        .answer-toggle-btn {
+            background: transparent; border: 1px dashed var(--accent, #9bb8d4);
+            color: var(--accent, #1f4a73); font-weight: 600; font-size: 0.8rem;
+            padding: 0.3rem 1rem; border-radius: 40px;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+            transition: background 0.15s ease; font-family: inherit; margin-top: 0.3rem;
+        }
+        .answer-toggle-btn:hover { background: var(--accent-light, #eef4fa); }
+        .answer-toggle-btn i { font-size: 0.75rem; transition: transform 0.2s ease; }
+        .answer-toggle-btn.open i { transform: rotate(90deg); }
+        .answer-content { display: none; margin-top: 0.4rem; }
+        .answer-content.open { display: block; }
+        .answer-content .answer { color: #1f6e43; font-weight: 600; }
+
+        /* ---------- CHECKBOX PROGRESS ---------- */
+        .card-progress {
+            display: flex; align-items: center; gap: 0.5rem;
+            margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid #eef4fa;
+        }
+        .card-progress label {
+            font-size: 0.78rem; font-weight: 500; color: #5d7f9a;
+            cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
+        }
+        .card-progress input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: var(--accent, #1f6e9c); cursor: pointer;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer-note {
+            margin-top: 2.5rem; padding-top: 1.5rem;
+            border-top: 2px solid #d4e2f0;
+            font-size: 0.88rem; color: #3d556b;
+            text-align: center; font-style: italic;
+        }
+        .footer-note i { color: #6a4c93; margin-right: 6px; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 800px) {
+            .grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            body { padding: 1rem; }
+            .header { padding: 1.4rem 1.4rem; border-radius: 24px; }
+            .header-left h1 { font-size: 1.8rem; }
+            .header-left h1 i { font-size: 1.6rem; }
+            .progress-wrap { width: 100%; justify-content: space-between; }
+            .progress-bar-bg { flex: 1; width: auto; }
+            .card { padding: 1.2rem 1.1rem 1.4rem 1.1rem; }
+        }
+        @media (max-width: 450px) {
+            .header-left h1 { font-size: 1.5rem; flex-wrap: wrap; }
+            .progress-label { font-size: 0.72rem; }
+            .card-head h2 { font-size: 1rem; }
+            .card-head h2 .num { width: 1.5rem; height: 1.5rem; font-size: 0.68rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ========== HEADER ========== -->
+        <div class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-microchip"></i> 8.3 Revision Guide</h1>
+                <div class="subhead">
+                    <i class="fas fa-laptop-code" style="color:#ffd166;"></i>
+                    Software · Binary · Logic Gates · Memory · Compression
+                    <span>Self‑study</span>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <span class="progress-label"><i class="fas fa-tasks" style="margin-right:6px;color:#6a4c93;"></i>Progress</span>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+                <span class="progress-pct" id="progressPct">0%</span>
+            </div>
+        </div>
+
+        <!-- ========== GRID START ========== -->
+        <div class="grid">
+
+            <!-- 1. SOFTWARE: SYSTEMS VS APPLICATIONS -->
+            <div class="card" data-card="1">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">1</span> Software: Systems vs Applications</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p><strong>Software</strong> is the programs that run on a computing device. There are two main types:</p>
+
+                    <h3>Systems Software</h3>
+                    <ul>
+                        <li>Runs the device and helps everything else work.</li>
+                        <li>The main example is the <strong>operating system (OS)</strong> — like Windows, macOS, Linux, Android or iOS.</li>
+                        <li>The OS manages hardware and provides a user <strong>interface</strong>.</li>
+                    </ul>
+
+                    <h3>Applications Software</h3>
+                    <ul>
+                        <li>Programs that help you complete a specific task.</li>
+                        <li>Examples: web browsers, word processors, games, simulators.</li>
+                        <li>Some are <strong>general-purpose</strong> (word processor) and some are <strong>specific purpose</strong> (flight simulator).</li>
+                    </ul>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> Is a web browser systems software or applications software?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Applications software — it helps the user complete a task.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="1"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. UTILITY PROGRAMS -->
+            <div class="card" data-card="2">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">2</span> Utility Programs</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p><strong>Utility programs</strong> are part of systems software. They are extra tools that keep your device running smoothly.</p>
+
+                    <table>
+                        <tr><th>Utility</th><th>Purpose</th></tr>
+                        <tr><td><strong>Antivirus</strong></td><td>Protects against harmful software (malware).</td></tr>
+                        <tr><td><strong>Firewall</strong></td><td>Blocks unauthorised access to the device.</td></tr>
+                        <tr><td><strong>Backup</strong></td><td>Saves copies of files in case originals are lost.</td></tr>
+                        <tr><td><strong>Compression</strong></td><td>Reduces file size to save space.</td></tr>
+                    </table>
+
+                    <div class="note">
+                        <strong>Remember:</strong> Utility programs are different from the operating system. The OS runs the whole device; utilities are tools the user selects for specific maintenance tasks.
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="2"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ASCII AND CHARACTER SETS -->
+            <div class="card" data-card="3">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">3</span> ASCII and Character Sets</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Computers only understand <strong>1s and 0s (binary)</strong>. <strong>ASCII</strong> (American Standard Code for Information Interchange) gives each character its own unique binary pattern.</p>
+
+                    <table>
+                        <tr><th>Character</th><th>ASCII Binary</th></tr>
+                        <tr><td><strong>A</strong></td><td><code>01000001</code></td></tr>
+                        <tr><td><strong>a</strong></td><td><code>01100001</code></td></tr>
+                        <tr><td><strong>0</strong> (zero)</td><td><code>00110000</code></td></tr>
+                        <tr><td><strong>Space</strong></td><td><code>00100000</code></td></tr>
+                    </table>
+
+                    <div class="note">
+                        <strong>Important:</strong> The ASCII code for the number character <code>"0"</code> is <code>00110000</code>. This is different from the binary number <code>0</code>, which is <code>00000000</code>. The ASCII code represents the <em>character</em>, not the value.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What ASCII binary represents the letter 'B'?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> <code>01000010</code> (A is 01000001, so B is one more).</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="3"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. BINARY AND DENARY CONVERSION -->
+            <div class="card" data-card="4">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">4</span> Binary &amp; Denary Conversion</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Computers use <strong>binary (base 2)</strong> — only 0 and 1. Our normal number system is <strong>denary (base 10)</strong> — digits 0–9.</p>
+
+                    <h3>Place Values</h3>
+                    <table>
+                        <tr><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+                        <tr><td colspan="8" style="text-align:center; font-size:0.85rem; color:#64748b;">Each place value doubles as you move left</td></tr>
+                    </table>
+
+                    <h3>Binary → Denary</h3>
+                    <p><strong>Example:</strong> <code>1011</code> = (1 × 8) + (0 × 4) + (1 × 2) + (1 × 1) = <strong>11</strong></p>
+
+                    <h3>Denary → Binary</h3>
+                    <p><strong>Method 1 (Division-by-2):</strong> Divide by 2 repeatedly, record remainders, read bottom to top.</p>
+                    <p><strong>Method 2 (Place-value):</strong> Subtract the largest possible place value, write 1 if you can, 0 if you can't.</p>
+
+                    <div class="note">
+                        <strong>Example:</strong> Convert 11 to binary using place-value:<br>
+                        11 − 8 = 3 → <strong>1</strong><br>
+                        3 − 4 = can't → <strong>0</strong><br>
+                        3 − 2 = 1 → <strong>1</strong><br>
+                        1 − 1 = 0 → <strong>1</strong><br>
+                        Result: <code>1011</code>
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What is <code>00001111</code> in denary?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> 15 (8 + 4 + 2 + 1 = 15).</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="4"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. LOGIC GATES (AND, OR, NOT) -->
+            <div class="card" data-card="5">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">5</span> Logic Gates (AND, OR, NOT)</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Logic gates are the building blocks of digital circuits. They take binary inputs and produce a binary output based on a rule.</p>
+
+                    <table>
+                        <tr><th>Gate</th><th>Rule</th></tr>
+                        <tr><td><strong>NOT</strong></td><td>Reverses the input (1 → 0, 0 → 1).</td></tr>
+                        <tr><td><strong>AND</strong></td><td>Outputs 1 only if <strong>both</strong> inputs are 1.</td></tr>
+                        <tr><td><strong>OR</strong></td><td>Outputs 1 if <strong>at least one</strong> input is 1.</td></tr>
+                    </table>
+
+                    <h3>Truth Table Practice</h3>
+                    <table>
+                        <tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th></tr>
+                        <tr><td>0</td><td>0</td><td style="color:#b71c1c; font-weight:bold;">0</td><td style="color:#b71c1c; font-weight:bold;">0</td></tr>
+                        <tr><td>0</td><td>1</td><td style="color:#b71c1c; font-weight:bold;">0</td><td style="color:#1f6e43; font-weight:bold;">1</td></tr>
+                        <tr><td>1</td><td>0</td><td style="color:#b71c1c; font-weight:bold;">0</td><td style="color:#1f6e43; font-weight:bold;">1</td></tr>
+                        <tr><td>1</td><td>1</td><td style="color:#1f6e43; font-weight:bold;">1</td><td style="color:#1f6e43; font-weight:bold;">1</td></tr>
+                    </table>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What is the output of an AND gate when the inputs are 1 and 0?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> 0 — AND only outputs 1 when both inputs are 1.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="5"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. PRIMARY MEMORY: RAM AND ROM -->
+            <div class="card" data-card="6">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">6</span> Primary Memory: RAM &amp; ROM</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p><strong>Primary memory</strong> is active while the device is on. It includes RAM and ROM.</p>
+
+                    <table>
+                        <tr><th>Type</th><th>Volatile?</th><th>Purpose</th></tr>
+                        <tr><td><strong>RAM</strong></td><td style="color:#b71c1c;">Yes</td><td>Stores programs and files currently in use.</td></tr>
+                        <tr><td><strong>ROM</strong></td><td style="color:#1f6e43;">No</td><td>Stores the boot-up program (BIOS).</td></tr>
+                    </table>
+
+                    <div class="note">
+                        <strong>Volatile</strong> means the data is lost when the power is turned off. RAM is volatile; ROM is non-volatile.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> Which type of memory is volatile?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> RAM.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="6"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. SECONDARY STORAGE -->
+            <div class="card" data-card="7">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">7</span> Secondary Storage</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p><strong>Secondary storage</strong> is permanent storage — it keeps data even when the power is off.</p>
+
+                    <ul>
+                        <li><strong>HDD (Hard Disk Drive)</strong> — magnetic storage, good for large amounts of data.</li>
+                        <li><strong>SSD (Solid State Drive)</strong> — flash memory, faster than HDD.</li>
+                    </ul>
+
+                    <div class="note">
+                        <strong>Think of it like this:</strong> Primary memory (RAM) is like your desk — you keep what you're working on right now. Secondary storage is like a filing cabinet — you store things there for later.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> Is an SSD primary memory or secondary storage?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Secondary storage — it is permanent and non-volatile.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="7"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. FILE COMPRESSION & RLE -->
+            <div class="card" data-card="8">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">8</span> File Compression &amp; RLE</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p><strong>Compression</strong> reduces the size of a file. This is important because it:</p>
+                    <ul>
+                        <li>Saves space on storage devices.</li>
+                        <li>Saves bandwidth when sending files over the internet.</li>
+                        <li>Makes downloads and uploads faster.</li>
+                    </ul>
+
+                    <h3>Run-Length Encoding (RLE)</h3>
+                    <p><strong>RLE</strong> replaces repeated characters with a count and the character.</p>
+                    <ul>
+                        <li><code>AAAABBBCCD</code> becomes <code>4A3B2C1D</code></li>
+                        <li><code>WWWWW</code> becomes <code>5W</code></li>
+                        <li><code>XYZ</code> becomes <code>1X1Y1Z</code></li>
+                    </ul>
+
+                    <div class="note">
+                        <strong>Watch out:</strong> RLE works best when there are long runs of the same character. If every character is different, RLE can actually make the file <em>larger</em> (because you add a count to each character).
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> How would RLE compress <code>AAABBBCCC</code>?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> <code>3A3B3C</code>.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="8"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. KEY DEFINITIONS -->
+            <div class="card" data-card="9">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">9</span> Key Definitions</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Make sure you can define these keywords precisely. Try to say the definition out loud before clicking reveal:</p>
+
+                    <ul>
+                        <li><strong>Systems software</strong></li>
+                        <li><strong>Applications software</strong></li>
+                        <li><strong>Operating system</strong></li>
+                        <li><strong>Utility program</strong></li>
+                        <li><strong>ASCII</strong></li>
+                        <li><strong>Binary</strong></li>
+                        <li><strong>Denary</strong></li>
+                        <li><strong>RAM</strong></li>
+                        <li><strong>ROM</strong></li>
+                        <li><strong>Volatile</strong></li>
+                        <li><strong>Compression</strong></li>
+                        <li><strong>Run-Length Encoding (RLE)</strong></li>
+                    </ul>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Reveal Definitions</button>
+                        <div class="self-check-content">
+                            <p><strong>Systems software:</strong> The software that helps a user run the computer.</p>
+                            <p><strong>Applications software:</strong> The software that users access to carry out tasks.</p>
+                            <p><strong>Operating system:</strong> The systems software that manages hardware and software, giving the user an interface to operate the computer.</p>
+                            <p><strong>Utility program:</strong> A program used to help maintain a digital device.</p>
+                            <p><strong>ASCII:</strong> A 7-bit binary code that represents all the keys on a standard keyboard.</p>
+                            <p><strong>Binary:</strong> The number system that uses just two digits (0 and 1), also known as Base 2.</p>
+                            <p><strong>Denary:</strong> A number system that uses the digits 0–9 to represent every numerical value.</p>
+                            <p><strong>RAM:</strong> Volatile memory that stores programs and files currently in use.</p>
+                            <p><strong>ROM:</strong> Non-volatile memory that stores the boot-up program (BIOS).</p>
+                            <p><strong>Volatile:</strong> Loses data when the power is turned off.</p>
+                            <p><strong>Compression:</strong> Reducing the size of a file to save space and bandwidth.</p>
+                            <p><strong>Run-Length Encoding (RLE):</strong> A compression method that replaces repeated characters with a count and the character.</p>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="9"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. QUICK RECAP -->
+            <div class="card" data-card="10">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">10</span> Quick Recap</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Systems software</strong> = runs the device (operating system, utility programs).</li>
+                        <li><strong>Applications software</strong> = helps the user complete a task.</li>
+                        <li><strong>ASCII</strong> = a code that gives each character a unique binary pattern (A = 01000001).</li>
+                        <li><strong>Binary</strong> = base 2, using place values 1, 2, 4, 8, 16, 32, 64, 128.</li>
+                        <li><strong>Denary</strong> = base 10, our normal number system (0–9).</li>
+                        <li><strong>NOT</strong> = reverses input. <strong>AND</strong> = both inputs must be 1. <strong>OR</strong> = at least one input must be 1.</li>
+                        <li><strong>RAM</strong> = volatile, stores programs currently in use.</li>
+                        <li><strong>ROM</strong> = non-volatile, stores the boot-up program (BIOS).</li>
+                        <li><strong>Secondary storage</strong> = permanent storage (HDD, SSD).</li>
+                        <li><strong>Compression</strong> = reduces file size to save space and bandwidth.</li>
+                        <li><strong>RLE</strong> = replaces repeated characters with a count and character (e.g., <code>4A</code>).</li>
+                    </ul>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="10"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. SUMMARY CHECKLIST -->
+            <div class="card card-full" data-card="11">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">11</span> Summary — Am I Ready?</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Use this checklist to ensure you are fully prepared for the knowledge check:</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <h3 style="margin-top: 0;">Knowledge Checks</h3>
+                            <ul>
+                                <li>I know the difference between systems software and applications software.</li>
+                                <li>I can name at least three utility programs and explain their purpose.</li>
+                                <li>I know what ASCII is and how it stores text as binary.</li>
+                                <li>I can convert between binary and denary using place values.</li>
+                                <li>I know the truth tables for AND, OR, and NOT gates.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 style="margin-top: 0;">Skill Checks</h3>
+                            <ul>
+                                <li>I can explain the difference between RAM and ROM.</li>
+                                <li>I know that RAM is volatile and ROM is non-volatile.</li>
+                                <li>I can explain why file compression is important.</li>
+                                <li>I can encode and decode data using Run-Length Encoding (RLE).</li>
+                                <li>I know the difference between primary memory and secondary storage.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="note">
+                        <strong>Reminder:</strong> If you are unsure about any of these, go back to the relevant lesson or use the interactive tools on the unit page.
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="11"> I've completed my revision</label>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- GRID END -->
+
+        <div class="footer-note">
+            <i class="fas fa-book"></i> 8.3 Revision Guide · Use alongside your lesson notes and Student's Book.
+        </div>
+    </div>
+
+    <script>
+        /* ---------- EVENT DELEGATION FOR ALL TOGGLES ---------- */
+        document.addEventListener('click', function(e) {
+            // Card header toggle
+            const cardHead = e.target.closest('[data-toggle="card"]');
+            if (cardHead) {
+                const card = cardHead.closest('.card');
+                if (card) card.classList.toggle('collapsed');
+                return;
+            }
+
+            // Self-check toggle
+            const selfCheckBtn = e.target.closest('[data-toggle="self-check"]');
+            if (selfCheckBtn) {
+                const content = selfCheckBtn.parentElement.querySelector('.self-check-content');
+                if (content) {
+                    const isOpen = content.classList.contains('open');
+                    content.classList.toggle('open', !isOpen);
+                    selfCheckBtn.classList.toggle('open', !isOpen);
+                }
+                return;
+            }
+
+            // Answer toggle
+            const answerBtn = e.target.closest('[data-toggle="answer"]');
+            if (answerBtn) {
+                const content = answerBtn.parentElement.querySelector('.answer-content');
+                if (content) {
+                    const isOpen = content.classList.contains('open');
+                    content.classList.toggle('open', !isOpen);
+                    answerBtn.classList.toggle('open', !isOpen);
+                    answerBtn.innerHTML = isOpen
+                        ? '<i class="fas fa-chevron-right"></i> Show answer'
+                        : '<i class="fas fa-chevron-down"></i> Hide answer';
+                }
+                return;
+            }
+        });
+
+        /* ---------- PROGRESS TRACKING ---------- */
+        (function() {
+            const checkboxes = document.querySelectorAll('.progress-check');
+            const fill = document.getElementById('progressFill');
+            const pct = document.getElementById('progressPct');
+            const storageKey = 'revisionGuide8_3_progress';
+
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch(e) { saved = {}; }
+
+            checkboxes.forEach(function(cb) {
+                const cardId = cb.getAttribute('data-card');
+                if (saved[cardId]) cb.checked = true;
+
+                cb.addEventListener('change', function() {
+                    saved[cardId] = this.checked;
+                    localStorage.setItem(storageKey, JSON.stringify(saved));
+                    updateProgress();
+                });
+            });
+
+            function updateProgress() {
+                const total = checkboxes.length;
+                const checked = document.querySelectorAll('.progress-check:checked').length;
+                const percent = total > 0 ? Math.round((checked / total) * 100) : 0;
+                fill.style.width = percent + '%';
+                pct.textContent = percent + '%';
+            }
+
+            updateProgress();
+        })();
+    </script>
+</body>
+</html>
