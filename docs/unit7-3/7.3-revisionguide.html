@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.3 Revision Guide · Connectivity, DNS &amp; Security</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(255, 200, 120, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(120, 200, 255, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(200, 160, 255, 0.10) 0%, transparent 60%),
+                linear-gradient(135deg, #fef9f3 0%, #eef6fb 50%, #f5f0fc 100%);
+            color: #1a2639;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        /* ---------- HEADER ---------- */
+        .header {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 1.2rem; margin-bottom: 2.2rem;
+            background: linear-gradient(120deg, #1b3a5c 0%, #2a6f97 45%, #6a4c93 100%);
+            border-radius: 32px; padding: 1.8rem 2rem;
+            box-shadow: 0 14px 36px -10px rgba(20, 50, 90, 0.35);
+            position: relative; overflow: hidden;
+        }
+        .header::after {
+            content: ""; position: absolute; top: -50%; right: -10%;
+            width: 320px; height: 320px;
+            background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, transparent 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        .header-left h1 {
+            font-size: 2.4rem; font-weight: 700; letter-spacing: -0.02em;
+            color: #fff; display: flex; align-items: center; gap: 14px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .header-left h1 i { color: #ffd166; font-size: 2.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+        .header-left .subhead {
+            color: rgba(255,255,255,0.9); font-size: 0.98rem;
+            margin-top: 0.4rem; padding-left: 0.2rem;
+            display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
+        }
+        .header-left .subhead span {
+            background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+            padding: 0.2rem 1rem; border-radius: 40px;
+            font-size: 0.82rem; font-weight: 500; color: #fff;
+        }
+        .progress-wrap {
+            background: rgba(255,255,255,0.95); border-radius: 60px;
+            padding: 0.6rem 1.4rem 0.6rem 1rem;
+            box-shadow: 0 6px 18px rgba(0,20,40,0.12);
+            display: flex; align-items: center; gap: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.6); position: relative; z-index: 1;
+        }
+        .progress-label { font-size: 0.85rem; font-weight: 600; color: #1b3a5c; white-space: nowrap; }
+        .progress-bar-bg { width: 140px; height: 10px; background: #e2ebf5; border-radius: 20px; overflow: hidden; }
+        .progress-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #ef476f, #ffd166, #06d6a0, #118ab2, #6a4c93);
+            background-size: 300% 100%; border-radius: 20px;
+            transition: width 0.4s ease;
+            animation: rainbowShift 4s linear infinite;
+        }
+        @keyframes rainbowShift { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+        .progress-pct { font-size: 0.85rem; font-weight: 700; color: #6a4c93; min-width: 36px; text-align: right; }
+
+        /* ---------- GRID ---------- */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 0.5rem; }
+        .card {
+            background: #fff; border-radius: 24px;
+            padding: 1.6rem 1.6rem 1.8rem 1.6rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+            transition: box-shadow 0.2s ease, transform 0.15s ease;
+            position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+            background: var(--accent, #2a6f97); border-radius: 24px 24px 0 0;
+        }
+        .card[data-card="1"] { --accent: #ef476f; --accent-light: #fde2e8; }
+        .card[data-card="2"] { --accent: #f78c6b; --accent-light: #fde6db; }
+        .card[data-card="3"] { --accent: #ffd166; --accent-light: #fff3d6; }
+        .card[data-card="4"] { --accent: #06d6a0; --accent-light: #d9f7ec; }
+        .card[data-card="5"] { --accent: #118ab2; --accent-light: #d7eef6; }
+        .card[data-card="6"] { --accent: #e63946; --accent-light: #fbdde0; }
+        .card[data-card="7"] { --accent: #2a9d8f; --accent-light: #d8f0ec; }
+        .card[data-card="8"] { --accent: #6a4c93; --accent-light: #e8def4; }
+        .card[data-card="9"] { --accent: #ff8fab; --accent-light: #ffe2eb; }
+        .card[data-card="10"] { --accent: #457b9d; --accent-light: #dceaf2; }
+        .card[data-card="11"] { --accent: #e76f51; --accent-light: #fce4dc; }
+        .card[data-card="12"] { --accent: #2a9d8f; --accent-light: #d8f0ec; }
+        .card:hover {
+            box-shadow: 0 18px 36px -12px rgba(20,60,100,0.18), 0 2px 8px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+        .card-full { grid-column: 1 / -1; }
+
+        /* ---------- CARD HEADER / TOGGLE ---------- */
+        .card-head {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 0.8rem; cursor: pointer; user-select: none;
+            border-bottom: 2px solid #eef2f8;
+            padding-bottom: 0.6rem; margin-bottom: 1.1rem;
+        }
+        .card-head h2 {
+            font-size: 1.25rem; font-weight: 600; color: #1f3b5c;
+            display: flex; align-items: center; gap: 0.7rem;
+            margin: 0; padding: 0; border: none;
+        }
+        .card-head h2 .num {
+            background: var(--accent, #2a6f97); color: #fff;
+            font-size: 0.8rem; font-weight: 700;
+            width: 1.9rem; height: 1.9rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 50%; flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+        }
+        .card-head .toggle-icon {
+            color: #8aa2bc; font-size: 1rem;
+            transition: transform 0.25s ease; flex-shrink: 0;
+        }
+        .card.collapsed .card-head .toggle-icon { transform: rotate(-90deg); }
+        .card-body {
+            overflow: hidden;
+            transition: max-height 0.3s ease, opacity 0.25s ease;
+            max-height: 5000px; opacity: 1;
+        }
+        .card.collapsed .card-body { max-height: 0; opacity: 0; pointer-events: none; }
+
+        /* ---------- TABLES ---------- */
+        table {
+            width: 100%; border-collapse: collapse; font-size: 0.9rem;
+            margin: 0.8rem 0 0.6rem 0; border-radius: 14px;
+            overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        }
+        th {
+            background: var(--accent-light, #e9f1f9); color: #0b2b4b;
+            font-weight: 600; text-align: left;
+            padding: 0.65rem 0.8rem; font-size: 0.83rem; letter-spacing: 0.02em;
+        }
+        td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #f1f5fa; vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+
+        /* ---------- TEXT ELEMENTS ---------- */
+        h3 { font-size: 1.02rem; font-weight: 600; color: #1e3f60; margin: 1.2rem 0 0.5rem 0; }
+        h3:first-of-type { margin-top: 0.2rem; }
+        ul, ol { padding-left: 1.5rem; margin: 0.5rem 0 0.7rem 0; }
+        li { margin-bottom: 0.3rem; }
+        .note {
+            background: var(--accent-light, #eef4fa);
+            border-left: 6px solid var(--accent, #2a6f97);
+            padding: 0.9rem 1.1rem; border-radius: 12px;
+            margin: 1rem 0 0.4rem 0; font-size: 0.9rem; color: #17324d;
+        }
+        .note strong { color: #0b2b4b; }
+        code {
+            background: #f0f4f8; padding: 0.1rem 0.4rem; border-radius: 6px;
+            font-family: 'Courier New', monospace; font-size: 0.88rem;
+            color: #b5305a; font-weight: 600;
+        }
+        pre {
+            background: #1e2a3a; color: #e8eef7;
+            padding: 1rem 1.2rem; border-radius: 14px;
+            overflow-x: auto; font-family: 'Courier New', monospace;
+            font-size: 0.85rem; line-height: 1.6;
+            margin: 0.8rem 0;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);
+        }
+        pre .kw { color: #ff9eb5; }
+        pre .fn { color: #7ee0c0; }
+        pre .str { color: #ffd166; }
+        pre .num { color: #a8d8ff; }
+        pre .com { color: #7f9ab5; font-style: italic; }
+
+        /* ---------- SELF CHECK ---------- */
+        .self-check {
+            margin-top: 1.2rem; border-top: 1px dashed #cbddee; padding-top: 0.9rem;
+        }
+        .self-check-btn {
+            background: #f5f9fe; border: 1px solid var(--accent, #c7d9ea);
+            color: #1f4a73; font-weight: 600; font-size: 0.85rem;
+            padding: 0.4rem 1.2rem; border-radius: 40px;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;
+            transition: background 0.15s ease, border-color 0.15s ease;
+            font-family: inherit;
+        }
+        .self-check-btn:hover { background: var(--accent-light, #d9e6f2); border-color: var(--accent, #9bb8d4); }
+        .self-check-btn i { font-size: 0.8rem; transition: transform 0.2s ease; }
+        .self-check-btn.open i { transform: rotate(90deg); }
+        .self-check-content {
+            display: none;
+            margin-top: 0.7rem;
+            background: #f9fbfe; border-radius: 12px;
+            padding: 0.8rem 1rem; border: 1px solid var(--accent-light, #e0ecf8);
+        }
+        .self-check-content.open { display: block; }
+        .self-check-content p { font-size: 0.88rem; color: #2c3e50; margin-bottom: 0.4rem; }
+        .self-check-content p:last-child { margin-bottom: 0; }
+
+        .answer-toggle-btn {
+            background: transparent; border: 1px dashed var(--accent, #9bb8d4);
+            color: var(--accent, #1f4a73); font-weight: 600; font-size: 0.8rem;
+            padding: 0.3rem 1rem; border-radius: 40px;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;
+            transition: background 0.15s ease; font-family: inherit; margin-top: 0.3rem;
+        }
+        .answer-toggle-btn:hover { background: var(--accent-light, #eef4fa); }
+        .answer-toggle-btn i { font-size: 0.75rem; transition: transform 0.2s ease; }
+        .answer-toggle-btn.open i { transform: rotate(90deg); }
+        .answer-content { display: none; margin-top: 0.4rem; }
+        .answer-content.open { display: block; }
+        .answer-content .answer { color: #1f6e43; font-weight: 600; }
+
+        /* ---------- CHECKBOX PROGRESS ---------- */
+        .card-progress {
+            display: flex; align-items: center; gap: 0.5rem;
+            margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid #eef4fa;
+        }
+        .card-progress label {
+            font-size: 0.78rem; font-weight: 500; color: #5d7f9a;
+            cursor: pointer; display: flex; align-items: center; gap: 0.4rem;
+        }
+        .card-progress input[type="checkbox"] {
+            width: 16px; height: 16px;
+            accent-color: var(--accent, #1f6e9c); cursor: pointer;
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer-note {
+            margin-top: 2.5rem; padding-top: 1.5rem;
+            border-top: 2px solid #d4e2f0;
+            font-size: 0.88rem; color: #3d556b;
+            text-align: center; font-style: italic;
+        }
+        .footer-note i { color: #6a4c93; margin-right: 6px; }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 800px) {
+            .grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            body { padding: 1rem; }
+            .header { padding: 1.4rem 1.4rem; border-radius: 24px; }
+            .header-left h1 { font-size: 1.8rem; }
+            .header-left h1 i { font-size: 1.6rem; }
+            .progress-wrap { width: 100%; justify-content: space-between; }
+            .progress-bar-bg { flex: 1; width: auto; }
+            .card { padding: 1.2rem 1.1rem 1.4rem 1.1rem; }
+        }
+        @media (max-width: 450px) {
+            .header-left h1 { font-size: 1.5rem; flex-wrap: wrap; }
+            .progress-label { font-size: 0.72rem; }
+            .card-head h2 { font-size: 1rem; }
+            .card-head h2 .num { width: 1.5rem; height: 1.5rem; font-size: 0.68rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ========== HEADER ========== -->
+        <div class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-globe"></i> 7.3 Revision Guide</h1>
+                <div class="subhead">
+                    <i class="fas fa-laptop-code" style="color:#ffd166;"></i>
+                    Connectivity · IP &amp; URLs · DNS · Secure Browsing · Encryption
+                    <span>Self‑study</span>
+                </div>
+            </div>
+            <div class="progress-wrap">
+                <span class="progress-label"><i class="fas fa-tasks" style="margin-right:6px;color:#6a4c93;"></i>Progress</span>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+                <span class="progress-pct" id="progressPct">0%</span>
+            </div>
+        </div>
+
+        <!-- ========== GRID START ========== -->
+        <div class="grid">
+
+            <!-- 1. TRANSMISSION METHODS -->
+            <div class="card" data-card="1">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">1</span> Transmission Methods</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Data can be transferred wirelessly using <strong>radio waves</strong>. The three main methods are:</p>
+
+                    <table>
+                        <tr><th>Method</th><th>Key Traits</th></tr>
+                        <tr>
+                            <td><strong>Wi‑Fi</strong></td>
+                            <td>Fast (high bandwidth). Medium distance (about 50m indoors). Needs a password. Can be affected by walls and interference.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Bluetooth</strong></td>
+                            <td>Short distance (about 40m). Slower than Wi‑Fi. Good for accessories (headphones, mice). Very secure because of the short range.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cellular Data</strong></td>
+                            <td>Long distance (uses phone masts). Works outdoors. Can be affected by hills, valleys, and weather.</td>
+                        </tr>
+                    </table>
+
+                    <div class="note">
+                        <strong>Remember the key comparisons:</strong><br>
+                        Highest bandwidth → <strong>Wi‑Fi</strong><br>
+                        Longest distance → <strong>Cellular</strong><br>
+                        Most secure (short range) → <strong>Bluetooth</strong>
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> Which transmission method would be best for connecting headphones to a phone?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Bluetooth — it is designed for short-range, secure connections between devices.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="1"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TRANSMISSION CHARACTERISTICS -->
+            <div class="card" data-card="2">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">2</span> Transmission Characteristics</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>When comparing transmission methods, you need to know four <strong>characteristics</strong>:</p>
+
+                    <table>
+                        <tr><th>Characteristic</th><th>What it means</th></tr>
+                        <tr><td><strong>Bandwidth</strong></td><td>The amount of data that can be transmitted in a certain amount of time. Higher bandwidth = faster data transfer.</td></tr>
+                        <tr><td><strong>Transmission Distance</strong></td><td>How far a signal can be sent using the method.</td></tr>
+                        <tr><td><strong>Security</strong></td><td>How easily the transmission can be hacked. Some methods are more secure than others.</td></tr>
+                        <tr><td><strong>Interference</strong></td><td>What can interrupt the signal (walls, microwaves, other radio waves).</td></tr>
+                    </table>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> A microwave is interfering with a Wi‑Fi signal. Which characteristic is this an example of?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Interference — the microwave's radio waves disrupt the Wi‑Fi signal.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="2"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. IP ADDRESSES -->
+            <div class="card" data-card="3">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">3</span> IP Addresses</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>An <strong>IP address</strong> is a unique number given to each device on a network.</p>
+
+                    <h3>Rules for a valid IP address:</h3>
+                    <ul>
+                        <li>It must have <strong>exactly four numbers</strong>.</li>
+                        <li>The numbers are separated by <strong>dots</strong> (e.g. <code>192.168.1.20</code>).</li>
+                        <li>Each number must be between <strong>0 and 255</strong>.</li>
+                    </ul>
+
+                    <h3>Valid vs Invalid Examples</h3>
+                    <table>
+                        <tr><th>IP Address</th><th>Valid?</th><th>Why</th></tr>
+                        <tr><td><code>199.59.149.230</code></td><td style="color:#1f6e43; font-weight:bold;">Valid</td><td>Four numbers, each between 0 and 255.</td></tr>
+                        <tr><td><code>69.171.224</code></td><td style="color:#b71c1c; font-weight:bold;">Invalid</td><td>Only three numbers.</td></tr>
+                        <tr><td><code>74.125.6556.91</code></td><td style="color:#b71c1c; font-weight:bold;">Invalid</td><td>6556 is greater than 255.</td></tr>
+                        <tr><td><code>256.21.211.20</code></td><td style="color:#b71c1c; font-weight:bold;">Invalid</td><td>256 is greater than 255.</td></tr>
+                    </table>
+
+                    <div class="note">
+                        <strong>Think of it like this:</strong> An IP address is like a postal address for your device. It tells data exactly where to go.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> Is <code>192.168.1.300</code> a valid IP address?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> No — 300 is greater than 255.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="3"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. URLs AND DNS -->
+            <div class="card" data-card="4">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">4</span> URLs and DNS</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>A <strong>URL</strong> (Uniform Resource Locator) is the web address we type into a browser, like <code>www.google.com</code>.</p>
+
+                    <h3>What is DNS?</h3>
+                    <p><strong>DNS</strong> stands for <strong>Domain Name System</strong>. It is a system that translates a URL into an IP address so your browser can find the website.</p>
+
+                    <h3>How DNS Works (Step by Step)</h3>
+                    <ol>
+                        <li>You type a URL into your browser (e.g. <code>google.com</code>).</li>
+                        <li>Your browser asks a <strong>DNS server</strong> for the matching IP address.</li>
+                        <li>The DNS server looks up the URL in its database.</li>
+                        <li>The DNS server returns the <strong>IP address</strong> (e.g. <code>142.250.80.110</code>).</li>
+                        <li>Your browser uses that IP address to contact the web server and load the website.</li>
+                    </ol>
+
+                    <div class="note">
+                        <strong>Think of it like this:</strong> DNS is like a phonebook for the internet. You know the name (URL), but DNS tells you the number (IP address) so you can connect.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What does DNS stand for?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Domain Name System.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="4"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. BROWSER COMPONENTS -->
+            <div class="card" data-card="5">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">5</span> Browser Components</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>You should be able to identify the key parts of a web browser:</p>
+
+                    <table>
+                        <tr><th>Component</th><th>Purpose</th></tr>
+                        <tr><td><strong>Address Bar</strong></td><td>Type in URLs to visit websites.</td></tr>
+                        <tr><td><strong>Back / Forward</strong></td><td>Navigate between previously visited pages.</td></tr>
+                        <tr><td><strong>Refresh</strong></td><td>Reload the current page.</td></tr>
+                        <tr><td><strong>Padlock Icon</strong></td><td>Shows the connection is secure (HTTPS).</td></tr>
+                        <tr><td><strong>HTTPS Prefix</strong></td><td>Indicates encryption is active.</td></tr>
+                    </table>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What does the padlock icon in the address bar mean?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> The connection is secure (using HTTPS encryption).</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="5"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. SECURE WEBSITES & SSL/TLS -->
+            <div class="card" data-card="6">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">6</span> Secure Websites &amp; SSL/TLS</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p><strong>SSL/TLS encryption</strong> protects your connection by providing three key things:</p>
+
+                    <table>
+                        <tr><th>Feature</th><th>What it means</th></tr>
+                        <tr><td><strong>Confidentiality</strong></td><td>Keeps data private — no one can read it.</td></tr>
+                        <tr><td><strong>Integrity</strong></td><td>Prevents tampering — data can't be changed in transit.</td></tr>
+                        <tr><td><strong>Authentication</strong></td><td>Verifies the website is real (not a fake).</td></tr>
+                    </table>
+
+                    <h3>How to Spot a Secure Website</h3>
+                    <ul>
+                        <li><strong>Padlock icon</strong> in the address bar.</li>
+                        <li><strong>https://</strong> at the start of the URL (the 's' stands for secure).</li>
+                        <li>Click the padlock to see the <strong>certificate information</strong>.</li>
+                    </ul>
+
+                    <div class="note">
+                        <strong>Why it matters:</strong> SSL/TLS protects passwords, credit cards, and personal information from being intercepted by hackers.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What does the 's' in HTTPS stand for?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Secure.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="6"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. ENCRYPTION & CIPHERS -->
+            <div class="card" data-card="7">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">7</span> Encryption &amp; Ciphers</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p><strong>Encryption</strong> is the process of scrambling data so that only the intended person can read it.</p>
+
+                    <h3>Key Terms</h3>
+                    <table>
+                        <tr><th>Term</th><th>Meaning</th></tr>
+                        <tr><td><strong>Plaintext</strong></td><td>The original, readable message.</td></tr>
+                        <tr><td><strong>Ciphertext</strong></td><td>The scrambled message that looks like nonsense.</td></tr>
+                        <tr><td><strong>Cipher</strong></td><td>The method or rule used to scramble and unscramble the message.</td></tr>
+                    </table>
+
+                    <h3>Types of Ciphers</h3>
+                    <ul>
+                        <li><strong>Caesar cipher</strong> — shifts each letter by a fixed number of places (e.g. right shift of 3: A → D).</li>
+                        <li><strong>Substitution cipher</strong> — replaces each letter with a different letter using a secret grid or key.</li>
+                    </ul>
+
+                    <div class="note">
+                        <strong>Example:</strong> A Caesar cipher with a right shift of 4 encodes <code>HELLO</code> as <code>LIPPS</code>.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What is the original, readable message called before encryption?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Plaintext.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="7"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. DATA ERRORS -->
+            <div class="card" data-card="8">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">8</span> Data Errors</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Data travels across networks as binary (1s and 0s). Sometimes, a bit can <strong>flip</strong> (1 → 0 or 0 → 1) during transmission. This is called a <strong>data error</strong>.</p>
+
+                    <h3>Causes of Data Errors</h3>
+                    <ul>
+                        <li><strong>Power surges</strong> — a sudden spike in electricity can disrupt the signal.</li>
+                        <li><strong>Damaged cables</strong> — physical damage to wires can break the connection.</li>
+                        <li><strong>Interference</strong> — other electronic devices or weather can disrupt wireless signals.</li>
+                        <li><strong>Hacking</strong> — a malicious attacker could deliberately corrupt data.</li>
+                    </ul>
+
+                    <div class="note">
+                        <strong>Example:</strong> If Arrun is transmitting data during a thunderstorm in a mountainous region, it is likely that his data will be corrupted. Severe weather can cause interference, which could cause a bit to flip.
+                    </div>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What happens when a bit flips during transmission?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> A 1 becomes 0 or a 0 becomes 1, which corrupts the data.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="8"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. AI SEARCH & REVERSE IMAGE SEARCH -->
+            <div class="card" data-card="9">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">9</span> AI Search &amp; Reverse Image Search</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Search engines scan huge databases of websites using <strong>keywords</strong>. <strong>AI (Artificial Intelligence)</strong> makes searches smarter and faster by learning patterns.</p>
+
+                    <h3>Keywords Matter</h3>
+                    <ul>
+                        <li>Good keywords = faster and better results.</li>
+                        <li>Instead of typing a long question, pick out the most important words.</li>
+                    </ul>
+
+                    <h3>Reverse Image Search</h3>
+                    <p>Instead of typing words, you upload an image and the AI finds similar images online. It compares shapes, colours, and patterns.</p>
+
+                    <ul>
+                        <li>Useful for finding where a photo was taken.</li>
+                        <li>Can help identify objects, plants, or animals.</li>
+                    </ul>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Quick Check</button>
+                        <div class="self-check-content">
+                            <p><strong>Q:</strong> What is reverse image search useful for?</p>
+                            <button class="answer-toggle-btn" data-toggle="answer"><i class="fas fa-chevron-right"></i> Show answer</button>
+                            <div class="answer-content"><p><span class="answer">A:</span> Finding similar images online by uploading a picture instead of typing keywords.</p></div>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="9"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. KEY DEFINITIONS -->
+            <div class="card" data-card="10">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">10</span> Key Definitions</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Make sure you can define these keywords precisely. Try to say the definition out loud before clicking reveal:</p>
+
+                    <ul>
+                        <li><strong>DNS (Domain Name System)</strong></li>
+                        <li><strong>IP address</strong></li>
+                        <li><strong>URL</strong></li>
+                        <li><strong>Encryption</strong></li>
+                        <li><strong>Plaintext</strong></li>
+                        <li><strong>Ciphertext</strong></li>
+                        <li><strong>SSL/TLS</strong></li>
+                        <li><strong>HTTPS</strong></li>
+                        <li><strong>Reverse Image Search</strong></li>
+                        <li><strong>Bandwidth</strong></li>
+                        <li><strong>Interference</strong></li>
+                    </ul>
+
+                    <div class="self-check">
+                        <button class="self-check-btn" data-toggle="self-check"><i class="fas fa-chevron-right"></i> Reveal Definitions</button>
+                        <div class="self-check-content">
+                            <p><strong>DNS:</strong> A system used to translate a URL into an IP address.</p>
+                            <p><strong>IP address:</strong> A unique number given to each device on a network.</p>
+                            <p><strong>URL:</strong> A web address that we type into a browser (e.g. www.google.com).</p>
+                            <p><strong>Encryption:</strong> The process of scrambling data so only the intended person can read it.</p>
+                            <p><strong>Plaintext:</strong> The original, readable message before encryption.</p>
+                            <p><strong>Ciphertext:</strong> The scrambled message after encryption.</p>
+                            <p><strong>SSL/TLS:</strong> Encryption technology that protects data in transit (confidentiality, integrity, authentication).</p>
+                            <p><strong>HTTPS:</strong> A secure version of HTTP — the 's' stands for secure.</p>
+                            <p><strong>Reverse Image Search:</strong> Uploading an image to find similar images online using AI.</p>
+                            <p><strong>Bandwidth:</strong> The amount of data that can be transmitted in a certain amount of time.</p>
+                            <p><strong>Interference:</strong> What happens when something interrupts the transmission of a signal.</p>
+                        </div>
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="10"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. QUICK RECAP -->
+            <div class="card" data-card="11">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">11</span> Quick Recap</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Wi‑Fi</strong> = fast, medium distance, needs password.</li>
+                        <li><strong>Bluetooth</strong> = short distance, secure, good for accessories.</li>
+                        <li><strong>Cellular</strong> = long distance, outdoors, depends on mast.</li>
+                        <li><strong>IP address</strong> = unique number (0–255, four parts).</li>
+                        <li><strong>URL</strong> = human‑friendly web address that links to an IP.</li>
+                        <li><strong>DNS</strong> = translates URL to IP address (like a phonebook).</li>
+                        <li><strong>SSL/TLS</strong> = provides confidentiality, integrity, and authentication.</li>
+                        <li><strong>Secure websites</strong> = have a padlock and <code>https://</code>.</li>
+                        <li><strong>Encryption</strong> = scrambles plaintext into ciphertext.</li>
+                        <li><strong>Data errors</strong> = bit flips caused by interference, power surges, or hacking.</li>
+                        <li><strong>AI search</strong> = uses keywords and machine learning to find results faster.</li>
+                    </ul>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="11"> I've revised this section</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. SUMMARY CHECKLIST -->
+            <div class="card card-full" data-card="12">
+                <div class="card-head" data-toggle="card">
+                    <h2><span class="num">12</span> Summary — Am I Ready?</h2>
+                    <i class="fas fa-chevron-down toggle-icon"></i>
+                </div>
+                <div class="card-body">
+                    <p>Use this checklist to ensure you are fully prepared for the knowledge check:</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <h3 style="margin-top: 0;">Knowledge Checks</h3>
+                            <ul>
+                                <li>I know the three main transmission methods (Wi‑Fi, Bluetooth, cellular).</li>
+                                <li>I can compare them on bandwidth, distance, security, and interference.</li>
+                                <li>I know the rules for a valid IP address (four numbers, 0–255).</li>
+                                <li>I know what a URL is and how DNS translates it to an IP address.</li>
+                                <li>I know the three features of SSL/TLS (confidentiality, integrity, authentication).</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 style="margin-top: 0;">Skill Checks</h3>
+                            <ul>
+                                <li>I can identify the parts of a web browser (address bar, padlock, HTTPS).</li>
+                                <li>I can explain what encryption does and the difference between plaintext and ciphertext.</li>
+                                <li>I can encode and decode a message using a Caesar cipher.</li>
+                                <li>I can explain why data errors happen (bit flips).</li>
+                                <li>I can use keywords and reverse image search effectively.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="note">
+                        <strong>Reminder:</strong> If you are unsure about any of these, go back to the relevant lesson or use the interactive tools on the unit page.
+                    </div>
+                    <div class="card-progress">
+                        <label><input type="checkbox" class="progress-check" data-card="12"> I've completed my revision</label>
+                    </div>
+                </div>
+            </div>
+
+        </div> <!-- GRID END -->
+
+        <div class="footer-note">
+            <i class="fas fa-book"></i> 7.3 Revision Guide · Use alongside your lesson notes and Student's Book.
+        </div>
+    </div>
+
+    <script>
+        /* ---------- EVENT DELEGATION FOR ALL TOGGLES ---------- */
+        document.addEventListener('click', function(e) {
+            // Card header toggle
+            const cardHead = e.target.closest('[data-toggle="card"]');
+            if (cardHead) {
+                const card = cardHead.closest('.card');
+                if (card) card.classList.toggle('collapsed');
+                return;
+            }
+
+            // Self-check toggle
+            const selfCheckBtn = e.target.closest('[data-toggle="self-check"]');
+            if (selfCheckBtn) {
+                const content = selfCheckBtn.parentElement.querySelector('.self-check-content');
+                if (content) {
+                    const isOpen = content.classList.contains('open');
+                    content.classList.toggle('open', !isOpen);
+                    selfCheckBtn.classList.toggle('open', !isOpen);
+                }
+                return;
+            }
+
+            // Answer toggle
+            const answerBtn = e.target.closest('[data-toggle="answer"]');
+            if (answerBtn) {
+                const content = answerBtn.parentElement.querySelector('.answer-content');
+                if (content) {
+                    const isOpen = content.classList.contains('open');
+                    content.classList.toggle('open', !isOpen);
+                    answerBtn.classList.toggle('open', !isOpen);
+                    answerBtn.innerHTML = isOpen
+                        ? '<i class="fas fa-chevron-right"></i> Show answer'
+                        : '<i class="fas fa-chevron-down"></i> Hide answer';
+                }
+                return;
+            }
+        });
+
+        /* ---------- PROGRESS TRACKING ---------- */
+        (function() {
+            const checkboxes = document.querySelectorAll('.progress-check');
+            const fill = document.getElementById('progressFill');
+            const pct = document.getElementById('progressPct');
+            const storageKey = 'revisionGuide7_3_progress';
+
+            let saved = {};
+            try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch(e) { saved = {}; }
+
+            checkboxes.forEach(function(cb) {
+                const cardId = cb.getAttribute('data-card');
+                if (saved[cardId]) cb.checked = true;
+
+                cb.addEventListener('change', function() {
+                    saved[cardId] = this.checked;
+                    localStorage.setItem(storageKey, JSON.stringify(saved));
+                    updateProgress();
+                });
+            });
+
+            function updateProgress() {
+                const total = checkboxes.length;
+                const checked = document.querySelectorAll('.progress-check:checked').length;
+                const percent = total > 0 ? Math.round((checked / total) * 100) : 0;
+                fill.style.width = percent + '%';
+                pct.textContent = percent + '%';
+            }
+
+            updateProgress();
+        })();
+    </script>
+</body>
+</html>
