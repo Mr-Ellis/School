@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3 · Embedded Systems & Instruction Sets</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0f4fb;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .nav {
+      background: #0b2a4a;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 8px 20px rgba(0,20,40,0.08);
+    }
+    .nav a {
+      color: #e6edf5;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a i { font-size: 0.9rem; opacity: 0.7; }
+    .nav a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+    .nav .brand {
+      margin-right: auto;
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+    }
+    .nav .brand i { margin-right: 8px; color: #7bb3ff; }
+
+    .main-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0b2a4a;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .main-title i { color: #2a6f97; font-size: 2.2rem; }
+    .subhead {
+      color: #475569;
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      border-left: 4px solid #2a6f97;
+      padding-left: 1.2rem;
+      font-weight: 400;
+      background: #e9eff8;
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+    }
+
+    .section-head {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin: 2.8rem 0 1.5rem 0;
+      padding-bottom: 0.25rem;
+      border-bottom: 4px solid #cbddee;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-head i { color: #1f6390; font-size: 1.8rem; width: 2.2rem; }
+
+    .lesson-content {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      margin-top: 1.5rem;
+      border: 1px solid #e5edf5;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.04);
+    }
+    .lesson-content h3 {
+      color: #0b2a4a;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lesson-content h3 i { color: #1f6390; }
+    .lesson-content h4 {
+      color: #1f6390;
+      font-size: 1.1rem;
+      margin: 1.8rem 0 0.5rem 0;
+    }
+    .lesson-content .key-point {
+      background: #e9eff8;
+      border-left: 4px solid #1f6390;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+    }
+    .lesson-content .key-point strong { color: #0b2a4a; }
+    .lesson-content ul {
+      padding-left: 1.5rem;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .lesson-content ul li { margin-bottom: 0.3rem; }
+    .lesson-content .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin: 1rem 0;
+    }
+    .lesson-content .device-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #e5edf5;
+    }
+    .lesson-content .device-card h5 {
+      color: #0b2a4a;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .lesson-content .device-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin: 0;
+    }
+    .lesson-content .device-card .tag {
+      display: inline-block;
+      background: #dceaf7;
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+      color: #13416b;
+      margin-top: 0.3rem;
+    }
+
+    .activity-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border: 2px solid #1f6390;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.06);
+    }
+    .activity-box strong { color: #0b2a4a; }
+    .activity-box .btn {
+      display: inline-block;
+      background: #1a5f87;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 0.3rem;
+    }
+    .activity-box .btn:hover { background: #134f75; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.6rem 1.5rem 1.8rem;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.04), 0 1px 3px rgba(0,0,0,0.02);
+      border: 1px solid #e5edf5;
+      transition: 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { border-color: #b6d0e8; box-shadow: 0 12px 28px rgba(0, 32, 64, 0.06); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .card-header h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.9rem;
+      margin: 0.4rem 0 0.6rem 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      align-items: center;
+      border-top: 1px solid #e8eff6;
+      padding-top: 0.9rem;
+    }
+    .card-actions .btn {
+      background: #ecf3fa;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #13416b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .card-actions .btn i { font-size: 0.8rem; }
+    .card-actions .btn:hover { background: #d6e4f2; border-color: #b6cfe5; }
+
+    .btn-theory {
+      background: #1a5f87 !important;
+      color: #fff !important;
+    }
+    .btn-theory:hover {
+      background: #134f75 !important;
+    }
+
+    .btn-locked {
+      background: #e8dfd0 !important;
+      color: #6a4e2e !important;
+      cursor: pointer;
+    }
+    .btn-locked i { color: #b8943e; }
+
+    .card-highlight {
+      border: 2px solid #f5b342;
+      background: #ffffff;
+      position: relative;
+    }
+    .card-highlight::after {
+      content: "⭐ Key Tool";
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      background: #f5b342;
+      color: #0b2a4a;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .card-highlight:hover { border-color: #e09d2a; }
+
+    .cover-section {
+      margin-top: 0.4rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid #eef2f6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cover-section input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #0b2a4a;
+      cursor: pointer;
+    }
+    .cover-section label {
+      cursor: pointer;
+      font-weight: 500;
+      color: #0b2a4a;
+    }
+    .cover-section .teacher-badge {
+      font-size: 0.65rem;
+      background: #cbd5e1;
+      color: #334155;
+      padding: 1px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .cover-section .teacher-edit {
+      font-size: 0.75rem;
+      color: #6b7f8f;
+      background: #edf2f7;
+      padding: 2px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+      margin-left: 6px;
+    }
+    .cover-section .teacher-edit:hover { background: #d5dce6; }
+
+    .divider-light { margin: 2.2rem 0 0.2rem; border: 0; height: 1px; background: linear-gradient(to right, #d4e0ec, transparent); }
+
+    .password-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .password-modal.active { display: flex; }
+    .password-box {
+      background: white;
+      border-radius: 40px;
+      padding: 2.5rem 2.8rem;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .password-box h3 { margin-bottom: 1rem; color: #0b2a4a; }
+    .password-box input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #d4e0ec;
+      border-radius: 60px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+    .password-box input:focus { border-color: #1f6390; }
+    .password-box .btn {
+      background: #1f6390;
+      color: white;
+      border: none;
+      padding: 0.6rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .password-box .btn:hover { background: #134f75; }
+    .password-box .error { color: #b13a3a; font-size: 0.85rem; margin-top: 0.5rem; min-height: 1.5rem; }
+
+    /* --- Interactive components --- */
+    .factor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin: 1.2rem 0;
+    }
+    .factor-card {
+      background: #f8fafc;
+      border: 2px solid #cbddee;
+      border-radius: 16px;
+      padding: 1.2rem;
+      transition: 0.2s;
+    }
+    .factor-card:hover {
+      border-color: #1f6390;
+      box-shadow: 0 4px 12px rgba(31, 99, 144, 0.1);
+    }
+    .factor-card .factor-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .factor-card h5 {
+      color: #0b2a4a;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .factor-card p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 0.5rem;
+    }
+    .factor-card .limit {
+      font-size: 0.8rem;
+      color: #b13a3a;
+      background: #fdeaea;
+      border-radius: 8px;
+      padding: 0.4rem 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Embedded systems simulator */
+    .embedded-sim {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .embedded-devices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+    .embedded-device {
+      background: white;
+      border: 2px solid #cbddee;
+      border-radius: 12px;
+      padding: 0.7rem 1.2rem;
+      cursor: pointer;
+      transition: 0.15s;
+      font-weight: 500;
+      color: #0b2a4a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .embedded-device:hover { border-color: #1f6390; background: #e3eef8; }
+    .embedded-device.selected { border-color: #1f6390; background: #d4e6f5; box-shadow: 0 0 0 2px #1f6390; }
+    .embedded-detail {
+      background: white;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin-top: 1rem;
+      border: 1px solid #e5edf5;
+      min-height: 80px;
+    }
+    .embedded-detail h5 { color: #0b2a4a; margin-bottom: 0.3rem; }
+    .embedded-detail p { color: #475569; font-size: 0.9rem; }
+
+    /* Instruction set sorter */
+    .instr-game {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .instr-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin: 1rem 0;
+    }
+    .instr-item {
+      background: white;
+      border: 2px solid #e5edf5;
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      cursor: grab;
+      transition: 0.15s;
+      font-size: 0.9rem;
+    }
+    .instr-item:hover { border-color: #b6cfe5; }
+    .instr-item .instr-name {
+      font-weight: 600;
+      color: #0b2a4a;
+      min-width: 110px;
+    }
+    .instr-item .instr-desc {
+      flex: 1;
+      color: #475569;
+      font-size: 0.85rem;
+    }
+    .instr-item .instr-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+    .instr-tag.risc { background: #d4e6f5; color: #13416b; }
+    .instr-tag.cisc { background: #fdeaea; color: #991b1b; }
+    .instr-tag.both { background: #fef3c7; color: #92400e; }
+
+    /* Quick quiz */
+    .quiz-q {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      margin: 0.8rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .quiz-q p { font-weight: 600; margin-bottom: 0.6rem; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+    .quiz-opt {
+      background: #fff;
+      border: 2px solid #d0ddeb;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s;
+      text-align: left;
+    }
+    .quiz-opt:hover { border-color: #1f6390; background: #e3eef8; }
+    .quiz-opt.correct { border-color: #22c55e; background: #dcfce7; }
+    .quiz-opt.incorrect { border-color: #ef4444; background: #fee2e2; }
+    .quiz-opt:disabled { cursor: default; opacity: 0.85; }
+    .quiz-fb { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; min-height: 1.2rem; }
+    .quiz-fb.good { color: #166534; }
+    .quiz-fb.bad { color: #991b1b; }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; }
+      .nav { flex-direction: column; align-items: flex-start; border-radius: 30px; gap: 0.6rem; }
+      .nav .brand { margin-right: 0; }
+      .main-title { font-size: 2rem; flex-wrap: wrap; }
+      .card-grid { grid-template-columns: 1fr; }
+      .password-box { padding: 1.8rem; }
+      .lesson-content { padding: 1.2rem; }
+      .activity-box { padding: 1rem; }
+      .lesson-content .device-grid { grid-template-columns: 1fr; }
+      .embedded-device { flex: 1 0 calc(50% - 0.5rem); justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="password-modal">
+      <div class="password-box">
+        <h3><i class="fas fa-lock" style="color:#1f6390;"></i> Protected Resource</h3>
+        <p style="color:#3b5f7a; margin-bottom:1.2rem;">Enter password to access lesson plan</p>
+        <input type="password" id="pwdInput" placeholder="password" autocomplete="off">
+        <button class="btn" id="pwdSubmitBtn"><i class="fas fa-key"></i> Unlock</button>
+        <div class="error" id="pwdError"></div>
+      </div>
+    </div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav">
+        <span class="brand"><i class="fas fa-graduation-cap"></i> IGCSE CompSci</span>
+        <a href="../hardware-year9.html"><i class="fas fa-arrow-left"></i> Back to Hardware</a>
+        <a href="../year9.html"><i class="fas fa-arrow-left"></i> Year 9</a>
+    </nav>
+
+    <!-- ========== HEADER ========== -->
+    <div class="main-title">
+        <i class="fas fa-microchip"></i> Embedded Systems &amp; Instruction Sets
+    </div>
+    <div class="subhead">
+        <i class="fas fa-check-circle" style="color:#1f7b4d; margin-right: 6px;"></i> 
+        Year 9 · Hardware · Embedded &amp; RISC / CISC
+    </div>
+
+    <!-- ========== STARTER ACTIVITY ========== -->
+    <div class="activity-box" style="margin-top: 1.5rem;">
+        <strong>🎯 Starter Activity – Blooket Quiz</strong>
+        <p>Test your knowledge of embedded systems and instruction sets! Click the link below to join the live quiz.</p>
+        <a href="https://play.blooket.com/host/defense?id=63d2ad0e9ab102e328064ad6" target="_blank" class="btn"><i class="fas fa-rocket"></i> Launch Blooket Quiz</a>
+    </div>
+
+    <!-- ========== LESSON CONTENT ========== -->
+    <div class="lesson-content">
+
+        <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
+        <ul>
+            <li>Understand what an <strong>embedded system</strong> is and where it is used</li>
+            <li>Explain the difference between <strong>RISC</strong> and <strong>CISC</strong> instruction sets</li>
+            <li>Describe the trade-offs between general-purpose and embedded processors</li>
+            <li>Apply your knowledge to identify embedded systems in everyday devices</li>
+        </ul>
+
+        <h4>🧩 What is an Embedded System?</h4>
+        <p>An <strong>embedded system</strong> is a computer system with a dedicated function within a larger mechanical or electrical system. It is <strong>embedded</strong> as part of a complete device, often with real-time computing constraints.</p>
+
+        <div class="key-point">
+            <strong>📌 Key idea:</strong> Unlike a general-purpose computer (like a laptop), an embedded system is designed to do <strong>one specific job</strong>. It is often built into a device and runs firmware — software stored on read-only memory.
+        </div>
+
+        <div class="device-grid">
+            <div class="device-card">
+                <h5>🏠 Home Appliances</h5>
+                <p>Washing machines, microwaves, dishwashers, smart thermostats — all contain embedded processors controlling their functions.</p>
+                <span class="tag">Consumer</span>
+            </div>
+            <div class="device-card">
+                <h5>🚗 Vehicles</h5>
+                <p>Engine control units (ECUs), anti-lock braking systems (ABS), airbag controllers, and infotainment systems.</p>
+                <span class="tag">Automotive</span>
+            </div>
+            <div class="device-card">
+                <h5>🏥 Medical Devices</h5>
+                <p>Pacemakers, insulin pumps, MRI machines, and patient monitoring systems — often with strict real-time requirements.</p>
+                <span class="tag">Healthcare</span>
+            </div>
+            <div class="device-card">
+                <h5>📱 Consumer Electronics</h5>
+                <p>Smartphones, smart TVs, digital cameras, and gaming consoles — many contain multiple embedded processors.</p>
+                <span class="tag">Electronics</span>
+            </div>
+        </div>
+
+        <div class="key-point" style="background: #fffbeb; border-left-color: #f5b342;">
+            <strong>💡 Study Tip for the Exam:</strong><br>
+            <strong>Common Mistake:</strong> Students often confuse embedded systems with general-purpose computers.<br>
+            Remember: embedded systems are <strong>dedicated</strong> to a specific task, often have <strong>limited resources</strong> (memory, processing power), and are expected to run <strong>reliably for years</strong> without intervention.
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <!-- ===== INTERACTIVE: EMBEDDED SYSTEM EXPLORER ===== -->
+        <h4>🔍 Interactive: Embedded System Explorer</h4>
+        <p>Click on a device below to learn what embedded system it contains and what it does.</p>
+
+        <div class="embedded-sim">
+            <div class="embedded-devices" id="embeddedDevices">
+                <div class="embedded-device" data-device="washing">🧺 Washing Machine</div>
+                <div class="embedded-device" data-device="car">🚗 Car Engine</div>
+                <div class="embedded-device" data-device="pacemaker">❤️ Pacemaker</div>
+                <div class="embedded-device" data-device="smartwatch">⌚ Smartwatch</div>
+                <div class="embedded-device" data-device="router">📶 Wi-Fi Router</div>
+            </div>
+            <div class="embedded-detail" id="embeddedDetail">
+                <h5>👆 Select a device</h5>
+                <p>Click on any device above to see its embedded system details.</p>
+            </div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <h4>🧠 Instruction Sets: RISC vs CISC</h4>
+        <p>An <strong>instruction set</strong> is the collection of commands that a CPU can understand and execute. There are two main types:</p>
+
+        <div class="factor-grid">
+            <div class="factor-card">
+                <div class="factor-icon">⚡</div>
+                <h5>RISC (Reduced Instruction Set Computer)</h5>
+                <p>Uses a <strong>small, simple set</strong> of instructions. Each instruction does one small task and executes in <strong>one clock cycle</strong>.</p>
+                <div class="limit" style="background: #d4e6f5; color: #13416b;"><strong>Pros:</strong> Fast execution, lower power consumption, simpler hardware.</div>
+            </div>
+            <div class="factor-card">
+                <div class="factor-icon">🧩</div>
+                <h5>CISC (Complex Instruction Set Computer)</h5>
+                <p>Uses a <strong>large, complex set</strong> of instructions. Each instruction can do multiple tasks and may take <strong>several clock cycles</strong>.</p>
+                <div class="limit" style="background: #fdeaea; color: #991b1b;"><strong>Pros:</strong> Fewer instructions needed per program, more compact code.</div>
+            </div>
+        </div>
+
+        <div class="key-point">
+            <strong>📌 Key rule:</strong> <strong>RISC</strong> = <strong>Simple, fast, low power</strong> — ideal for embedded systems and mobile devices.<br>
+            <strong>CISC</strong> = <strong>Complex, powerful, higher power</strong> — often used in desktop and server processors.
+        </div>
+
+        <!-- ===== INTERACTIVE: RISC vs CISC SORTER ===== -->
+        <h4>🎯 Interactive: RISC or CISC?</h4>
+        <p>Read each characteristic and decide whether it describes RISC, CISC, or both. Click the correct tag.</p>
+
+        <div class="instr-game">
+            <div class="instr-list" id="instrList">
+                <div class="instr-item" data-correct="risc">
+                    <span class="instr-name">Small instruction set</span>
+                    <span class="instr-desc">Fewer, simpler instructions that execute quickly.</span>
+                    <button class="instr-tag risc" data-tag="risc">RISC</button>
+                    <button class="instr-tag cisc" data-tag="cisc">CISC</button>
+                    <button class="instr-tag both" data-tag="both">Both</button>
+                </div>
+                <div class="instr-item" data-correct="cisc">
+                    <span class="instr-name">Complex instructions</span>
+                    <span class="instr-desc">Single instructions can perform multiple operations.</span>
+                    <button class="instr-tag risc" data-tag="risc">RISC</button>
+                    <button class="instr-tag cisc" data-tag="cisc">CISC</button>
+                    <button class="instr-tag both" data-tag="both">Both</button>
+                </div>
+                <div class="instr-item" data-correct="risc">
+                    <span class="instr-name">Low power consumption</span>
+                    <span class="instr-desc">Efficient execution means less energy is used.</span>
+                    <button class="instr-tag risc" data-tag="risc">RISC</button>
+                    <button class="instr-tag cisc" data-tag="cisc">CISC</button>
+                    <button class="instr-tag both" data-tag="both">Both</button>
+                </div>
+                <div class="instr-item" data-correct="both">
+                    <span class="instr-name">Used in modern processors</span>
+                    <span class="instr-desc">Both architectures are found in different types of devices today.</span>
+                    <button class="instr-tag risc" data-tag="risc">RISC</button>
+                    <button class="instr-tag cisc" data-tag="cisc">CISC</button>
+                    <button class="instr-tag both" data-tag="both">Both</button>
+                </div>
+                <div class="instr-item" data-correct="cisc">
+                    <span class="instr-name">Multi-cycle instructions</span>
+                    <span class="instr-desc">Complex instructions may take several clock cycles to complete.</span>
+                    <button class="instr-tag risc" data-tag="risc">RISC</button>
+                    <button class="instr-tag cisc" data-tag="cisc">CISC</button>
+                    <button class="instr-tag both" data-tag="both">Both</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 0.8rem; font-size: 0.9rem; color: #475569;" id="instrScore">
+                Score: 0 / 5
+            </div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <!-- ===== QUICK QUIZ ===== -->
+        <h4>📝 Quick Check Quiz</h4>
+        <p>Test your understanding with these questions.</p>
+
+        <div class="quiz-q">
+            <p>Which of the following is the BEST definition of an embedded system?</p>
+            <div class="quiz-opts" data-answer="b">
+                <button class="quiz-opt" data-opt="a">A computer used for playing games</button>
+                <button class="quiz-opt" data-opt="b">A computer system with a dedicated function within a larger device</button>
+                <button class="quiz-opt" data-opt="c">A computer that can run any software</button>
+                <button class="quiz-opt" data-opt="d">A computer with the fastest clock speed</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>Which instruction set is typically used in embedded systems because of its low power consumption?</p>
+            <div class="quiz-opts" data-answer="a">
+                <button class="quiz-opt" data-opt="a">RISC</button>
+                <button class="quiz-opt" data-opt="b">CISC</button>
+                <button class="quiz-opt" data-opt="c">Both RISC and CISC equally</button>
+                <button class="quiz-opt" data-opt="d">Neither — embedded systems don't use instruction sets</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>What is a key difference between RISC and CISC?</p>
+            <div class="quiz-opts" data-answer="c">
+                <button class="quiz-opt" data-opt="a">RISC is always faster than CISC</button>
+                <button class="quiz-opt" data-opt="b">CISC uses fewer instructions per program</button>
+                <button class="quiz-opt" data-opt="c">RISC uses simple instructions; CISC uses complex instructions</button>
+                <button class="quiz-opt" data-opt="d">RISC is only used in embedded systems</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>Why might a pacemaker use an embedded system instead of a general-purpose computer?</p>
+            <div class="quiz-opts" data-answer="d">
+                <button class="quiz-opt" data-opt="a">It needs to run many different applications</button>
+                <button class="quiz-opt" data-opt="b">It needs a large screen</button>
+                <button class="quiz-opt" data-opt="c">It needs to be upgradeable</button>
+                <button class="quiz-opt" data-opt="d">It needs to perform one dedicated task reliably and efficiently</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+    </div>
+
+    <!-- ========== KEY TOOLS CARDS ========== -->
+    <div class="card-grid" style="margin-top: 0.5rem;">
+
+        <!-- Lesson Presentation – KEY TOOL -->
+        <div class="card card-highlight">
+            <div class="card-header">
+                <h4>📊 Lesson Presentation</h4>
+            </div>
+            <p>Slides for the lesson – T3 Embedded systems and instruction sets.</p>
+            <div class="card-actions">
+                <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F3%2520Architecture-storage%2FT3%2520Embedded%2520systems%2520and%2520instruction%2520sets.pptx&wdOrigin=BROWSELINK" target="_blank" class="btn btn-theory"><i class="fas fa-desktop"></i> Open Slides</a>
+            </div>
+        </div>
+
+        <!-- AI Guide – KEY TOOL -->
+        <div class="card card-highlight">
+            <div class="card-header">
+                <h4>🤖 AI Guide</h4>
+            </div>
+            <p><strong>Your personal tutor!</strong> Ask the AI any question about embedded systems or instruction sets.</p>
+            <div class="card-actions">
+                <a href="https://chatgpt.com/g/g-hyr9cmYPE-igcse-a-level-computer-science-guide" target="_blank" class="btn btn-theory"><i class="fas fa-robot"></i> Open AI Guide</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== WORKSHEETS & EXTENSION ========== -->
+    <div class="lesson-content" style="margin-top: 1.5rem;">
+
+        <!-- ===== MAIN WORKSHEET ===== -->
+        <div class="activity-box" style="border-color: #2d7d46;">
+            <strong>📝 Worksheet – Embedded Systems &amp; Instruction Sets</strong>
+            <p>Follow the instructions in the lesson presentation to complete the worksheet on <strong>Schoolbox</strong>.</p>
+        </div>
+
+        <!-- ===== EXTENSION WORKSHEET ===== -->
+        <div class="activity-box" style="border-color: #2d7d46;">
+            <strong>⭐ Extension Worksheet – Embedded Systems &amp; Instruction Sets</strong>
+            <p>Follow the instructions in the lesson presentation to complete the <strong>extension worksheet</strong> on <strong>Schoolbox</strong>.</p>
+        </div>
+
+        <div class="activity-box" style="border-color: #f5b342; background: #fffbeb; margin-top: 2rem;">
+            <strong>🏆 Finished Everything?</strong>
+            <p>If you have completed both the main worksheet and the extension worksheet, you may choose any of the activities on the homepage.</p>
+            <a href="https://mr-ellis.github.io/School/" target="_blank" class="btn" style="background:#f5b342; color: #0b2a4a;"><i class="fas fa-home"></i> Go to Homepage Resources</a>
+        </div>
+
+    </div>
+
+    <!-- ========== ADDITIONAL RESOURCES ========== -->
+    <div class="section-head">
+        <i class="fas fa-tools"></i> Additional Resources
+    </div>
+
+    <div class="card-grid">
+        <!-- Lesson Plan (Teacher only) -->
+        <div class="card">
+            <div class="card-header">
+                <h4>📋 Lesson Plan <span style="font-size:0.7rem; color:#6b7f8f; font-weight:400;">(Teacher only)</span></h4>
+            </div>
+            <p>Full lesson plan with starter, activities, and plenary.</p>
+            <div class="card-actions">
+                <button class="btn btn-locked unlock-btn" data-lesson="ARCH3"><i class="fas fa-lock"></i> Open Lesson Plan</button>
+            </div>
+            <div class="cover-section">
+                <input type="checkbox" class="cover-checkbox" data-lesson="ARCH3" id="cover-ARCH3">
+                <label for="cover-ARCH3">✓ Lesson delivered</label>
+                <span class="teacher-badge">Teacher only</span>
+                <span class="teacher-edit toggle-cover" data-lesson="ARCH3">(toggle)</span>
+            </div>
+        </div>
+
+        <!-- StudyThis Revision -->
+        <div class="card">
+            <div class="card-header">
+                <h4>📚 StudyThis Revision</h4>
+            </div>
+            <p>Revision notes for topic 3.1 Computer Architecture — including instruction sets.</p>
+            <div class="card-actions">
+                <a href="https://studythis.co.uk/revision/computer_architecture.html#instruction-set" target="_blank" class="btn btn-theory"><i class="fas fa-book"></i> Revision Notes</a>
+            </div>
+        </div>
+
+        <!-- The Computer Science Lab -->
+        <div class="card">
+            <div class="card-header">
+                <h4>🔬 The Computer Science Lab</h4>
+            </div>
+            <p>Chapter 3: Hardware — additional explanations and exercises.</p>
+            <div class="card-actions">
+                <a href="https://www.thecomputersciencelab.com/chapter-3-hardware" target="_blank" class="btn btn-theory"><i class="fas fa-flask"></i> Visit Site</a>
+            </div>
+        </div>
+
+        <!-- Schoolbox LMS -->
+        <div class="card">
+            <div class="card-header">
+                <h4>🎓 Schoolbox LMS</h4>
+            </div>
+            <p>Access your class materials, worksheets, and assignments on the school LMS.</p>
+            <div class="card-actions">
+                <a href="https://lms.isr-school.com/" target="_blank" class="btn btn-theory"><i class="fas fa-graduation-cap"></i> Open Schoolbox</a>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider-light">
+    <div style="display: flex; justify-content: flex-end; font-size: 0.8rem; color: #5d7f9a; padding: 0.8rem 0;">
+        <i class="fas fa-save" style="margin-right: 8px;"></i> progress saved automatically in your browser
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== COVER CHECKBOXES ==========
+        const checkboxes = document.querySelectorAll('.cover-checkbox');
+        const GRADE_PREFIX = 'year9_';
+
+        checkboxes.forEach(function(cb) {
+            const lessonKey = cb.getAttribute('data-lesson');
+            const storageKey = GRADE_PREFIX + 'covered_' + lessonKey;
+            const card = cb.closest('.card');
+
+            if (localStorage.getItem(storageKey) === 'true') {
+                cb.checked = true;
+                if (card) card.style.background = '#e6f7e6';
+            }
+
+            const toggleSpan = document.querySelector('.toggle-cover[data-lesson="' + lessonKey + '"]');
+            if (toggleSpan) {
+                toggleSpan.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isChecked = !cb.checked;
+                    cb.checked = isChecked;
+                    localStorage.setItem(storageKey, isChecked ? 'true' : 'false');
+                    if (card) {
+                        if (isChecked) {
+                            card.style.background = '#e6f7e6';
+                        } else {
+                            card.style.background = '';
+                        }
+                    }
+                });
+            }
+
+            cb.addEventListener('change', function() {
+                localStorage.setItem(storageKey, this.checked ? 'true' : 'false');
+                if (card) {
+                    if (this.checked) {
+                        card.style.background = '#e6f7e6';
+                    } else {
+                        card.style.background = '';
+                    }
+                }
+            });
+        });
+
+        // ========== PASSWORD PROTECTION ==========
+        const modal = document.getElementById('passwordModal');
+        const pwdInput = document.getElementById('pwdInput');
+        const pwdError = document.getElementById('pwdError');
+        const pwdSubmitBtn = document.getElementById('pwdSubmitBtn');
+        let pendingPath = '';
+
+        const PDF_URLS = {
+            'ARCH3': 'https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F3%2520Architecture-storage%2FLesson%2520Plan%25203.docx&wdOrigin=BROWSELINK'
+        };
+
+        function openModal(path) {
+            pendingPath = path;
+            pwdInput.value = '';
+            pwdError.textContent = '';
+            modal.classList.add('active');
+            pwdInput.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            pendingPath = '';
+        }
+
+        function attemptUnlock() {
+            const entered = pwdInput.value.trim();
+            if (entered === 'teacher') {
+                if (pendingPath) {
+                    window.open(pendingPath, '_blank');
+                }
+                closeModal();
+            } else {
+                pwdError.textContent = '❌ Incorrect password. Try again.';
+                pwdInput.value = '';
+                pwdInput.focus();
+            }
+        }
+
+        document.querySelectorAll('.unlock-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const lesson = this.getAttribute('data-lesson');
+                const url = PDF_URLS[lesson];
+                if (url) {
+                    openModal(url);
+                } else {
+                    alert('No lesson plan found.');
+                }
+            });
+        });
+
+        pwdSubmitBtn.addEventListener('click', attemptUnlock);
+        pwdInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                attemptUnlock();
+            }
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // ========== EMBEDDED SYSTEM EXPLORER ==========
+        const deviceData = {
+            washing: {
+                title: 'Washing Machine – Embedded System',
+                desc: 'Contains a microcontroller that runs firmware to control the wash cycle, water temperature, spin speed, and door lock. It uses sensors (water level, temperature) and actuators (motors, valves).',
+                type: 'Microcontroller (often RISC-based, low power)'
+            },
+            car: {
+                title: 'Car Engine – Engine Control Unit (ECU)',
+                desc: 'The ECU is an embedded system that monitors sensors (oxygen, temperature, throttle position) and adjusts fuel injection and ignition timing in real time.',
+                type: 'Real-time embedded system (often 32-bit microcontroller)'
+            },
+            pacemaker: {
+                title: 'Pacemaker – Medical Embedded System',
+                desc: 'A small implanted device that monitors the heart rate and delivers electrical pulses to maintain a regular heartbeat. It must be extremely reliable and use very low power.',
+                type: 'Safety-critical embedded system'
+            },
+            smartwatch: {
+                title: 'Smartwatch – Wearable Embedded System',
+                desc: 'Contains a low-power processor (often ARM-based RISC) that runs a simplified OS, tracks health metrics, and communicates wirelessly with a phone.',
+                type: 'Wearable embedded system (RISC-based)'
+            },
+            router: {
+                title: 'Wi-Fi Router – Network Embedded System',
+                desc: 'An embedded system that routes network traffic. It runs firmware (often Linux-based) on a dedicated processor, handling packet forwarding, security, and wireless protocols.',
+                type: 'Network embedded system'
+            }
+        };
+
+        const embeddedDevices = document.getElementById('embeddedDevices');
+        const embeddedDetail = document.getElementById('embeddedDetail');
+
+        if (embeddedDevices && embeddedDetail) {
+            embeddedDevices.addEventListener('click', function(e) {
+                const device = e.target.closest('.embedded-device');
+                if (!device) return;
+
+                document.querySelectorAll('.embedded-device').forEach(d => d.classList.remove('selected'));
+                device.classList.add('selected');
+
+                const key = device.getAttribute('data-device');
+                const data = deviceData[key];
+                if (data) {
+                    embeddedDetail.innerHTML = `
+                        <h5>${data.title}</h5>
+                        <p>${data.desc}</p>
+                        <p style="margin-top: 0.6rem; font-size: 0.8rem; background: #e9eff8; padding: 0.4rem 0.8rem; border-radius: 8px; display: inline-block;">
+                            <strong>Processor type:</strong> ${data.type}
+                        </p>
+                    `;
+                }
+            });
+        }
+
+        // ========== RISC vs CISC SORTER ==========
+        const instrItems = document.querySelectorAll('.instr-item');
+        let instrScore = 0;
+        const totalInstr = instrItems.length;
+        const instrScoreEl = document.getElementById('instrScore');
+
+        instrItems.forEach(function(item) {
+            const correct = item.getAttribute('data-correct');
+            const buttons = item.querySelectorAll('.instr-tag');
+            let answered = false;
+
+            buttons.forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    if (answered) return;
+                    answered = true;
+                    const chosen = btn.getAttribute('data-tag');
+
+                    // Disable all buttons in this row
+                    buttons.forEach(b => b.disabled = true);
+
+                    if (chosen === correct) {
+                        btn.style.outline = '3px solid #22c55e';
+                        instrScore++;
+                    } else {
+                        btn.style.outline = '3px solid #ef4444';
+                        // Highlight correct answer
+                        buttons.forEach(b => {
+                            if (b.getAttribute('data-tag') === correct) {
+                                b.style.outline = '3px solid #22c55e';
+                            }
+                        });
+                    }
+
+                    if (instrScoreEl) {
+                        instrScoreEl.textContent = 'Score: ' + instrScore + ' / ' + totalInstr;
+                    }
+
+                    if (instrScore === totalInstr) {
+                        instrScoreEl.style.color = '#166534';
+                        instrScoreEl.style.fontWeight = '700';
+                    }
+                });
+            });
+        });
+
+        // ========== QUIZ HANDLER ==========
+        document.querySelectorAll('.quiz-q').forEach(function(q) {
+            const opts = q.querySelector('.quiz-opts');
+            if (!opts) return;
+            const answer = opts.getAttribute('data-answer');
+            const fb = q.querySelector('.quiz-fb');
+            const buttons = q.querySelectorAll('.quiz-opt');
+
+            buttons.forEach(function(b) {
+                b.addEventListener('click', function() {
+                    if (b.disabled) return;
+                    const chosen = b.getAttribute('data-opt');
+                    buttons.forEach(function(other) {
+                        other.disabled = true;
+                        if (other.getAttribute('data-opt') === answer) {
+                            other.classList.add('correct');
+                        }
+                    });
+                    if (chosen === answer) {
+                        b.classList.add('correct');
+                        fb.textContent = '✅ Correct!';
+                        fb.className = 'quiz-fb good';
+                    } else {
+                        b.classList.add('incorrect');
+                        fb.textContent = '❌ Not quite — the correct answer is highlighted in green.';
+                        fb.className = 'quiz-fb bad';
+                    }
+                });
+            });
+        });
+
+    })();
+</script>
+
+</body>
+</html>
