@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sequence &amp; Selection · IGCSE Computer Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- Reset & base ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #f3f6fc;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #1e2b3c;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 20, 50, 0.1);
+            padding: 2rem 2rem 2.5rem;
+            border: 1px solid #d9e2ef;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1f6390;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            transition: 0.2s;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2a4a;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 3px solid #cbd5e1;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1a3e6b;
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #214a7a;
+            margin: 1.5rem 0 0.6rem;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1.5rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* ---------- Key Tool Cards ---------- */
+        .key-tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .key-tool-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #475569;
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+        .key-tool-card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: #0a2a4a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .key-tool-card p { font-size: 0.95rem; color: #4b6a8b; margin-bottom: 1.2rem; flex-grow: 1; }
+        .key-tool-card .btn { align-self: flex-start; margin-top: auto; }
+
+        /* ---------- Task Boxes ---------- */
+        .tasks-container {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1rem 0 2rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .task-box {
+            border-radius: 0.5rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+        .task-box:last-child { margin-bottom: 0; }
+        
+        .task-box.worksheet { border-left: 4px solid #059669; }
+        .task-box.extension { border-left: 4px solid #d97706; }
+        .task-box.finished { border-left: 4px solid #475569; background: #f1f5f9; }
+
+        .task-box h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0a2a4a;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .task-box p { font-size: 0.95rem; margin-bottom: 0.8rem; }
+
+        /* ---------- Lesson Plan Toggle ---------- */
+        .teacher-locked {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .teacher-locked h3 { margin-top: 0; font-size: 1.05rem; color: #0a2a4a; }
+        .teacher-locked .lock-subtitle { font-size: 0.8rem; color: #6b7280; font-weight: 400; }
+        .teacher-locked p { font-size: 0.9rem; color: #4b6a8b; margin-bottom: 1rem; }
+        
+        .btn-locked { 
+            background: #f1f5f9; 
+            color: #475569; 
+            border: 1px solid #cbd5e1;
+            cursor: pointer; 
+            justify-content: center;
+            width: 100%;
+        }
+        .btn-locked:hover { background: #e2e8f0; }
+
+        .teacher-unlock-panel {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .teacher-unlock-panel.show { display: block; }
+        .teacher-unlock-panel input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            font-family: monospace;
+        }
+
+        /* ---------- Resources Grid ---------- */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .resource-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+        .resource-card h3 {
+            font-size: 1.05rem;
+            margin-top: 0;
+            color: #0a2a4a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .resource-card p {
+            font-size: 0.9rem;
+            color: #4b6a8b;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        .resource-card .btn { align-self: flex-start; margin-top: auto; }
+
+        /* ---------- Misc Boxes ---------- */
+        .tip-box {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .tip-box strong { color: #166534; }
+
+        .warn-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .warn-box strong { color: #991b1b; }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .info-box strong { color: #1e40af; }
+
+        .success-box {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .success-box strong { color: #166534; }
+
+        .objectives-box {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0 2rem;
+            color: white;
+        }
+        .objectives-box h3 {
+            color: #f8fafc;
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.5rem;
+        }
+        .objectives-box ul { padding-left: 1.5rem; margin-top: 1rem; }
+        .objectives-box li { margin-bottom: 0.5rem; color: #cbd5e1; font-size: 0.95rem; }
+        .objectives-box li::marker { color: #94a3b8; }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            color: #b91c1c;
+            border: 1px solid #e2e8f0;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem 1.2rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin: 0.8rem 0;
+        }
+        pre code { background: none; padding: 0; color: inherit; border: none; font-size: inherit; }
+
+        /* ---------- Side-by-Side Code Comparison ---------- */
+        .code-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+            background: #fff;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+        .code-compare .code-col {
+            padding: 1rem;
+        }
+        .code-compare .code-col:first-child {
+            background: #f8fafc;
+            border-right: 1px solid #cbd5e1;
+        }
+        .code-compare .code-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .code-compare pre {
+            margin: 0;
+            background: transparent;
+            color: #1e293b;
+            font-size: 0.85rem;
+            padding: 0;
+            border: none;
+        }
+        .code-compare pre code {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-size: inherit;
+        }
+        .code-compare .code-col:first-child pre {
+            color: #1e3a8a; /* Dark blue for pseudocode */
+        }
+
+        .ide-wrapper {
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-top: 1rem;
+            background: #1e293b;
+        }
+        .ide-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 520px;
+            border: none;
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            align-items: center;
+        }
+
+        /* ---------- Professional Buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1.2rem;
+            border-radius: 0.4rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-primary:hover { background: #2563eb; }
+        
+        .btn-secondary { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
+        .btn-secondary:hover { background: #e2e8f0; }
+
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+
+        .reveal-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.4rem;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e293b;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+            transition: background 0.15s;
+        }
+        .reveal-btn:hover { background: #e2e8f0; }
+        .reveal-btn i { font-size: 0.8rem; }
+
+        .reveal-content {
+            display: none;
+            margin-top: 0.8rem;
+            background: #f8fafc;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            border-left: 4px solid #3b82f6;
+            font-size: 0.95rem;
+            animation: fadeIn 0.3s ease;
+        }
+        .reveal-content.show { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+        th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .explain-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0.8rem 0;
+            counter-reset: line;
+        }
+        .explain-list li {
+            display: flex;
+            gap: 0.7rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 0.4rem;
+            margin-bottom: 0.3rem;
+            font-size: 0.92rem;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            align-items: flex-start;
+        }
+        .explain-list li .line-num {
+            flex-shrink: 0;
+            background: #475569;
+            color: white;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 0.1rem;
+        }
+        .explain-list li .line-code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #b91c1c;
+            background: #f1f5f9;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.15rem;
+        }
+        .explain-list li .line-desc {
+            color: #334155;
+        }
+
+        @media (max-width: 700px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 1.5rem; flex-wrap: wrap; }
+            .button-grid { flex-direction: column; }
+            .ide-wrapper iframe { height: 420px; }
+            .key-tools-grid { grid-template-columns: 1fr; }
+            .resources-grid { grid-template-columns: 1fr; }
+            .code-compare { grid-template-columns: 1fr; }
+            .code-compare .code-col:first-child { border-right: none; border-bottom: 1px solid #cbd5e1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <a href="../index.html" class="back-link">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Programming Concepts
+        </a>
+
+        <h1>Sequence &amp; Selection</h1>
+
+        <!-- OBJECTIVES -->
+        <div class="objectives-box">
+            <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Learning Objectives</h3>
+            <ul>
+                <li>Explain what <strong>sequence</strong> means and why the order of statements matters.</li>
+                <li>Write <strong>IF</strong> and <strong>IF…ELSE</strong> statements in pseudocode and Python.</li>
+                <li>Write <strong>CASE</strong> statements (pseudocode) and <code>if…elif…else</code> chains (Python).</li>
+                <li>Recognise and construct <strong>nested selection</strong> — an IF inside another IF.</li>
+            </ul>
+        </div>
+
+        <!-- STARTER -->
+        <h2>Starter Activities</h2>
+        <div class="card">
+            <p>Join the interactive starter activity using the code provided on the board.</p>
+            <div class="button-grid">
+                <a href="https://play.blooket.com/host/hack?id=63d2ade80aaf4cdb7da42b31" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fas fa-gamepad" aria-hidden="true"></i> Launch Blooket
+                </a>
+                <a href="https://play.juicemind.com/gameRoom/-P8PIXST4GvICr33ywxf" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-bolt" aria-hidden="true"></i> JuiceMind: Sequence
+                </a>
+                <a href="https://play.juicemind.com/gameRoom/-P8PIgvjQWQbveX0cbxG" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-bolt" aria-hidden="true"></i> JuiceMind: IF Statements
+                </a>
+                <a href="https://play.juicemind.com/gameRoom/-P8PIp8VJrDW0hCjmqdq" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-bolt" aria-hidden="true"></i> JuiceMind: CASE Statements
+                </a>
+            </div>
+        </div>
+
+        <!-- REFERENCE MATERIALS -->
+        <h2>Lesson Reference Content</h2>
+
+        <div class="card">
+            <h3>Sequence</h3>
+            <p><strong>Sequence</strong> means statements are executed <strong>one after another, in the order they are written</strong>. The computer does not skip ahead or reorder lines — the order is the logic.</p>
+
+            <div class="code-compare">
+                <div class="code-col">
+                    <div class="code-header"><i class="fas fa-file-alt"></i> Pseudocode</div>
+                    <pre><code>OUTPUT "Enter a number"
+INPUT Number
+OUTPUT "You entered ", Number</code></pre>
+                </div>
+                <div class="code-col">
+                    <div class="code-header"><i class="fab fa-python"></i> Python</div>
+                    <pre><code>print("Enter a number")
+Number = int(input())
+print("You entered", Number)</code></pre>
+                </div>
+            </div>
+
+            <div class="warn-box">
+                <strong>⚠️ Order matters:</strong> If you swap the <code>INPUT</code> and the <code>OUTPUT</code>, the program asks for a number <em>after</em> it tries to print it — which is either an error or prints nothing useful. Sequence is not optional.
+            </div>
+
+            <h3 style="margin-top:2rem;">Selection: IF Statements</h3>
+            <p><strong>Selection</strong> lets the program <strong>choose</strong> which statements to run, based on a condition. The simplest form is <code>IF</code> (run something only when a condition is true). Add <code>ELSE</code> to also say what happens when it is false.</p>
+
+            <div class="code-compare">
+                <div class="code-col">
+                    <div class="code-header"><i class="fas fa-file-alt"></i> Pseudocode</div>
+                    <pre><code>INPUT Age
+IF Age &gt;= 18 THEN
+    OUTPUT "Adult"
+ELSE
+    OUTPUT "Minor"
+ENDIF</code></pre>
+                </div>
+                <div class="code-col">
+                    <div class="code-header"><i class="fab fa-python"></i> Python</div>
+                    <pre><code>Age = int(input())
+if Age &gt;= 18:
+    print("Adult")
+else:
+    print("Minor")</code></pre>
+                </div>
+            </div>
+
+            <h3>What Each Part Does</h3>
+
+            <table>
+                <thead>
+                    <tr><th>Part</th><th>Pseudocode</th><th>Python</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Condition test</strong></td>
+                        <td><code>IF … THEN</code></td>
+                        <td><code>if …:</code></td>
+                        <td>Checks whether the condition is true. If it is, run the indented block.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alternative</strong></td>
+                        <td><code>ELSE</code></td>
+                        <td><code>else:</code></td>
+                        <td>Runs when the <code>IF</code> condition is <strong>false</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>End marker</strong></td>
+                        <td><code>ENDIF</code></td>
+                        <td>— (indentation ends the block)</td>
+                        <td>Pseudocode needs <code>ENDIF</code>; Python uses <strong>indentation</strong> instead.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comparison</strong></td>
+                        <td><code>=</code>, <code>&lt;&gt;</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td>
+                        <td><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></td>
+                        <td>Compares two values. Note: pseudocode uses <code>=</code> for equality; Python uses <code>==</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Combine conditions</strong></td>
+                        <td><code>AND</code>, <code>OR</code>, <code>NOT</code></td>
+                        <td><code>and</code>, <code>or</code>, <code>not</code></td>
+                        <td>Joins two conditions into one.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warn-box">
+                <strong>⚠️ The key difference: <code>=</code> vs <code>==</code></strong><br>
+                In <strong>pseudocode</strong>, <code>=</code> is used for <strong>both</strong> assignment and comparison (context tells you which).<br>
+                In <strong>Python</strong>, <code>=</code> <strong>assigns</strong> a value and <code>==</code> <strong>compares</strong> two values. Writing <code>if Age = 18:</code> in Python is a <strong>syntax error</strong> — you must write <code>if Age == 18:</code>.
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Think about it:</strong> <code>IF Age &gt;= 18 THEN OUTPUT "Adult"</code> — the program only prints "Adult" when the condition is true. If <code>Age</code> is 15, the block is skipped entirely (or the <code>ELSE</code> block runs if there is one).
+            </div>
+
+            <details style="background:#fff; padding:1rem; border-radius:0.4rem; border:1px solid #cbd5e1; cursor:pointer; margin-top:1rem;">
+                <summary style="font-weight:600; color:#1e293b;">Going further (optional)</summary>
+                <div style="margin-top:1rem; cursor:default;">
+                    <div class="info-box">
+                        <strong>💡 <code>IF…ELSE IF…ELSE</code> chains:</strong>
+                        When there are more than two possible outcomes, pseudocode uses <code>ELSE IF</code> (sometimes written <code>ELIF</code>), and Python uses <code>elif</code>. Only the <strong>first</strong> matching branch runs; the rest are skipped.
+                    </div>
+                    <div class="warn-box">
+                        <strong>⚠️ Indentation in Python:</strong>
+                        The indented block is the code that belongs to the <code>if</code>. If you un-indent by mistake, Python treats the line as outside the <code>if</code> — a very common bug.
+                    </div>
+                </div>
+            </details>
+
+            <h3 style="margin-top:2rem;">CASE Statements</h3>
+            <p>A <strong>CASE</strong> statement compares one variable against several possible values. It is cleaner than a long <code>IF…ELSE IF…ELSE</code> chain when you are matching a single value.</p>
+
+            <div class="code-compare">
+                <div class="code-col">
+                    <div class="code-header"><i class="fas fa-file-alt"></i> Pseudocode</div>
+                    <pre><code>INPUT Grade
+CASE Grade OF
+    "A": OUTPUT "Excellent"
+    "B": OUTPUT "Good"
+    "C": OUTPUT "Pass"
+    OTHERWISE: OUTPUT "Fail"
+ENDCASE</code></pre>
+                </div>
+                <div class="code-col">
+                    <div class="code-header"><i class="fab fa-python"></i> Python</div>
+                    <pre><code>Grade = input()
+if Grade == "A":
+    print("Excellent")
+elif Grade == "B":
+    print("Good")
+elif Grade == "C":
+    print("Pass")
+else:
+    print("Fail")</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Python has no <code>CASE</code> keyword (in the IGCSE syllabus).</strong> The equivalent is an <code>if…elif…else</code> chain. Each <code>elif</code> is a new test; the <code>else</code> is the <code>OTHERWISE</code> branch.
+            </div>
+
+            <h3>Nested Selection</h3>
+            <p><strong>Nested selection</strong> means putting an <code>IF</code> statement <strong>inside</strong> another <code>IF</code> statement. The inner <code>IF</code> is only tested when the outer condition is true.</p>
+
+            <div class="code-compare">
+                <div class="code-col">
+                    <div class="code-header"><i class="fas fa-file-alt"></i> Pseudocode</div>
+                    <pre><code>INPUT Age
+INPUT HasTicket
+IF Age &gt;= 18 THEN
+    IF HasTicket = "Y" THEN
+        OUTPUT "Entry allowed"
+    ELSE
+        OUTPUT "Buy a ticket"
+    ENDIF
+ELSE
+    OUTPUT "Too young"
+ENDIF</code></pre>
+                </div>
+                <div class="code-col">
+                    <div class="code-header"><i class="fab fa-python"></i> Python</div>
+                    <pre><code>Age = int(input())
+HasTicket = input()
+if Age &gt;= 18:
+    if HasTicket == "Y":
+        print("Entry allowed")
+    else:
+        print("Buy a ticket")
+else:
+    print("Too young")</code></pre>
+                </div>
+            </div>
+
+            <div class="warn-box">
+                <strong>⚠️ Nested vs chained:</strong> A <strong>nested</strong> <code>IF</code> is <em>inside</em> another <code>IF</code> (only tested if the outer one passes). A <strong>chained</strong> <code>IF…ELSE IF</code> tests alternatives at the <em>same</em> level. Mixing these up is a common exam error — trace the indentation to see which is which.
+            </div>
+
+            <h3>Quick Check</h3>
+            <p>Predict the output. Write your answers down, then click to reveal.</p>
+
+            <p><strong>(a)</strong> <code>Age = 20</code>. What does the IF/ELSE example print?</p>
+            <p><strong>(b)</strong> <code>Grade = "B"</code>. What does the CASE example print?</p>
+            <p><strong>(c)</strong> <code>Age = 20</code>, <code>HasTicket = "N"</code>. What does the nested example print?</p>
+            <p><strong>(d)</strong> <code>Age = 16</code>, <code>HasTicket = "Y"</code>. What does the nested example print?</p>
+            <p><strong>(e)</strong> In Python, why is <code>if Age = 18:</code> wrong?</p>
+
+            <button class="reveal-btn" data-target="ans-selection" aria-expanded="false">
+                <i class="fas fa-lock" aria-hidden="true"></i> Click to reveal the answers
+            </button>
+            <div id="ans-selection" class="reveal-content">
+                <table>
+                    <thead>
+                        <tr><th>Question</th><th>Working</th><th>Answer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>(a) <code>Age = 20</code></td><td>20 &gt;= 18 is true → run IF block</td><td><strong>"Adult"</strong></td></tr>
+                        <tr><td>(b) <code>Grade = "B"</code></td><td>CASE matches "B"</td><td><strong>"Good"</strong></td></tr>
+                        <tr><td>(c) <code>Age = 20</code>, <code>HasTicket = "N"</code></td><td>Outer true; inner <code>"N" = "Y"</code> false → else</td><td><strong>"Buy a ticket"</strong></td></tr>
+                        <tr><td>(d) <code>Age = 16</code>, <code>HasTicket = "Y"</code></td><td>Outer 16 &gt;= 18 false → skip inner entirely</td><td><strong>"Too young"</strong></td></tr>
+                        <tr><td>(e) <code>if Age = 18:</code></td><td><code>=</code> assigns; comparison needs <code>==</code></td><td><strong>Syntax error — use <code>==</code></strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TASKS SECTION -->
+        <h2>Tasks &amp; Activities</h2>
+        
+        <div class="tasks-container">
+            <!-- Main Programming Task -->
+            <div class="task-box" style="border-left: 4px solid #3b82f6;">
+                <h4><i class="fas fa-code" style="color:#3b82f6;"></i> Main Programming Task – Grade Checker</h4>
+                <p>Write a program that asks for a <strong>test score</strong> (0–100) and outputs the matching grade.</p>
+                <ul style="padding-left:1.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                    <li>Score ≥ 90 → output <code>"A*"</code></li>
+                    <li>Score ≥ 80 → output <code>"A"</code></li>
+                    <li>Score ≥ 70 → output <code>"B"</code></li>
+                    <li>Score ≥ 60 → output <code>"C"</code></li>
+                    <li>Anything else → output <code>"Fail"</code></li>
+                </ul>
+
+                <div class="info-box" style="margin-bottom:1rem;">
+                    <strong>💡 Example:</strong><br>
+                    Input: <code>85</code> → Output: <code>"A"</code><br>
+                    Input: <code>42</code> → Output: <code>"Fail"</code>
+                </div>
+                
+                <details style="background:#fff; padding:1rem; border-radius:0.4rem; border:1px solid #cbd5e1; cursor:pointer;">
+                    <summary style="font-weight:600; color:#1e293b;">Click to expand Trace & Solution</summary>
+                    <div style="margin-top:1rem; cursor:default;">
+                        <p>Trace for <code>score = 85</code>:</p>
+                        <pre><code>score = 85
+85 &gt;= 90? No
+85 &gt;= 80? Yes → print "A"</code></pre>
+
+                        <button class="reveal-btn" data-target="ans-grade" aria-expanded="false">
+                            <i class="fas fa-lock" aria-hidden="true"></i> Click to reveal solution
+                        </button>
+                        <div id="ans-grade" class="reveal-content">
+                            <pre><code>score = int(input("Enter your test score: "))
+
+if score &gt;= 90:
+    print("A*")
+elif score &gt;= 80:
+    print("A")
+elif score &gt;= 70:
+    print("B")
+elif score &gt;= 60:
+    print("C")
+else:
+    print("Fail")</code></pre>
+                            <p><strong>Line-by-line:</strong></p>
+                            <ul class="explain-list">
+                                <li><span class="line-num">1</span><div><span class="line-code">score = int(input("Enter your test score: "))</span><br><span class="line-desc">Ask for the score and convert it to an integer.</span></div></li>
+                                <li><span class="line-num">2</span><div><span class="line-code">if score &gt;= 90:</span><br><span class="line-desc">First test — highest boundary. Only runs for 90+.</span></div></li>
+                                <li><span class="line-num">3</span><div><span class="line-code">    print("A*")</span><br><span class="line-desc">Indented block belonging to the <code>if</code>.</span></div></li>
+                                <li><span class="line-num">4</span><div><span class="line-code">elif score &gt;= 80:</span><br><span class="line-desc">Only tested if the first test failed.</span></div></li>
+                                <li><span class="line-num">5</span><div><span class="line-code">    print("A")</span><br><span class="line-desc">Prints for scores 80–89.</span></div></li>
+                                <li><span class="line-num">6</span><div><span class="line-code">elif score &gt;= 70:</span><br><span class="line-desc">Next boundary down.</span></div></li>
+                                <li><span class="line-num">7</span><div><span class="line-code">    print("B")</span><br><span class="line-desc">Prints for scores 70–79.</span></div></li>
+                                <li><span class="line-num">8</span><div><span class="line-code">elif score &gt;= 60:</span><br><span class="line-desc">Next boundary down.</span></div></li>
+                                <li><span class="line-num">9</span><div><span class="line-code">    print("C")</span><br><span class="line-desc">Prints for scores 60–69.</span></div></li>
+                                <li><span class="line-num">10</span><div><span class="line-code">else:</span><br><span class="line-desc">Catch-all for anything below 60.</span></div></li>
+                                <li><span class="line-num">11</span><div><span class="line-code">    print("Fail")</span><br><span class="line-desc">Prints for scores below 60.</span></div></li>
+                            </ul>
+                        </div>
+                    </div>
+                </details>
+
+                <h3 style="margin-top:1.5rem; font-size:1.05rem;"><i class="fas fa-terminal"></i> Try It: Write and Run the Code</h3>
+                <p style="font-size:0.9rem; color:#475569;">Type your program below and press <strong>Ctrl + Enter</strong> to run it. The editor starts blank.</p>
+                <div class="ide-wrapper">
+                    <iframe
+                        src="https://create.withcode.uk/embed/blank"
+                        title="Python Code Lab — blank editor"
+                        loading="lazy"
+                        style="width:100%; height:520px; border:none;"
+                    ></iframe>
+                </div>
+            </div>
+
+            <!-- LESSON SLIDES -->
+            <div class="key-tool-card" style="margin-bottom: 1rem; border-top-color: #3b82f6; box-shadow: none; border: 1px solid #cbd5e1; border-left: 4px solid #3b82f6; border-radius: 0.5rem; background: #f8fafc; padding: 1.2rem 1.5rem;">
+                <h4 style="font-size: 1.05rem; font-weight: 700; color: #0a2a4a; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-file-powerpoint" style="color:#3b82f6;"></i> Lesson Slides
+                </h4>
+                <p style="font-size: 0.95rem; margin-bottom: 0.8rem;">Slides for the lesson – T2 Sequence and Selection. Follow these instructions for the worksheet task below.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F9%2520Programming-concepts%2FT2%2520Sequence%2520and%2520selection.pptx&wdOrigin=BROWSELINK" target="_blank" rel="noopener" class="btn btn-primary">
+                        <i class="fas fa-desktop" aria-hidden="true"></i> Open Slides
+                    </a>
+                </div>
+            </div>
+
+            <!-- Theory Worksheet -->
+            <div class="task-box worksheet">
+                <h4><i class="fas fa-file-alt" style="color:#059669;"></i> Worksheet – Sequence &amp; Selection</h4>
+                <p>Follow the instructions in the lesson presentation to complete the worksheet on <strong>Schoolbox</strong>.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://lms.isr-school.com/" target="_blank" rel="noopener" class="btn btn-success">
+                        <i class="fas fa-external-link-alt"></i> Open Schoolbox (LMS)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Extension -->
+            <div class="task-box extension">
+                <h4><i class="fas fa-star" style="color:#d97706;"></i> Extension Task – Practical Programming</h4>
+                <p>Complete the practical programming activities. Work through <strong>Level 4</strong> of the Python programming exercises reference for the Paper 2 0478 course.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://jamesabela.github.io/jsfun/cambridge0265_2029_commands/index.html" target="_blank" rel="noopener" class="btn btn-primary" style="background:#d97706; border-color:#d97706;">
+                        <i class="fas fa-book"></i> Open Python Programming Exercises
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Secondary Extension -->
+            <div class="task-box" style="border-left: 4px solid #d97706;">
+                <h4><i class="fas fa-puzzle-piece" style="color:#d97706;"></i> Secondary Extension – Parsons Game</h4>
+                <p>Arrange the scrambled code lines into the correct order to build a working program.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://jamesabela.github.io/jsfun/parsonsgame.html" target="_blank" rel="noopener" class="btn btn-secondary">
+                        <i class="fas fa-gamepad" aria-hidden="true"></i> Play Parsons Game
+                    </a>
+                </div>
+            </div>
+
+            <!-- Finished Everything -->
+            <div class="task-box finished">
+                <h4><i class="fas fa-check-circle" style="color:#475569;"></i> Finished Everything?</h4>
+                <p>If you have completed the programming task, the main worksheet, and the extension activities, you may choose any of the activities on the homepage.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="../index.html" class="btn btn-secondary">
+                        <i class="fas fa-home" aria-hidden="true"></i> Go to Homepage Resources
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDITIONAL RESOURCES -->
+        <h2>Additional Resources</h2>
+        
+        <div class="resources-grid">
+            <!-- Lesson Plan -->
+            <div class="teacher-locked">
+                <h3><i class="fas fa-clipboard-list" style="color:#64748b;"></i> Lesson Plan <span class="lock-subtitle">(Teacher only)</span></h3>
+                <p>Full lesson plan with starter, activities, and plenary.</p>
+                
+                <button class="btn btn-locked" onclick="document.getElementById('teacherPanel').classList.toggle('show')">
+                    <i class="fas fa-lock"></i> Open Lesson Plan
+                </button>
+                
+                <div id="teacherPanel" class="teacher-unlock-panel">
+                    <input type="password" placeholder="Enter password" />
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F9%2520Programming-concepts%2FLesson%2520Plan%25202.docx&wdOrigin=BROWSELINK" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;">
+                        Unlock &amp; Open
+                    </a>
+                </div>
+            </div>
+
+            <!-- AI Guide -->
+            <div class="resource-card">
+                <h3><i class="fas fa-robot" style="color:#475569;"></i> AI Guide</h3>
+                <p><strong>Your personal tutor!</strong> Ask the AI any question about sequence, IF/CASE statements, or nested selection.</p>
+                <a href="https://chatgpt.com/g/g-hyr9cmYPE-igcse-a-level-computer-science-guide" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-comments"></i> Open AI Guide
+                </a>
+            </div>
+
+            <!-- StudyThis -->
+            <div class="resource-card">
+                <h3><i class="fas fa-book-open" style="color:#475569;"></i> StudyThis Revision</h3>
+                <p>Revision notes for programming concepts, with pseudocode and Python side by side.</p>
+                <a href="https://studythis.co.uk/revision/programming_concepts.html#sequence" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-book"></i> Revision Notes
+                </a>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer-note">
+            <p>Sequence &amp; Selection · IGCSE Computer Science</p>
+            <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Trace before you code. Trace after you code. Tracing is how you <em>see</em> what an algorithm is doing.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- REVEAL BUTTONS ---
+        document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var target = document.getElementById(btn.getAttribute('data-target'));
+                if (!target) return;
+
+                var isOpen = target.classList.toggle('show');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+                var icon = btn.querySelector('i');
+                if (isOpen) {
+                    icon.className = 'fas fa-unlock';
+                    icon.style.color = '#059669';
+                    btn.style.borderColor = '#059669';
+                    btn.style.backgroundColor = '#f0fdf4';
+                } else {
+                    icon.className = 'fas fa-lock';
+                    icon.style.color = '';
+                    btn.style.borderColor = '';
+                    btn.style.backgroundColor = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
