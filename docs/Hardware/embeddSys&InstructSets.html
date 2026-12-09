@@ -469,7 +469,6 @@
       align-items: center;
       gap: 0.8rem;
       flex-wrap: wrap;
-      cursor: grab;
       transition: 0.15s;
       font-size: 0.9rem;
     }
@@ -490,10 +489,15 @@
       padding: 2px 12px;
       border-radius: 20px;
       letter-spacing: 0.3px;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
     }
     .instr-tag.risc { background: #d4e6f5; color: #13416b; }
     .instr-tag.cisc { background: #fdeaea; color: #991b1b; }
     .instr-tag.both { background: #fef3c7; color: #92400e; }
+    .instr-tag:disabled { cursor: default; opacity: 0.7; }
+    .instr-tag:hover:not(:disabled) { opacity: 0.8; }
 
     /* Quick quiz */
     .quiz-q {
@@ -523,6 +527,130 @@
     .quiz-fb.good { color: #166534; }
     .quiz-fb.bad { color: #991b1b; }
 
+    /* ===== NEW: OPCODE / OPERAND / MNEMONIC ACTIVITY ===== */
+    .opcode-activity {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+
+    /* Instruction decoder */
+    .decoder-box {
+      background: white;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      border: 1px solid #e5edf5;
+    }
+    .decoder-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+    .decoder-row label {
+      font-weight: 600;
+      color: #0b2a4a;
+      font-size: 0.9rem;
+      min-width: 140px;
+    }
+    .decoder-input {
+      padding: 0.5rem 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: 'Courier New', monospace;
+      width: 200px;
+    }
+    .decoder-input:focus { outline: none; border-color: #1f6390; }
+    .decoder-btn {
+      background: #1f6390;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .decoder-btn:hover { background: #134f75; }
+    .decoder-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      background: #e9eff8;
+      border-left: 4px solid #1f6390;
+      font-size: 0.9rem;
+      min-height: 60px;
+    }
+    .decoder-result .part {
+      display: inline-block;
+      margin-right: 1.2rem;
+    }
+    .decoder-result .part strong { color: #0b2a4a; }
+    .decoder-result .part .value {
+      font-family: 'Courier New', monospace;
+      background: white;
+      padding: 1px 8px;
+      border-radius: 4px;
+      border: 1px solid #d0ddeb;
+    }
+
+    /* Mnemonic matching game */
+    .mnemonic-game {
+      background: white;
+      border-radius: 12px;
+      padding: 1.2rem;
+      margin: 1rem 0;
+      border: 1px solid #e5edf5;
+    }
+    .mnemonic-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin: 0.8rem 0;
+    }
+    @media (max-width: 600px) {
+      .mnemonic-grid { grid-template-columns: 1fr; }
+    }
+    .mnemonic-item {
+      background: #f8fafc;
+      border: 2px solid #e5edf5;
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    .mnemonic-item .mnemonic-code {
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      color: #1f6390;
+      background: #e9eff8;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .mnemonic-item .mnemonic-meaning {
+      color: #475569;
+      font-size: 0.85rem;
+    }
+    .mnemonic-item.correct-answer { border-color: #22c55e; background: #dcfce7; }
+
+    .simple-explain {
+      background: #fffbeb;
+      border-left: 4px solid #f5b342;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .simple-explain strong { color: #0b2a4a; }
+
     @media (max-width: 680px) {
       body { padding: 1rem; }
       .nav { flex-direction: column; align-items: flex-start; border-radius: 30px; gap: 0.6rem; }
@@ -534,6 +662,9 @@
       .activity-box { padding: 1rem; }
       .lesson-content .device-grid { grid-template-columns: 1fr; }
       .embedded-device { flex: 1 0 calc(50% - 0.5rem); justify-content: center; }
+      .decoder-row { flex-direction: column; align-items: stretch; }
+      .decoder-row label { min-width: auto; }
+      .decoder-input { width: 100%; }
     }
   </style>
 </head>
@@ -582,7 +713,7 @@
         <ul>
             <li>Understand what an <strong>embedded system</strong> is and where it is used</li>
             <li>Explain the difference between <strong>RISC</strong> and <strong>CISC</strong> instruction sets</li>
-            <li>Describe the trade-offs between general-purpose and embedded processors</li>
+            <li>Understand <strong>opcodes, operands, and mnemonics</strong> in machine code instructions</li>
             <li>Apply your knowledge to identify embedded systems in everyday devices</li>
         </ul>
 
@@ -716,6 +847,82 @@
 
         <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
 
+        <!-- ===== NEW SECTION: OPCODES, OPERANDS & MNEMONICS ===== -->
+        <h4>🔢 Opcodes, Operands &amp; Mnemonics</h4>
+        <p>Every instruction that a CPU executes is made up of two parts: an <strong>opcode</strong> and an <strong>operand</strong>. To make instructions easier to read, we use <strong>mnemonics</strong> — short, memorable words.</p>
+
+        <div class="simple-explain">
+            <strong>💡 Think of it like a recipe:</strong><br>
+            A <strong>mnemonic</strong> is like the recipe name (e.g., "ADD").<br>
+            The <strong>opcode</strong> is the actual cooking instructions (e.g., binary code).<br>
+            The <strong>operand</strong> is the ingredient list (the data or address being used).
+        </div>
+
+        <div class="device-grid">
+            <div class="device-card">
+                <h5>🔤 Mnemonic</h5>
+                <p>A short, human-readable abbreviation for an instruction. Example: <strong>ADD</strong>, <strong>LDA</strong>, <strong>STA</strong>.</p>
+                <span class="tag">Easy to read</span>
+            </div>
+            <div class="device-card">
+                <h5>🔣 Opcode</h5>
+                <p>The binary code that tells the CPU <strong>what operation</strong> to perform. Example: <strong>10100001</strong> means ADD.</p>
+                <span class="tag">Machine code</span>
+            </div>
+            <div class="device-card">
+                <h5>📦 Operand</h5>
+                <p>The data or memory address that the instruction works on. Example: the number <strong>5</strong> or address <strong>0x1A</strong>.</p>
+                <span class="tag">The data</span>
+            </div>
+        </div>
+
+        <div class="key-point">
+            <strong>📌 Key rule:</strong> An instruction is made up of <strong>opcode + operand</strong>. The opcode says <em>what to do</em>; the operand says <em>what to do it to</em>.
+        </div>
+
+        <!-- ===== INTERACTIVE: INSTRUCTION DECODER (SIMPLE) ===== -->
+        <h4>🔍 Activity 1: Decode an Instruction</h4>
+        <p>Type a binary instruction below and click "Decode" to see the opcode and operand separated.</p>
+
+        <div class="opcode-activity">
+            <div class="decoder-box">
+                <div class="decoder-row">
+                    <label for="binaryInput">Binary instruction (8 bits):</label>
+                    <input type="text" id="binaryInput" class="decoder-input" placeholder="e.g., 10100001" maxlength="8" value="10100001">
+                    <button class="decoder-btn" id="decodeBtn"><i class="fas fa-search"></i> Decode</button>
+                </div>
+                <div class="decoder-result" id="decoderResult">
+                    <p style="color: #475569; font-size: 0.9rem; margin: 0;">Enter a binary instruction and click Decode.</p>
+                </div>
+            </div>
+
+            <div class="simple-explain" style="margin-top: 1rem;">
+                <strong>💡 Try these examples:</strong><br>
+                <code style="background: white; padding: 2px 8px; border-radius: 4px; cursor: pointer; border: 1px solid #d0ddeb;" onclick="document.getElementById('binaryInput').value='10100001'; document.getElementById('decodeBtn').click();">10100001</code> — ADD instruction<br>
+                <code style="background: white; padding: 2px 8px; border-radius: 4px; cursor: pointer; border: 1px solid #d0ddeb;" onclick="document.getElementById('binaryInput').value='00100010'; document.getElementById('decodeBtn').click();">00100010</code> — SUB instruction<br>
+                <code style="background: white; padding: 2px 8px; border-radius: 4px; cursor: pointer; border: 1px solid #d0ddeb;" onclick="document.getElementById('binaryInput').value='10111111'; document.getElementById('decodeBtn').click();">10111111</code> — LDA instruction
+            </div>
+        </div>
+
+        <!-- ===== INTERACTIVE: MNEMONIC MATCHING (SIMPLE) ===== -->
+        <h4>🃏 Activity 2: Match the Mnemonic</h4>
+        <p>Each mnemonic has a meaning. Read the mnemonic and click the correct meaning below it.</p>
+
+        <div class="opcode-activity">
+            <div class="mnemonic-game" id="mnemonicGame">
+                <!-- Cards injected by JS -->
+            </div>
+            <div style="text-align: center; margin-top: 0.8rem; font-size: 0.9rem; color: #475569;" id="mnemonicScore">
+                Score: 0 / 4
+            </div>
+        </div>
+
+        <div class="key-point" style="background: #fef3c7; border-left-color: #f5b342;">
+            <strong>⭐ Exam tip:</strong> In the exam, you may be asked to identify the opcode and operand from a binary instruction, or to explain what a given mnemonic does. Remember: <strong>opcode = operation</strong>, <strong>operand = data</strong>.
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
         <!-- ===== QUICK QUIZ ===== -->
         <h4>📝 Quick Check Quiz</h4>
         <p>Test your understanding with these questions.</p>
@@ -743,23 +950,23 @@
         </div>
 
         <div class="quiz-q">
-            <p>What is a key difference between RISC and CISC?</p>
+            <p>What is the difference between an opcode and an operand?</p>
             <div class="quiz-opts" data-answer="c">
-                <button class="quiz-opt" data-opt="a">RISC is always faster than CISC</button>
-                <button class="quiz-opt" data-opt="b">CISC uses fewer instructions per program</button>
-                <button class="quiz-opt" data-opt="c">RISC uses simple instructions; CISC uses complex instructions</button>
-                <button class="quiz-opt" data-opt="d">RISC is only used in embedded systems</button>
+                <button class="quiz-opt" data-opt="a">The opcode is the data; the operand is the operation</button>
+                <button class="quiz-opt" data-opt="b">The opcode is the mnemonic; the operand is the binary code</button>
+                <button class="quiz-opt" data-opt="c">The opcode is the operation; the operand is the data</button>
+                <button class="quiz-opt" data-opt="d">They are the same thing</button>
             </div>
             <div class="quiz-fb" aria-live="polite"></div>
         </div>
 
         <div class="quiz-q">
-            <p>Why might a pacemaker use an embedded system instead of a general-purpose computer?</p>
+            <p>What does the mnemonic "LDA" most likely stand for?</p>
             <div class="quiz-opts" data-answer="d">
-                <button class="quiz-opt" data-opt="a">It needs to run many different applications</button>
-                <button class="quiz-opt" data-opt="b">It needs a large screen</button>
-                <button class="quiz-opt" data-opt="c">It needs to be upgradeable</button>
-                <button class="quiz-opt" data-opt="d">It needs to perform one dedicated task reliably and efficiently</button>
+                <button class="quiz-opt" data-opt="a">Load Accumulator</button>
+                <button class="quiz-opt" data-opt="b">Low Data Access</button>
+                <button class="quiz-opt" data-opt="c">Logical Data Add</button>
+                <button class="quiz-opt" data-opt="d">Load Accumulator (from memory)</button>
             </div>
             <div class="quiz-fb" aria-live="polite"></div>
         </div>
@@ -1068,7 +1275,6 @@
                     answered = true;
                     const chosen = btn.getAttribute('data-tag');
 
-                    // Disable all buttons in this row
                     buttons.forEach(b => b.disabled = true);
 
                     if (chosen === correct) {
@@ -1076,7 +1282,6 @@
                         instrScore++;
                     } else {
                         btn.style.outline = '3px solid #ef4444';
-                        // Highlight correct answer
                         buttons.forEach(b => {
                             if (b.getAttribute('data-tag') === correct) {
                                 b.style.outline = '3px solid #22c55e';
@@ -1095,6 +1300,168 @@
                 });
             });
         });
+
+        // ========== NEW: INSTRUCTION DECODER ==========
+        const binaryInput = document.getElementById('binaryInput');
+        const decodeBtn = document.getElementById('decodeBtn');
+        const decoderResult = document.getElementById('decoderResult');
+
+        if (decodeBtn && binaryInput && decoderResult) {
+            decodeBtn.addEventListener('click', function() {
+                let value = binaryInput.value.trim();
+
+                // Remove any spaces or non-binary characters
+                value = value.replace(/[^01]/g, '');
+
+                if (value.length !== 8) {
+                    decoderResult.innerHTML = '<p style="color: #991b1b; font-weight: 600;">⚠️ Please enter exactly 8 binary digits (0s and 1s).</p>';
+                    return;
+                }
+
+                // Simple mapping for demo purposes
+                const opcodeMap = {
+                    '10100001': 'ADD (Add to accumulator)',
+                    '00100010': 'SUB (Subtract from accumulator)',
+                    '10111111': 'LDA (Load accumulator from memory)',
+                    '01100000': 'STA (Store accumulator to memory)',
+                    '00000000': 'HLT (Halt / stop program)'
+                };
+
+                const opcode = value.substring(0, 4);
+                const operand = value.substring(4, 8);
+                const fullMnemonic = opcodeMap[value] || 'Unknown instruction';
+
+                decoderResult.innerHTML = `
+                    <div style="margin-bottom: 0.6rem;">
+                        <strong style="color: #0b2a4a;">Decoded Instruction:</strong>
+                    </div>
+                    <div class="part">
+                        <strong>Opcode:</strong> <span class="value">${opcode}</span>
+                    </div>
+                    <div class="part">
+                        <strong>Operand:</strong> <span class="value">${operand}</span>
+                    </div>
+                    <div style="margin-top: 0.6rem; font-size: 0.9rem; color: #1f6390;">
+                        <strong>Mnemonic:</strong> ${fullMnemonic}
+                    </div>
+                `;
+            });
+
+            // Allow Enter key to trigger decode
+            binaryInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    decodeBtn.click();
+                }
+            });
+        }
+
+        // ========== NEW: MNEMONIC MATCHING GAME (SIMPLE) ==========
+        const mnemonicGame = document.getElementById('mnemonicGame');
+        const mnemonicScoreEl = document.getElementById('mnemonicScore');
+
+        const mnemonicData = [
+            { mnemonic: 'ADD', meaning: 'Add a value to the accumulator' },
+            { mnemonic: 'SUB', meaning: 'Subtract a value from the accumulator' },
+            { mnemonic: 'LDA', meaning: 'Load a value from memory into the accumulator' },
+            { mnemonic: 'STA', meaning: 'Store the accumulator value into memory' }
+        ];
+
+        // Shuffle meanings for the options
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        if (mnemonicGame) {
+            let mnemonicScore = 0;
+            const totalMnemonic = mnemonicData.length;
+            const shuffledMeanings = shuffleArray(mnemonicData.map(m => m.meaning));
+
+            mnemonicData.forEach(function(item, index) {
+                const card = document.createElement('div');
+                card.className = 'mnemonic-item';
+                card.style.flexDirection = 'column';
+                card.style.alignItems = 'stretch';
+                card.style.cursor = 'default';
+                card.style.padding = '0.8rem 1rem';
+
+                const header = document.createElement('div');
+                header.style.display = 'flex';
+                header.style.justifyContent = 'space-between';
+                header.style.alignItems = 'center';
+                header.style.marginBottom = '0.6rem';
+
+                const codeSpan = document.createElement('span');
+                codeSpan.className = 'mnemonic-code';
+                codeSpan.textContent = item.mnemonic;
+
+                const instrType = document.createElement('span');
+                instrType.style.fontSize = '0.7rem';
+                instrType.style.color = '#6b7f8f';
+                instrType.textContent = 'Mnemonic';
+
+                header.appendChild(codeSpan);
+                header.appendChild(instrType);
+                card.appendChild(header);
+
+                // Create option buttons
+                const optionsDiv = document.createElement('div');
+                optionsDiv.style.display = 'flex';
+                optionsDiv.style.flexDirection = 'column';
+                optionsDiv.style.gap = '0.4rem';
+
+                // Use the correct meaning plus 1 distractor
+                const correctMeaning = item.meaning;
+                let distractor = shuffledMeanings.find(m => m !== correctMeaning);
+                if (!distractor) distractor = 'Something else';
+
+                const options = shuffleArray([correctMeaning, distractor]);
+
+                let answered = false;
+                const btnElements = [];
+
+                options.forEach(function(optText) {
+                    const btn = document.createElement('button');
+                    btn.className = 'quiz-opt';
+                    btn.style.fontSize = '0.8rem';
+                    btn.style.padding = '0.4rem 0.8rem';
+                    btn.textContent = optText;
+                    btn.style.textAlign = 'left';
+
+                    btn.addEventListener('click', function() {
+                        if (answered) return;
+                        answered = true;
+                        btnElements.forEach(b => b.disabled = true);
+
+                        if (optText === correctMeaning) {
+                            btn.classList.add('correct');
+                            mnemonicScore++;
+                        } else {
+                            btn.classList.add('incorrect');
+                            btnElements.forEach(b => {
+                                if (b.textContent === correctMeaning) {
+                                    b.classList.add('correct');
+                                }
+                            });
+                        }
+
+                        if (mnemonicScoreEl) {
+                            mnemonicScoreEl.textContent = 'Score: ' + mnemonicScore + ' / ' + totalMnemonic;
+                        }
+                    });
+
+                    btnElements.push(btn);
+                    optionsDiv.appendChild(btn);
+                });
+
+                card.appendChild(optionsDiv);
+                mnemonicGame.appendChild(card);
+            });
+        }
 
         // ========== QUIZ HANDLER ==========
         document.querySelectorAll('.quiz-q').forEach(function(q) {
