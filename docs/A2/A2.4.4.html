@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2.4.4 – Encryption and Digital Certificates</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .command-term {
+            background: #ebf4ff;
+            border-left: 5px solid #0b2a4a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        .blooket-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .blooket-box .blooket-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .blooket-box .blooket-btn a { color: white; border-bottom: none; }
+        .blooket-box .blooket-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .task-block {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 6px 0;
+            margin: 12px 0;
+        }
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8eef4;
+            gap: 12px;
+        }
+        .task-row:last-child { border-bottom: none; }
+        .task-step {
+            font-weight: 700;
+            color: #0b2a4a;
+            background: #dce8f5;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            min-width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .task-row .task-desc { flex: 1; }
+        .task-row .task-desc a { border-bottom: 1px dotted #b21f1f; }
+
+        .task-row.task-starter {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            margin: 4px 0;
+        }
+        .task-row.task-starter .task-desc strong { color: #1a6b33; }
+
+        .task-1-resources {
+            background: #f1f6fc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+        }
+        .task-1-resources .pill {
+            background: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #dce4ed;
+            font-size: 0.85rem;
+        }
+
+        .code-lab-link {
+            background: #1a5f87;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 4px 0;
+        }
+        .code-lab-link a { color: white; border-bottom: 1px solid rgba(255,255,255,0.4); }
+        .code-lab-link a:hover { border-bottom: 2px solid white; color: #fdbb2d; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .method-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+        .method-card.static-card { border-top: 6px solid #1f6390; }
+        .method-card.dynamic-card { border-top: 6px solid #b21f1f; }
+        .method-card h5 {
+            color: #0b2a4a;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-card .method-icon { font-size: 1.5rem; }
+        
+        .method-card ul.step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .method-card ul.step-list li {
+            position: relative;
+            padding: 0.6rem 0 0.6rem 2.4rem;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .method-card ul.step-list li:last-child { border-bottom: none; }
+        .method-card ul.step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            background: #1f6390;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .method-card.static-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list li::before { background: #b21f1f; }
+
+        .vocab-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        .vocab-term {
+            font-weight: bold;
+            color: #0b2a4a;
+            width: 30%;
+            font-size: 0.95rem;
+        }
+        .vocab-select {
+            width: 65%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+        .vocab-result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #0b2a4a;
+        }
+
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .task-1-resources { flex-direction: column; align-items: flex-start; }
+            .blooket-box { flex-direction: column; align-items: flex-start; }
+            .method-grid { grid-template-columns: 1fr; }
+            .vocab-row { flex-direction: column; align-items: flex-start; }
+            .vocab-term { width: 100%; }
+            .vocab-select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="index.html">← Back to A2 Unit</a>
+
+    <h1>A2.4.4 – Encryption and Digital Certificates</h1>
+
+    <h2>📌 Learning Objective</h2>
+    <p>By the end of this lesson, you will be able to:</p>
+    <ul>
+        <li><strong>Describe</strong> the process of encryption, including the difference between symmetric and asymmetric cryptography.</li>
+        <li><strong>Explain</strong> the role of digital certificates in establishing secure network connections.</li>
+        <li><strong>Describe</strong> the use of public and private keys in asymmetric cryptography.</li>
+        <li><strong>Discuss</strong> the significance of encryption key management.</li>
+    </ul>
+
+    <h2>🎯 IB Command Term: <span class="badge">Describe</span></h2>
+    <div class="command-term">
+        <strong>Describe</strong> – <em>“Give a detailed account or picture of a situation, event, pattern or process.”</em><br><br>
+        The key word is <strong>detail</strong>. If you write "encryption is used to secure data" you get zero marks. If you write "Symmetric encryption <em>uses a single shared secret key for both encryption and decryption. This is fast but requires a secure channel for the key to be exchanged. Asymmetric encryption uses a mathematically linked pair of keys: a public key for encryption and a private key for decryption, solving the key distribution problem but being slower</em>" you give the detailed account the command term demands. Every concept must be described in terms of <em>what it is</em>, <em>how it works</em>, and <em>what it is used for</em>.
+    </div>
+
+    <div class="blooket-box">
+        <span style="font-weight:700; color:#0b2a4a;">🎮 Starter Activity – Blooket</span>
+        <span style="color:#3d5f7a;">Warm up before we explore the fascinating world of cryptography.</span>
+        <span class="blooket-btn"><a href="https://play.blooket.com/host?id=68b038579d570785d69cb802" target="_blank">🚀 Launch Blooket</a></span>
+    </div>
+
+    <!-- ===== THE BIG IDEA ===== -->
+    <h2>💡 The Big Idea: The Locked Box and the Padlock</h2>
+
+    <p>Imagine you want to send a private letter to a friend. There are two problems: keeping the letter secret from prying eyes, and proving to your friend that the letter really came from you.</p>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: The Locked Box and the Padlock</div>
+        <p><strong>Symmetric encryption is like a locked box with one key.</strong> You and your friend each have an identical copy of the key. You put the letter in the box, lock it, and send it. Your friend uses their copy of the key to open it. This is fast and secure, but there is a problem: how do you get the key to your friend in the first place without someone intercepting it? You have to meet in person, or use a trusted courier.</p>
+        <p><strong>Asymmetric encryption is like a padlock with two keys.</strong> Your friend sends you an open padlock (the public key) but keeps the only key that can open it (the private key). You put the letter in the box, snap the padlock shut, and send the box. Only your friend can open it. Even if someone intercepts the box, they cannot open the padlock. This solves the key distribution problem — you never need to share a secret key.</p>
+        <p><strong>Digital certificates are like a passport.</strong> A passport is issued by a trusted authority (the government). It binds your photo and identity to a document. A digital certificate is issued by a trusted Certificate Authority (CA). It binds a public key to an identity (like a website's domain name). When your browser sees a certificate from a trusted CA, it knows it is talking to the real website, not an imposter.</p>
+        <p><strong>The key insight:</strong> encryption ensures confidentiality (no one can read the data) and integrity (no one can change the data). Digital certificates ensure authenticity (you are talking to who you think you are). Together, they form the foundation of secure communication over the internet.</p>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">Why this matters in a LAN</div>
+        <p>Every time you visit a website with "https" in the address bar, your browser is using encryption and digital certificates. Without them, anyone on the same network — a coffee shop, a school, an airport — could intercept your passwords, credit card numbers, and private messages. Encryption is the invisible shield that protects all your online activity.</p>
+    </div>
+
+    <!-- ===== SYMMETRIC VS ASYMMETRIC ===== -->
+    <h2>🔐 Symmetric vs. Asymmetric Cryptography</h2>
+
+    <div class="method-grid">
+        <div class="method-card static-card">
+            <h5><span class="method-icon">🔑</span> Symmetric Cryptography</h5>
+            <ul class="step-list">
+                <li><strong>One shared key:</strong> A single secret key is used for both encryption and decryption. Both sender and receiver must have the same key.</li>
+                <li><strong>Fast and efficient:</strong> Symmetric algorithms (like AES) are much faster than asymmetric ones, making them ideal for encrypting large amounts of data.</li>
+                <li><strong>The key distribution problem:</strong> The biggest challenge is securely sharing the key. If the key is intercepted, the attacker can decrypt all messages.</li>
+            </ul>
+            <div class="pro-con">
+                <div class="pro"><strong>✅ Strengths:</strong> Fast, efficient, ideal for bulk data encryption. Requires less computational power.</div>
+                <div class="con"><strong>❌ Weaknesses:</strong> Key distribution is difficult. Compromise of the shared key breaks all security.</div>
+            </div>
+        </div>
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">🔐</span> Asymmetric Cryptography</h5>
+            <ul class="step-list">
+                <li><strong>Key pair:</strong> Each entity has a public key (shared freely) and a private key (kept secret). Data encrypted with the public key can only be decrypted with the corresponding private key.</li>
+                <li><strong>Solves key distribution:</strong> The public key can be shared openly. Only the private key holder can decrypt messages. No need for a secure channel to exchange keys.</li>
+                <li><strong>Slower and resource-intensive:</strong> Asymmetric algorithms (like RSA) are slower than symmetric ones, so they are often used to exchange a symmetric session key rather than encrypt bulk data.</li>
+            </ul>
+            <div class="pro-con">
+                <div class="pro"><strong>✅ Strengths:</strong> Solves the key distribution problem. Enables digital signatures and authentication.</div>
+                <div class="con"><strong>❌ Weaknesses:</strong> Computationally expensive and slower than symmetric encryption.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DIGITAL CERTIFICATES ===== -->
+    <h2>📜 Digital Certificates: Establishing Trust</h2>
+
+    <div class="method-card static-card">
+        <h5><span class="method-icon">🏛️</span> How Digital Certificates Work</h5>
+        <ol class="step-list">
+            <li><strong>Certificate Authority (CA):</strong> A trusted third party that issues digital certificates. The CA verifies the identity of the certificate holder before issuing a certificate.</li>
+            <li><strong>Binding identity to a public key:</strong> A digital certificate binds an entity's identity (like a domain name or organization name) to its public key. It contains information such as the owner's name, the public key, the certificate's validity period, and the CA's digital signature.</li>
+            <li><strong>Trust chain:</strong> The CA signs the certificate with its own private key. Browsers and operating systems have a built-in list of trusted root CA certificates. When a browser receives a certificate, it verifies the CA's signature to ensure the certificate is genuine.</li>
+            <li><strong>Establishing a secure connection (TLS handshake):</strong> When you connect to a secure website (HTTPS), your browser and the server perform a TLS handshake. The server sends its certificate. The browser verifies it against trusted CAs. If valid, the browser and server use asymmetric cryptography to securely exchange a symmetric session key, which is then used for fast, encrypted communication.</li>
+        </ol>
+    </div>
+
+    <!-- ===== KEY MANAGEMENT ===== -->
+    <h2>🗝️ Encryption Key Management</h2>
+
+    <div class="plain-box">
+        <div class="plain-title">The importance of key management</div>
+        <p>Encryption is only as strong as the management of its keys. If a private key is compromised, an attacker can decrypt all messages encrypted with it. Key management involves the entire lifecycle of a key:</p>
+        <ul style="margin-top: 8px; padding-left: 20px;">
+            <li><strong>Generation:</strong> Keys must be generated using secure random number generators and be of sufficient length.</li>
+            <li><strong>Storage:</strong> Private keys must be stored securely, often using Hardware Security Modules (HSMs) or encrypted keystores.</li>
+            <li><strong>Distribution:</strong> Keys must be shared via secure channels. Public keys are distributed via digital certificates.</li>
+            <li><strong>Rotation and expiration:</strong> Keys should be rotated regularly to limit the impact of a compromise. Certificates have expiry dates.</li>
+            <li><strong>Revocation:</strong> If a key is compromised, its certificate must be revoked using mechanisms like Certificate Revocation Lists (CRLs) or the Online Certificate Status Protocol (OCSP).</li>
+            <li><strong>Destruction:</strong> When a key is no longer needed, it must be securely destroyed to prevent recovery.</li>
+        </ul>
+    </div>
+
+    <!-- ===== INTERACTIVE: VOCAB MATCH ===== -->
+    <h2>🎯 Activity: Vocabulary Match</h2>
+    <p>Match each key term with its correct definition.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Match the Terms</div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Symmetric Encryption</div>
+            <select class="vocab-select" data-answer="symmetric">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="symmetric">Uses a single shared key for both encryption and decryption</option>
+                <option value="asymmetric">Uses a pair of keys: a public key for encryption and a private key for decryption</option>
+                <option value="digitalcert">An electronic document that binds a public key to an identity, issued by a trusted third party</option>
+                <option value="ca">A trusted third party that issues digital certificates</option>
+                <option value="keys">Involves generating, storing, distributing, and revoking encryption keys</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Asymmetric Encryption</div>
+            <select class="vocab-select" data-answer="asymmetric">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="symmetric">Uses a single shared key for both encryption and decryption</option>
+                <option value="asymmetric">Uses a pair of keys: a public key for encryption and a private key for decryption</option>
+                <option value="digitalcert">An electronic document that binds a public key to an identity, issued by a trusted third party</option>
+                <option value="ca">A trusted third party that issues digital certificates</option>
+                <option value="keys">Involves generating, storing, distributing, and revoking encryption keys</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Digital Certificate</div>
+            <select class="vocab-select" data-answer="digitalcert">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="symmetric">Uses a single shared key for both encryption and decryption</option>
+                <option value="asymmetric">Uses a pair of keys: a public key for encryption and a private key for decryption</option>
+                <option value="digitalcert">An electronic document that binds a public key to an identity, issued by a trusted third party</option>
+                <option value="ca">A trusted third party that issues digital certificates</option>
+                <option value="keys">Involves generating, storing, distributing, and revoking encryption keys</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Certificate Authority (CA)</div>
+            <select class="vocab-select" data-answer="ca">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="symmetric">Uses a single shared key for both encryption and decryption</option>
+                <option value="asymmetric">Uses a pair of keys: a public key for encryption and a private key for decryption</option>
+                <option value="digitalcert">An electronic document that binds a public key to an identity, issued by a trusted third party</option>
+                <option value="ca">A trusted third party that issues digital certificates</option>
+                <option value="keys">Involves generating, storing, distributing, and revoking encryption keys</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Key Management</div>
+            <select class="vocab-select" data-answer="keys">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="symmetric">Uses a single shared key for both encryption and decryption</option>
+                <option value="asymmetric">Uses a pair of keys: a public key for encryption and a private key for decryption</option>
+                <option value="digitalcert">An electronic document that binds a public key to an identity, issued by a trusted third party</option>
+                <option value="ca">A trusted third party that issues digital certificates</option>
+                <option value="keys">Involves generating, storing, distributing, and revoking encryption keys</option>
+            </select>
+        </div>
+
+        <button class="vocab-btn" onclick="checkVocab()">Check Answers</button>
+        <div id="vocabResult" class="vocab-result"></div>
+    </div>
+
+    <!-- ===== EXAM ANALYSIS ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">A small online bank wants to ensure that its customers can safely log in to their accounts and transfer money over the internet. The bank's website currently uses HTTP, and customers have reported receiving emails that look like they come from the bank but actually link to a fake website.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Describe how the bank can use encryption and digital certificates to secure its website and protect its customers. In your answer, refer to both symmetric and asymmetric cryptography and the role of a Certificate Authority. (6 marks)</p>
+
+        <button class="race-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>1. Upgrading to HTTPS with TLS/SSL:</strong> The bank should switch from HTTP to HTTPS. This uses TLS (Transport Layer Security) to encrypt all communication between the customer's browser and the bank's server. This prevents attackers from intercepting sensitive data like passwords and account numbers.<br><br>
+            <strong>2. Digital Certificates and Certificate Authorities:</strong> The bank must obtain a digital certificate from a trusted Certificate Authority (CA). This certificate binds the bank's public key to its domain name (e.g., www.bank.com). When a customer visits the site, their browser checks the certificate against its list of trusted CAs. If valid, the browser knows it is communicating with the real bank, not a fake site. This prevents phishing attacks where criminals redirect users to a fake website.<br><br>
+            <strong>3. Asymmetric and Symmetric Cryptography:</strong> When the customer connects, the bank's server sends its public key (inside the digital certificate). The browser and server use asymmetric cryptography to securely exchange a symmetric session key. This symmetric key is then used for the actual data transfer because it is much faster than asymmetric encryption. This hybrid approach combines the security of asymmetric key exchange with the speed of symmetric encryption.<br><br>
+            <strong>Conclusion:</strong> By using HTTPS, obtaining a digital certificate from a trusted CA, and implementing a hybrid encryption system, the bank can protect customer data, verify its identity, and prevent phishing attacks.
+        </div>
+    </div>
+
+    <!-- ===== TASKS ===== -->
+    <h2>📖 Your Tasks</h2>
+    <div class="task-block">
+        <div class="task-row">
+            <span class="task-step">1</span>
+            <span class="task-desc">
+                <strong>Read &amp; Learn</strong> — Use the resources below to build your understanding of encryption and digital certificates.
+                <div class="task-1-resources">
+                    <span class="pill"><a href="https://faq.computersciencewiki.org/index.php/home/article/a2.4.4-describe-the-process-of-encryption-and-digital-certificates" target="_blank">🌐 CS Wiki (A2.4.4)</a></span>
+                    <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vRp0GUeCJ8ce9RTgf2pn20wYuWG7Luk07xZiZ6wTKELFCMWKJ9_SrZVKJJ16mOf44gKDzjiRk9AJSJx/pub?start=false&loop=false&delayms=3000&slide=id.h2fbb97570092b438_1_0" target="_blank">📊 Lesson Slides</a></span>
+                    <span class="pill"><a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/ebooks/DP%20Computer%20Science_%20A%202.4.4%20Encryption%20and%20digital%20certificates.pdf" target="_blank">📖 eBook (A2.4.4)</a></span>
+                </div>
+                <span style="font-size:0.9rem; color:#4a6a85; display:block; margin-top:8px;">Focus on the <em>detail</em>: for each concept, know what it is, how it works, and what it is used for. Understand the difference between symmetric and asymmetric cryptography and the role of CAs.</span>
+            </span>
+        </div>
+        <div class="task-row task-starter">
+            <span class="task-step">2</span>
+            <span class="task-desc">
+                <strong>Complete the Starter Activity</strong> — Work through the <strong>Describe</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vRGBRB0uz7jXTSBeWYynelDQJsSC9lyXyFigqc9xxtztmlqhf3AyUSXQf9HzO7WlHkVBgFwTeUkZua0/pub?start=false&loop=false&delayms=3000&slide=id.g3ab61963dd6_0_93" target="_blank">Starter Activity Slides</a>.<br>
+                Use <span class="code-lab-link"><a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank">🐍 Python Code Lab</a></span> to write your answers in a text file.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">3</span>
+            <span class="task-desc">
+                <strong>Deliberate Practice</strong> — Write a <strong>Describe</strong> answer to this question:<br>
+                <em>“Describe the difference between symmetric and asymmetric encryption and explain how digital certificates are used to establish secure connections.”</em><br><br>
+                Make sure to include the key distribution problem, the role of public/private keys, and the function of a Certificate Authority.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">4</span>
+            <span class="task-desc"><strong>Plenary</strong> — Test yourself with the Quizlet flashcards (linked in the starter) and try the self-marking quiz below.</span>
+        </div>
+    </div>
+
+    <div class="interactive-box">
+        <h3 style="margin-top:0;">Self-Marking Quiz</h3>
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 6</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="A2.4.3.html">← Previous: A2.4.3</a>
+        <a href="A2.4.5.html">Next: A2.4.5 →</a>
+    </div>
+
+    <div class="footer-meta">
+        A2.4.4 – Describe the process of encryption and digital certificates • IB Computer Science • Year 12
+    </div>
+</div>
+
+<script>
+// ==================== VOCAB MATCH ====================
+function checkVocab() {
+    const selects = document.querySelectorAll('.vocab-select');
+    let score = 0;
+    selects.forEach(select => {
+        const answer = select.getAttribute('data-answer');
+        if (select.value === answer) {
+            select.style.borderColor = '#059669';
+            select.style.backgroundColor = '#d1fae5';
+            score++;
+        } else {
+            select.style.borderColor = '#e11d48';
+            select.style.backgroundColor = '#ffe4e6';
+        }
+    });
+    const result = document.getElementById('vocabResult');
+    result.textContent = `You scored ${score} / ${selects.length}.`;
+    result.style.color = score === selects.length ? '#059669' : '#b21f1f';
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ ====================
+const QUIZ = [
+    {
+        q: "What is the main difference between symmetric and asymmetric encryption?",
+        opts: [
+            "Symmetric uses a single shared key; asymmetric uses a pair of public and private keys",
+            "Symmetric uses two keys; asymmetric uses one key",
+            "Symmetric is slower than asymmetric",
+            "Symmetric is only used for digital signatures"
+        ],
+        a: 0,
+        why: "Symmetric encryption uses one secret key shared by both parties. Asymmetric encryption uses a public/private key pair, which solves the key distribution problem."
+    },
+    {
+        q: "What is the key distribution problem?",
+        opts: [
+            "The challenge of securely sharing a symmetric key between parties",
+            "The difficulty of generating long encryption keys",
+            "The problem of storing private keys",
+            "The issue of certificates expiring"
+        ],
+        a: 0,
+        why: "In symmetric encryption, both parties must have the same secret key. If they are far apart, how do they share it securely without an attacker intercepting it? This is the key distribution problem."
+    },
+    {
+        q: "What is the role of a Certificate Authority (CA)?",
+        opts: [
+            "To encrypt data using symmetric algorithms",
+            "To issue digital certificates that bind a public key to an identity",
+            "To store private keys for users",
+            "To provide firewall protection"
+        ],
+        a: 1,
+        why: "A Certificate Authority is a trusted third party that verifies an entity's identity and issues a digital certificate. The certificate binds the entity's public key to its identity, enabling trust."
+    },
+    {
+        q: "How does a digital certificate establish trust?",
+        opts: [
+            "By encrypting all data with a private key",
+            "By verifying the server's identity through a trusted CA's signature",
+            "By using symmetric encryption only",
+            "By hiding the server's IP address"
+        ],
+        a: 1,
+        why: "A digital certificate contains the CA's digital signature. The browser verifies this signature against its list of trusted root CAs. If valid, the browser trusts that the public key belongs to the claimed entity."
+    },
+    {
+        q: "Why is key management important?",
+        opts: [
+            "Because encryption algorithms are weak",
+            "Because if keys are compromised or lost, the security of the entire system is broken",
+            "Because it makes encryption slower",
+            "Because it is required by law"
+        ],
+        a: 1,
+        why: "Encryption is only as secure as the protection of its keys. If a private key is stolen, an attacker can decrypt all messages encrypted with it. Key management ensures keys are generated, stored, and revoked securely."
+    },
+    {
+        q: "In asymmetric encryption, which key is used to encrypt a message intended for a specific recipient?",
+        opts: [
+            "The sender's private key",
+            "The recipient's public key",
+            "The recipient's private key",
+            "The sender's public key"
+        ],
+        a: 1,
+        why: "To send a message only the recipient can read, you encrypt it with the recipient's public key. Only the recipient has the corresponding private key to decrypt it."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
