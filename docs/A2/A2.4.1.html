@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A2.4.1 – Firewalls (HL only)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .command-term {
+            background: #ebf4ff;
+            border-left: 5px solid #0b2a4a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        .blooket-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .blooket-box .blooket-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .blooket-box .blooket-btn a { color: white; border-bottom: none; }
+        .blooket-box .blooket-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .task-block {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 6px 0;
+            margin: 12px 0;
+        }
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8eef4;
+            gap: 12px;
+        }
+        .task-row:last-child { border-bottom: none; }
+        .task-step {
+            font-weight: 700;
+            color: #0b2a4a;
+            background: #dce8f5;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            min-width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .task-row .task-desc { flex: 1; }
+        .task-row .task-desc a { border-bottom: 1px dotted #b21f1f; }
+
+        .task-row.task-starter {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            margin: 4px 0;
+        }
+        .task-row.task-starter .task-desc strong { color: #1a6b33; }
+
+        .task-1-resources {
+            background: #f1f6fc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+        }
+        .task-1-resources .pill {
+            background: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #dce4ed;
+            font-size: 0.85rem;
+        }
+
+        .code-lab-link {
+            background: #1a5f87;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 4px 0;
+        }
+        .code-lab-link a { color: white; border-bottom: 1px solid rgba(255,255,255,0.4); }
+        .code-lab-link a:hover { border-bottom: 2px solid white; color: #fdbb2d; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .method-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+        .method-card.static-card { border-top: 6px solid #1f6390; }
+        .method-card.dynamic-card { border-top: 6px solid #d97706; }
+        .method-card h5 {
+            color: #0b2a4a;
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-card .method-icon { font-size: 1.5rem; }
+        .method-card .step-list {
+            counter-reset: step;
+            list-style: none;
+            padding: 0;
+            margin: 0.8rem 0;
+        }
+        .method-card .step-list li {
+            position: relative;
+            padding: 0.6rem 0 0.6rem 2.4rem;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .method-card .step-list li:last-child { border-bottom: none; }
+        .method-card .step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            background: #1f6390;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .method-card.dynamic-card .step-list li::before { background: #d97706; }
+        .method-card .pro-con { margin-top: 0.8rem; }
+        .method-card .pro, .method-card .con {
+            font-size: 0.88rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        .method-card .pro { background: #e6f7e6; color: #166534; }
+        .method-card .con { background: #fdeaea; color: #991b1b; }
+
+        /* Router simulator */
+        .router-sim {
+            background: #f8fafc;
+            border: 1px solid #d0ddeb;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 1.2rem 0;
+        }
+        .network-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            border: 1px dashed #cbd5e1;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            position: relative;
+        }
+        .net-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0b2a4a;
+            min-width: 60px;
+        }
+        .net-node .node-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #dceaf7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            border: 2px solid #b6d0e8;
+            transition: 0.3s;
+        }
+        .net-node.active .node-icon {
+            background: #ffc857;
+            border-color: #d97706;
+            transform: scale(1.15);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+        }
+        .net-node.failed .node-icon {
+            background: #fdeaea;
+            border-color: #b21f1f;
+            opacity: 0.5;
+        }
+        .net-arrow {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            transition: 0.3s;
+        }
+        .net-arrow.active { color: #d97706; transform: scale(1.3); }
+        .net-arrow.failed { color: #b21f1f; opacity: 0.4; }
+        .sim-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .sim-controls button {
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .sim-btn-send { background: #1f6390; color: white; }
+        .sim-btn-send:hover { background: #134f75; }
+        .sim-btn-fail { background: #b21f1f; color: white; }
+        .sim-btn-fail:hover { background: #8f1919; }
+        .sim-btn-reset { background: #e2e8f0; color: #334155; }
+        .sim-btn-reset:hover { background: #cbd5e1; }
+        .sim-log {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 10px;
+            padding: 1rem 1.2rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            min-height: 120px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .sim-log .log-line { margin-bottom: 2px; }
+        .sim-log .log-ok { color: #86efac; }
+        .sim-log .log-err { color: #fca5a5; }
+        .sim-log .log-info { color: #93c5fd; }
+
+        /* Static vs Dynamic race */
+        .race-track {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .race-lane {
+            background: white;
+            border: 1px solid #e5edf5;
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .race-lane .lane-title {
+            font-weight: 700;
+            color: #0b2a4a;
+            min-width: 110px;
+            font-size: 0.9rem;
+        }
+        .race-lane select {
+            padding: 4px 12px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.85rem;
+            background: white;
+            cursor: pointer;
+        }
+        .race-lane .lane-fb {
+            font-weight: 600;
+            font-size: 0.85rem;
+            min-width: 50px;
+        }
+        .race-lane .lane-fb.good { color: #166534; }
+        .race-lane .fb-lane .lane-fb.bad { color: #991b1b; }
+        .race-btn {
+            background: #1f6390;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.8rem;
+        }
+        .race-btn:hover { background: #134f75; }
+        .race-result {
+            margin-top: 1rem;
+            font-weight: 600;
+            min-height: 1.5rem;
+        }
+        .race-result.good { color: #166534; }
+        .race-result.bad { color: #991b1b; }
+
+        .vocab-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 10px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        .vocab-term {
+            font-weight: bold;
+            color: #0b2a4a;
+            width: 30%;
+            font-size: 0.95rem;
+        }
+        .vocab-select {
+            width: 65%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+        .vocab-result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #0b2a4a;
+        }
+
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .task-1-resources { flex-direction: column; align-items: flex-start; }
+            .blooket-box { flex-direction: column; align-items: flex-start; }
+            .method-grid { grid-template-columns: 1fr; }
+            .vocab-row { flex-direction: column; align-items: flex-start; }
+            .vocab-term { width: 100%; }
+            .vocab-select { width: 100%; }
+            .network-diagram { flex-direction: column; }
+            .net-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="index.html">← Back to A2 Unit</a>
+
+    <h1>A2.4.1 – Firewalls (HL only)</h1>
+
+    <h2>📌 Learning Objective</h2>
+    <p>By the end of this lesson, you will be able to:</p>
+    <ul>
+        <li><strong>Explain</strong> how firewalls inspect and filter incoming and outgoing traffic using whitelists, blacklists, and rules</li>
+        <li><strong>Discuss</strong> the strengths and limitations of firewalls in protecting a network</li>
+        <li><strong>Explain</strong> the role of NAT (Network Address Translation) in enhancing network security</li>
+        <li><strong>Evaluate</strong> the overall effectiveness of firewalls and justify when they are — and are not — sufficient</li>
+    </ul>
+
+    <h2>🎯 IB Command Term: <span class="badge">Discuss</span></h2>
+    <div class="command-term">
+        <strong>Discuss</strong> – <em>“Offer a considered and balanced review that includes a range of arguments, factors, or hypotheses. Opinions or conclusions should be presented clearly and supported by appropriate evidence.”</em><br><br>
+        The key word is <strong>balanced</strong>. If you write “firewalls are good” you get one mark. If you write “firewalls are effective <em>because</em> they provide centralised traffic control, <em>but</em> they are limited <em>because</em> they cannot stop internal threats” you demonstrate the balanced review the command term demands. Every strength must be paired with a corresponding limitation.
+    </div>
+
+    <div class="blooket-box">
+        <span style="font-weight:700; color:#0b2a4a;">🎮 Starter Activity – Blooket</span>
+        <span style="color:#3d5f7a;">Warm up before we examine the strengths and weaknesses of firewalls.</span>
+        <span class="blooket-btn"><a href="https://play.blooket.com/host/fish?id=68b0382eddff7a4868b8d267" target="_blank">🚀 Launch Blooket</a></span>
+    </div>
+
+    <!-- ===== THE BIG IDEA ===== -->
+    <h2>💡 The Big Idea: The Security Guard at the Gate</h2>
+
+    <p>Imagine a building with a single entrance. There is a security guard at the door who checks every person who enters and leaves. The guard follows a list of rules: "Employees are allowed in. Known troublemakers are not. Everyone else must sign in."</p>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: The Security Guard and the Building</div>
+        <p><strong>A firewall is like that security guard.</strong> It sits at the boundary between your network and the outside world. Every packet that tries to enter or leave must pass through the guard, who checks it against a set of rules. If the packet is on the whitelist (approved), it gets in. If it's on the blacklist (known bad), it is turned away. If it matches a rule that says "allow this type of traffic," it passes.</p>
+        <p><strong>The guard is effective</strong> because they provide a central checkpoint — you only need one guard to protect the whole building. <strong>But the guard has limits:</strong> if someone is already inside the building and causes trouble, the guard at the door cannot see them. If a troublemaker disguises themselves as an employee, the guard might be fooled. And if the guard's rulebook is out of date, new threats slip through.</p>
+        <p><strong>The key insight:</strong> a firewall is a powerful but imperfect defence. It controls the <em>perimeter</em>, but it cannot protect against threats that originate <em>inside</em> the network, and it cannot stop attacks that look like legitimate traffic.</p>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">Why this matters in a LAN</div>
+        <p>Every device connected to the internet — from a home router to a hospital campus — relies on a firewall to filter malicious traffic. Without one, every open port is an invitation to attack. But relying on a firewall alone is dangerous: many successful breaches start with an insider, a phishing email that tricks a user into running malware, or a zero-day exploit that the firewall's rules do not yet recognise. That is why firewalls are always part of a <em>layered</em> security strategy.</p>
+    </div>
+
+    <!-- ===== HOW FIREWALLS WORK ===== -->
+    <h2>🔧 How Firewalls Work: Inspection and Filtering</h2>
+
+    <div class="method-card static-card">
+        <h5><span class="method-icon">🛡️</span> The Three Filtering Mechanisms</h5>
+        <ol class="step-list">
+            <li><strong>Whitelists (Allow-list):</strong> Only traffic from explicitly approved sources (IP addresses, applications, or ports) is permitted. Everything else is denied by default. This follows the principle "deny all unless explicitly permitted."</li>
+            <li><strong>Blacklists (Block-list):</strong> Traffic from known malicious sources is explicitly blocked. Everything else is allowed by default. This follows the principle "allow all unless explicitly denied."</li>
+            <li><strong>Rules:</strong> Ordered "if-then" conditions that evaluate each packet based on criteria such as source/destination IP address, port number, protocol, and application type. Rules are evaluated in priority sequence, and the first match determines the action (allow or block).</li>
+        </ol>
+
+        <div class="pro-con">
+            <div class="pro"><strong>✅ Strengths of this approach:</strong> Centralised control (one rule set governs the whole network boundary); granular filtering (rules can be as specific as a single port or application); logging and monitoring (every packet decision can be recorded for later analysis).</div>
+            <div class="con"><strong>❌ Weaknesses of this approach:</strong> Rule complexity (large rule bases become hard to manage and audit); reactive blacklists (new threats are missed until they are added); encrypted traffic blind spots (the firewall cannot inspect what it cannot decrypt).</div>
+        </div>
+    </div>
+
+    <!-- ===== STRENGTHS AND LIMITATIONS ===== -->
+    <h2>⚖️ Strengths and Limitations of Firewalls</h2>
+
+    <div class="method-grid">
+        <div class="method-card static-card">
+            <h5><span class="method-icon">✅</span> Strengths</h5>
+            <ul class="step-list" style="counter-reset: none;">
+                <li style="padding-left: 0;"><strong>Centralised security:</strong> A single firewall acts as a checkpoint for all inbound and outbound traffic, simplifying policy management and ensuring consistent enforcement.</li>
+                <li style="padding-left: 0;"><strong>Traffic control:</strong> Firewalls can block unauthorised access and mitigate attacks like DoS by rate-limiting or dropping malicious traffic patterns.</li>
+                <li style="padding-left: 0;"><strong>Logging and monitoring:</strong> Firewalls record network activity, providing valuable data for security analysis and incident response.</li>
+                <li style="padding-left: 0;"><strong>Integration with other defences:</strong> Modern firewalls often include intrusion prevention, antivirus modules, and VPN gateways, creating a layered defence.</li>
+            </ul>
+        </div>
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">❌</span> Limitations</h5>
+            <ul class="step-list" style="counter-reset: none;">
+                <li style="padding-left: 0;"><strong>Internal threats:</strong> Firewalls protect the perimeter, but once an attacker is inside (or a malicious insider acts), the firewall cannot see the threat.</li>
+                <li style="padding-left: 0;"><strong>Complex configuration:</strong> Properly configuring and maintaining a firewall requires expertise; misconfiguration can block legitimate traffic or open security holes.</li>
+                <li style="padding-left: 0;"><strong>Evolving threats:</strong> Zero-day exploits and sophisticated application-layer attacks can bypass firewall rules until signatures are updated.</li>
+                <li style="padding-left: 0;"><strong>Encrypted traffic:</strong> Without SSL/TLS inspection, the firewall cannot examine the contents of encrypted packets, creating a blind spot.</li>
+                <li style="padding-left: 0;"><strong>Performance constraints:</strong> Inspecting every packet consumes resources; high-traffic networks may experience throughput limitations.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Why the answer isn't always obvious</div>
+        <p>Notice that <strong>firewalls win on perimeter control, centralised management, and logging</strong> — the "gatekeeper" factors. <strong>They struggle with internal threats, encrypted traffic, and zero-day attacks</strong> — the "inside the gate" factors. Neither the strengths nor the limitations tell the whole story. That is the whole point of the discussion: you must evaluate both sides and reach a balanced conclusion.</p>
+    </div>
+
+    <!-- ===== NAT ===== -->
+    <h2>🔄 The Role of NAT in Enhancing Network Security</h2>
+
+    <div class="method-card dynamic-card">
+        <h5><span class="method-icon">🌐</span> How NAT adds a layer of protection</h5>
+        <ol class="step-list">
+            <li><strong>Address hiding:</strong> NAT translates private IP addresses within the LAN to a single public IP address. External entities only see the public IP, making it harder to target specific internal machines.</li>
+            <li><strong>Implicit filtering:</strong> By default, NAT only allows responses to outbound connections to return. Unsolicited inbound packets are dropped, reducing the attack surface.</li>
+            <li><strong>Masquerading:</strong> The internal network structure is obscured, preventing attackers from mapping the network and identifying potential targets.</li>
+            <li><strong>Integration with firewalls:</strong> NAT is often combined with firewall filtering, creating a stronger defence — NAT obscures addresses while the firewall inspects and filters traffic based on rules.</li>
+        </ol>
+
+        <div class="pro-con">
+            <div class="pro"><strong>✅ Strengths:</strong> Hides internal IP addresses; reduces the attack surface; adds an extra layer of obscurity; integrates well with existing firewall rules.</div>
+            <div class="con"><strong>❌ Weaknesses:</strong> Not a security remedy on its own (designed for address conservation, not protection); can complicate certain applications that require direct inbound connections; misconfigured port forwarding can introduce vulnerabilities.</div>
+        </div>
+    </div>
+
+    <!-- ===== INTERACTIVE: FIREWALL SIMULATOR ===== -->
+    <h2>🎮 Interactive: Watch a Firewall in Action</h2>
+    <p>Use the simulator below to see how a firewall inspects and filters packets. Click <strong>Send Packet</strong> to watch a legitimate packet pass through. Then click <strong>Send Malicious Packet</strong> and see what happens when the firewall blocks it.</p>
+
+    <div class="interactive-box">
+        <div class="router-sim">
+            <div class="network-diagram" id="networkDiagram">
+                <div class="net-node" id="node-pc">
+                    <div class="node-icon">💻</div>
+                    <div>PC</div>
+                </div>
+                <div class="net-arrow" id="arrow-1">→</div>
+                <div class="net-node" id="node-r1">
+                    <div class="node-icon">🔥</div>
+                    <div>Firewall</div>
+                </div>
+                <div class="net-arrow" id="arrow-2">→</div>
+                <div class="net-node" id="node-server">
+                    <div class="node-icon">🖥️</div>
+                    <div>Server</div>
+                </div>
+                <div class="net-arrow" id="arrow-3">→</div>
+                <div class="net-node" id="node-attacker">
+                    <div class="node-icon">💀</div>
+                    <div>Attacker</div>
+                </div>
+            </div>
+
+            <div class="sim-controls">
+                <button class="sim-btn-send" id="simSendBtn">▶ Send Legitimate Packet</button>
+                <button class="sim-btn-fail" id="simFailBtn">💀 Send Malicious Packet</button>
+                <button class="sim-btn-reset" id="simResetBtn">↺ Reset</button>
+            </div>
+
+            <div class="sim-log" id="simLog">
+                <div class="log-line log-info">Ready. Click "Send Legitimate Packet" or "Send Malicious Packet" to begin.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== INTERACTIVE: FIREWALL STRENGTHS VS LIMITATIONS ===== -->
+    <h2>🏁 Interactive: Firewall Strengths vs Limitations</h2>
+    <p>For each factor, decide whether it is a <strong>strength</strong> or a <strong>limitation</strong> of firewalls. Choose <strong>Strength</strong> or <strong>Limitation</strong> from the dropdown, then click <strong>Check Answers</strong>.</p>
+
+    <div class="interactive-box">
+        <div class="race-track">
+            <div class="race-lane">
+                <span class="lane-title">Centralised security</span>
+                <select class="race-select" data-factor="centralised" data-correct="strength">
+                    <option value="">-- Choose --</option>
+                    <option value="strength">Strength</option>
+                    <option value="limitation">Limitation</option>
+                </select>
+                <span class="lane-fb"></span>
+            </div>
+            <div class="race-lane">
+                <span class="lane-title">Internal threats</span>
+                <select class="race-select" data-factor="internal" data-correct="limitation">
+                    <option value="">-- Choose --</option>
+                    <option value="strength">Strength</option>
+                    <option value="limitation">Limitation</option>
+                </select>
+                <span class="lane-fb"></span>
+            </div>
+            <div class="race-lane">
+                <span class="lane-title">Traffic control</span>
+                <select class="race-select" data-factor="traffic" data-correct="strength">
+                    <option value="">-- Choose --</option>
+                    <option value="strength">Strength</option>
+                    <option value="limitation">Limitation</option>
+                </select>
+                <span class="lane-fb"></span>
+            </div>
+            <div class="race-lane">
+                <span class="lane-title">Complex configuration</span>
+                <select class="race-select" data-factor="complex" data-correct="limitation">
+                    <option value="">-- Choose --</option>
+                    <option value="strength">Strength</option>
+                    <option value="limitation">Limitation</option>
+                </select>
+                <span class="lane-fb"></span>
+            </div>
+            <div class="race-lane">
+                <span class="lane-title">Logging and monitoring</span>
+                <select class="race-select" data-factor="logging" data-correct="strength">
+                    <option value="">-- Choose --</option>
+                    <option value="strength">Strength</option>
+                    <option value="limitation">Limitation</option>
+                </select>
+                <span class="lane-fb"></span>
+            </div>
+            <div class="race-lane">
+                <span class="lane-title">Evolving threats</span>
+                <select class="race-select" data-factor="evolving" data-correct="limitation">
+                    <option value="">-- Choose --</option>
+                    <option value="strength">Strength</option>
+                    <option value="limitation">Limitation</option>
+                </select>
+                <span class="lane-fb"></span>
+            </div>
+            <div class="race-lane">
+                <span class="lane-title">Integration with other defences</span>
+                <select class="race-select" data-factor="integration" data-correct="strength">
+                    <option value="">-- Choose --</option>
+                    <option value="strength">Strength</option>
+                    <option value="limitation">Limitation</option>
+                </select>
+                <span class="lane-fb"></span>
+            </div>
+        </div>
+        <button class="race-btn" onclick="checkRace()">Check Answers</button>
+        <div class="race-result" id="raceResult"></div>
+    </div>
+
+    <!-- ===== COMPARISON TABLE ===== -->
+    <h2>📊 Firewall Mechanisms: Whitelist vs Blacklist</h2>
+
+    <table>
+        <thead>
+            <tr><th>Factor</th><th>Whitelist (Allow-list)</th><th>Blacklist (Block-list)</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Default action</strong></td>
+                <td class="win">Deny everything not explicitly allowed</td>
+                <td>Allow everything not explicitly denied</td>
+            </tr>
+            <tr>
+                <td><strong>Security posture</strong></td>
+                <td class="win">More secure — only known-good traffic is permitted</td>
+                <td class="lose">Less secure — new threats are allowed by default</td>
+            </tr>
+            <tr>
+                <td><strong>Maintenance</strong></td>
+                <td class="lose">High — every new legitimate service must be added</td>
+                <td class="win">Lower — only known-bad traffic must be added</td>
+            </tr>
+            <tr>
+                <td><strong>Risk of blocking legitimate traffic</strong></td>
+                <td class="lose">High if the whitelist is not kept up to date</td>
+                <td class="win">Low — legitimate traffic is allowed by default</td>
+            </tr>
+            <tr>
+                <td><strong>Effectiveness against zero-day attacks</strong></td>
+                <td class="win">Good — unknown traffic is blocked by default</td>
+                <td class="lose">Poor — unknown malicious traffic is allowed through</td>
+            </tr>
+            <tr>
+                <td><strong>Best use case</strong></td>
+                <td>High-security environments with a fixed set of trusted services</td>
+                <td>General-purpose filtering where ease of use is important</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ===== VOCAB MATCH ===== -->
+    <h2>🎯 Activity: Vocabulary Match</h2>
+    <p>Match each key term with its correct definition.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Match the Terms</div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Whitelist</div>
+            <select class="vocab-select" data-answer="whitelist">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="whitelist">A list of approved entities whose traffic is automatically allowed; everything else is denied</option>
+                <option value="blacklist">A list of known-malicious entities whose traffic is automatically blocked</option>
+                <option value="nat">A technique that hides internal IP addresses behind a single public IP address</option>
+                <option value="firewall">A security device or software that inspects and filters network traffic</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Blacklist</div>
+            <select class="vocab-select" data-answer="blacklist">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="whitelist">A list of approved entities whose traffic is automatically allowed; everything else is denied</option>
+                <option value="blacklist">A list of known-malicious entities whose traffic is automatically blocked</option>
+                <option value="nat">A technique that hides internal IP addresses behind a single public IP address</option>
+                <option value="firewall">A security device or software that inspects and filters network traffic</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">NAT</div>
+            <select class="vocab-select" data-answer="nat">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="whitelist">A list of approved entities whose traffic is automatically allowed; everything else is denied</option>
+                <option value="blacklist">A list of known-malicious entities whose traffic is automatically blocked</option>
+                <option value="nat">A technique that hides internal IP addresses behind a single public IP address</option>
+                <option value="firewall">A security device or software that inspects and filters network traffic</option>
+            </select>
+        </div>
+
+        <div class="vocab-row">
+            <div class="vocab-term">Firewall</div>
+            <select class="vocab-select" data-answer="firewall">
+                <option value="" disabled selected>Choose a definition...</option>
+                <option value="whitelist">A list of approved entities whose traffic is automatically allowed; everything else is denied</option>
+                <option value="blacklist">A list of known-malicious entities whose traffic is automatically blocked</option>
+                <option value="nat">A technique that hides internal IP addresses behind a single public IP address</option>
+                <option value="firewall">A security device or software that inspects and filters network traffic</option>
+            </select>
+        </div>
+
+        <button class="vocab-btn" onclick="checkVocab()">Check Answers</button>
+        <div id="vocabResult" class="vocab-result"></div>
+    </div>
+
+    <!-- ===== EXAM ANALYSIS ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">A small medical clinic has a single firewall at its network perimeter. The clinic stores patient records on an internal server. Recently, an employee received a phishing email, clicked on a malicious link, and unknowingly installed ransomware. The ransomware encrypted the patient records server before anyone noticed. The clinic's firewall did not stop the attack.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Discuss the effectiveness of the firewall in this scenario. In your answer, consider both what the firewall could reasonably be expected to do and what it could not do. Recommend additional measures the clinic should take. (6 marks)</p>
+
+        <button class="race-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>The firewall was ineffective in this scenario.</strong> A firewall inspects traffic at the network perimeter, but the attack originated <em>inside</em> the network — a user clicked a phishing link and installed ransomware. Once the malware is inside and running on an internal machine, the firewall cannot see it. This is a classic limitation: firewalls protect against external threats, not internal ones.<br><br>
+            <strong>What the firewall could have done:</strong> If the phishing email contained a link to a known malicious domain, the firewall <em>might</em> have blocked the initial connection if that domain was on a blacklist. But zero-day and newly registered phishing domains often evade blacklists. If the firewall had application-layer filtering enabled, it might have detected the ransomware's outbound communication — but only if the rules were configured to catch it.<br><br>
+            <strong>Recommendation:</strong> The clinic needs a layered security strategy. First, implement regular user awareness training to help employees recognise phishing emails. Second, deploy endpoint protection (antivirus and anti-malware) on every device. Third, use network segmentation to isolate the patient records server from general workstations. Fourth, consider an intrusion detection/prevention system (IDS/IPS) to catch malicious activity that a firewall misses. The firewall is a necessary layer, but it is not sufficient on its own.
+        </div>
+    </div>
+
+    <!-- ===== TASKS ===== -->
+    <h2>📖 Your Tasks</h2>
+    <div class="task-block">
+        <div class="task-row">
+            <span class="task-step">1</span>
+            <span class="task-desc">
+                <strong>Read &amp; Learn</strong> — Use the resources below to build your understanding of firewalls, whitelists, blacklists, rules, and NAT.
+                <div class="task-1-resources">
+                    <span class="pill"><a href="https://faq.computersciencewiki.org/index.php/home/article/a2.4.1-discuss-the-effectiveness-of-firewalls-at-protecting-a-network" target="_blank">🌐 CS Wiki (A2.4.1)</a></span>
+                    <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vRVhVvi09Imgh-ZSlwXd2q182hcu5u6jd3KMSvEnQ-jj3BtR7NPKPPZ8wtCgIyOMcMhlynV9vymnkP4/pub?start=false&loop=false&delayms=3000&slide=id.p1" target="_blank">📊 Lesson Slides</a></span>
+                    <span class="pill"><a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/ebooks/DP%20Computer%20Science_%20A%202.4.1%20Firewalls.pdf" target="_blank">📖 eBook (A2.4.1)</a></span>
+                </div>
+                <span style="font-size:0.9rem; color:#4a6a85; display:block; margin-top:8px;">Focus on the <em>balance</em>: for every strength, identify the matching limitation. Why does centralised control help? Why does complexity hurt? Every claim in your notes should end with a "because".</span>
+            </span>
+        </div>
+        <div class="task-row task-starter">
+            <span class="task-step">2</span>
+            <span class="task-desc">
+                <strong>Complete the Starter Activity</strong> — Work through the <strong>Discuss</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vRGBRB0uz7jXTSBeWYynelDQJsSC9lyXyFigqc9xxtztmlqhf3AyUSXQf9HzO7WlHkVBgFwTeUkZua0/pub?start=false&loop=false&delayms=3000&slide=id.g3ab61963dd6_0_93" target="_blank">Starter Activity Slides</a>.<br>
+                Use <span class="code-lab-link"><a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank">🐍 Python Code Lab</a></span> to write your answers in a text file.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">3</span>
+            <span class="task-desc">
+                <strong>Deliberate Practice</strong> — Write a <strong>Discuss</strong> answer to this question:<br>
+                <em>“Discuss the effectiveness of firewalls at protecting a network.”</em><br><br>
+                Use at least <strong>four factors</strong> from the comparison table (centralised security, internal threats, complexity, encrypted traffic, evolving threats). Every point must include a <strong>because</strong> and a corresponding counterpoint.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">4</span>
+            <span class="task-desc"><strong>Plenary</strong> — Test yourself with the <a href="https://quizlet.com/de/1069250598/a23-data-transmissions-flash-cards/?funnelUUID=ccf3d867-6675-467e-b95a-31c1a494a20d" target="_blank">Quizlet flashcards</a>, then try the quiz below.</span>
+        </div>
+    </div>
+
+    <div class="interactive-box">
+        <h3 style="margin-top:0;">Self-Marking Quiz</h3>
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 6</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="A2.3.4.html">← Previous: A2.3.4</a>
+        <a href="A2.4.2.html">Next: A2.4.2 →</a>
+    </div>
+
+    <div class="footer-meta">
+        A2.4.1 – Discuss the effectiveness of firewalls at protecting a network • IB Computer Science • Year 12
+    </div>
+</div>
+
+<script>
+// ==================== VOCAB MATCH ====================
+function checkVocab() {
+    const selects = document.querySelectorAll('.vocab-select');
+    let score = 0;
+    selects.forEach(select => {
+        const answer = select.getAttribute('data-answer');
+        if (select.value === answer) {
+            select.style.borderColor = '#059669';
+            select.style.backgroundColor = '#d1fae5';
+            score++;
+        } else {
+            select.style.borderColor = '#e11d48';
+            select.style.backgroundColor = '#ffe4e6';
+        }
+    });
+    const result = document.getElementById('vocabResult');
+    result.textContent = `You scored ${score} / ${selects.length}.`;
+    result.style.color = score === selects.length ? '#059669' : '#b21f1f';
+}
+
+// ==================== FIREWALL SIMULATOR ====================
+(function() {
+    const nodes = {
+        pc: document.getElementById('node-pc'),
+        r1: document.getElementById('node-r1'),
+        server: document.getElementById('node-server'),
+        attacker: document.getElementById('node-attacker')
+    };
+    const arrows = {
+        a1: document.getElementById('arrow-1'),
+        a2: document.getElementById('arrow-2'),
+        a3: document.getElementById('arrow-3')
+    };
+    const log = document.getElementById('simLog');
+    let animating = false;
+    let timers = [];
+
+    function clearTimers() {
+        timers.forEach(t => clearTimeout(t));
+        timers = [];
+    }
+
+    function resetNodes() {
+        Object.values(nodes).forEach(n => n.classList.remove('active', 'failed'));
+        Object.values(arrows).forEach(a => a.classList.remove('active', 'failed'));
+    }
+
+    function addLog(msg, type) {
+        const div = document.createElement('div');
+        div.className = 'log-line log-' + (type || 'info');
+        div.textContent = msg;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function sendLegitimate() {
+        if (animating) return;
+        animating = true;
+        clearTimers();
+        resetNodes();
+
+        addLog('📤 Legitimate packet leaves the PC, destination = Server.', 'info');
+        timers.push(setTimeout(() => {
+            nodes.pc.classList.add('active');
+            arrows.a1.classList.add('active');
+        }, 300));
+
+        timers.push(setTimeout(() => {
+            nodes.r1.classList.add('active');
+            addLog('✅ Firewall receives the packet. Checks rules: source is on whitelist, destination port is allowed.', 'ok');
+        }, 900));
+
+        timers.push(setTimeout(() => {
+            arrows.a1.classList.remove('active');
+            arrows.a2.classList.add('active');
+            addLog('✅ Firewall allows the packet. Forwards to Server.', 'ok');
+        }, 1400));
+
+        timers.push(setTimeout(() => {
+            nodes.server.classList.add('active');
+            addLog('🎯 Packet delivered to the Server.', 'ok');
+            animating = false;
+        }, 1900));
+    }
+
+    function sendMalicious() {
+        if (animating) return;
+        animating = true;
+        clearTimers();
+        resetNodes();
+
+        addLog('💀 Malicious packet leaves the Attacker, destination = Server.', 'err');
+        timers.push(setTimeout(() => {
+            nodes.attacker.classList.add('active');
+            arrows.a3.classList.add('active');
+        }, 300));
+
+        timers.push(setTimeout(() => {
+            nodes.r1.classList.add('active');
+            addLog('❌ Firewall receives the packet. Checks rules: source IP is on blacklist, or destination port is not allowed.', 'err');
+        }, 900));
+
+        timers.push(setTimeout(() => {
+            arrows.a3.classList.remove('active');
+            addLog('❌ Firewall BLOCKS the packet. It never reaches the Server.', 'err');
+            animating = false;
+        }, 1400));
+    }
+
+    document.getElementById('simSendBtn').addEventListener('click', sendLegitimate);
+    document.getElementById('simFailBtn').addEventListener('click', sendMalicious);
+
+    document.getElementById('simResetBtn').addEventListener('click', function() {
+        clearTimers();
+        animating = false;
+        resetNodes();
+        log.innerHTML = '<div class="log-line log-info">Ready. Click "Send Legitimate Packet" or "Send Malicious Packet" to begin.</div>';
+    });
+})();
+
+// ==================== FIREWALL STRENGTHS VS LIMITATIONS ====================
+function checkRace() {
+    const selects = document.querySelectorAll('.race-select');
+    let score = 0;
+    selects.forEach(select => {
+        const expected = select.getAttribute('data-correct');
+        const fb = select.closest('.race-lane').querySelector('.lane-fb');
+        if (select.value === expected) {
+            select.style.borderColor = '#059669';
+            select.style.backgroundColor = '#d1fae5';
+            fb.textContent = '✅';
+            fb.className = 'lane-fb good';
+            score++;
+        } else if (select.value === '') {
+            select.style.borderColor = '#cbd5e1';
+            select.style.backgroundColor = 'white';
+            fb.textContent = '—';
+            fb.className = 'lane-fb';
+        } else {
+            select.style.borderColor = '#e11d48';
+            select.style.backgroundColor = '#ffe4e6';
+            fb.textContent = '❌';
+            fb.className = 'lane-fb bad';
+        }
+    });
+    const result = document.getElementById('raceResult');
+    if (score === selects.length) {
+        result.textContent = '🎉 Perfect! You understand the balance between firewalls\' strengths and limitations.';
+        result.className = 'race-result good';
+    } else {
+        result.textContent = `You scored ${score} / ${selects.length}. Think about whether the factor is about what firewalls do well (perimeter control) or what they miss (inside threats, evolving attacks).`;
+        result.className = 'race-result bad';
+    }
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ ====================
+const QUIZ = [
+    {
+        q: "What is the primary function of a firewall?",
+        opts: [
+            "To speed up network traffic",
+            "To inspect and filter incoming and outgoing traffic based on predefined rules",
+            "To assign IP addresses to devices",
+            "To encrypt all network traffic"
+        ],
+        a: 1,
+        why: "A firewall's core function is to inspect packets and decide whether to allow or block them based on rules (whitelists, blacklists, and rule sets)."
+    },
+    {
+        q: "What is the difference between a whitelist and a blacklist?",
+        opts: [
+            "A whitelist blocks known bad traffic; a blacklist allows known good traffic",
+            "A whitelist allows only explicitly approved traffic; a blacklist blocks explicitly denied traffic",
+            "A whitelist is used for hardware firewalls; a blacklist is used for software firewalls",
+            "There is no difference"
+        ],
+        a: 1,
+        why: "A whitelist follows 'deny all unless explicitly permitted' (only known-good is allowed). A blacklist follows 'allow all unless explicitly denied' (only known-bad is blocked)."
+    },
+    {
+        q: "Why is a firewall often ineffective against internal threats?",
+        opts: [
+            "Because firewalls only work on weekends",
+            "Because firewalls protect the perimeter, but once an attacker is inside, they can bypass the perimeter defences",
+            "Because internal threats are always encrypted",
+            "Because firewalls cannot filter internal IP addresses"
+        ],
+        a: 1,
+        why: "Firewalls are designed to control traffic entering and leaving the network. If a threat originates inside (a malicious insider or compromised user), the firewall cannot see it."
+    },
+    {
+        q: "How does NAT enhance network security?",
+        opts: [
+            "By encrypting all internal traffic",
+            "By hiding internal IP addresses behind a single public IP address, reducing the attack surface",
+            "By blocking all incoming traffic",
+            "By assigning static IP addresses to every device"
+        ],
+        a: 1,
+        why: "NAT translates private internal IP addresses to a single public IP, so external attackers only see the public address and cannot directly target internal machines."
+    },
+    {
+        q: "Which of these is a limitation of firewalls?",
+        opts: [
+            "They cannot log network activity",
+            "They can be bypassed by zero-day exploits and encrypted malicious traffic",
+            "They are always too expensive to deploy",
+            "They cannot be used in small networks"
+        ],
+        a: 1,
+        why: "Firewalls rely on rules and signatures, so new zero-day exploits (unknown to the firewall) and malicious traffic hidden inside encrypted connections can slip through."
+    },
+    {
+        q: "A school wants to allow students to access only a specific set of educational websites. Which firewall mechanism should they use?",
+        opts: [
+            "A blacklist, because it allows everything by default",
+            "A whitelist, because it only allows explicitly approved traffic",
+            "NAT, because it hides internal IP addresses",
+            "A rule that blocks all traffic"
+        ],
+        a: 1,
+        why: "A whitelist is the correct choice: it allows only explicitly approved websites and blocks everything else. This gives tight control over what students can access."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
