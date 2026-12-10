@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A2.4.1 – Firewalls (HL only)</title>
+    <title>A2.4.1 – Firewalls</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -256,6 +256,7 @@
             margin-bottom: 15px;
         }
 
+        /* FIXED: Method Grid and Cards for Strengths/Limitations */
         .method-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -269,31 +270,32 @@
             padding: 1.4rem;
         }
         .method-card.static-card { border-top: 6px solid #1f6390; }
-        .method-card.dynamic-card { border-top: 6px solid #d97706; }
+        .method-card.dynamic-card { border-top: 6px solid #b21f1f; }
         .method-card h5 {
             color: #0b2a4a;
             font-size: 1.1rem;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.8rem;
             display: flex;
             align-items: center;
             gap: 8px;
         }
         .method-card .method-icon { font-size: 1.5rem; }
-        .method-card .step-list {
-            counter-reset: step;
+        
+        /* New styling for strength/limitation lists */
+        .method-card ul.step-list {
             list-style: none;
             padding: 0;
-            margin: 0.8rem 0;
+            margin: 0;
         }
-        .method-card .step-list li {
+        .method-card ul.step-list li {
             position: relative;
             padding: 0.6rem 0 0.6rem 2.4rem;
             border-bottom: 1px dashed #e2e8f0;
             font-size: 0.92rem;
             color: #334155;
         }
-        .method-card .step-list li:last-child { border-bottom: none; }
-        .method-card .step-list li::before {
+        .method-card ul.step-list li:last-child { border-bottom: none; }
+        .method-card ul.step-list li::before {
             counter-increment: step;
             content: counter(step);
             position: absolute;
@@ -310,7 +312,10 @@
             font-size: 0.75rem;
             font-weight: 700;
         }
-        .method-card.dynamic-card .step-list li::before { background: #d97706; }
+        .method-card.static-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list li::before { background: #b21f1f; }
+
         .method-card .pro-con { margin-top: 0.8rem; }
         .method-card .pro, .method-card .con {
             font-size: 0.88rem;
@@ -321,7 +326,7 @@
         .method-card .pro { background: #e6f7e6; color: #166534; }
         .method-card .con { background: #fdeaea; color: #991b1b; }
 
-        /* Router simulator */
+        /* Firewall simulator */
         .router-sim {
             background: #f8fafc;
             border: 1px solid #d0ddeb;
@@ -420,7 +425,7 @@
         .sim-log .log-err { color: #fca5a5; }
         .sim-log .log-info { color: #93c5fd; }
 
-        /* Static vs Dynamic race */
+        /* Strengths vs Limitations race */
         .race-track {
             display: flex;
             flex-direction: column;
@@ -440,7 +445,7 @@
         .race-lane .lane-title {
             font-weight: 700;
             color: #0b2a4a;
-            min-width: 110px;
+            min-width: 160px;
             font-size: 0.9rem;
         }
         .race-lane select {
@@ -558,7 +563,7 @@
 
     <a class="back-link" href="index.html">← Back to A2 Unit</a>
 
-    <h1>A2.4.1 – Firewalls (HL only)</h1>
+    <h1>A2.4.1 – Firewalls</h1>
 
     <h2>📌 Learning Objective</h2>
     <p>By the end of this lesson, you will be able to:</p>
@@ -621,21 +626,21 @@
     <div class="method-grid">
         <div class="method-card static-card">
             <h5><span class="method-icon">✅</span> Strengths</h5>
-            <ul class="step-list" style="counter-reset: none;">
-                <li style="padding-left: 0;"><strong>Centralised security:</strong> A single firewall acts as a checkpoint for all inbound and outbound traffic, simplifying policy management and ensuring consistent enforcement.</li>
-                <li style="padding-left: 0;"><strong>Traffic control:</strong> Firewalls can block unauthorised access and mitigate attacks like DoS by rate-limiting or dropping malicious traffic patterns.</li>
-                <li style="padding-left: 0;"><strong>Logging and monitoring:</strong> Firewalls record network activity, providing valuable data for security analysis and incident response.</li>
-                <li style="padding-left: 0;"><strong>Integration with other defences:</strong> Modern firewalls often include intrusion prevention, antivirus modules, and VPN gateways, creating a layered defence.</li>
+            <ul class="step-list">
+                <li><strong>Centralised security:</strong> A single firewall acts as a checkpoint for all inbound and outbound traffic, simplifying policy management and ensuring consistent enforcement.</li>
+                <li><strong>Traffic control:</strong> Firewalls can block unauthorised access and mitigate attacks like DoS by rate-limiting or dropping malicious traffic patterns.</li>
+                <li><strong>Logging and monitoring:</strong> Firewalls record network activity, providing valuable data for security analysis and incident response.</li>
+                <li><strong>Integration with other defences:</strong> Modern firewalls often include intrusion prevention, antivirus modules, and VPN gateways, creating a layered defence.</li>
             </ul>
         </div>
         <div class="method-card dynamic-card">
             <h5><span class="method-icon">❌</span> Limitations</h5>
-            <ul class="step-list" style="counter-reset: none;">
-                <li style="padding-left: 0;"><strong>Internal threats:</strong> Firewalls protect the perimeter, but once an attacker is inside (or a malicious insider acts), the firewall cannot see the threat.</li>
-                <li style="padding-left: 0;"><strong>Complex configuration:</strong> Properly configuring and maintaining a firewall requires expertise; misconfiguration can block legitimate traffic or open security holes.</li>
-                <li style="padding-left: 0;"><strong>Evolving threats:</strong> Zero-day exploits and sophisticated application-layer attacks can bypass firewall rules until signatures are updated.</li>
-                <li style="padding-left: 0;"><strong>Encrypted traffic:</strong> Without SSL/TLS inspection, the firewall cannot examine the contents of encrypted packets, creating a blind spot.</li>
-                <li style="padding-left: 0;"><strong>Performance constraints:</strong> Inspecting every packet consumes resources; high-traffic networks may experience throughput limitations.</li>
+            <ul class="step-list">
+                <li><strong>Internal threats:</strong> Firewalls protect the perimeter, but once an attacker is inside (or a malicious insider acts), the firewall cannot see the threat.</li>
+                <li><strong>Complex configuration:</strong> Properly configuring and maintaining a firewall requires expertise; misconfiguration can block legitimate traffic or open security holes.</li>
+                <li><strong>Evolving threats:</strong> Zero-day exploits and sophisticated application-layer attacks can bypass firewall rules until signatures are updated.</li>
+                <li><strong>Encrypted traffic:</strong> Without SSL/TLS inspection, the firewall cannot examine the contents of encrypted packets, creating a blind spot.</li>
+                <li><strong>Performance constraints:</strong> Inspecting every packet consumes resources; high-traffic networks may experience throughput limitations.</li>
             </ul>
         </div>
     </div>
