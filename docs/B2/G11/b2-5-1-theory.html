@@ -288,30 +288,6 @@
       border-left: 4px solid #2a6f97;
     }
 
-    .step-box {
-      background: #fff;
-      border-radius: 0.8rem;
-      padding: 1rem 1.3rem;
-      margin: 0.8rem 0;
-      border: 1px solid #d0ddeb;
-      border-left: 5px solid #2a6f97;
-    }
-    .step-box .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.6rem;
-      height: 1.6rem;
-      background: #2a6f97;
-      color: white;
-      border-radius: 50%;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-right: 0.5rem;
-      flex-shrink: 0;
-    }
-    .step-box p { margin: 0.3rem 0; }
-
     .button-grid {
       display: flex;
       flex-wrap: wrap;
@@ -344,8 +320,6 @@
     .btn-ebook:hover { background: #b91c1c; }
     .btn-dojo { background: #7c3aed; color: white; }
     .btn-dojo:hover { background: #6d28d9; }
-    .btn-parsons { background: #0f766e; color: white; }
-    .btn-parsons:hover { background: #115e59; }
     .btn-green { background: #22c55e; color: white; }
     .btn-green:hover { background: #16a34a; }
 
@@ -386,19 +360,6 @@
       text-align: center;
     }
 
-    .part-label {
-      display: inline-block;
-      background: #ffc857;
-      color: #0a2a4a;
-      font-weight: 700;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.7rem;
-      border-radius: 20px;
-      margin-bottom: 0.4rem;
-    }
-
     /* File pointer diagram */
     .file-pointer-diagram {
       background: #f8fafc;
@@ -425,33 +386,6 @@
       padding: 0.2rem 0.6rem;
       border-radius: 4px;
       min-width: 120px;
-    }
-    .file-pointer-diagram .pointer {
-      color: #b21f1f;
-      font-weight: 700;
-    }
-
-    /* Broken code challenge */
-    .broken-code {
-      background: #1e293b;
-      color: #e2e8f0;
-      border-radius: 8px;
-      padding: 1rem 1.2rem;
-      font-family: 'Consolas', monospace;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      margin: 0.8rem 0;
-      position: relative;
-    }
-    .broken-code .bug-line {
-      background: rgba(198, 40, 40, 0.25);
-      border-left: 3px solid #ef4444;
-      display: block;
-      margin: 0 -1.2rem;
-      padding: 0 1.2rem;
-    }
-    .broken-code .bug-line:hover {
-      background: rgba(198, 40, 40, 0.4);
     }
 
     @media (max-width: 700px) {
@@ -483,7 +417,6 @@
         <li>Describe how to open a file in <strong>read</strong>, <strong>write</strong>, and <strong>append</strong> modes.</li>
         <li>Explain how to read from and write to a file, and how to close it safely.</li>
         <li>Explain what <strong>EOF</strong> is and why it matters.</li>
-        <li>Spot and fix <strong>broken file-processing code</strong>.</li>
       </ul>
     </div>
 
@@ -692,100 +625,6 @@ file.close()</code></pre>
 
       <div class="info-box">
         <strong>🔍 How to remember it:</strong> "with" means "while I'm doing this, keep the file open. When I'm done — automatically — close it."
-      </div>
-    </div>
-
-    <!-- SECTION 5: BROKEN CODE CHALLENGES -->
-    <div class="card">
-      <h3>5. Broken Code Challenges</h3>
-
-      <p>Each snippet below has a bug. Read the code, decide what's wrong, then click <strong>Show the answer</strong> to check.</p>
-
-      <!-- Bug 1 -->
-      <h4>Bug 1 — The forgotten close</h4>
-      <pre class="broken-code"><code>file = open("names.txt", "w")
-file.write("Alice\n")
-file.write("Bob\n")
-<span class="bug-line"># (nothing here)</span></code></pre>
-      <p>What's wrong?</p>
-      <button class="reveal-btn" data-target="bug1"><i class="fas fa-eye" aria-hidden="true"></i> Show the answer</button>
-      <div id="bug1" class="reveal-content">
-        <p><strong>The file is never closed.</strong> Changes may not be written to disk. The fix is either <code>file.close()</code> at the end, or better:</p>
-        <pre><code>with open("names.txt", "w") as file:
-    file.write("Alice\n")
-    file.write("Bob\n")</code></pre>
-      </div>
-
-      <!-- Bug 2 -->
-      <h4>Bug 2 — The disappearing data</h4>
-      <pre class="broken-code"><code># names.txt already contains 3 lines: Alice, Bob, Charlie
-
-file = open("names.txt", <span class="bug-line">"w"</span>)
-file.write("Diana\n")
-file.close()</code></pre>
-      <p>What's wrong? What happens to Alice, Bob, and Charlie?</p>
-      <button class="reveal-btn" data-target="bug2"><i class="fas fa-eye" aria-hidden="true"></i> Show the answer</button>
-      <div id="bug2" class="reveal-content">
-        <p><strong>Using <code>"w"</code> erases the whole file before writing.</strong> Alice, Bob, and Charlie are gone — only Diana remains. The fix is to use <code>"a"</code> (append):</p>
-        <pre><code>with open("names.txt", "a") as file:
-    file.write("Diana\n")</code></pre>
-      </div>
-
-      <!-- Bug 3 -->
-      <h4>Bug 3 — The endless loop</h4>
-      <pre class="broken-code"><code>file = open("names.txt", "r")
-
-<span class="bug-line">while file:</span>
-    line = file.readline()
-    print(line.strip())
-
-file.close()</code></pre>
-      <p>What's wrong? (Hint: think about what <code>while file:</code> actually checks.)</p>
-      <button class="reveal-btn" data-target="bug3"><i class="fas fa-eye" aria-hidden="true"></i> Show the answer</button>
-      <div id="bug3" class="reveal-content">
-        <p><strong><code>while file:</code> is always true for an open file — it loops forever.</strong> The check should be on what <code>readline()</code> returns, not on the file itself:</p>
-        <pre><code>while True:
-    line = file.readline()
-    if line == "":
-        break
-    print(line.strip())</code></pre>
-        <p>Or, better, just loop over the file:</p>
-        <pre><code>for line in file:
-    print(line.strip())</code></pre>
-      </div>
-
-      <!-- Bug 4 -->
-      <h4>Bug 4 — The missing newline</h4>
-      <pre class="broken-code"><code>with open("names.txt", "w") as file:
-    file.write(<span class="bug-line">"Alice"</span>)
-    file.write("Bob")
-    file.write("Charlie")</code></pre>
-      <p>What will the file look like? What's the fix?</p>
-      <button class="reveal-btn" data-target="bug4"><i class="fas fa-eye" aria-hidden="true"></i> Show the answer</button>
-      <div id="bug4" class="reveal-content">
-        <p><strong><code>.write()</code> does not add a newline automatically.</strong> The file will contain <code>AliceBobCharlie</code> on one line. The fix is to add <code>\n</code> to each string:</p>
-        <pre><code>with open("names.txt", "w") as file:
-    file.write("Alice\n")
-    file.write("Bob\n")
-    file.write("Charlie\n")</code></pre>
-      </div>
-
-      <!-- Bug 5 -->
-      <h4>Bug 5 — Reading without the file existing</h4>
-      <pre class="broken-code"><code>file = open(<span class="bug-line">"missing.txt"</span>, "r")
-for line in file:
-    print(line.strip())
-file.close()</code></pre>
-      <p>What will happen if <code>missing.txt</code> does not exist?</p>
-      <button class="reveal-btn" data-target="bug5"><i class="fas fa-eye" aria-hidden="true"></i> Show the answer</button>
-      <div id="bug5" class="reveal-content">
-        <p><strong>Python will raise a <code>FileNotFoundError</code>.</strong> The file must exist before you can read it. In real code, you handle this with <code>try</code>/<code>except</code>:</p>
-        <pre><code>try:
-    with open("missing.txt", "r") as file:
-        for line in file:
-            print(line.strip())
-except FileNotFoundError:
-    print("File does not exist.")</code></pre>
       </div>
     </div>
 
