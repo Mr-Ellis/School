@@ -232,9 +232,6 @@
     .btn-blooket:hover { background: #134f75; }
     .btn-presentation { background: #d97706; color: white; }
     .btn-presentation:hover { background: #b45309; }
-    
-    .btn-codegrove { background: #7c3aed; color: white; padding: 0.8rem 1.8rem; font-size: 1rem; }
-    .btn-codegrove:hover { background: #6d28d9; }
 
     .footer-note {
       margin-top: 3rem;
@@ -284,10 +281,56 @@
       border-left: 3px solid #ef4444;
     }
 
+    /* ===== Embedded Python runner (snippet) ===== */
+    .py-snippet {
+      border: 1px solid #2b3a52;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1e293b;
+      margin: 1rem 0 0.5rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .py-snippet-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px 0 14px;
+      height: 42px;
+      background: #16202f;
+      border-bottom: 1px solid #2b3a52;
+    }
+    .py-lang { font-size: 12.5px; color: #94a3b8; font-weight: 600; letter-spacing: 0.02em; }
+    .py-hint { font-size: 12px; color: #64748b; margin-right: auto; font-style: italic; }
+    .py-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #2563eb; color: #fff; border: none; border-radius: 6px;
+      padding: 4px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .py-btn:hover { background: #1d4ed8; }
+    .py-btn:disabled { background: #475569; cursor: wait; }
+    .py-reset { background: transparent; color: #94a3b8; font-size: 16px; padding: 2px 8px; }
+    .py-reset:hover { background: #243147; color: #cbd5e1; }
+    .py-editor {
+      display: block; width: 100%; min-height: 150px; resize: vertical;
+      background: #1e293b; color: #e2e8f0; border: none; outline: none;
+      padding: 14px 18px; font: 14px/1.65 'Consolas', 'Courier New', monospace;
+      tab-size: 4;
+    }
+    .py-editor:focus { box-shadow: inset 0 0 0 1px #2563eb; }
+    .py-output {
+      margin: 0; padding: 12px 18px; background: #0f172a; color: #a7f3d0;
+      font: 13px/1.5 'Consolas', 'Courier New', monospace; white-space: pre-wrap;
+      border-top: 1px solid #2b3a52; min-height: 0;
+    }
+    .py-output:empty { display: none; }
+    .py-output.is-error { color: #fca5a5; }
+
     @media (max-width: 700px) {
       .guide-container { padding: 1.5rem; }
       h1 { font-size: 1.5rem; flex-wrap: wrap; }
       .button-grid { flex-direction: column; }
+      .py-hint { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -304,7 +347,7 @@
 
     <h1>📁 B2.5.1 – File Processing Lab</h1>
 
-    <!-- STARTER ACTIVITY (Now at the top) -->
+    <!-- STARTER ACTIVITY -->
     <h2>🎯 Starter Activity</h2>
     <div class="card">
       <h3>🎮 Blooket Quiz</h3>
@@ -332,20 +375,39 @@
 
     <div class="card">
       <div class="warn-box" style="margin-top: 0;">
-        <strong>⚠️ Important:</strong> Read the challenge, then click the <strong>Open in CodeGrove</strong> button to run and fix the code in the editor. 
+        <strong>⚠️ Important:</strong> Edit the code in each editor, then click <strong>Run</strong>. The first run may take a few seconds while the Python engine loads. Each Run starts with a clean virtual filesystem, and any <strong>setup files</strong> listed are re-created for you.
       </div>
 
       <!-- Challenge 1 -->
       <div class="screenshot-challenge">
         <h4><span class="challenge-num">1</span> File Modes</h4>
         <p><strong>CHALLENGE:</strong> We want to add a new student to our <code>'students.txt'</code> log. But every time we run this, the previous names disappear! Why is the file being overwritten instead of updated?</p>
-        
-        <div class="button-grid" style="margin-top: 1.5rem;">
-          <a href="https://www.madlyproductivepathways.com/codegrove#r1=eyJzY2hlbWEiOiJjb2RlZ3JvdmUtcmVjb3JkLzEiLCJsZXZlbCI6ImZyZWUiLCJ0YXNrIjoiZnJlZSIsImZpbGVzIjp7Im1haW4ucHkiOiIjIFRvcGljIEIyLjUuMTogRmlsZSBNb2Rlc1xuIyBDSEFMTEVOR0U6IFdlIHdhbnQgdG8gYWRkIGEgbmV3IHN0dWRlbnQgdG8gb3VyICdzdHVkZW50cy50eHQnIGxvZy5cbiMgQnV0IGV2ZXJ5IHRpbWUgd2UgcnVuIHRoaXMsIHRoZSBwcmV2aW91cyBuYW1lcyBkaXNhcHBlYXIhXG4jIFdoeSBpcyB0aGUgZmlsZSBiZWluZyBvdmVyd3JpdHRlbiBpbnN0ZWFkIG9mIHVwZGF0ZWQ_XG5cbm5ld19zdHVkZW50ID0gXCJBbGV4XCJcblxuIyBCVUcgSVMgSEVSRVxuXG5maWxlID0gb3BlbihcInN0dWRlbnRzLnR4dFwiLCBcIndcIilcblxuZmlsZS53cml0ZShuZXdfc3R1ZGVudCArIFwiXFxuXCIpXG5maWxlLmNsb3NlKClcblxucHJpbnQoXCJTdHVkZW50IGFkZGVkLlwiKSJ9LCJoaW50c191c2VkIjowLCJuYW1lIjoiIn0" target="_blank" rel="noopener" class="btn btn-codegrove">
-            <i class="fas fa-external-link-alt"></i> Open in CodeGrove
-          </a>
+
+        <div class="py-snippet"
+             data-setup="open('students.txt','w').write('Sam\nJo\n')"
+             data-starter='new_student = "Alex"
+
+# BUG IS HERE
+file = open("students.txt", "w")
+file.write(new_student + "\n")
+file.close()
+
+print("Student added.")
+
+# Prove the previous names survived (or not!)
+with open("students.txt", "r") as f:
+    print("students.txt now contains:")
+    print(f.read())'>
+          <div class="py-snippet-bar">
+            <span class="py-lang">Python</span>
+            <span class="py-hint">Click the code to edit, then Run</span>
+            <button class="py-btn py-run" type="button">▶ Run</button>
+            <button class="py-btn py-reset" type="button" title="Reset to starter code">⟲</button>
+          </div>
+          <textarea class="py-editor" spellcheck="false" aria-label="Python code editor"></textarea>
+          <pre class="py-output" aria-live="polite"></pre>
         </div>
-        
+
         <button class="reveal-btn" data-target="ans1" aria-expanded="false">
           <i class="fas fa-lock" aria-hidden="true"></i> Show the fix
         </button>
@@ -360,12 +422,25 @@
       <div class="screenshot-challenge">
         <h4><span class="challenge-num">2</span> Reading Files</h4>
         <p><strong>CHALLENGE:</strong> <code>'numbers.txt'</code> contains the lines <code>10</code> and <code>20</code>. We want to add them up (10 + 20 = 30). But the result is <code>"10\n20\n"</code>. Why is the function concatenating instead of adding?</p>
-        
-        <div class="button-grid" style="margin-top: 1.5rem;">
-          <!-- NOTE: You need to generate a new link for this task that includes the Setup Block -->
-          <a href="YOUR_CODEGROVE_LINK_FOR_TASK_2" target="_blank" rel="noopener" class="btn btn-codegrove">
-            <i class="fas fa-external-link-alt"></i> Open in CodeGrove
-          </a>
+
+        <div class="py-snippet"
+             data-setup="open('numbers.txt','w').write('10\n20\n')"
+             data-starter='total = 0
+
+with open("numbers.txt", "r") as f:
+    for line in f:
+        # BUG IS HERE
+        total = total + line
+
+print(total)'>
+          <div class="py-snippet-bar">
+            <span class="py-lang">Python</span>
+            <span class="py-hint">Click the code to edit, then Run</span>
+            <button class="py-btn py-run" type="button">▶ Run</button>
+            <button class="py-btn py-reset" type="button" title="Reset to starter code">⟲</button>
+          </div>
+          <textarea class="py-editor" spellcheck="false" aria-label="Python code editor"></textarea>
+          <pre class="py-output" aria-live="polite"></pre>
         </div>
 
         <button class="reveal-btn" data-target="ans2" aria-expanded="false">
@@ -382,12 +457,28 @@
       <div class="screenshot-challenge">
         <h4><span class="challenge-num">3</span> Closing Files</h4>
         <p><strong>CHALLENGE:</strong> We write a secret message to <code>'secret.txt'</code>. But when we open the file later, it is empty! Hint: The operating system buffers writes.</p>
-        
-        <div class="button-grid" style="margin-top: 1.5rem;">
-          <!-- NOTE: You need to generate a new link for this task that includes the Setup Block -->
-          <a href="YOUR_CODEGROVE_LINK_FOR_TASK_3" target="_blank" rel="noopener" class="btn btn-codegrove">
-            <i class="fas fa-external-link-alt"></i> Open in CodeGrove
-          </a>
+
+        <div class="py-snippet"
+             data-setup="import os
+if os.path.exists('secret.txt'): os.remove('secret.txt')"
+             data-starter='file = open("secret.txt", "w")
+file.write("The treasure is under the third tree.")
+
+# BUG: we never close the file before reading it again.
+
+# Read it back (as a separate program would)
+with open("secret.txt", "r") as f:
+    contents = f.read()
+
+print("File contents:", repr(contents))'>
+          <div class="py-snippet-bar">
+            <span class="py-lang">Python</span>
+            <span class="py-hint">Click the code to edit, then Run</span>
+            <button class="py-btn py-run" type="button">▶ Run</button>
+            <button class="py-btn py-reset" type="button" title="Reset to starter code">⟲</button>
+          </div>
+          <textarea class="py-editor" spellcheck="false" aria-label="Python code editor"></textarea>
+          <pre class="py-output" aria-live="polite"></pre>
         </div>
 
         <button class="reveal-btn" data-target="ans3" aria-expanded="false">
@@ -395,8 +486,12 @@
         </button>
         <div id="ans3" class="reveal-content">
           <p><strong>The bug:</strong> Python buffers file writes in memory before sending them to the hard drive. If you never close the file, the data might stay stuck in the buffer and never save.</p>
-          <p><strong>The fix:</strong> Call <code>file.close()</code> at the end to flush the buffer.</p>
-          <pre><code>file.close()</code></pre>
+          <p><strong>The fix:</strong> Call <code>file.close()</code> at the end to flush the buffer — or better, use <code>with open(...) as file:</code> so Python closes it for you.</p>
+          <pre><code>file.close()
+
+# or, the preferred way:
+with open("secret.txt", "w") as file:
+    file.write("The treasure is under the third tree.")</code></pre>
         </div>
       </div>
     </div>
@@ -475,8 +570,8 @@ file.close()</code></pre>
 
   </div>
 
+  <!-- ===== Reveal buttons logic (unchanged) ===== -->
   <script>
-    // ---- Reveal buttons logic ----
     document.querySelectorAll('.reveal-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var target = document.getElementById(btn.getAttribute('data-target'));
@@ -496,6 +591,106 @@ file.close()</code></pre>
           icon.style.color = '';
           btn.style.borderColor = '';
           btn.style.backgroundColor = '';
+        }
+      });
+    });
+  </script>
+
+  <!-- ===== Pyodide loader ===== -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <script>
+    // Load Pyodide once, shared across all snippets.
+    const pyodideReady = loadPyodide();
+
+    // Helper: run code and capture stdout (and stderr on error).
+    async function runPythonCapture(py, code) {
+      await py.runPythonAsync(`
+import sys, io
+__b2_out = io.StringIO()
+sys.stdout = __b2_out
+sys.stderr = __b2_out
+`);
+      let errorMessage = null;
+      try {
+        await py.runPythonAsync(code);
+      } catch (err) {
+        errorMessage = (err && err.message) ? err.message : String(err);
+      }
+      // Restore streams and pull out the captured text.
+      const captured = py.runPython(`
+sys.stdout = sys.__stdout__
+sys.stderr = sys.__stderr__
+__b2_out.getvalue()
+`);
+      return { captured, errorMessage };
+    }
+
+    document.querySelectorAll('.py-snippet').forEach(function (box) {
+      const editor  = box.querySelector('.py-editor');
+      const output  = box.querySelector('.py-output');
+      const runBtn  = box.querySelector('.py-run');
+      const resetBtn= box.querySelector('.py-reset');
+      const starter = box.dataset.starter || '';
+      const setup   = box.dataset.setup   || '';
+
+      editor.value = starter;
+
+      resetBtn.addEventListener('click', function () {
+        editor.value = starter;
+        output.textContent = '';
+        output.classList.remove('is-error');
+      });
+
+      // Ctrl/Cmd + Enter = Run
+      editor.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          runBtn.click();
+        }
+      });
+
+      runBtn.addEventListener('click', async function () {
+        runBtn.disabled = true;
+        output.classList.remove('is-error');
+        output.textContent = 'Running…';
+
+        try {
+          const py = await pyodideReady;
+
+          // Fresh virtual FS each run so students can't get stuck with stale files.
+          py.FS.readdir('/').forEach(function (name) {
+            if (name === '.' || name === '..' || name === 'home' || name === 'tmp' ||
+                name === 'dev' || name === 'proc' || name === 'lib' || name === 'usr' ||
+                name === 'bin' || name === 'etc' || name === 'opt' || name === 'srv' ||
+                name === 'var' || name === 'run' || name === 'boot' || name === 'sys' ||
+                name === 'media' || name === 'mnt' || name === 'root') return;
+            try {
+              const stat = py.FS.stat('/' + name);
+              if (py.FS.isFile(stat.mode)) {
+                py.FS.unlink('/' + name);
+              }
+            } catch (_) { /* ignore */ }
+          });
+
+          // Seed any setup files.
+          if (setup) {
+            await runPythonCapture(py, setup);
+          }
+
+          // Run the student's code.
+          const { captured, errorMessage } = await runPythonCapture(py, editor.value);
+
+          if (errorMessage) {
+            output.textContent = 'Error: ' + errorMessage;
+            output.classList.add('is-error');
+          } else {
+            output.textContent = captured && captured.length ? captured : '(no output — add a print() to see something!)';
+          }
+        } catch (err) {
+          output.textContent = 'Runner error: ' + (err && err.message ? err.message : err);
+          output.classList.add('is-error');
+        } finally {
+          runBtn.disabled = false;
         }
       });
     });
