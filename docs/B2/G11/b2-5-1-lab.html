@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B2.5.1 – File Processing</title>
+  <title>B2.5.1 – File Processing Lab</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -176,9 +176,7 @@
       gap: 0.8rem;
     }
     .file-line:last-child { border-bottom: none; }
-    .file-line-num {
-      color: #94a3b8; font-size: 0.75rem; min-width: 1.2rem;
-    }
+    .file-line-num { color: #94a3b8; font-size: 0.75rem; min-width: 1.2rem; }
     .file-line-text { color: #1e293b; flex: 1; }
     .file-line-pointer {
       color: #2563eb; font-weight: 700; font-size: 0.75rem;
@@ -246,7 +244,7 @@
       <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B2 Programming
     </a>
 
-    <h1>📁 B2.5.1 – File Processing</h1>
+    <h1>📁 B2.5.1 – File Processing Lab</h1>
 
     <!-- Progress tracker -->
     <div class="progress-track">
@@ -513,37 +511,183 @@ file.write("Hello")
     </div>
 
     <!-- CHALLENGE -->
-    <h2>🚀 Challenge Task</h2>
+    <h2>🚀 Challenge Task — Student Scores Database</h2>
 
     <div class="challenge-task">
-      <h3><i class="fas fa-trophy"></i> Build a student scores database</h3>
-      <p>Write a Python program that does the following:</p>
-      <ol>
-        <li>Creates a file called <code>scores.txt</code> using <strong>write</strong> mode. Write three students, one per line, in the format <code>name,score</code>:
-          <code>Alice,87</code>, <code>Bob,72</code>, <code>Carol,91</code>.</li>
-        <li><strong>Appends</strong> a fourth student <code>Dave,65</code> using append mode — without losing the first three.</li>
-        <li><strong>Reads</strong> the whole file back and prints each name and score.</li>
-        <li>Calculates the <strong>average score</strong> and prints it.</li>
-        <li>Finds and prints the student with the <strong>highest score</strong>.</li>
-      </ol>
-      <p style="margin-top: 1rem;"><strong>Hint:</strong> split each line on <code>","</code> with <code>line.split(",")</code> to separate the name from the score.</p>
+      <h3><i class="fas fa-trophy"></i> Build it step by step</h3>
+      <p>Work through the five steps below in order. After each step, click <strong>Show the solution</strong> to check your code. Each step adds to the previous one, so by the end you'll have a complete program.</p>
+      <p style="margin-bottom:0;"><strong>Format reminder:</strong> each line of <code>scores.txt</code> looks like <code>Alice,87</code> — name first, then a comma, then the score.</p>
     </div>
 
+    <!-- STEP 1 -->
     <div class="card">
-      <p>Once you've tried the challenge, use the frame below to test your code. It's the same interactive Python environment as the labs.</p>
-      <div class="lab-frame">
-        <iframe src="https://jamesabela.github.io/jsfun/pythoncopy.html"
-                title="James Abela — Python playground for challenge task"
-                loading="lazy"
-                referrerpolicy="no-referrer"></iframe>
-        <div class="lab-frame-footer">
-          <span>Use this sandbox for the challenge task.</span>
-          <a href="https://jamesabela.github.io/jsfun/pythoncopy.html"
-             target="_blank" rel="noopener" class="btn btn-fallback">
-            <i class="fas fa-external-link-alt"></i> Open in new tab
-          </a>
-        </div>
+      <h3>Step 1 — Create the file and write three students</h3>
+      <p>Open <code>scores.txt</code> in <strong>write</strong> mode and write three students, one per line, in the format <code>name,score</code>:</p>
+      <p style="font-size: 0.92rem; color: #475569;">Alice,87 · Bob,72 · Carol,91</p>
+      <p>Don't forget the <code>"\n"</code> at the end of each line — <code>.write()</code> won't add one for you.</p>
+
+      <button class="reveal-btn" data-target="c1"><i class="fas fa-lock"></i> Show the solution</button>
+      <div id="c1" class="reveal-content">
+        <pre><code>with open("scores.txt", "w") as file:
+    file.write("Alice,87\n")
+    file.write("Bob,72\n")
+    file.write("Carol,91\n")</code></pre>
+        <p><strong>Why:</strong> <code>"w"</code> creates the file fresh (or wipes it if it already exists — fine here because we <em>want</em> to start clean). Each <code>.write()</code> puts the name, a comma, the score, and a newline. Without the <code>"\n"</code> you'd get <code>Alice,87Bob,72Carol,91</code> on one line.</p>
       </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="card">
+      <h3>Step 2 — Append a fourth student</h3>
+      <p>Now add <strong>Dave,65</strong> to the end of the file <em>without losing the first three</em>.</p>
+      <p style="font-size: 0.92rem; color: #475569;">Which mode do you need? Which one would erase the file?</p>
+
+      <button class="reveal-btn" data-target="c2"><i class="fas fa-lock"></i> Show the solution</button>
+      <div id="c2" class="reveal-content">
+        <pre><code>with open("scores.txt", "a") as file:
+    file.write("Dave,65\n")</code></pre>
+        <p><strong>Why:</strong> <code>"a"</code> (append) opens the file with the pointer at the end, so the new line is added <em>after</em> the existing content. If you used <code>"w"</code>, everything that was already in the file would be erased before Dave was written.</p>
+        <p><strong>Rule of thumb:</strong> use <code>"a"</code> whenever you want to keep what's already there.</p>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="card">
+      <h3>Step 3 — Read the file back and print each student</h3>
+      <p>Open the file in read mode and print every line cleanly. Use <code>.strip()</code> so each line prints without the trailing newline.</p>
+
+      <button class="reveal-btn" data-target="c3"><i class="fas fa-lock"></i> Show the solution</button>
+      <div id="c3" class="reveal-content">
+        <pre><code>with open("scores.txt", "r") as file:
+    for line in file:
+        print(line.strip())</code></pre>
+        <p><strong>Why:</strong> <code>for line in file:</code> reads one line at a time and stops automatically at EOF — no manual check needed. <code>.strip()</code> removes the trailing <code>"\n"</code> so the output looks neat.</p>
+        <p><strong>Expected output:</strong></p>
+        <pre><code>Alice,87
+Bob,72
+Carol,91
+Dave,65</code></pre>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="card">
+      <h3>Step 4 — Calculate the average score</h3>
+      <p>Read every line, split it into name and score with <code>line.split(",")</code>, convert the score to an integer, and add it to a running total. Then divide by the number of students.</p>
+      <p style="font-size: 0.92rem; color: #475569;"><strong>Two things to remember:</strong> data from a file is always a string, so you'll need <code>int()</code>. And <code>line.split(",")</code> returns a <em>list</em> — the name is at index 0, the score is at index 1.</p>
+
+      <button class="reveal-btn" data-target="c4"><i class="fas fa-lock"></i> Show the solution</button>
+      <div id="c4" class="reveal-content">
+        <pre><code>total = 0
+count = 0
+
+with open("scores.txt", "r") as file:
+    for line in file:
+        parts = line.strip().split(",")   # ["Alice", "87"]
+        score = int(parts[1])             # convert "87" to 87
+        total = total + score
+        count = count + 1
+
+average = total / count
+print("Average score:", average)</code></pre>
+        <p><strong>Why:</strong></p>
+        <ul style="padding-left: 1.4rem;">
+          <li><code>line.strip()</code> removes the trailing newline <em>first</em>, so <code>split(",")</code> doesn't leave a <code>"\n"</code> on the last part.</li>
+          <li><code>parts[1]</code> is the score (as text). <code>int()</code> turns it into a real number.</li>
+          <li><code>count</code> tracks how many students we read, so the average is <code>total ÷ count</code>.</li>
+        </ul>
+        <p><strong>Expected output:</strong> <code>Average score: 78.75</code></p>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="card">
+      <h3>Step 5 — Find the student with the highest score</h3>
+      <p>Keep track of the best score and the name that goes with it. Each time you read a line, compare the score to the best so far — if it's higher, replace both the best score and the best name.</p>
+      <p style="font-size: 0.92rem; color: #475569;">This is the same "maximum" algorithm you'll have used with a list — just applied to file data as it streams past.</p>
+
+      <button class="reveal-btn" data-target="c5"><i class="fas fa-lock"></i> Show the solution</button>
+      <div id="c5" class="reveal-content">
+        <pre><code>best_name = ""
+best_score = 0
+
+with open("scores.txt", "r") as file:
+    for line in file:
+        parts = line.strip().split(",")
+        name = parts[0]
+        score = int(parts[1])
+        if score > best_score:
+            best_score = score
+            best_name = name
+
+print("Top student:", best_name, "with", best_score)</code></pre>
+        <p><strong>Why:</strong> we start with <code>best_score = 0</code> (which every valid score beats) and an empty name. On each line, we check: is this score higher than the best so far? If yes, update both the score and the name. After the loop, <code>best_name</code> and <code>best_score</code> hold the winner.</p>
+        <p><strong>Expected output:</strong> <code>Top student: Carol with 91</code></p>
+      </div>
+    </div>
+
+    <!-- FINAL -->
+    <div class="card">
+      <h3>Put it all together</h3>
+      <p>When you've worked through all five steps, combine them into a single program. Copy the code below into your own Python environment to see it run end-to-end.</p>
+
+      <button class="reveal-btn" data-target="cFinal"><i class="fas fa-lock"></i> Show the full program</button>
+      <div id="cFinal" class="reveal-content">
+        <pre><code># 1. Create the file and write three students
+with open("scores.txt", "w") as file:
+    file.write("Alice,87\n")
+    file.write("Bob,72\n")
+    file.write("Carol,91\n")
+
+# 2. Append a fourth student
+with open("scores.txt", "a") as file:
+    file.write("Dave,65\n")
+
+# 3. Read the file back and print each student
+print("All students:")
+with open("scores.txt", "r") as file:
+    for line in file:
+        print("  " + line.strip())
+
+# 4. Calculate the average score
+total = 0
+count = 0
+with open("scores.txt", "r") as file:
+    for line in file:
+        parts = line.strip().split(",")
+        score = int(parts[1])
+        total = total + score
+        count = count + 1
+
+average = total / count
+print("Average score:", average)
+
+# 5. Find the student with the highest score
+best_name = ""
+best_score = 0
+with open("scores.txt", "r") as file:
+    for line in file:
+        parts = line.strip().split(",")
+        name = parts[0]
+        score = int(parts[1])
+        if score > best_score:
+            best_score = score
+            best_name = name
+
+print("Top student:", best_name, "with", best_score)</code></pre>
+        <p><strong>Expected output:</strong></p>
+        <pre><code>All students:
+  Alice,87
+  Bob,72
+  Carol,91
+  Dave,65
+Average score: 78.75
+Top student: Carol with 91</code></pre>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>💡 Why read the file three times?</strong> Steps 3, 4, and 5 each reopen the file. This keeps each step independent and easy to check — the file pointer resets to the top every time you reopen. In a real program you'd usually do steps 3–5 in a single pass, but for a first attempt, keeping them separate makes bugs obvious.
     </div>
 
     <!-- EXTENSION -->
@@ -574,7 +718,7 @@ file.write("Hello")
     </div>
 
     <div class="footer-note">
-      <p>B2.5.1 – File Processing · Programming Unit B2</p>
+      <p>B2.5.1 – File Processing Lab · Programming Unit B2</p>
     </div>
 
   </div>
