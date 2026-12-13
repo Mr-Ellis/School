@@ -6,7 +6,6 @@
   <title>B2.4.4 – Recursion: Theory</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <style>
-    /* [Same CSS as your File Processing Lab] */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Roboto, system-ui, sans-serif; background: #f3f6fc; color: #1e2b3c; padding: 2rem 1rem; line-height: 1.7; }
     .guide-container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 2rem; box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2); padding: 2rem 2rem 2.5rem; border: 1px solid #d9e2ef; }
@@ -43,6 +42,8 @@
     .btn-presentation:hover { background: #b45309; }
     .btn-ebook { background: #2a6f97; color: white; }
     .btn-ebook:hover { background: #1a5f87; }
+    .btn-codegrove { background: #7c3aed; color: white; padding: 0.8rem 1.8rem; font-size: 1rem; }
+    .btn-codegrove:hover { background: #6d28d9; }
     .footer-note { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px dashed #b8cee8; font-size: 0.9rem; color: #4b6a8b; text-align: center; }
     .trace-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
     .trace-table th { background: #0b2a4a; color: white; padding: 0.6rem; text-align: left; }
@@ -54,6 +55,27 @@
     .formula-block .case { text-align: left; display: inline-block; vertical-align: middle; }
     .formula-block .condition { color: #9fb8d4; }
     .formula-block .lhs { color: #7fd1ff; }
+
+    /* Interactive Quiz */
+    .interactive-box { background: #fff; border-radius: 1rem; padding: 1.5rem; margin: 1.5rem 0; border: 1px solid #d0ddeb; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .interactive-box h4 { font-size: 1.1rem; color: #0a2a4a; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .quiz-option { display: block; padding: 0.8rem 1rem; margin: 0.5rem 0; border: 2px solid #d0ddeb; border-radius: 8px; cursor: pointer; transition: all 0.2s; background: #f9fbfe; }
+    .quiz-option:hover { border-color: #2a6f97; background: #e8f4fd; }
+    .quiz-option.correct { border-color: #4caf50; background: #e8f5e9; }
+    .quiz-option.incorrect { border-color: #c62828; background: #fdeaea; }
+    .quiz-feedback { margin-top: 0.8rem; font-size: 0.9rem; font-weight: 600; display: none; }
+    .quiz-feedback.show { display: block; }
+
+    /* Match Game */
+    .match-container { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+    .match-col { flex: 1; min-width: 200px; }
+    .match-item { padding: 0.8rem 1rem; margin: 0.5rem 0; border: 2px solid #d0ddeb; border-radius: 8px; cursor: pointer; background: #f9fbfe; transition: all 0.2s; font-weight: 600; }
+    .match-item:hover { border-color: #2a6f97; background: #e8f4fd; }
+    .match-item.selected { border-color: #d97706; background: #fff8e7; }
+    .match-item.matched { border-color: #4caf50; background: #e8f5e9; cursor: default; }
+    .match-item.wrong { border-color: #c62828; background: #fdeaea; animation: shake 0.3s; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
     @media (max-width: 700px) { .guide-container { padding: 1.5rem; } h1 { font-size: 1.5rem; flex-wrap: wrap; } .button-grid { flex-direction: column; } .formula-block { font-size: 0.9rem; padding: 1rem; } }
   </style>
 </head>
@@ -62,21 +84,24 @@
     <a href="../B2-Programming.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to B2 Programming</a>
     <h1>🔁 B2.4.4 – Recursion: Theory</h1>
 
+    <!-- LEARNING OBJECTIVES -->
+    <h2>🎯 Learning Objectives</h2>
     <div class="objectives-box">
       <h3><i class="fas fa-bullseye"></i> What you will learn</h3>
       <ul>
-        <li>Explain the <strong>fundamental concept of recursion</strong>.</li>
-        <li>Understand why every recursive function needs a <strong>base case</strong> and a <strong>recursive case</strong>.</li>
-        <li>Break down the <strong>factorial example image</strong> step-by-step.</li>
-        <li>Trace a recursive function using the <strong>call stack</strong>.</li>
+        <li>Explain the fundamental concept of recursion and why it needs a <strong>base case</strong>.</li>
+        <li>Identify the <strong>base case</strong> and <strong>recursive case</strong> in a recursive function.</li>
+        <li>Trace a recursive function step by step using the <strong>call stack</strong>.</li>
+        <li>Compare recursion with iteration (loops).</li>
+        <li>Write and debug simple recursive Python functions.</li>
       </ul>
     </div>
 
-    <!-- STARTER -->
-    <h2>🎯 Starter Activity</h2>
+    <!-- STARTER ACTIVITY -->
+    <h2>🎮 Starter Activity</h2>
     <div class="card">
       <h3>🎮 Blooket Quiz</h3>
-      <p>Warm up your brain with a quick quiz on functions and loops before we dive into recursion.</p>
+      <p>Test your prior knowledge of functions, loops, and storing data with this Blooket quiz.</p>
       <div class="button-grid">
         <a href="YOUR_BLOOKET_LINK" target="_blank" rel="noopener" class="btn btn-presentation" style="background:#1a5f87;">
           <i class="fas fa-gamepad"></i> Play Blooket
@@ -84,66 +109,75 @@
       </div>
     </div>
 
-    <!-- THEORY -->
-    <h2>📘 The Big Idea</h2>
-    <div class="card">
-      <p><strong>Recursion</strong> is when a function <strong>calls itself</strong> to solve a smaller version of the same problem.</p>
-      <p>Think of Russian nesting dolls: to reach the tiny doll in the middle, you open a doll, find a smaller doll inside, and repeat — until there are no more dolls to open.</p>
-      <div class="info-box">
-        <strong>💡 Key definition:</strong> A recursive function solves a problem by calling itself with a <em>simpler or smaller input</em>, until it reaches a version so simple it can answer immediately.
-      </div>
+    <!-- LESSON CONTENT -->
+    <h2>📖 Lesson Content</h2>
 
-      <h3>The two parts every recursive function needs</h3>
+    <div class="card">
+      <h3>The Big Idea (in plain English)</h3>
+      <p>Imagine you are looking for a specific box inside a set of Russian nesting dolls. You open the biggest doll, find a smaller doll inside, and repeat — until you reach the tiny doll in the middle. That is <strong>recursion</strong> in a nutshell: to solve a big problem, you solve a smaller version of the same problem.</p>
+      <p>In programming, <strong>recursion</strong> is when a function <strong>calls itself</strong> to solve a smaller version of the same problem.</p>
+      <div class="info-box">
+        <strong>💡 Simple analogy:</strong> Recursion is like standing between two mirrors — you see a copy of yourself, inside a copy of yourself, inside a copy of yourself. In code, each "copy" is a new call to the same function.
+      </div>
+      <p>📚 <strong>Further reading:</strong> Course companion pages on recursion. See also the Computer Science Wiki page on recursion.</p>
+    </div>
+
+    <div class="card">
+      <h3>1. The Two Parts of Every Recursive Function</h3>
+      <p>Every recursive function <strong>must</strong> have two parts. If it is missing either, it will not work.</p>
       <table class="trace-table">
         <tr><th>Part</th><th>What it does</th><th>Example</th></tr>
         <tr><td><strong>Base Case</strong></td><td>The simplest possible version of the problem. It answers <em>without</em> calling the function again. It is the <strong>stop signal</strong>.</td><td><code>if n == 0: return 1</code></td></tr>
         <tr><td><strong>Recursive Case</strong></td><td>The part where the function calls <em>itself</em> with a smaller input, moving closer to the base case.</td><td><code>return n * factorial(n - 1)</code></td></tr>
       </table>
-      <div class="warn-box"><strong>⚠️ No base case = infinite recursion.</strong> The function calls itself forever, the computer runs out of memory, and Python raises a <code>RecursionError</code>.</div>
+      <div class="warn-box">
+        <strong>⚠️ No base case = infinite recursion.</strong> The function calls itself forever, the computer runs out of memory, and Python raises a <code>RecursionError</code>.
+      </div>
+      <div class="tip-box">
+        <strong>💡 Key rule:</strong> The recursive case must <em>always</em> move towards the base case. If the input never gets smaller, the function will never stop.
+      </div>
     </div>
 
-    <!-- IMAGE BREAKDOWN -->
-    <h2>🔍 Breaking Down the Image (The Maths)</h2>
     <div class="card">
-      <h3>Step 1 — What is a factorial?</h3>
-      <p>The image shows the <strong>factorial</strong> function, written as <code>n!</code>. The factorial of a number is the product of all positive whole numbers up to that number.</p>
-      <p>The image shows the <strong>iterative</strong> (loop) version at the bottom:</p>
+      <h3>2. Worked Example: Factorial</h3>
+      <p>The <strong>factorial</strong> function, written as <code>n!</code>, is the classic example of recursion. The factorial of a number is the product of all positive whole numbers up to that number.</p>
+      <p>The <strong>iterative</strong> (loop) version looks like this:</p>
       <div class="formula-block">5! = 1 × 2 × 3 × 4 × 5 = 120</div>
-      <p>This is the way you already know: start at 1, multiply all the way up to 5.</p>
-    </div>
-
-    <div class="card">
-      <h3>Step 2 — The recursive pattern (top of the image)</h3>
-      <p>Now look at the <strong>top</strong> of the image. It builds each factorial from the one before it:</p>
-      <table class="trace-table">
-        <tr><th>Line in image</th><th>What it means</th></tr>
-        <tr><td class="call-col">1! = 1</td><td>The simplest case — stop here.</td></tr>
-        <tr><td class="call-col">2! = 2 × 1! = 2 × 1 = 2</td><td>2! is built from 1!</td></tr>
-        <tr><td class="call-col">3! = 3 × 2! = 3 × 2 = 6</td><td>3! is built from 2!</td></tr>
-        <tr><td class="call-col">4! = 4 × 3! = 4 × 6 = 24</td><td>4! is built from 3!</td></tr>
-        <tr><td class="call-col">5! = 5 × 4! = 5 × 24 = 120</td><td>5! is built from 4!</td></tr>
-      </table>
-      <div class="success-box"><strong>✅ The pattern:</strong> <code>n! = n × (n − 1)!</code> — to find a factorial, multiply <code>n</code> by the factorial of the number <em>one smaller</em>.</div>
-      <p>The <strong>green arrows</strong> in the image show this chain of dependency. The problem gets "unwound" downwards until it hits the bottom: <code>1! = 1</code>. Then the answers flow back upwards.</p>
-    </div>
-
-    <div class="card">
-      <h3>Step 3 — The formal definition (right side of the image)</h3>
-      <p>The image shows the factorial definition as a piecewise formula. Here it is in text form:</p>
+      <p>The <strong>recursive</strong> version uses a pattern:</p>
       <div class="formula-block">
         <span class="lhs">n!</span> = <span class="brace">{</span> <span class="case"><strong>1</strong> <span class="condition">if n = 0</span><br><strong>n × (n − 1)!</strong> <span class="condition">if n &gt; 0</span></span>
       </div>
+      <p>In words: to find the factorial of <code>n</code>, multiply <code>n</code> by the factorial of the number <em>one smaller</em>. Then do it again, and again, until you reach the base case.</p>
+
+      <h4>Worked trace: factorial(5)</h4>
+      <p>Here is how the recursive factorial builds up the answer:</p>
       <table class="trace-table">
-        <tr><th>Line</th><th>Name in programming</th><th>What it does</th></tr>
-        <tr><td><code>1 if n = 0</code></td><td><strong>Base case</strong></td><td>If <code>n</code> is 0, stop and return 1.</td></tr>
-        <tr><td><code>n × (n − 1)! if n &gt; 0</code></td><td><strong>Recursive case</strong></td><td>Otherwise, multiply <code>n</code> by the factorial of <code>n − 1</code>.</td></tr>
+        <tr><th>Step</th><th>Line in the pattern</th><th>Calculation</th></tr>
+        <tr><td>1</td><td class="call-col">1! = 1</td><td>Base case — stop here.</td></tr>
+        <tr><td>2</td><td class="call-col">2! = 2 × 1!</td><td>2 × 1 = 2</td></tr>
+        <tr><td>3</td><td class="call-col">3! = 3 × 2!</td><td>3 × 2 = 6</td></tr>
+        <tr><td>4</td><td class="call-col">4! = 4 × 3!</td><td>4 × 6 = 24</td></tr>
+        <tr><td>5</td><td class="call-col">5! = 5 × 4!</td><td>5 × 24 = 120</td></tr>
       </table>
-      <div class="tip-box"><strong>💡 Note:</strong> The image uses <code>1! = 1</code> as its base case, but in programming we usually use <code>0! = 1</code>. Both work — 0 is just the cleaner stopping point, because <code>0! = 1</code> is mathematically defined.</div>
+      <div class="success-box">
+        <strong>✅ Notice:</strong> Each line is built from the answer above it. This is why it is called recursion — the answer to a bigger problem is built from the answer to a smaller one.
+      </div>
+
+      <h4>Python implementation</h4>
+      <pre><code>def factorial(n):
+    if n == 0:          # base case
+        return 1
+    return n * factorial(n - 1)   # recursive case
+
+print(factorial(5))    # 120</code></pre>
+      <div class="button-grid">
+        <a href="https://www.madlyproductivepathways.com/codegrove" target="_blank" rel="noopener" class="btn btn-codegrove"><i class="fas fa-external-link-alt"></i> Open in CodeGrove</a>
+      </div>
     </div>
 
     <div class="card">
-      <h3>Step 4 — The Call Stack (what happens when code runs)</h3>
-      <p>When you call <code>factorial(5)</code>, Python doesn't jump straight to the answer. It <strong>pauses</strong> each call and waits for the smaller one to finish. This pile of paused calls is called the <strong>call stack</strong>.</p>
+      <h3>3. The Call Stack (What Actually Happens)</h3>
+      <p>When you call <code>factorial(5)</code>, Python does <strong>not</strong> jump straight to the answer. It <strong>pauses</strong> each call and waits for the smaller one to finish. This pile of paused calls is called the <strong>call stack</strong>.</p>
       <table class="trace-table">
         <tr><th>Step</th><th>Call</th><th>Action</th></tr>
         <tr><td>1</td><td class="call-col">factorial(5)</td><td>5 ≠ 0, so wait for <code>5 × factorial(4)</code></td></tr>
@@ -158,10 +192,178 @@
         <tr><td>10</td><td class="call-col">factorial(4)</td><td>gets 6 back → <code>4 × 6 = 24</code></td></tr>
         <tr><td>11</td><td class="call-col">factorial(5)</td><td>gets 24 back → <code>5 × 24 = 120</code></td></tr>
       </table>
-      <div class="success-box"><strong>✅ The image's green arrows, explained:</strong> the arrows going <em>down</em> are the function calls being made (steps 1–6). The answers coming <em>back up</em> (steps 7–11) are what fill in the values like <code>4! = 24</code> and <code>5! = 120</code>.</div>
+      <div class="info-box">
+        <strong>💡 Key idea:</strong> The function calls go <em>down</em> (steps 1–6), and the answers come <em>back up</em> (steps 7–11). The base case is the turning point.
+      </div>
     </div>
 
-    <!-- LINKS TO YOUR RESOURCES -->
+    <div class="card">
+      <h3>4. A Second Example: Countdown</h3>
+      <p>Not all recursion is about maths. Here is a simple countdown function:</p>
+      <pre><code>def countdown(n):
+    if n == 0:              # base case
+        print("Blastoff!")
+        return
+    print(n)
+    countdown(n - 1)        # recursive case
+
+countdown(5)</code></pre>
+      <p><strong>Trace:</strong></p>
+      <table class="trace-table">
+        <tr><th>Step</th><th>Call</th><th>Prints</th><th>Next call</th></tr>
+        <tr><td>1</td><td class="call-col">countdown(5)</td><td>5</td><td>countdown(4)</td></tr>
+        <tr><td>2</td><td class="call-col">countdown(4)</td><td>4</td><td>countdown(3)</td></tr>
+        <tr><td>3</td><td class="call-col">countdown(3)</td><td>3</td><td>countdown(2)</td></tr>
+        <tr><td>4</td><td class="call-col">countdown(2)</td><td>2</td><td>countdown(1)</td></tr>
+        <tr><td>5</td><td class="call-col">countdown(1)</td><td>1</td><td>countdown(0)</td></tr>
+        <tr><td>6</td><td class="call-col">countdown(0)</td><td>"Blastoff!"</td><td>—</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>5. Recursion vs Iteration</h3>
+      <p>Recursion and iteration (loops) can solve the same problems. Which one should you use?</p>
+      <table class="trace-table">
+        <tr><th>Criterion</th><th>Recursion</th><th>Iteration (loops)</th></tr>
+        <tr><td>Code length</td><td>Often shorter and cleaner</td><td>Can be longer</td></tr>
+        <tr><td>Memory usage</td><td>Higher — each call uses stack memory</td><td>Lower — a loop reuses the same variables</td></tr>
+        <tr><td>Speed</td><td>Slower — each call has overhead</td><td>Faster for simple problems</td></tr>
+        <tr><td>Risk</td><td>Stack overflow if base case is missing</td><td>Infinite loop if the condition never changes</td></tr>
+        <tr><td>Best for</td><td>Problems that are naturally "self-similar" (trees, fractals, nested structures)</td><td>Simple, repetitive tasks</td></tr>
+      </table>
+      <div class="tip-box">
+        <strong>💡 Rule of thumb:</strong> Use recursion when the problem is naturally recursive (like the factorial pattern). Use loops when the problem is simple repetition.
+      </div>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h2>🔍 Interactive: What's the Output?</h2>
+    <div class="interactive-box" id="quiz1">
+      <h4><i class="fas fa-question-circle"></i> Question 1</h4>
+      <p>What will this code print?</p>
+      <pre><code>def mystery(n):
+    if n == 0:
+        return 1
+    return n * mystery(n - 1)
+
+print(mystery(3))</code></pre>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">A) 3</div>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q1')">B) 6</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">C) 1</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">D) 0</div>
+      <div class="quiz-feedback" id="q1-feedback"></div>
+    </div>
+
+    <div class="interactive-box" id="quiz2">
+      <h4><i class="fas fa-question-circle"></i> Question 2</h4>
+      <p>What is the missing piece of this recursive function?</p>
+      <pre><code>def factorial(n):
+    # MISSING LINE
+    return n * factorial(n - 1)</code></pre>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">A) <code>print(n)</code></div>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q2')">B) <code>if n == 0: return 1</code></div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">C) <code>while n > 0:</code></div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">D) <code>return n</code></div>
+      <div class="quiz-feedback" id="q2-feedback"></div>
+    </div>
+
+    <div class="interactive-box" id="quiz3">
+      <h4><i class="fas fa-question-circle"></i> Question 3</h4>
+      <p>What happens if a recursive function has no base case?</p>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">A) It runs once and stops.</div>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q3')">B) It calls itself forever until Python raises a RecursionError.</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">C) Python fixes it automatically.</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">D) It returns 0.</div>
+      <div class="quiz-feedback" id="q3-feedback"></div>
+    </div>
+
+    <div class="interactive-box" id="quiz4">
+      <h4><i class="fas fa-question-circle"></i> Question 4</h4>
+      <p>In the recursive factorial, what is the base case?</p>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q4')">A) <code>if n == 0: return 1</code></div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">B) <code>return n * factorial(n - 1)</code></div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">C) <code>print(factorial(5))</code></div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">D) <code>def factorial(n):</code></div>
+      <div class="quiz-feedback" id="q4-feedback"></div>
+    </div>
+
+    <!-- MATCH GAME -->
+    <h2>🧩 Interactive: Match the Term</h2>
+    <div class="interactive-box">
+      <h4><i class="fas fa-puzzle-piece"></i> Click a term on the left, then click its matching description on the right.</h4>
+      <div class="match-container">
+        <div class="match-col" id="terms">
+          <div class="match-item" data-term="base">Base Case</div>
+          <div class="match-item" data-term="recursive">Recursive Case</div>
+          <div class="match-item" data-term="stack">Call Stack</div>
+          <div class="match-item" data-term="iteration">Iteration</div>
+        </div>
+        <div class="match-col" id="descriptions">
+          <div class="match-item" data-match="recursive">The part where the function calls itself with a smaller input.</div>
+          <div class="match-item" data-match="stack">The pile of paused function calls that wait for the base case.</div>
+          <div class="match-item" data-match="base">The simplest case that stops the recursion.</div>
+          <div class="match-item" data-match="iteration">Using a loop instead of recursion.</div>
+        </div>
+      </div>
+      <div class="quiz-feedback" id="match-feedback"></div>
+    </div>
+
+    <!-- EXAM-STYLE PRACTICE -->
+    <h2>📝 Exam-Style Practice</h2>
+    <div class="card">
+      <p>Answer these in full sentences. Then reveal the model answers to check your work.</p>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">1</span> Question 1 (2 marks)</h4>
+        <p>Define the term <strong>recursion</strong>.</p>
+        <button class="reveal-btn" data-target="exam1"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam1" class="reveal-content">
+          <p><strong>Model answer:</strong> Recursion is a technique where a function calls itself to solve a smaller version of the same problem. It must have a base case that stops the recursion and a recursive case that moves towards the base case.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">2</span> Question 2 (3 marks)</h4>
+        <p>Explain why a recursive function needs a base case.</p>
+        <button class="reveal-btn" data-target="exam2"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam2" class="reveal-content">
+          <p><strong>Model answer:</strong> A base case is needed because without it, the function would call itself forever (infinite recursion). The base case provides a stopping condition, so the recursive calls eventually stop and the answers can be returned back up the call stack. Without a base case, the program will crash with a <code>RecursionError</code>.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">3</span> Question 3 (4 marks)</h4>
+        <p>Trace the recursive function <code>factorial(4)</code>. Show each step and the final answer.</p>
+        <button class="reveal-btn" data-target="exam3"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam3" class="reveal-content">
+          <table class="trace-table">
+            <tr><th>Step</th><th>Call</th><th>Calculation</th></tr>
+            <tr><td>1</td><td class="call-col">factorial(4)</td><td>4 × factorial(3)</td></tr>
+            <tr><td>2</td><td class="call-col">factorial(3)</td><td>3 × factorial(2)</td></tr>
+            <tr><td>3</td><td class="call-col">factorial(2)</td><td>2 × factorial(1)</td></tr>
+            <tr><td>4</td><td class="call-col">factorial(1)</td><td>1 × factorial(0)</td></tr>
+            <tr><td>5</td><td class="call-col">factorial(0)</td><td>1 (base case)</td></tr>
+            <tr><td>6</td><td class="call-col">factorial(1)</td><td>1 × 1 = 1</td></tr>
+            <tr><td>7</td><td class="call-col">factorial(2)</td><td>2 × 1 = 2</td></tr>
+            <tr><td>8</td><td class="call-col">factorial(3)</td><td>3 × 2 = 6</td></tr>
+            <tr><td>9</td><td class="call-col">factorial(4)</td><td>4 × 6 = 24</td></tr>
+          </table>
+          <p><strong>Final answer: 24.</strong></p>
+        </div>
+      </div>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">4</span> Question 4 (2 marks)</h4>
+        <p>Give one advantage and one disadvantage of using recursion instead of iteration.</p>
+        <button class="reveal-btn" data-target="exam4"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam4" class="reveal-content">
+          <p><strong>Advantage:</strong> Recursive code is often shorter and easier to read for problems that are naturally recursive (e.g., factorial, tree traversal).</p>
+          <p><strong>Disadvantage:</strong> Recursion uses more memory because each call adds to the call stack, and it can crash with a <code>RecursionError</code> if the base case is missing or the input is too large.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESOURCES -->
     <h2>📎 Your Resources</h2>
     <div class="card">
       <h3>Lesson Plan & Ebook</h3>
@@ -169,7 +371,6 @@
         <a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/DP%20Computer%20Science_%20B%202.4.4.pdf" target="_blank" rel="noopener" class="btn btn-presentation"><i class="fas fa-file-pdf"></i> Lesson Plan (PDF)</a>
         <a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/ebooks/DP%20Computer%20Science_%20B%202.4.4.pdf" target="_blank" rel="noopener" class="btn btn-ebook"><i class="fas fa-book"></i> Ebook Chapter (PDF)</a>
       </div>
-      <p style="margin-top:1rem; font-size:0.9rem; color:#4b6a8b;">These are the official lesson plan and ebook chapter for B2.4.4.</p>
     </div>
 
     <div class="card">
@@ -183,7 +384,17 @@
     <!-- KEY TAKEAWAY -->
     <h2>💡 Key Takeaway</h2>
     <div class="card">
-      <p><em>"Recursion is when a function calls itself to solve a smaller version of the same problem. Every recursive function <strong>must</strong> have a <strong>base case</strong> that stops the chain, and a <strong>recursive case</strong> that moves towards the base case. The call stack keeps track of all the paused calls. If you forget the base case, or the input never gets smaller, your program will crash with a RecursionError."</em></p>
+      <p><em>"Recursion is when a function calls itself to solve a smaller version of the same problem. Every recursive function must have a <strong>base case</strong> that stops the chain, and a <strong>recursive case</strong> that moves towards the base case. The call stack keeps track of all the paused calls. If you forget the base case, or the input never gets smaller, your program will crash with a RecursionError."</em></p>
+    </div>
+
+    <!-- PLENARY -->
+    <h2>🧠 Plenary</h2>
+    <div class="card">
+      <h3>Quick Check</h3>
+      <p><strong>1.</strong> What is the base case in a recursive function?</p>
+      <p><strong>2.</strong> What happens if a recursive function has no base case?</p>
+      <p><strong>3.</strong> In the factorial example, what is the recursive case?</p>
+      <p><strong>4.</strong> Give one advantage and one disadvantage of recursion.</p>
     </div>
 
     <div class="footer-note">
@@ -191,7 +402,9 @@
       <p><i class="fas fa-lightbulb"></i> The base case is the key idea: it stops the recursion. Without it, you have an infinite loop in disguise.</p>
     </div>
   </div>
+
   <script>
+    // Reveal buttons
     document.querySelectorAll('.reveal-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var target = document.getElementById(btn.getAttribute('data-target'));
@@ -201,6 +414,59 @@
         var icon = btn.querySelector('i');
         if (isOpen) { icon.className = 'fas fa-unlock'; icon.style.color = '#4caf50'; btn.style.borderColor = '#4caf50'; btn.style.backgroundColor = '#e8f5e9'; }
         else { icon.className = 'fas fa-lock'; icon.style.color = ''; btn.style.borderColor = ''; btn.style.backgroundColor = ''; }
+      });
+    });
+
+    // Quiz logic
+    function checkAnswer(el, qid) {
+      var parent = el.parentElement;
+      var feedback = document.getElementById(qid + '-feedback');
+      var options = parent.querySelectorAll('.quiz-option');
+      options.forEach(function(opt) { opt.classList.remove('correct', 'incorrect'); });
+      if (el.dataset.correct === 'true') {
+        el.classList.add('correct');
+        feedback.textContent = '✅ Correct!';
+        feedback.style.color = '#2e7d32';
+      } else {
+        el.classList.add('incorrect');
+        feedback.textContent = '❌ Not quite. Try again!';
+        feedback.style.color = '#c62828';
+        options.forEach(function(opt) {
+          if (opt.dataset.correct === 'true') opt.classList.add('correct');
+        });
+      }
+      feedback.classList.add('show');
+    }
+
+    // Match game logic
+    let selectedTerm = null;
+    document.querySelectorAll('#terms .match-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        if (this.classList.contains('matched')) return;
+        document.querySelectorAll('#terms .match-item').forEach(function(i) { i.classList.remove('selected'); });
+        this.classList.add('selected');
+        selectedTerm = this.dataset.term;
+      });
+    });
+    document.querySelectorAll('#descriptions .match-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        if (!selectedTerm || this.classList.contains('matched')) return;
+        var feedback = document.getElementById('match-feedback');
+        if (this.dataset.match === selectedTerm) {
+          this.classList.add('matched');
+          document.querySelector('#terms .match-item[data-term="' + selectedTerm + '"]').classList.add('matched');
+          document.querySelector('#terms .match-item[data-term="' + selectedTerm + '"]').classList.remove('selected');
+          feedback.textContent = '✅ Correct match!';
+          feedback.style.color = '#2e7d32';
+          selectedTerm = null;
+        } else {
+          this.classList.add('wrong');
+          var self = this;
+          setTimeout(function() { self.classList.remove('wrong'); }, 400);
+          feedback.textContent = '❌ Try again.';
+          feedback.style.color = '#c62828';
+        }
+        feedback.classList.add('show');
       });
     });
   </script>
