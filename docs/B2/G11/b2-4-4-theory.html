@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2.4.4 – Recursion: Theory & Lab</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f3f6fc;
+      color: #1e2b3c;
+      padding: 2rem 1rem;
+      line-height: 1.7;
+    }
+
+    .guide-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #d9e2ef;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 4px solid #ffc857;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a3e6b;
+      margin: 2.5rem 0 1.5rem;
+      padding-left: 0.75rem;
+      border-left: 6px solid #ffc857;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.6rem 0 0.6rem;
+    }
+
+    h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      margin: 1rem 0 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card {
+      background: #f9fbfe;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+    }
+
+    .tip-box {
+      background: #fff8e7;
+      border-left: 5px solid #ffc857;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .tip-box strong { color: #8a6d1f; }
+
+    .warn-box {
+      background: #fdeaea;
+      border-left: 5px solid #c62828;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .warn-box strong { color: #a13232; }
+
+    .info-box {
+      background: #e8f4fd;
+      border-left: 5px solid #2a6f97;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: #1a5f87; }
+
+    .success-box {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .success-box strong { color: #2e7d32; }
+
+    .objectives-box {
+      background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%);
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15);
+    }
+    .objectives-box h3 {
+      color: #fdbb2d;
+      margin-top: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+
+    .reveal-btn {
+      background: #e9f0fa;
+      border: 1px solid #bed3ec;
+      border-radius: 40px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1f4973;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      transition: background 0.15s;
+    }
+    .reveal-btn:hover { background: #d4e3fc; }
+    .reveal-btn i { font-size: 0.8rem; }
+
+    .reveal-content {
+      display: none;
+      margin-top: 1rem;
+      background: white;
+      border-radius: 0.8rem;
+      padding: 1.2rem 1.4rem;
+      border-left: 4px solid #ffc857;
+      font-size: 0.95rem;
+      animation: fadeIn 0.3s ease;
+    }
+    .reveal-content.show { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    code {
+      background: #eef2f7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b21f1f;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin: 0.8rem 0;
+    }
+
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-blooket { background: #1a5f87; color: white; }
+    .btn-blooket:hover { background: #134f75; }
+    .btn-presentation { background: #d97706; color: white; }
+    .btn-presentation:hover { background: #b45309; }
+    .btn-codegrove { background: #7c3aed; color: white; padding: 0.8rem 1.8rem; font-size: 1rem; }
+    .btn-codegrove:hover { background: #6d28d9; }
+
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #b8cee8;
+      font-size: 0.9rem;
+      color: #4b6a8b;
+      text-align: center;
+    }
+
+    .screenshot-challenge {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.5rem 0;
+      border: 1px solid #d0ddeb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .screenshot-challenge h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .challenge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      background: #1a5f87;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .screenshot-challenge .bug-line {
+      background: #fee2e2;
+      color: #991b1b;
+      display: block;
+      margin: 0 -1.2rem;
+      padding: 0 1.2rem;
+      border-left: 3px solid #ef4444;
+    }
+
+    /* Factorial trace table */
+    .trace-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .trace-table th {
+      background: #0b2a4a;
+      color: white;
+      padding: 0.6rem;
+      text-align: left;
+    }
+    .trace-table td {
+      padding: 0.55rem 0.6rem;
+      border-bottom: 1px solid #d9e2ef;
+    }
+    .trace-table tr:nth-child(even) { background: #f3f6fc; }
+    .trace-table .call-col { font-family: 'Consolas', monospace; color: #7c3aed; font-weight: 600; }
+
+    /* Formula block */
+    .formula-block {
+      background: #0b2a4a;
+      color: #e6edf5;
+      border-radius: 1rem;
+      padding: 1.5rem 2rem;
+      margin: 1.2rem 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 1.05rem;
+      line-height: 2;
+      text-align: center;
+      overflow-x: auto;
+    }
+    .formula-block .brace { color: #fdbb2d; font-size: 2.2rem; font-weight: 300; }
+    .formula-block .case { text-align: left; display: inline-block; vertical-align: middle; }
+    .formula-block .condition { color: #9fb8d4; }
+    .formula-block .lhs { color: #7fd1ff; }
+
+    /* Embedded Code Editor */
+    .editor-container {
+      border: 1px solid #d0ddeb;
+      border-radius: 0.8rem;
+      overflow: hidden;
+      margin: 1rem 0;
+      background: #1e293b;
+    }
+    .editor-header {
+      background: #0f172a;
+      padding: 0.5rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      font-family: 'Consolas', monospace;
+    }
+    .editor-textarea {
+      width: 100%;
+      height: 200px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: none;
+      padding: 1rem;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .editor-controls {
+      padding: 0.8rem 1rem;
+      background: #0f172a;
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .btn-run {
+      background: #22c55e;
+      color: white;
+      border: none;
+      padding: 0.4rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s;
+    }
+    .btn-run:hover { background: #16a34a; }
+    .output-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.9rem;
+      min-height: 60px;
+      border-top: 1px solid #1e293b;
+      white-space: pre-wrap;
+    }
+    .output-box.error { color: #f87171; }
+    .output-box.success { color: #4ade80; }
+
+    @media (max-width: 700px) {
+      .guide-container { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; flex-wrap: wrap; }
+      .button-grid { flex-direction: column; }
+      .formula-block { font-size: 0.9rem; padding: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+  <!-- Load Skulpt for in-browser Python execution -->
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js" type="text/javascript"></script>
+</head>
+<body>
+  <div class="guide-container">
+
+    <a href="../B2-Programming.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B2 Programming
+    </a>
+
+    <h1>🔁 B2.4.4 – Recursion: Theory & Lab</h1>
+
+    <!-- STARTER ACTIVITY -->
+    <h2>🎯 Starter Activity</h2>
+    <div class="card">
+      <h3>🎮 Blooket Quiz</h3>
+      <p>Warm up your brain with a quick quiz on functions, loops and factorials before we dive into recursion.</p>
+      <div class="button-grid">
+        <a href="YOUR_BLOOKET_LINK" target="_blank" rel="noopener" class="btn btn-blooket">
+          <i class="fas fa-gamepad" aria-hidden="true"></i> Play Blooket
+        </a>
+      </div>
+    </div>
+
+    <!-- LAB OBJECTIVES -->
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye" aria-hidden="true"></i> What you will do in this session</h3>
+      <ul>
+        <li>Explain the <strong>fundamental concept of recursion</strong> and why it needs a <strong>base case</strong>.</li>
+        <li>Break down the <strong>factorial example</strong> from the lesson image — bit by bit.</li>
+        <li><strong>Trace</strong> a recursive function using a call stack.</li>
+        <li>Write and fix recursive <strong>Python</strong> code directly on this page.</li>
+        <li>Spot the difference between recursion and iteration.</li>
+      </ul>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- PART 1: THEORY -->
+    <!-- ==================================================== -->
+    <h2>📘 Part 1: Theory – What is Recursion?</h2>
+
+    <div class="card">
+      <h3>🔁 The Big Idea</h3>
+      <p><strong>Recursion</strong> is when a function <strong>calls itself</strong> to solve a smaller version of the same problem.</p>
+      <p>Think of Russian nesting dolls: to reach the tiny doll in the middle, you open a doll, find a smaller doll inside, and repeat — until there are no more dolls to open.</p>
+
+      <div class="info-box">
+        <strong>💡 Key definition:</strong> A recursive function solves a problem by calling itself with a <em>simpler or smaller input</em>, until it reaches a version so simple it can answer immediately.
+      </div>
+
+      <h4>The two parts every recursive function needs</h4>
+      <table class="trace-table">
+        <tr>
+          <th>Part</th>
+          <th>What it does</th>
+          <th>Example</th>
+        </tr>
+        <tr>
+          <td><strong>Base Case</strong></td>
+          <td>The simplest possible version of the problem. It answers <em>without</em> calling the function again. It is the <strong>stop signal</strong>.</td>
+          <td><code>if n == 0: return 1</code></td>
+        </tr>
+        <tr>
+          <td><strong>Recursive Case</strong></td>
+          <td>The part where the function calls <em>itself</em> with a smaller input, moving closer to the base case.</td>
+          <td><code>return n * factorial(n - 1)</code></td>
+        </tr>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ No base case = infinite recursion.</strong> The function calls itself forever, the computer runs out of memory, and Python raises a <code>RecursionError</code>.
+      </div>
+    </div>
+
+    <!-- IMAGE BREAKDOWN -->
+    <h2>🔍 Breaking Down the Lesson Image (The Maths)</h2>
+
+    <div class="card">
+      <h3>Step 1 — What is a factorial?</h3>
+      <p>The image shows the <strong>factorial</strong> function, written as <code>n!</code>. The factorial of a number is the product of all positive whole numbers up to that number.</p>
+      <p>The image shows the <strong>iterative</strong> (loop) version at the bottom:</p>
+      <div class="formula-block">
+        5! = 1 × 2 × 3 × 4 × 5 = 120
+      </div>
+      <p>This is the way you already know: start at 1, multiply all the way up to 5.</p>
+    </div>
+
+    <div class="card">
+      <h3>Step 2 — The recursive pattern (top of the image)</h3>
+      <p>Now look at the <strong>top</strong> of the image. It builds each factorial from the one before it:</p>
+      <table class="trace-table">
+        <tr>
+          <th>Line in image</th>
+          <th>What it means</th>
+        </tr>
+        <tr><td class="call-col">1! = 1</td><td>The simplest case — stop here.</td></tr>
+        <tr><td class="call-col">2! = 2 × 1! = 2 × 1 = 2</td><td>2! is built from 1!</td></tr>
+        <tr><td class="call-col">3! = 3 × 2! = 3 × 2 = 6</td><td>3! is built from 2!</td></tr>
+        <tr><td class="call-col">4! = 4 × 3! = 4 × 6 = 24</td><td>4! is built from 3!</td></tr>
+        <tr><td class="call-col">5! = 5 × 4! = 5 × 24 = 120</td><td>5! is built from 4!</td></tr>
+      </table>
+
+      <div class="success-box">
+        <strong>✅ The pattern:</strong> <code>n! = n × (n − 1)!</code> — to find a factorial, multiply <code>n</code> by the factorial of the number <em>one smaller</em>.
+      </div>
+
+      <p>The <strong>green arrows</strong> in the image show this chain of dependency. The problem gets "unwound" downwards until it hits the bottom: <code>1! = 1</code>. Then the answers flow back upwards.</p>
+    </div>
+
+    <div class="card">
+      <h3>Step 3 — The formal definition (right side of the image)</h3>
+      <p>The image shows the factorial definition as a piecewise formula. Here it is in text form:</p>
+
+      <div class="formula-block">
+        <span class="lhs">n!</span> =
+        <span class="brace">{</span>
+        <span class="case">
+          <strong>1</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="condition">if n = 0</span><br>
+          <strong>n × (n − 1)!</strong> &nbsp; <span class="condition">if n &gt; 0</span>
+        </span>
+      </div>
+
+      <table class="trace-table">
+        <tr>
+          <th>Line</th>
+          <th>Name in programming</th>
+          <th>What it does</th>
+        </tr>
+        <tr>
+          <td><code>1 if n = 0</code></td>
+          <td><strong>Base case</strong></td>
+          <td>If <code>n</code> is 0, stop and return 1.</td>
+        </tr>
+        <tr>
+          <td><code>n × (n − 1)! if n &gt; 0</code></td>
+          <td><strong>Recursive case</strong></td>
+          <td>Otherwise, multiply <code>n</code> by the factorial of <code>n − 1</code>.</td>
+        </tr>
+      </table>
+
+      <div class="tip-box">
+        <strong>💡 Note:</strong> The image uses <code>1! = 1</code> as its base case, but in programming we usually use <code>0! = 1</code>. Both work — 0 is just the cleaner stopping point, because <code>0! = 1</code> is mathematically defined.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Step 4 — What actually happens when the code runs (the Call Stack)</h3>
+      <p>When you call <code>factorial(5)</code>, Python doesn't jump straight to the answer. It <strong>pauses</strong> each call and waits for the smaller one to finish. This pile of paused calls is called the <strong>call stack</strong>.</p>
+
+      <table class="trace-table">
+        <tr>
+          <th>Step</th>
+          <th>Call</th>
+          <th>Action</th>
+        </tr>
+        <tr><td>1</td><td class="call-col">factorial(5)</td><td>5 ≠ 0, so wait for <code>5 × factorial(4)</code></td></tr>
+        <tr><td>2</td><td class="call-col">factorial(4)</td><td>wait for <code>4 × factorial(3)</code></td></tr>
+        <tr><td>3</td><td class="call-col">factorial(3)</td><td>wait for <code>3 × factorial(2)</code></td></tr>
+        <tr><td>4</td><td class="call-col">factorial(2)</td><td>wait for <code>2 × factorial(1)</code></td></tr>
+        <tr><td>5</td><td class="call-col">factorial(1)</td><td>wait for <code>1 × factorial(0)</code></td></tr>
+        <tr><td>6</td><td class="call-col">factorial(0)</td><td><strong>BASE CASE!</strong> returns <code>1</code> immediately</td></tr>
+        <tr><td>7</td><td class="call-col">factorial(1)</td><td>gets 1 back → <code>1 × 1 = 1</code></td></tr>
+        <tr><td>8</td><td class="call-col">factorial(2)</td><td>gets 1 back → <code>2 × 1 = 2</code></td></tr>
+        <tr><td>9</td><td class="call-col">factorial(3)</td><td>gets 2 back → <code>3 × 2 = 6</code></td></tr>
+        <tr><td>10</td><td class="call-col">factorial(4)</td><td>gets 6 back → <code>4 × 6 = 24</code></td></tr>
+        <tr><td>11</td><td class="call-col">factorial(5)</td><td>gets 24 back → <code>5 × 24 = 120</code></td></tr>
+      </table>
+
+      <div class="success-box">
+        <strong>✅ The image's green arrows, explained:</strong> the arrows going <em>down</em> are the function calls being made (steps 1–6). The answers coming <em>back up</em> (steps 7–11) are what fill in the values like <code>4! = 24</code> and <code>5! = 120</code>.
+      </div>
+    </div>
+
+    <!-- MAIN ACTIVITY -->
+    <h2>🎬 Main Activity – Teacher Walkthrough</h2>
+    <div class="card">
+      <h3>Follow along with the slides</h3>
+      <p>Your teacher will walk through the recursion slides. Watch how the factorial example matches the call stack table above.</p>
+      <div class="button-grid">
+        <a href="YOUR_FIRST_SLIDES_LINK" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Slides Part 1
+        </a>
+        <a href="YOUR_SECOND_SLIDES_LINK" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Slides Part 2
+        </a>
+      </div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- PART 2: LAB -->
+    <!-- ==================================================== -->
+    <h2>🧪 Part 2: Lab – Let's Code It!</h2>
+
+    <div class="card">
+      <h3>💻 The recursive factorial in Python</h3>
+      <p>Here is the maths from the image, turned into Python. <strong>Edit the code below and click Run</strong> — the output will appear right here.</p>
+
+      <!-- Embedded Code Editor 1 -->
+      <div class="editor-container">
+        <div class="editor-header">
+          <span>python</span>
+          <span>factorial.py</span>
+        </div>
+        <textarea class="editor-textarea" id="code1">
+def factorial(n):
+    # 1. BASE CASE: the stopping condition
+    if n == 0:
+        return 1
+
+    # 2. RECURSIVE CASE: the function calls itself
+    else:
+        return n * factorial(n - 1)
+
+# Test it
+print(factorial(5))   # should print 120
+        </textarea>
+        <div class="editor-controls">
+          <button class="btn-run" onclick="runCode('code1', 'output1')">
+            <i class="fas fa-play"></i> Run Code
+          </button>
+        </div>
+        <div class="output-box" id="output1">Press "Run Code" to see the output...</div>
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 Read the code like the image:</strong> <code>if n == 0: return 1</code> is the <code>1 if n = 0</code> line. <code>return n * factorial(n - 1)</code> is the <code>n × (n − 1)!</code> line. It's exactly the same formula.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🖥️ Coding Challenges</h3>
+      <p>Read each challenge, write your fix in the editor, and click Run to check.</p>
+
+      <!-- Challenge 1 -->
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">1</span> Missing Base Case</h4>
+        <p><strong>CHALLENGE:</strong> This function is supposed to calculate the factorial, but it crashes with a <code>RecursionError</code>. Fix it so it prints 120.</p>
+        
+        <div class="editor-container">
+          <div class="editor-header">
+            <span>python</span>
+            <span>challenge1.py</span>
+          </div>
+          <textarea class="editor-textarea" id="code2">
+def factorial(n):
+    # Bug: Missing base case!
+    return n * factorial(n - 1)
+
+print(factorial(5))
+          </textarea>
+          <div class="editor-controls">
+            <button class="btn-run" onclick="runCode('code2', 'output2')">
+              <i class="fas fa-play"></i> Run Code
+            </button>
+          </div>
+          <div class="output-box" id="output2">Press "Run Code" to see the output...</div>
+        </div>
+
+        <button class="reveal-btn" data-target="ans1" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Show the fix
+        </button>
+        <div id="ans1" class="reveal-content">
+          <p><strong>The bug:</strong> There is no <strong>base case</strong>. The function keeps calling itself with smaller and smaller numbers (and then negative numbers) forever, until Python runs out of stack memory.</p>
+          <p><strong>The fix:</strong> Add an <code>if</code> statement that returns 1 when <code>n == 0</code>:</p>
+          <pre><code>def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 2 -->
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">2</span> Wrong Base Case</h4>
+        <p><strong>CHALLENGE:</strong> This version returns <code>0</code> for everything. Fix it so <code>factorial(5)</code> returns 120.</p>
+        
+        <div class="editor-container">
+          <div class="editor-header">
+            <span>python</span>
+            <span>challenge2.py</span>
+          </div>
+          <textarea class="editor-textarea" id="code3">
+def factorial(n):
+    if n == 0:
+        return 0  # Bug: Should this be 0 or 1?
+    return n * factorial(n - 1)
+
+print(factorial(5))
+          </textarea>
+          <div class="editor-controls">
+            <button class="btn-run" onclick="runCode('code3', 'output3')">
+              <i class="fas fa-play"></i> Run Code
+            </button>
+          </div>
+          <div class="output-box" id="output3">Press "Run Code" to see the output...</div>
+        </div>
+
+        <button class="reveal-btn" data-target="ans2" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Show the fix
+        </button>
+        <div id="ans2" class="reveal-content">
+          <p><strong>The bug:</strong> The base case returns <code>0</code> instead of <code>1</code>. Every multiplication by 0 gives 0, so the whole chain collapses to 0.</p>
+          <p><strong>The fix:</strong> Return <code>1</code>, because <code>0! = 1</code>:</p>
+          <pre><code>if n == 0:
+    return 1</code></pre>
+        </div>
+      </div>
+
+      <!-- Challenge 3 -->
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">3</span> Build a Countdown</h4>
+        <p><strong>CHALLENGE:</strong> Write a recursive function <code>countdown(n)</code> that prints numbers from <code>n</code> down to 1, then prints <code>"Blastoff!"</code>. No loops allowed. Use the editor below.</p>
+        
+        <div class="editor-container">
+          <div class="editor-header">
+            <span>python</span>
+            <span>challenge3.py</span>
+          </div>
+          <textarea class="editor-textarea" id="code4">
+def countdown(n):
+    # Write your base case and recursive case here
+    pass
+
+countdown(5)
+          </textarea>
+          <div class="editor-controls">
+            <button class="btn-run" onclick="runCode('code4', 'output4')">
+              <i class="fas fa-play"></i> Run Code
+            </button>
+          </div>
+          <div class="output-box" id="output4">Press "Run Code" to see the output...</div>
+        </div>
+
+        <button class="reveal-btn" data-target="ans3" aria-expanded="false">
+          <i class="fas fa-lock" aria-hidden="true"></i> Show the answer
+        </button>
+        <div id="ans3" class="reveal-content">
+          <p><strong>One possible solution:</strong></p>
+          <pre><code>def countdown(n):
+    if n == 0:              # base case
+        print("Blastoff!")
+        return
+    print(n)
+    countdown(n - 1)        # recursive case
+
+countdown(5)</code></pre>
+          <p>Notice how the base case is still the "stop" — when <code>n</code> hits 0, we stop calling the function again.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRACE CHALLENGES -->
+    <h2>🐛 Trace & Debug Challenges</h2>
+    <div class="card">
+      <p>Read each one, work it out on paper, then click <strong>Show the answer</strong>.</p>
+
+      <!-- Bug 1 -->
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">1</span> Trace it by hand</h4>
+        <p>What does this print?</p>
+        <pre><code>def mystery(n):
+    if n == 1:
+        return 1
+    return n + mystery(n - 1)
+
+print(mystery(4))</code></pre>
+        <button class="reveal-btn" data-target="bug1"><i class="fas fa-lock"></i> Show the answer</button>
+        <div id="bug1" class="reveal-content">
+          <p><strong>Answer: 10.</strong> The function adds the numbers from <code>n</code> down to 1.</p>
+          <p>Trace: <code>mystery(4) = 4 + mystery(3) = 4 + 3 + mystery(2) = 4 + 3 + 2 + mystery(1) = 4 + 3 + 2 + 1 = 10</code>.</p>
+          <p>This is the same recursive pattern as factorial, just with <code>+</code> instead of <code>×</code>.</p>
+        </div>
+      </div>
+
+      <!-- Bug 2 -->
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">2</span> Spot the missing line</h4>
+        <p>What is missing from this function?</p>
+        <pre><code>def power(base, exp):
+    if exp == 0:
+        return 1
+    return base * power(base, exp)</code></pre>
+        <button class="reveal-btn" data-target="bug2"><i class="fas fa-lock"></i> Show the answer</button>
+        <div id="bug2" class="reveal-content">
+          <p><strong>The bug:</strong> The recursive call is <code>power(base, exp)</code> — the same arguments, so it never gets smaller. It calls itself forever.</p>
+          <p><strong>The fix:</strong> Decrease <code>exp</code> by 1 each time:</p>
+          <pre><code>return base * power(base, exp - 1)</code></pre>
+          <p>Try it: <code>power(2, 3)</code> should give 8 (2 × 2 × 2).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTENSION -->
+    <h2>🚀 Extension: Parsons Game</h2>
+    <div class="card">
+      <h3>Practise Code Ordering</h3>
+      <p>Put scrambled Python into the right order, collect stars, and light the path to the Robot Citadel. Use this to practise the order of <code>if</code> (base case) and the recursive call.</p>
+      <div class="button-grid">
+        <a href="https://jamesabela.github.io/jsfun/parsonsgame.html" target="_blank" rel="noopener" class="btn btn-presentation">
+          <i class="fas fa-puzzle-piece" aria-hidden="true"></i> Open Parsons Game
+        </a>
+      </div>
+    </div>
+
+    <!-- KEY TAKEAWAY -->
+    <h2>💡 Key Takeaway</h2>
+    <div class="card">
+      <p><em>"Recursion is when a function calls itself to solve a smaller version of the same problem. Every recursive function <strong>must</strong> have a <strong>base case</strong> that stops the chain, and a <strong>recursive case</strong> that moves towards the base case. The call stack keeps track of all the paused calls. If you forget the base case, or the input never gets smaller, your program will crash with a RecursionError."</em></p>
+    </div>
+
+    <div class="footer-note">
+      <p>B2.4.4 – Recursion: Theory & Lab · Programming Unit B2</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> The base case is the key idea: it stops the recursion. Without it, you have an infinite loop in disguise.</p>
+    </div>
+
+  </div>
+
+  <script>
+    // ---- Reveal buttons logic ----
+    document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+
+        var isOpen = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+        var icon = btn.querySelector('i');
+        if (isOpen) {
+          icon.className = 'fas fa-unlock';
+          icon.style.color = '#4caf50';
+          btn.style.borderColor = '#4caf50';
+          btn.style.backgroundColor = '#e8f5e9';
+        } else {
+          icon.className = 'fas fa-lock';
+          icon.style.color = '';
+          btn.style.borderColor = '';
+          btn.style.backgroundColor = '';
+        }
+      });
+    });
+
+    // ---- Skulpt Python Execution Logic ----
+    function builtinRead(x) {
+      if (Sk.builtinFiles === undefined || Sk.builtinFiles["files"][x] === undefined)
+        throw "File not found: '" + x + "'";
+      return Sk.builtinFiles["files"][x];
+    }
+
+    function runCode(codeId, outputId) {
+      var code = document.getElementById(codeId).value;
+      var outputDiv = document.getElementById(outputId);
+      outputDiv.textContent = "Running...";
+      outputDiv.className = "output-box";
+
+      Sk.configure({
+        output: function(text) {
+          outputDiv.textContent += text;
+        },
+        read: builtinRead,
+        __future__: Sk.python3
+      });
+
+      Sk.misceval.asyncToPromise(function() {
+        return Sk.importMainWithBody("<stdin>", false, code, true);
+      }).then(function() {
+        if (outputDiv.textContent === "Running...") {
+            outputDiv.textContent = "Program finished with no output.";
+        }
+      }).catch(function(err) {
+        outputDiv.textContent = "Error: " + err.toString();
+        outputDiv.className = "output-box error";
+      });
+    }
+  </script>
+</body>
+</html>
