@@ -173,28 +173,51 @@
       </div>
     </div>
 
+    <!-- EXPANDED SECTION 3 -->
     <div class="card">
       <h3>3. A Second Recursive Algorithm: Sum of a List</h3>
-      <p>Recursion is not just for maths. Here is a recursive algorithm to sum all numbers in a list:</p>
+      <p>Recursion is not just for maths. Here is a recursive algorithm to sum all numbers in a list. The idea is simple: <strong>the sum of a list is its first number plus the sum of the rest of the list</strong>. This is a recursive definition because "the sum of the rest of the list" is a smaller version of the same problem.</p>
       <pre><code>def list_sum(nums):
     if len(nums) == 0:          # base case
         return 0
     return nums[0] + list_sum(nums[1:])   # recursive case
 
 print(list_sum([1, 2, 3, 4]))   # 10</code></pre>
-      <p><strong>Trace:</strong></p>
+
+      <h4>Understanding each line</h4>
       <table class="trace-table">
-        <tr><th>Step</th><th>Call</th><th>Calculation</th></tr>
-        <tr><td>1</td><td class="call-col">list_sum([1,2,3,4])</td><td>1 + list_sum([2,3,4])</td></tr>
-        <tr><td>2</td><td class="call-col">list_sum([2,3,4])</td><td>2 + list_sum([3,4])</td></tr>
-        <tr><td>3</td><td class="call-col">list_sum([3,4])</td><td>3 + list_sum([4])</td></tr>
-        <tr><td>4</td><td class="call-col">list_sum([4])</td><td>4 + list_sum([])</td></tr>
-        <tr><td>5</td><td class="call-col">list_sum([])</td><td>0 (base case)</td></tr>
-        <tr><td>6</td><td class="call-col">list_sum([4])</td><td>4 + 0 = 4</td></tr>
-        <tr><td>7</td><td class="call-col">list_sum([3,4])</td><td>3 + 4 = 7</td></tr>
-        <tr><td>8</td><td class="call-col">list_sum([2,3,4])</td><td>2 + 7 = 9</td></tr>
-        <tr><td>9</td><td class="call-col">list_sum([1,2,3,4])</td><td>1 + 9 = 10</td></tr>
+        <tr><th>Line</th><th>What it does</th><th>Why</th></tr>
+        <tr><td><code>if len(nums) == 0:</code></td><td>Checks whether the list is empty.</td><td>An empty list has no numbers to add. This is the <strong>base case</strong>: the simplest possible version of the problem.</td></tr>
+        <tr><td><code>return 0</code></td><td>Returns zero.</td><td>The sum of no numbers is 0. This stops the recursion.</td></tr>
+        <tr><td><code>return nums[0] + list_sum(nums[1:])</code></td><td>Adds the first number to the sum of the remaining numbers.</td><td><code>nums[0]</code> is the first number. <code>nums[1:]</code> is a <strong>slice</strong> that creates a new list containing everything <em>except</em> the first number. The function calls itself on that smaller list. This is the <strong>recursive case</strong>.</td></tr>
       </table>
+
+      <h4>Full trace: list_sum([1, 2, 3, 4])</h4>
+      <p>The trace happens in two phases. First, the calls go <strong>down</strong> (steps 1–5) until the base case is reached. Then the answers come <strong>back up</strong> (steps 6–9) and each addition is performed.</p>
+      <table class="trace-table">
+        <tr><th>Step</th><th>Call</th><th>Calculation</th><th>Phase</th></tr>
+        <tr><td>1</td><td class="call-col">list_sum([1,2,3,4])</td><td>1 + list_sum([2,3,4])</td><td>Going down</td></tr>
+        <tr><td>2</td><td class="call-col">list_sum([2,3,4])</td><td>2 + list_sum([3,4])</td><td>Going down</td></tr>
+        <tr><td>3</td><td class="call-col">list_sum([3,4])</td><td>3 + list_sum([4])</td><td>Going down</td></tr>
+        <tr><td>4</td><td class="call-col">list_sum([4])</td><td>4 + list_sum([])</td><td>Going down</td></tr>
+        <tr><td>5</td><td class="call-col">list_sum([])</td><td><strong>0 (base case)</strong></td><td>Turning point</td></tr>
+        <tr><td>6</td><td class="call-col">list_sum([4])</td><td>4 + 0 = 4</td><td>Coming back up</td></tr>
+        <tr><td>7</td><td class="call-col">list_sum([3,4])</td><td>3 + 4 = 7</td><td>Coming back up</td></tr>
+        <tr><td>8</td><td class="call-col">list_sum([2,3,4])</td><td>2 + 7 = 9</td><td>Coming back up</td></tr>
+        <tr><td>9</td><td class="call-col">list_sum([1,2,3,4])</td><td>1 + 9 = 10</td><td>Coming back up</td></tr>
+      </table>
+
+      <div class="info-box">
+        <strong>💡 Key idea:</strong> Each step in the "going down" phase pauses and waits for the smaller call. The base case at step 5 is the turning point. The "coming back up" phase performs the additions in reverse order, building the final answer from the bottom up.
+      </div>
+
+      <div class="tip-box">
+        <strong>💡 Why does <code>nums[1:]</code> work?</strong> In Python, <code>nums[1:]</code> is a <strong>slice</strong> that creates a new list starting at index 1 and going to the end. For example, <code>[1,2,3,4][1:]</code> gives <code>[2,3,4]</code>. Each recursive call gets a list that is one element shorter, so the function is guaranteed to reach the base case <code>len(nums) == 0</code>.
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ Memory note:</strong> Each recursive call creates a new list via the slice <code>nums[1:]</code>. For a very long list, this uses extra memory. An iterative loop would be more memory-efficient. Recursion is chosen here to illustrate the concept, not because it is always the best tool.
+      </div>
     </div>
 
     <div class="card">
@@ -212,19 +235,57 @@ print(list_sum([1, 2, 3, 4]))   # 10</code></pre>
       </div>
     </div>
 
+    <!-- EXPANDED SECTION 5 -->
     <div class="card">
       <h3>5. Recursive Algorithms in Real Programs (HL)</h3>
-      <p>The HL specification requires you to construct and trace recursive algorithms in a programming language. Here are the key patterns you should be able to write:</p>
+      <p>The HL specification requires you to <strong>construct and trace</strong> recursive algorithms in a programming language. Below are the key patterns you should be able to write. For each one, notice how the base case stops the recursion and the recursive case moves closer to it.</p>
+
       <table class="trace-table">
-        <tr><th>Algorithm</th><th>Base case</th><th>Recursive case</th></tr>
-        <tr><td><strong>Factorial</strong></td><td><code>n == 0 → 1</code></td><td><code>n * factorial(n - 1)</code></td></tr>
-        <tr><td><strong>Fibonacci</strong></td><td><code>n <= 1 → n</code></td><td><code>fib(n - 1) + fib(n - 2)</code></td></tr>
-        <tr><td><strong>Sum of list</strong></td><td><code>len(nums) == 0 → 0</code></td><td><code>nums[0] + list_sum(nums[1:])</code></td></tr>
-        <tr><td><strong>Binary search</strong></td><td>target found or low > high</td><td>search left half or right half</td></tr>
-        <tr><td><strong>Tree traversal</strong></td><td><code>node is None → return</code></td><td>traverse left, visit root, traverse right</td></tr>
+        <tr><th>Algorithm</th><th>Base case</th><th>Recursive case</th><th>What it does (plain English)</th></tr>
+        <tr>
+          <td><strong>Factorial</strong></td>
+          <td><code>n == 0 → 1</code></td>
+          <td><code>n * factorial(n - 1)</code></td>
+          <td>Multiplies <code>n</code> by the factorial of the number one smaller. Keeps going until it reaches 0, where the answer is defined as 1.</td>
+        </tr>
+        <tr>
+          <td><strong>Fibonacci</strong></td>
+          <td><code>n <= 1 → n</code></td>
+          <td><code>fib(n - 1) + fib(n - 2)</code></td>
+          <td>The first two Fibonacci numbers are 0 and 1. Every later number is the sum of the two before it. The function calls itself twice, which is why it is slow without memoisation.</td>
+        </tr>
+        <tr>
+          <td><strong>Sum of list</strong></td>
+          <td><code>len(nums) == 0 → 0</code></td>
+          <td><code>nums[0] + list_sum(nums[1:])</code></td>
+          <td>Adds the first number to the sum of the rest of the list. Each call works on a list that is one element shorter, until the list is empty.</td>
+        </tr>
+        <tr>
+          <td><strong>Binary search</strong></td>
+          <td>target found, or <code>low > high</code></td>
+          <td>search the left half or the right half</td>
+          <td>Look at the middle item. If it is the target, stop. If the target is smaller, search the left half; if larger, search the right half. Each call halves the search space.</td>
+        </tr>
+        <tr>
+          <td><strong>Tree traversal</strong></td>
+          <td><code>node is None → return</code></td>
+          <td>traverse left, visit root, traverse right</td>
+          <td>A tree is a naturally recursive structure: every subtree is itself a tree. The base case is an empty (None) node. The recursive case visits the left subtree, then the root, then the right subtree (this is called in-order traversal).</td>
+        </tr>
       </table>
+
+      <div class="info-box">
+        <strong>💡 How to read the table:</strong> The <strong>base case</strong> is always the simplest input that can be answered immediately. The <strong>recursive case</strong> always calls the same function with a smaller input, so the problem shrinks towards the base case.
+      </div>
+
       <div class="tip-box">
-        <strong>💡 Exam tip:</strong> When asked to "construct a recursive algorithm", always write the base case first, then the recursive case, and make sure the input gets smaller.
+        <strong>💡 Exam tip:</strong> When asked to "construct a recursive algorithm", always:
+        <ol style="margin-top:0.5rem; padding-left:1.5rem;">
+          <li>Write the <strong>base case first</strong> — it is the easiest part and it anchors everything else.</li>
+          <li>Write the <strong>recursive case</strong> — make sure it calls itself with a smaller input.</li>
+          <li><strong>Check that the input gets smaller</strong> every time, so the base case is reachable.</li>
+          <li><strong>Trace</strong> the function with a small example to prove it works.</li>
+        </ol>
       </div>
     </div>
 
