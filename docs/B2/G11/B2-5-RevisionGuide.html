@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2.5 – Revision Guide (File Processing)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f3f6fc;
+      color: #1e2b3c;
+      padding: 2rem 1rem;
+      line-height: 1.65;
+    }
+    .guide-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid #d9e2ef;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      transition: 0.2s;
+    }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 4px solid #ffc857;
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      color: #4b6a8b;
+      font-size: 1rem;
+      margin-bottom: 1.8rem;
+    }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #1a3e6b;
+      margin: 2.4rem 0 1rem;
+      padding-left: 0.75rem;
+      border-left: 6px solid #ffc857;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #214a7a;
+      margin: 1.4rem 0 0.5rem;
+    }
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0a2a4a;
+      margin: 1rem 0 0.4rem;
+    }
+    .card {
+      background: #f9fbfe;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.8rem;
+      margin: 1.2rem 0;
+      border: 1px solid #d0ddeb;
+    }
+    .sl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #0f766e;
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.6rem;
+      border-radius: 20px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .objectives-box {
+      background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%);
+      border-radius: 1.2rem;
+      padding: 1.5rem 2rem;
+      margin: 1.5rem 0 2rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15);
+    }
+    .objectives-box h3 {
+      color: #fdbb2d;
+      margin-top: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+    .tip-box {
+      background: #fff8e7;
+      border-left: 5px solid #ffc857;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .tip-box strong { color: #8a6d1f; }
+    .warn-box {
+      background: #fdeaea;
+      border-left: 5px solid #c62828;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .warn-box strong { color: #a13232; }
+    .info-box {
+      background: #e8f4fd;
+      border-left: 5px solid #2a6f97;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .info-box strong { color: #1a5f87; }
+    .success-box {
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      border-radius: 0.8rem;
+      padding: 1rem 1.4rem;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    .success-box strong { color: #2e7d32; }
+    code {
+      background: #eef2f7;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.88rem;
+      color: #b21f1f;
+    }
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      margin: 0.8rem 0;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.8rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #0b2a4a; color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f7fafc; }
+    ul, ol { padding-left: 1.5rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.3rem; }
+
+    /* File diagrams */
+    .file-diagram {
+      display: flex; flex-wrap: wrap; gap: 1.2rem;
+      margin: 1.2rem 0; align-items: flex-start;
+    }
+    .file-visual {
+      flex: 1 1 260px;
+      background: #fff; border: 1px solid #d0ddeb;
+      border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .file-visual-header {
+      background: #1e293b; color: #94a3b8;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 0.5rem 1rem;
+      font-family: 'Consolas', monospace;
+      border-bottom: 1px solid #2b3a52;
+    }
+    .file-visual-body {
+      font-family: 'Consolas', monospace;
+      font-size: 0.9rem;
+    }
+    .file-line {
+      display: flex; align-items: center;
+      padding: 0.5rem 1rem; border-bottom: 1px solid #f1f5f9;
+      gap: 0.8rem;
+    }
+    .file-line:last-child { border-bottom: none; }
+    .file-line-num { color: #94a3b8; font-size: 0.75rem; min-width: 1.2rem; }
+    .file-line-text { color: #1e293b; flex: 1; }
+    .file-line-pointer {
+      color: #2563eb; font-weight: 700; font-size: 0.75rem;
+      background: #dbeafe; padding: 1px 8px; border-radius: 10px;
+    }
+    .file-line.is-read .file-line-text { color: #94a3b8; text-decoration: line-through; }
+    .file-visual-caption {
+      padding: 0.7rem 1rem; background: #f8fafc;
+      font-size: 0.85rem; color: #475569;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li {
+      padding-left: 1.7rem;
+      position: relative;
+      margin-bottom: 0.45rem;
+    }
+    .checklist li::before {
+      content: "\f00c";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+      color: #4caf50;
+      font-size: 0.8rem;
+      top: 0.25rem;
+    }
+    .toc {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 1rem;
+      padding: 1.2rem 1.6rem;
+      margin: 1.5rem 0;
+    }
+    .toc h3 { margin-top: 0; }
+    .toc ol { margin: 0.5rem 0 0; }
+    .toc a { color: #1f6390; text-decoration: none; font-weight: 500; }
+    .toc a:hover { text-decoration: underline; }
+    .footer-note {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #b8cee8;
+      font-size: 0.9rem;
+      color: #4b6a8b;
+      text-align: center;
+    }
+    @media (max-width: 700px) {
+      .guide-container { padding: 1.5rem; }
+      h1 { font-size: 1.5rem; flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+
+    <a href="../B2-Programming.html" class="back-link">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to B2 Programming
+    </a>
+
+    <h1>📁 B2.5 – Revision Guide (File Processing)</h1>
+    <p class="subtitle">Everything you need for the B2.5 assessment, including the key ideas about files, the file pointer, and EOF.</p>
+
+    <!-- LEARNING OBJECTIVES -->
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye" aria-hidden="true"></i> What this guide covers</h3>
+      <ul>
+        <li>Why programs store data in files</li>
+        <li>Opening and closing files: the three modes</li>
+        <li>Writing to and appending to a file</li>
+        <li>Reading from a file: <code>readline()</code>, <code>read()</code>, <code>readlines()</code>, and <code>for line in file</code></li>
+        <li>The file pointer and how it moves</li>
+        <li>Detecting EOF</li>
+        <li>Resetting the file pointer</li>
+      </ul>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc">
+      <h3><i class="fas fa-list" aria-hidden="true"></i> Contents</h3>
+      <ol>
+        <li><a href="#why">Why Programs Store Data in Files</a></li>
+        <li><a href="#open">Opening and Closing Files</a></li>
+        <li><a href="#write">Writing and Appending</a></li>
+        <li><a href="#read">Reading from a File</a></li>
+        <li><a href="#pointer">The File Pointer</a></li>
+        <li><a href="#eof">Detecting EOF</a></li>
+        <li><a href="#reset">Resetting the Pointer</a></li>
+        <li><a href="#exam">Exam Tips &amp; Quick Reference</a></li>
+      </ol>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 1. WHY FILES -->
+    <!-- ============================================================ -->
+    <h2 id="why"><i class="fas fa-database" aria-hidden="true"></i> 1. Why Programs Store Data in Files <span class="sl-badge">SL + HL</span></h2>
+
+    <div class="card">
+      <h3>RAM vs. secondary storage</h3>
+      <p>Variables and lists are stored in <strong>RAM</strong>. When the program stops, everything in RAM is lost. If you want to keep data — a high score, a list of names, a log of what happened — you must save it to a <strong>file</strong> on secondary storage.</p>
+
+      <div class="file-diagram">
+        <div class="file-visual">
+          <div class="file-visual-header">RAM (variables)</div>
+          <div class="file-visual-body">
+            <div class="file-line">
+              <span class="file-line-num">1</span>
+              <span class="file-line-text">score = 87</span>
+            </div>
+            <div class="file-line">
+              <span class="file-line-num">2</span>
+              <span class="file-line-text">name = "Alice"</span>
+            </div>
+          </div>
+          <div class="file-visual-caption">⚠️ Lost when the program ends</div>
+        </div>
+        <div class="file-visual">
+          <div class="file-visual-header">scores.txt (on disk)</div>
+          <div class="file-visual-body">
+            <div class="file-line">
+              <span class="file-line-num">1</span>
+              <span class="file-line-text">Alice,87</span>
+            </div>
+            <div class="file-line">
+              <span class="file-line-num">2</span>
+              <span class="file-line-text">Bob,72</span>
+            </div>
+          </div>
+          <div class="file-visual-caption">✅ Still there next time</div>
+        </div>
+      </div>
+
+      <p>Files let a program:</p>
+      <ul>
+        <li>keep data permanently for the next time it runs,</li>
+        <li>use data created by another program or by a person,</li>
+        <li>share data with other programs and users,</li>
+        <li>work with more data than it would be sensible to type in each time.</li>
+      </ul>
+
+      <div class="info-box">
+        <strong>🔍 Key idea:</strong> Files provide <strong>persistence</strong> — data survives after the program ends.
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 2. OPEN / CLOSE -->
+    <!-- ============================================================ -->
+    <h2 id="open"><i class="fas fa-folder-open" aria-hidden="true"></i> 2. Opening and Closing Files <span class="sl-badge">SL + HL</span></h2>
+
+    <div class="card">
+      <h3>The three modes</h3>
+      <p>When you open a file, you pass a <strong>mode</strong> that tells Python what you plan to do with it.</p>
+
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>Name</th><th>What it does</th><th>If the file doesn't exist…</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>"r"</code></td><td>Read</td><td>Opens for reading only. Pointer starts at the beginning.</td><td>Error (<code>FileNotFoundError</code>)</td></tr>
+          <tr><td><code>"w"</code></td><td>Write</td><td>Opens for writing. <strong>Erases everything already in the file.</strong></td><td>Creates a new file</td></tr>
+          <tr><td><code>"a"</code></td><td>Append</td><td>Opens for writing, but the pointer starts at the end. New text is added on.</td><td>Creates a new file</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>⚠️ "w" is the dangerous mode.</strong> Using <code>"w"</code> on a file that already has data deletes everything in it, even if you only write one line. If you want to add without losing what is there, use <code>"a"</code>.
+      </div>
+
+      <h3>Two ways to open a file</h3>
+      <pre><code># Style 1 — manual open / close
+file = open("scores.txt", "r")
+line = file.readline()
+file.close()
+
+# Style 2 — with open(...): Python closes the file for you
+with open("scores.txt", "r") as file:
+    line = file.readline()
+# file is closed here automatically</code></pre>
+
+      <div class="tip-box">
+        <strong>✅ Use <code>with open(...)</code>.</strong> If the code inside the block crashes, Python still closes the file. With Style 1, a crash would leave the file open and any write buffered in memory might never reach the disk.
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 3. WRITE / APPEND -->
+    <!-- ============================================================ -->
+    <h2 id="write"><i class="fas fa-pen" aria-hidden="true"></i> 3. Writing and Appending <span class="sl-badge">SL + HL</span></h2>
+
+    <div class="card">
+      <h3>Writing to a file</h3>
+      <p>Open the file in <code>"w"</code> mode, write each line, then close it. <code>.write()</code> does <strong>not</strong> add a newline automatically — you must add <code>"\n"</code> yourself if you want the next write on a new line.</p>
+
+      <pre><code>with open("players.txt", "w") as file:
+    file.write("Alice\n")
+    file.write("Bob\n")
+    file.write("Charlie\n")</code></pre>
+
+      <p>The file now contains three separate lines. If you had left out the <code>"\n"</code>, it would contain <code>AliceBobCharlie</code> all on one line.</p>
+
+      <div class="info-box">
+        <strong>Files hold text, not numbers.</strong> If you want to write a number, convert it first with <code>str()</code>: <code>file.write(str(score) + "\n")</code>.
+      </div>
+
+      <h3>Appending to a file</h3>
+      <p>Use <code>"a"</code> mode to add to the end without erasing what is already there.</p>
+      <pre><code>with open("players.txt", "a") as file:
+    file.write("Dave\n")</code></pre>
+
+      <div class="success-box">
+        <strong>✅ Rule of thumb:</strong> use <code>"a"</code> whenever you want to keep the existing contents. Use <code>"w"</code> only when you deliberately want to start fresh.
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 4. READ -->
+    <!-- ============================================================ -->
+    <h2 id="read"><i class="fas fa-book-reader" aria-hidden="true"></i> 4. Reading from a File <span class="sl-badge">SL + HL</span></h2>
+
+    <div class="card">
+      <h3>The three reading methods</h3>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>What it returns</th><th>When to use it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>.readline()</code></td><td>The next single line (including its <code>\n</code>)</td><td>You want one line at a time</td></tr>
+          <tr><td><code>.read()</code></td><td>Everything from the pointer to the end of the file, as one string</td><td>You want the whole file (or the rest of it) at once</td></tr>
+          <tr><td><code>for line in file:</code></td><td>One line per loop iteration</td><td>You want to process every line — the cleanest option</td></tr>
+        </tbody>
+      </table>
+
+      <pre><code># Reading line by line with a for loop — the recommended way
+with open("players.txt", "r") as file:
+    for line in file:
+        print(line.strip())   # strip() removes the trailing "\n"</code></pre>
+
+      <p>At the end of a file, <code>.readline()</code> and <code>.read()</code> both return an empty string <code>""</code>. This is how Python signals <strong>EOF</strong>.</p>
+
+      <div class="info-box">
+        <strong>Data from a file is always a string.</strong> Even if the file contains <code>42</code>, Python reads it as <code>"42"</code>. If you want to do arithmetic, convert it: <code>int(line)</code> or <code>float(line)</code>. And <code>.strip()</code> first to remove the <code>"\n"</code>.
+      </div>
+
+      <h3>What about <code>.readlines()</code>?</h3>
+      <table>
+        <thead>
+          <tr><th>Method</th><th>What it returns</th><th>Example result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>.readline()</code></td><td>One single string (the next line).</td><td><code>"Alice\n"</code></td></tr>
+          <tr><td><code>.readlines()</code></td><td>A <strong>list of strings</strong> (all remaining lines).</td><td><code>["Alice\n", "Bob\n", "Charlie\n"]</code></td></tr>
+        </tbody>
+      </table>
+      <p>Use <code>.readline()</code> if you only want the next line. Use <code>.readlines()</code> if you want to grab everything left in the file as a list at once.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 5. FILE POINTER -->
+    <!-- ============================================================ -->
+    <h2 id="pointer"><i class="fas fa-map-pin" aria-hidden="true"></i> 5. The File Pointer <span class="sl-badge">SL + HL</span></h2>
+
+    <div class="card">
+      <h3>How the pointer moves</h3>
+      <p>When you open a file, Python places a <strong>file pointer</strong> at the start. Every read or write moves it forward. The next read starts from wherever the pointer currently is — <em>not</em> from the top of the file.</p>
+
+      <p>Imagine <code>names.txt</code> contains three lines:</p>
+      <pre><code>Alice
+Bob
+Charlie</code></pre>
+
+      <p>Now watch the pointer move as we read:</p>
+      <pre><code>with open("names.txt", "r") as file:
+    first  = file.readline()   # "Alice\n"
+    second = file.readline()   # "Bob\n"
+    rest   = file.read()       # "Charlie\n"</code></pre>
+
+      <div class="file-diagram">
+        <div class="file-visual">
+          <div class="file-visual-header">names.txt — just opened</div>
+          <div class="file-visual-body">
+            <div class="file-line">
+              <span class="file-line-num">1</span>
+              <span class="file-line-text">Alice</span>
+              <span class="file-line-pointer">← pointer</span>
+            </div>
+            <div class="file-line">
+              <span class="file-line-num">2</span>
+              <span class="file-line-text">Bob</span>
+            </div>
+            <div class="file-line">
+              <span class="file-line-num">3</span>
+              <span class="file-line-text">Charlie</span>
+            </div>
+          </div>
+          <div class="file-visual-caption">Ready to read line 1</div>
+        </div>
+        <div class="file-visual">
+          <div class="file-visual-header">names.txt — after one .readline()</div>
+          <div class="file-visual-body">
+            <div class="file-line is-read">
+              <span class="file-line-num">1</span>
+              <span class="file-line-text">Alice</span>
+            </div>
+            <div class="file-line">
+              <span class="file-line-num">2</span>
+              <span class="file-line-text">Bob</span>
+              <span class="file-line-pointer">← pointer</span>
+            </div>
+            <div class="file-line">
+              <span class="file-line-num">3</span>
+              <span class="file-line-text">Charlie</span>
+            </div>
+          </div>
+          <div class="file-visual-caption">Next read gets Bob, not Alice</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>After this line…</th><th>…the pointer is here</th><th>What the next read sees</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>open(...)</code></td><td>Start of line 1</td><td>Alice</td></tr>
+          <tr><td><code>first = file.readline()</code></td><td>Start of line 2</td><td>Bob</td></tr>
+          <tr><td><code>second = file.readline()</code></td><td>Start of line 3</td><td>Charlie</td></tr>
+          <tr><td><code>rest = file.read()</code></td><td>End of file (EOF)</td><td>nothing — returns <code>""</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        <strong>Common mistake:</strong> Students often think <code>.read()</code> always reads the whole file. It doesn't. It reads from wherever the pointer currently is. If you have already read the first two lines, <code>.read()</code> only gives you the rest.
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 6. EOF -->
+    <!-- ============================================================ -->
+    <h2 id="eof"><i class="fas fa-flag-checkered" aria-hidden="true"></i> 6. Detecting EOF <span class="sl-badge">SL + HL</span></h2>
+
+    <div class="card">
+      <h3>What is EOF?</h3>
+      <p><strong>EOF</strong> (End Of File) is the logical state reached when the pointer has moved past the last character. It is not a character stored in the file — the operating system knows there is nothing left to read.</p>
+
+      <h3>Manual detection</h3>
+      <pre><code>with open("names.txt", "r") as file:
+    while True:
+        line = file.readline()
+        if line == "":       # EOF!
+            break
+        print(line.strip())</code></pre>
+
+      <h3>The cleaner way</h3>
+      <p>In practice you rarely need this manual check. The <code>for line in file:</code> loop stops at EOF automatically, and is cleaner in every way:</p>
+
+      <pre><code>with open("names.txt", "r") as file:
+    for line in file:
+        print(line.strip())</code></pre>
+
+      <div class="info-box">
+        <strong>🔍 Why doesn't EOF trigger on spaces?</strong> Because <code>.readline()</code> does not read character by character. It reads until it hits a <strong>newline character</strong> (<code>\n</code>) or the end of the file. A space is just a normal character inside the string. It does not signal the end of a line.
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 7. RESET POINTER -->
+    <!-- ============================================================ -->
+    <h2 id="reset"><i class="fas fa-undo" aria-hidden="true"></i> 7. Resetting the Pointer <span class="sl-badge">SL + HL</span></h2>
+
+    <div class="card">
+      <h3>How to get the pointer back to the start</h3>
+      <p><strong>Close and reopen the file.</strong> This is the easiest and most common way. Every time you call <code>open()</code>, Python puts the pointer back at the start.</p>
+
+      <pre><code>with open("scores.txt", "r") as file:
+    first = file.readline()
+    rest = file.readlines()
+
+# The pointer is now at the end of the file.
+# To go back to the start, close it and open it again:
+with open("scores.txt", "r") as file:
+    first_again = file.readline()  # This reads the first line again!
+    print(first_again)</code></pre>
+
+      <div class="tip-box">
+        <strong>💡 Tip:</strong> Reopening the file is simpler and safer than trying to seek the pointer manually. It also guarantees the file is in a clean state.
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 8. EXAM TIPS -->
+    <!-- ============================================================ -->
+    <h2 id="exam"><i class="fas fa-pen" aria-hidden="true"></i> 8. Exam Tips &amp; Quick Reference</h2>
+
+    <div class="card">
+      <h3>Command words</h3>
+      <table>
+        <thead>
+          <tr><th>Command word</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>State / Give / Name</td><td>One short answer, no explanation.</td></tr>
+          <tr><td>Describe</td><td>Say what happens or what something is.</td></tr>
+          <tr><td>Explain</td><td>Say how or why. Give reasons.</td></tr>
+          <tr><td>Trace</td><td>Work through the code step by step.</td></tr>
+          <tr><td>Construct / Write</td><td>Write code that solves the problem.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Common mistakes to avoid</h3>
+      <ul class="checklist">
+        <li>Using <code>"w"</code> when you meant <code>"a"</code> — this erases the file.</li>
+        <li>Forgetting the <code>"\n"</code> in <code>.write()</code> — all text ends up on one line.</li>
+        <li>Forgetting that data from a file is always a <strong>string</strong> — convert with <code>int()</code> or <code>float()</code> before arithmetic.</li>
+        <li>Forgetting to close the file — use <code>with open(...)</code>.</li>
+        <li>Thinking <code>.read()</code> always reads the whole file — it reads from the current pointer position.</li>
+        <li>Expecting EOF to trigger on spaces — it only triggers when there are no characters left.</li>
+        <li>Not calling <code>.strip()</code> before converting to <code>int()</code> — the trailing <code>"\n"</code> causes errors.</li>
+      </ul>
+
+      <h3>Quick reference: the file processing toolkit</h3>
+      <table>
+        <thead>
+          <tr><th>Task</th><th>Code</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Open for reading</td><td><code>with open("file.txt", "r") as file:</code></td></tr>
+          <tr><td>Open for writing (erases)</td><td><code>with open("file.txt", "w") as file:</code></td></tr>
+          <tr><td>Open for appending</td><td><code>with open("file.txt", "a") as file:</code></td></tr>
+          <tr><td>Read one line</td><td><code>line = file.readline()</code></td></tr>
+          <tr><td>Read all remaining lines as a list</td><td><code>lines = file.readlines()</code></td></tr>
+          <tr><td>Read everything remaining as one string</td><td><code>text = file.read()</code></td></tr>
+          <tr><td>Read line by line (recommended)</td><td><code>for line in file:</code></td></tr>
+          <tr><td>Write a line</td><td><code>file.write("text\n")</code></td></tr>
+          <tr><td>Remove trailing newline</td><td><code>line.strip()</code></td></tr>
+          <tr><td>Convert to number</td><td><code>int(line)</code> or <code>float(line)</code></td></tr>
+          <tr><td>Detect EOF manually</td><td><code>if line == "": break</code></td></tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>💡 Final tip:</strong> For any "explain the file pointer" question, always mention that it <strong>moves forward with every read</strong> and that the next read starts from wherever it currently is. For "explain EOF", say it is the <strong>logical state</strong> when the pointer has passed the last character, and that Python signals it by returning <code>""</code>.
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <p>B2.5 – File Processing · Revision Guide</p>
+      <p><i class="fas fa-lightbulb" aria-hidden="true"></i> The file pointer is the key idea: it moves forward with every read, and the next read starts where it left off.</p>
+    </div>
+
+  </div>
+</body>
+</html>
