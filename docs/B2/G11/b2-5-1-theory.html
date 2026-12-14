@@ -273,6 +273,7 @@
         <li>What the <strong>file pointer</strong> is and how it moves.</li>
         <li>What <strong>EOF</strong> is and how to detect it.</li>
         <li>Why <code>with open(...)</code> is the safest pattern.</li>
+        <li>How to <strong>reset the file pointer</strong> to the start of the file.</li>
       </ul>
     </div>
 
@@ -558,7 +559,7 @@ Charlie</code></pre>
       </div>
     </div>
 
-    <!-- 8. FAQ SECTION (Added based on your questions) -->
+    <!-- 8. FAQ SECTION -->
     <h2>8. FAQ: EOF, Spaces, and Resetting the Pointer</h2>
     <div class="card">
       <h3>1. If EOF is shown by <code>""</code>, why doesn't it trigger on spaces?</h3>
@@ -578,13 +579,18 @@ Charlie</code></pre>
       <p>Use <code>.readline()</code> if you only want the next line. Use <code>.readlines()</code> if you want to grab everything left in the file as a list at once.</p>
 
       <h3>3. How do I get the pointer to start from the beginning again?</h3>
-      <p>You have two options:</p>
-      <ul style="padding-left: 1.5rem; margin-top: 0.5rem;">
-        <li><strong>Option A (The easy way):</strong> Close the file and open it again. Every time you call <code>open()</code>, the pointer resets to the start.</li>
-        <li><strong>Option B (The manual way):</strong> Use the <code>.seek(0)</code> method. This physically moves the pointer back to byte 0 (the start of the file) without closing it.
-          <pre><code>file.seek(0)  # Moves pointer back to the start</code></pre>
-        </li>
-      </ul>
+      <p><strong>Close and reopen the file.</strong> This is the easiest and most common way. Every time you call <code>open()</code>, Python puts the pointer back at the start. You do not need to run <code>readlines()</code> again on the old file object because it will just return an empty list <code>[]</code>.</p>
+      
+      <p>Here is how it looks in practice:</p>
+      <pre><code>with open("scores.txt", "r") as file:
+    first = file.readline()
+    rest = file.readlines()
+
+# The pointer is now at the end of the file.
+# To go back to the start, close it and open it again:
+with open("scores.txt", "r") as file:
+    first_again = file.readline()  # This reads the first line again!
+    print(first_again)</code></pre>
     </div>
 
     <!-- 9. QUICK CHECK -->
