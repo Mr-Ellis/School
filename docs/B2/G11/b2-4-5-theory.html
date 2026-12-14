@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2.4.5 – Recursive Algorithms (HL only)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Roboto, system-ui, sans-serif; background: #f3f6fc; color: #1e2b3c; padding: 2rem 1rem; line-height: 1.7; }
+    .guide-container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 2rem; box-shadow: 0 20px 40px -10px rgba(0, 20, 50, 0.2); padding: 2rem 2rem 2.5rem; border: 1px solid #d9e2ef; }
+    .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: #1f6390; text-decoration: none; font-weight: 500; font-size: 0.9rem; margin-bottom: 1.5rem; transition: 0.2s; }
+    .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+    h1 { font-size: 2rem; font-weight: 700; color: #0a2a4a; display: flex; align-items: center; gap: 0.75rem; border-bottom: 4px solid #ffc857; padding-bottom: 0.65rem; margin-bottom: 1.5rem; }
+    h2 { font-size: 1.5rem; font-weight: 600; color: #1a3e6b; margin: 2.5rem 0 1.5rem; padding-left: 0.75rem; border-left: 6px solid #ffc857; display: flex; align-items: center; gap: 10px; }
+    h3 { font-size: 1.2rem; font-weight: 600; color: #214a7a; margin: 1.6rem 0 0.6rem; }
+    .card { background: #f9fbfe; border-radius: 1.2rem; padding: 1.5rem 1.8rem; margin: 1.2rem 0; border: 1px solid #d0ddeb; }
+    .tip-box { background: #fff8e7; border-left: 5px solid #ffc857; border-radius: 0.8rem; padding: 1rem 1.4rem; margin: 1rem 0; font-size: 0.95rem; }
+    .tip-box strong { color: #8a6d1f; }
+    .warn-box { background: #fdeaea; border-left: 5px solid #c62828; border-radius: 0.8rem; padding: 1rem 1.4rem; margin: 1rem 0; font-size: 0.95rem; }
+    .warn-box strong { color: #a13232; }
+    .info-box { background: #e8f4fd; border-left: 5px solid #2a6f97; border-radius: 0.8rem; padding: 1rem 1.4rem; margin: 1rem 0; font-size: 0.95rem; }
+    .info-box strong { color: #1a5f87; }
+    .success-box { background: #e8f5e9; border-left: 5px solid #4caf50; border-radius: 0.8rem; padding: 1rem 1.4rem; margin: 1rem 0; font-size: 0.95rem; }
+    .success-box strong { color: #2e7d32; }
+    .objectives-box { background: linear-gradient(135deg, #0b2a4a 0%, #1f4b6e 100%); border-radius: 1.2rem; padding: 1.5rem 2rem; margin: 1.5rem 0 2rem; color: white; box-shadow: 0 8px 20px rgba(11, 42, 74, 0.15); }
+    .objectives-box h3 { color: #fdbb2d; margin-top: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .objectives-box ul { padding-left: 1.5rem; margin-top: 0.8rem; }
+    .objectives-box li { margin-bottom: 0.5rem; color: #e6edf5; font-size: 0.95rem; }
+    .objectives-box li::marker { color: #fdbb2d; }
+    .reveal-btn { background: #e9f0fa; border: 1px solid #bed3ec; border-radius: 40px; padding: 0.4rem 1.2rem; font-weight: 600; font-size: 0.85rem; color: #1f4973; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; transition: background 0.15s; }
+    .reveal-btn:hover { background: #d4e3fc; }
+    .reveal-content { display: none; margin-top: 1rem; background: white; border-radius: 0.8rem; padding: 1.2rem 1.4rem; border-left: 4px solid #ffc857; font-size: 0.95rem; animation: fadeIn 0.3s ease; }
+    .reveal-content.show { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+    code { background: #eef2f7; padding: 1px 6px; border-radius: 4px; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88rem; color: #b21f1f; }
+    pre { background: #1e293b; color: #e2e8f0; padding: 1rem 1.2rem; border-radius: 8px; overflow-x: auto; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.88rem; line-height: 1.5; margin: 0.8rem 0; }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .button-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1rem; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.7rem 1.5rem; border-radius: 40px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: 0.2s; border: none; cursor: pointer; }
+    .btn-presentation { background: #d97706; color: white; }
+    .btn-presentation:hover { background: #b45309; }
+    .btn-ebook { background: #2a6f97; color: white; }
+    .btn-ebook:hover { background: #1a5f87; }
+    .btn-wiki { background: #4b5563; color: white; }
+    .btn-wiki:hover { background: #374151; }
+    .btn-extension { background: #059669; color: white; }
+    .btn-extension:hover { background: #047857; }
+    .btn-pythoncopy { background: #7c3aed; color: white; }
+    .btn-pythoncopy:hover { background: #6d28d9; }
+    .footer-note { margin-top: 3rem; padding-top: 1.5rem; border-top: 2px dashed #b8cee8; font-size: 0.9rem; color: #4b6a8b; text-align: center; }
+    .trace-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+    .trace-table th { background: #0b2a4a; color: white; padding: 0.6rem; text-align: left; }
+    .trace-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid #d9e2ef; }
+    .trace-table tr:nth-child(even) { background: #f3f6fc; }
+    .trace-table .call-col { font-family: 'Consolas', monospace; color: #7c3aed; font-weight: 600; }
+    .formula-block { background: #0b2a4a; color: #e6edf5; border-radius: 1rem; padding: 1.5rem 2rem; margin: 1.2rem 0; font-family: 'Consolas', 'Courier New', monospace; font-size: 1.05rem; line-height: 2; text-align: center; overflow-x: auto; }
+    .formula-block .brace { color: #fdbb2d; font-size: 2.2rem; font-weight: 300; }
+    .formula-block .case { text-align: left; display: inline-block; vertical-align: middle; }
+    .formula-block .condition { color: #9fb8d4; }
+    .formula-block .lhs { color: #7fd1ff; }
+
+    /* Interactive Quiz */
+    .interactive-box { background: #fff; border-radius: 1rem; padding: 1.5rem; margin: 1.5rem 0; border: 1px solid #d0ddeb; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    .interactive-box h4 { font-size: 1.1rem; color: #0a2a4a; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+    .quiz-option { display: block; padding: 0.8rem 1rem; margin: 0.5rem 0; border: 2px solid #d0ddeb; border-radius: 8px; cursor: pointer; transition: all 0.2s; background: #f9fbfe; }
+    .quiz-option:hover { border-color: #2a6f97; background: #e8f4fd; }
+    .quiz-option.correct { border-color: #4caf50; background: #e8f5e9; }
+    .quiz-option.incorrect { border-color: #c62828; background: #fdeaea; }
+    .quiz-feedback { margin-top: 0.8rem; font-size: 0.9rem; font-weight: 600; display: none; }
+    .quiz-feedback.show { display: block; }
+
+    /* Match Game */
+    .match-container { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+    .match-col { flex: 1; min-width: 200px; }
+    .match-item { padding: 0.8rem 1rem; margin: 0.5rem 0; border: 2px solid #d0ddeb; border-radius: 8px; cursor: pointer; background: #f9fbfe; transition: all 0.2s; font-weight: 600; }
+    .match-item:hover { border-color: #2a6f97; background: #e8f4fd; }
+    .match-item.selected { border-color: #d97706; background: #fff8e7; }
+    .match-item.matched { border-color: #4caf50; background: #e8f5e9; cursor: default; }
+    .match-item.wrong { border-color: #c62828; background: #fdeaea; animation: shake 0.3s; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+    @media (max-width: 700px) { .guide-container { padding: 1.5rem; } h1 { font-size: 1.5rem; flex-wrap: wrap; } .button-grid { flex-direction: column; } .formula-block { font-size: 0.9rem; padding: 1rem; } }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+    <a href="../B2-Programming.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to B2 Programming</a>
+    <h1>🔁 B2.4.5 – Recursive Algorithms (HL only)</h1>
+
+    <!-- LEARNING OBJECTIVES -->
+    <h2>🎯 Learning Objectives</h2>
+    <div class="objectives-box">
+      <h3><i class="fas fa-bullseye"></i> What you will learn</h3>
+      <ul>
+        <li>Construct recursive algorithms in a programming language (Python).</li>
+        <li>Trace recursive algorithms step by step, including the call stack.</li>
+        <li>Explain the difference between simple recursion and recursive algorithms that build or process data structures.</li>
+        <li>Apply recursion to problems such as factorial, Fibonacci, list sum, and tree traversal.</li>
+        <li>Analyse the efficiency and memory implications of recursive algorithms.</li>
+        <li>Identify and fix common errors: missing base case, infinite recursion, and stack overflow.</li>
+      </ul>
+    </div>
+
+    <!-- STARTER ACTIVITY -->
+    <h2>🎮 Starter Activity</h2>
+    <div class="card">
+      <h3>🎮 Blooket Quiz</h3>
+      <p>Test your prior knowledge of recursion basics with this Blooket quiz.</p>
+      <div class="button-grid">
+        <a href="https://play.blooket.com/host/cafe?id=698d9b37f09562df04f5c8f8" target="_blank" rel="noopener" class="btn btn-presentation" style="background:#1a5f87;">
+          <i class="fas fa-gamepad"></i> Play Blooket
+        </a>
+      </div>
+    </div>
+
+    <!-- RESOURCES -->
+    <h2>📎 Resources</h2>
+    <div class="card">
+      <h3>Lesson Materials</h3>
+      <div class="button-grid">
+        <a href="https://mr-ellis.github.io/School/lessonplans/IB%20Computer%20Science/DP%20Computer%20Science_%20B%202.4.5.pdf" target="_blank" rel="noopener" class="btn btn-ebook"><i class="fas fa-book"></i> Ebook Chapter (PDF)</a>
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vS80oetdjldTswCGWKzPgZeZxOzC_a02--dKYS7AxCRUqmgS3fcUMObdxpj_rzcaMERn9f8INkYsZqj/pub?start=false&loop=false&delayms=3000&slide=id.g380a0b6a511_0_105" target="_blank" rel="noopener" class="btn btn-presentation"><i class="fas fa-chalkboard-teacher"></i> Lesson PowerPoint</a>
+        <a href="https://faq.computersciencewiki.org/index.php/home/article/b2.4.5-construct-and-trace-recursive-algorithms-in-a-programming-language-hl-only" target="_blank" rel="noopener" class="btn btn-wiki"><i class="fas fa-globe"></i> Computer Science Wiki</a>
+      </div>
+      <p style="margin-top:1rem; font-size:0.9rem; color:#4b6a8b;">Use the Ebook and Wiki for further reading. The Lesson PowerPoint is used in the Main Task below.</p>
+    </div>
+
+    <!-- LESSON CONTENT -->
+    <h2>📖 Lesson Content</h2>
+
+    <div class="card">
+      <h3>The Big Idea (in plain English)</h3>
+      <p>In the previous lesson you learned what recursion <em>is</em>. Now you will learn how to <strong>build</strong> recursive algorithms and <strong>trace</strong> them with confidence. A recursive algorithm is simply a function that solves a problem by calling itself on a smaller version of the same problem.</p>
+      <div class="info-box">
+        <strong>💡 Key idea:</strong> Every recursive algorithm has two parts: a <strong>base case</strong> that stops the recursion, and a <strong>recursive case</strong> that breaks the problem down and calls itself.
+      </div>
+      <p>📚 <strong>Further reading:</strong> Course companion pages 405–414. See the Computer Science Wiki page for the full HL requirements.</p>
+    </div>
+
+    <div class="card">
+      <h3>1. Constructing a Recursive Algorithm</h3>
+      <p>When you write a recursive function, follow these four steps:</p>
+      <table class="trace-table">
+        <tr><th>Step</th><th>What to do</th><th>Example</th></tr>
+        <tr><td>1</td><td><strong>Identify the base case.</strong> What is the simplest input that can be answered without calling the function again?</td><td>For factorial: <code>if n == 0: return 1</code></td></tr>
+        <tr><td>2</td><td><strong>Identify the recursive case.</strong> How can you express the problem in terms of a smaller version of itself?</td><td><code>return n * factorial(n - 1)</code></td></tr>
+        <tr><td>3</td><td><strong>Ensure progress.</strong> The input must get smaller (or closer to the base case) every time.</td><td><code>n - 1</code> gets closer to <code>0</code></td></tr>
+        <tr><td>4</td><td><strong>Test with a trace.</strong> Follow the call stack step by step.</td><td>Trace <code>factorial(4)</code> → 24</td></tr>
+      </table>
+      <div class="tip-box">
+        <strong>💡 Tip:</strong> Write the base case first. It is the easiest part and it anchors everything else.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Tracing Recursive Algorithms</h3>
+      <p>Tracing recursion means following the <strong>call stack</strong>: each call pauses until the smaller call returns. Here is a full trace of <code>factorial(4)</code>:</p>
+      <table class="trace-table">
+        <tr><th>Step</th><th>Call</th><th>Action</th></tr>
+        <tr><td>1</td><td class="call-col">factorial(4)</td><td>4 ≠ 0 → wait for <code>4 × factorial(3)</code></td></tr>
+        <tr><td>2</td><td class="call-col">factorial(3)</td><td>3 ≠ 0 → wait for <code>3 × factorial(2)</code></td></tr>
+        <tr><td>3</td><td class="call-col">factorial(2)</td><td>2 ≠ 0 → wait for <code>2 × factorial(1)</code></td></tr>
+        <tr><td>4</td><td class="call-col">factorial(1)</td><td>1 ≠ 0 → wait for <code>1 × factorial(0)</code></td></tr>
+        <tr><td>5</td><td class="call-col">factorial(0)</td><td><strong>BASE CASE!</strong> returns <code>1</code></td></tr>
+        <tr><td>6</td><td class="call-col">factorial(1)</td><td>1 × 1 = 1</td></tr>
+        <tr><td>7</td><td class="call-col">factorial(2)</td><td>2 × 1 = 2</td></tr>
+        <tr><td>8</td><td class="call-col">factorial(3)</td><td>3 × 2 = 6</td></tr>
+        <tr><td>9</td><td class="call-col">factorial(4)</td><td>4 × 6 = 24</td></tr>
+      </table>
+      <div class="success-box">
+        <strong>✅ Notice:</strong> The calls go <em>down</em> to the base case, then the answers come <em>back up</em>. The base case is the turning point.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>3. A Second Recursive Algorithm: Sum of a List</h3>
+      <p>Recursion is not just for maths. Here is a recursive algorithm to sum all numbers in a list:</p>
+      <pre><code>def list_sum(nums):
+    if len(nums) == 0:          # base case
+        return 0
+    return nums[0] + list_sum(nums[1:])   # recursive case
+
+print(list_sum([1, 2, 3, 4]))   # 10</code></pre>
+      <p><strong>Trace:</strong></p>
+      <table class="trace-table">
+        <tr><th>Step</th><th>Call</th><th>Calculation</th></tr>
+        <tr><td>1</td><td class="call-col">list_sum([1,2,3,4])</td><td>1 + list_sum([2,3,4])</td></tr>
+        <tr><td>2</td><td class="call-col">list_sum([2,3,4])</td><td>2 + list_sum([3,4])</td></tr>
+        <tr><td>3</td><td class="call-col">list_sum([3,4])</td><td>3 + list_sum([4])</td></tr>
+        <tr><td>4</td><td class="call-col">list_sum([4])</td><td>4 + list_sum([])</td></tr>
+        <tr><td>5</td><td class="call-col">list_sum([])</td><td>0 (base case)</td></tr>
+        <tr><td>6</td><td class="call-col">list_sum([4])</td><td>4 + 0 = 4</td></tr>
+        <tr><td>7</td><td class="call-col">list_sum([3,4])</td><td>3 + 4 = 7</td></tr>
+        <tr><td>8</td><td class="call-col">list_sum([2,3,4])</td><td>2 + 7 = 9</td></tr>
+        <tr><td>9</td><td class="call-col">list_sum([1,2,3,4])</td><td>1 + 9 = 10</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>4. Efficiency and Memory: The Cost of Recursion</h3>
+      <p>Recursion is elegant, but it is not free. Every recursive call adds a <strong>stack frame</strong> to memory. Deep recursion can crash your program.</p>
+      <table class="trace-table">
+        <tr><th>Factor</th><th>Recursion</th><th>Iteration (loops)</th></tr>
+        <tr><td>Memory per step</td><td>One stack frame per call</td><td>One set of variables reused</td></tr>
+        <tr><td>Speed</td><td>Slower — function call overhead</td><td>Faster for simple tasks</td></tr>
+        <tr><td>Risk</td><td><code>RecursionError</code> (stack overflow)</td><td>Infinite loop</td></tr>
+        <tr><td>Best for</td><td>Naturally recursive problems (trees, fractals, divide-and-conquer)</td><td>Simple repetition</td></tr>
+      </table>
+      <div class="warn-box">
+        <strong>⚠️ Naive Fibonacci is exponentially slow.</strong> The recursive Fibonacci function calls itself twice per step, so <code>fib(30)</code> makes over a million calls. Iteration or memoisation is much faster.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>5. Recursive Algorithms in Real Programs (HL)</h3>
+      <p>The HL specification requires you to construct and trace recursive algorithms in a programming language. Here are the key patterns you should be able to write:</p>
+      <table class="trace-table">
+        <tr><th>Algorithm</th><th>Base case</th><th>Recursive case</th></tr>
+        <tr><td><strong>Factorial</strong></td><td><code>n == 0 → 1</code></td><td><code>n * factorial(n - 1)</code></td></tr>
+        <tr><td><strong>Fibonacci</strong></td><td><code>n <= 1 → n</code></td><td><code>fib(n - 1) + fib(n - 2)</code></td></tr>
+        <tr><td><strong>Sum of list</strong></td><td><code>len(nums) == 0 → 0</code></td><td><code>nums[0] + list_sum(nums[1:])</code></td></tr>
+        <tr><td><strong>Binary search</strong></td><td>target found or low > high</td><td>search left half or right half</td></tr>
+        <tr><td><strong>Tree traversal</strong></td><td><code>node is None → return</code></td><td>traverse left, visit root, traverse right</td></tr>
+      </table>
+      <div class="tip-box">
+        <strong>💡 Exam tip:</strong> When asked to "construct a recursive algorithm", always write the base case first, then the recursive case, and make sure the input gets smaller.
+      </div>
+    </div>
+
+    <!-- INTERACTIVE QUIZZES -->
+    <h2>🔍 Interactive: What's the Output?</h2>
+    <div class="interactive-box" id="quiz1">
+      <h4><i class="fas fa-question-circle"></i> Question 1</h4>
+      <p>What will this code print?</p>
+      <pre><code>def sum_to(n):
+    if n == 0:
+        return 0
+    return n + sum_to(n - 1)
+
+print(sum_to(4))</code></pre>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">A) 4</div>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q1')">B) 10</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">C) 0</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q1')">D) 24</div>
+      <div class="quiz-feedback" id="q1-feedback"></div>
+    </div>
+
+    <div class="interactive-box" id="quiz2">
+      <h4><i class="fas fa-question-circle"></i> Question 2</h4>
+      <p>What is wrong with this recursive function?</p>
+      <pre><code>def countdown(n):
+    print(n)
+    countdown(n - 1)</code></pre>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q2')">A) It has no base case, so it will recurse forever.</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">B) It should use a loop instead.</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">C) It will print 0 and stop.</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q2')">D) Nothing — it works correctly.</div>
+      <div class="quiz-feedback" id="q2-feedback"></div>
+    </div>
+
+    <div class="interactive-box" id="quiz3">
+      <h4><i class="fas fa-question-circle"></i> Question 3</h4>
+      <p>In the recursive <code>list_sum</code> function, what is the base case?</p>
+      <pre><code>def list_sum(nums):
+    if len(nums) == 0:
+        return 0
+    return nums[0] + list_sum(nums[1:])</code></pre>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">A) <code>return nums[0] + list_sum(nums[1:])</code></div>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q3')">B) <code>if len(nums) == 0: return 0</code></div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">C) <code>def list_sum(nums):</code></div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q3')">D) <code>nums[1:]</code></div>
+      <div class="quiz-feedback" id="q3-feedback"></div>
+    </div>
+
+    <div class="interactive-box" id="quiz4">
+      <h4><i class="fas fa-question-circle"></i> Question 4</h4>
+      <p>Why is the naive recursive Fibonacci function slow?</p>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">A) Because Python is slow at maths.</div>
+      <div class="quiz-option" data-correct="true" onclick="checkAnswer(this, 'q4')">B) Because it recalculates the same values many times (exponential call tree).</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">C) Because it uses a loop inside the function.</div>
+      <div class="quiz-option" data-correct="false" onclick="checkAnswer(this, 'q4')">D) Because it has no base case.</div>
+      <div class="quiz-feedback" id="q4-feedback"></div>
+    </div>
+
+    <!-- MATCH GAME -->
+    <h2>🧩 Interactive: Match the Term</h2>
+    <div class="interactive-box">
+      <h4><i class="fas fa-puzzle-piece"></i> Click a term on the left, then click its matching description on the right.</h4>
+      <div class="match-container">
+        <div class="match-col" id="terms">
+          <div class="match-item" data-term="base">Base Case</div>
+          <div class="match-item" data-term="recursive">Recursive Case</div>
+          <div class="match-item" data-term="stack">Call Stack</div>
+          <div class="match-item" data-term="memo">Memoisation</div>
+        </div>
+        <div class="match-col" id="descriptions">
+          <div class="match-item" data-match="recursive">The part where the function calls itself with a smaller input.</div>
+          <div class="match-item" data-match="stack">The pile of paused function calls that wait for the base case.</div>
+          <div class="match-item" data-match="base">The simplest case that stops the recursion.</div>
+          <div class="match-item" data-match="memo">Caching results to avoid recalculating the same subproblem.</div>
+        </div>
+      </div>
+      <div class="quiz-feedback" id="match-feedback"></div>
+    </div>
+
+    <!-- MAIN TASK -->
+    <h2>🎬 Main Task</h2>
+    <div class="card">
+      <h3></h3>
+      <div class="info-box" style="margin-top: 0;">
+        <strong>📊 Sequence – Written Assessment</strong><br>
+        Review the Lesson starter slides. For each question on the slides, write your answers using the Python Copy tool below.
+      </div>
+      <div class="button-grid">
+        <a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank" rel="noopener" class="btn btn-pythoncopy"><i class="fas fa-edit"></i> Python Copy Tool</a>
+        <a href="https://docs.google.com/presentation/d/e/2PACX-1vThO0Xhu19VEI4SB2Fsh_YJ9pCKmvtbEofui_2H5lD4ciByGVx5O91a-odV13XS4OnS37rUkW-JReq4/pub?start=false&loop=false&delayms=3000&slide=id.g3ab61963dd6_0_93" target="_blank" rel="noopener" class="btn btn-presentation"><i class="fas fa-chalkboard-teacher"></i> Lesson starter slides</a>
+      </div>
+
+      <h4 style="margin-top: 1.5rem;">Instructions:</h4>
+      <ol style="padding-left: 1.5rem;">
+        <li>Open the <strong>Sequence slides</strong> link above.</li>
+        <li>Work through each question on the slides.</li>
+        <li>Write your answers using the <strong>Python Copy tool</strong>.</li>
+        <li>Save your work as a <code>.txt</code> file and submit to <strong>Schoolbox</strong>.</li>
+      </ol>
+
+      <div class="warn-box">
+        <strong>📌 Important:</strong> Save your code as a <code>.txt</code> file. You will submit all starter activity answers to Schoolbox.
+      </div>
+    </div>
+
+    <!-- EXAM-STYLE PRACTICE -->
+    <h2>📝 Exam-Style Practice</h2>
+    <div class="card">
+      <p>Answer these in full sentences. Then reveal the model answers to check your work.</p>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">1</span> Question 1 (3 marks)</h4>
+        <p>Construct a recursive Python function <code>power(base, exp)</code> that calculates <code>base</code> raised to the power <code>exp</code> (where <code>exp</code> is a non-negative integer). Include the base case and recursive case.</p>
+        <button class="reveal-btn" data-target="exam1"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam1" class="reveal-content">
+          <pre><code>def power(base, exp):
+    if exp == 0:                 # base case
+        return 1
+    return base * power(base, exp - 1)   # recursive case</code></pre>
+          <p><strong>Explanation:</strong> The base case is when <code>exp == 0</code>, and any number to the power 0 is 1. The recursive case multiplies <code>base</code> by <code>power(base, exp - 1)</code>, which reduces <code>exp</code> by 1 each time until it reaches 0.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">2</span> Question 2 (4 marks)</h4>
+        <p>Trace the recursive function <code>power(2, 3)</code>. Show each call and the final answer.</p>
+        <button class="reveal-btn" data-target="exam2"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam2" class="reveal-content">
+          <table class="trace-table">
+            <tr><th>Step</th><th>Call</th><th>Calculation</th></tr>
+            <tr><td>1</td><td class="call-col">power(2, 3)</td><td>2 × power(2, 2)</td></tr>
+            <tr><td>2</td><td class="call-col">power(2, 2)</td><td>2 × power(2, 1)</td></tr>
+            <tr><td>3</td><td class="call-col">power(2, 1)</td><td>2 × power(2, 0)</td></tr>
+            <tr><td>4</td><td class="call-col">power(2, 0)</td><td>1 (base case)</td></tr>
+            <tr><td>5</td><td class="call-col">power(2, 1)</td><td>2 × 1 = 2</td></tr>
+            <tr><td>6</td><td class="call-col">power(2, 2)</td><td>2 × 2 = 4</td></tr>
+            <tr><td>7</td><td class="call-col">power(2, 3)</td><td>2 × 4 = 8</td></tr>
+          </table>
+          <p><strong>Final answer: 8.</strong></p>
+        </div>
+      </div>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">3</span> Question 3 (2 marks)</h4>
+        <p>Explain why the recursive <code>list_sum</code> function must have a base case.</p>
+        <button class="reveal-btn" data-target="exam3"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam3" class="reveal-content">
+          <p><strong>Model answer:</strong> Without a base case, the function would keep slicing the list until it is empty, and then try to access <code>nums[0]</code> on an empty list, causing an <code>IndexError</code>. The base case <code>len(nums) == 0</code> returns 0 and stops the recursion, allowing the answers to be added back up the call stack.</p>
+        </div>
+      </div>
+
+      <div class="screenshot-challenge">
+        <h4><span class="challenge-num">4</span> Question 4 (3 marks)</h4>
+        <p>Compare recursion and iteration for calculating the factorial of a number. Give one advantage and one disadvantage of recursion.</p>
+        <button class="reveal-btn" data-target="exam4"><i class="fas fa-lock"></i> Show the model answer</button>
+        <div id="exam4" class="reveal-content">
+          <p><strong>Advantage:</strong> Recursive factorial code is shorter and closer to the mathematical definition: <code>n! = n × (n-1)!</code>.</p>
+          <p><strong>Disadvantage:</strong> Recursion uses more memory because each call adds a stack frame. For very large <code>n</code>, this can cause a <code>RecursionError</code>. An iterative loop uses constant memory.</p>
+          <p><strong>Conclusion:</strong> For factorial, iteration is safer for large inputs; recursion is clearer for teaching the concept and for naturally recursive problems.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTENSION -->
+    <h2>🚀 Extension Task</h2>
+    <div class="card">
+      <h3>Further Practice with Recursive Algorithms</h3>
+      <p>Use the Online Python lesson to practise more recursive algorithms, including Fibonacci with memoisation, binary search, and recursive tree traversal.</p>
+      <div class="button-grid">
+        <a href="https://learn.online-python.com/python/function-recursion" target="_blank" rel="noopener" class="btn btn-extension"><i class="fas fa-external-link-alt"></i> Open Extension Task</a>
+      </div>
+    </div>
+
+    <!-- KEY TAKEAWAY -->
+    <h2>💡 Key Takeaway</h2>
+    <div class="card">
+      <p><em>"To construct a recursive algorithm, identify the base case first, then express the problem in terms of a smaller version of itself. Trace the algorithm by following the call stack: calls go down to the base case, and answers come back up. Recursion is elegant but uses memory; always ensure the input gets smaller and the base case is reachable."</em></p>
+    </div>
+
+    <!-- PLENARY -->
+    <h2>🧠 Plenary</h2>
+    <div class="card">
+      <h3>Quick Check</h3>
+      <p><strong>1.</strong> What are the two essential parts of a recursive algorithm?</p>
+      <p><strong>2.</strong> What happens if the recursive case does not move towards the base case?</p>
+      <p><strong>3.</strong> Trace <code>list_sum([5, 10, 15])</code> using the recursive <code>list_sum</code> function.</p>
+      <p><strong>4.</strong> Give one advantage and one disadvantage of recursion compared to iteration.</p>
+      <p><strong>5.</strong> Name one real algorithm that is naturally recursive (e.g., binary search, tree traversal, quicksort).</p>
+    </div>
+
+    <div class="footer-note">
+      <p>B2.4.5 – Recursive Algorithms (HL only) · Programming Unit B2</p>
+      <p><i class="fas fa-lightbulb"></i> Remember: construct the base case first, then the recursive case. Trace every call.</p>
+    </div>
+  </div>
+
+  <script>
+    // Reveal buttons
+    document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = document.getElementById(btn.getAttribute('data-target'));
+        if (!target) return;
+        var isOpen = target.classList.toggle('show');
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        var icon = btn.querySelector('i');
+        if (isOpen) { icon.className = 'fas fa-unlock'; icon.style.color = '#4caf50'; btn.style.borderColor = '#4caf50'; btn.style.backgroundColor = '#e8f5e9'; }
+        else { icon.className = 'fas fa-lock'; icon.style.color = ''; btn.style.borderColor = ''; btn.style.backgroundColor = ''; }
+      });
+    });
+
+    // Quiz logic
+    function checkAnswer(el, qid) {
+      var parent = el.parentElement;
+      var feedback = document.getElementById(qid + '-feedback');
+      var options = parent.querySelectorAll('.quiz-option');
+      options.forEach(function(opt) { opt.classList.remove('correct', 'incorrect'); });
+      if (el.dataset.correct === 'true') {
+        el.classList.add('correct');
+        feedback.textContent = '✅ Correct!';
+        feedback.style.color = '#2e7d32';
+      } else {
+        el.classList.add('incorrect');
+        feedback.textContent = '❌ Not quite. Try again!';
+        feedback.style.color = '#c62828';
+        options.forEach(function(opt) {
+          if (opt.dataset.correct === 'true') opt.classList.add('correct');
+        });
+      }
+      feedback.classList.add('show');
+    }
+
+    // Match game logic
+    let selectedTerm = null;
+    document.querySelectorAll('#terms .match-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        if (this.classList.contains('matched')) return;
+        document.querySelectorAll('#terms .match-item').forEach(function(i) { i.classList.remove('selected'); });
+        this.classList.add('selected');
+        selectedTerm = this.dataset.term;
+      });
+    });
+    document.querySelectorAll('#descriptions .match-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        if (!selectedTerm || this.classList.contains('matched')) return;
+        var feedback = document.getElementById('match-feedback');
+        if (this.dataset.match === selectedTerm) {
+          this.classList.add('matched');
+          document.querySelector('#terms .match-item[data-term="' + selectedTerm + '"]').classList.add('matched');
+          document.querySelector('#terms .match-item[data-term="' + selectedTerm + '"]').classList.remove('selected');
+          feedback.textContent = '✅ Correct match!';
+          feedback.style.color = '#2e7d32';
+          selectedTerm = null;
+        } else {
+          this.classList.add('wrong');
+          var self = this;
+          setTimeout(function() { self.classList.remove('wrong'); }, 400);
+          feedback.textContent = '❌ Try again.';
+          feedback.style.color = '#c62828';
+        }
+        feedback.classList.add('show');
+      });
+    });
+  </script>
+</body>
+</html>
