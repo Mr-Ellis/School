@@ -1,1 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 7.4 Lesson 1 — The Power of Data: Using Data Modelling</title>
+<style>
+  :root {
+    --primary: #0f172a;
+    --accent: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 2.5rem 1rem 2rem;
+    text-align: center;
+    border-bottom: 6px solid var(--accent);
+  }
+  header h1 { font-size: 1.9rem; margin-bottom: .4rem; }
+  header p { color: #cbd5e1; max-width: 760px; margin: 0 auto; font-size: 1rem; }
 
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.06);
+    border-top: 4px solid var(--accent);
+  }
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card h3 {
+    color: var(--primary);
+    font-size: 1.05rem;
+    margin: 1.2rem 0 .5rem;
+  }
+  .card p { margin-bottom: .8rem; }
+  .card ul, .card ol { margin-left: 1.4rem; margin-bottom: .8rem; }
+  .card li { margin-bottom: .4rem; }
+
+  .step-num {
+    background: var(--accent);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+
+  .note {
+    background: #fffbeb;
+    border-left: 6px solid var(--warn);
+    padding: .9rem 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+    color: #78350f;
+    font-size: .95rem;
+  }
+  .tip {
+    background: #eff6ff;
+    border-left: 6px solid var(--blue);
+    padding: .9rem 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+    color: #1e3a8a;
+    font-size: .95rem;
+  }
+  .success {
+    background: #ecfdf5;
+    border-left: 6px solid var(--ok);
+    padding: .9rem 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+    color: #064e3b;
+    font-size: .95rem;
+  }
+
+  code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: .1rem .4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: .9em;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: .8rem 0;
+    font-size: .92rem;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: .55rem .7rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #1e293b;
+    color: #fff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  .badge {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: bold;
+    color: #fff;
+    margin-right: .3rem;
+  }
+  .badge.easy { background: var(--ok); }
+  .badge.medium { background: var(--warn); }
+  .badge.hard { background: var(--accent); }
+  .badge.obj { background: var(--blue); }
+
+  .objective-list { list-style: none; margin-left: 0; }
+  .objective-list li {
+    padding: .55rem .8rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    margin-bottom: .4rem;
+    border-left: 4px solid var(--blue);
+  }
+
+  .factor-grid {
+    display: grid;
+    gap: .8rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    margin: .8rem 0;
+  }
+  .factor-card {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1rem;
+    background: #fff;
+  }
+  .factor-card strong { display: block; color: var(--primary); margin-bottom: .3rem; }
+  .factor-card span { font-size: .88rem; color: var(--muted); }
+
+  .pros-cons {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+    margin: .8rem 0;
+  }
+  .pros-cons > div {
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .pros-cons .pros { background: #ecfdf5; border-left: 6px solid var(--ok); }
+  .pros-cons .cons { background: #fef2f2; border-left: 6px solid var(--accent); }
+  .pros-cons h4 { margin-bottom: .4rem; color: var(--primary); }
+  .pros-cons ul { margin-left: 1.2rem; margin-bottom: 0; }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    margin: 1rem 0;
+    font-weight: bold;
+  }
+  .flow .box {
+    background: #1e293b;
+    color: #fff;
+    padding: .5rem 1rem;
+    border-radius: 8px;
+    font-size: .9rem;
+  }
+  .flow .arrow { color: var(--accent); font-size: 1.3rem; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  .email-link { color: var(--accent); font-weight: bold; text-decoration: none; }
+  .email-link:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    .pros-cons { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📊 Unit 7.4 — Lesson 1</h1>
+  <p><strong>The Power of Data: Using Data Modelling</strong><br>Cambridge Lower Secondary Computing 7 · Student's Book pages 112–124</p>
+</header>
+
+<div class="container">
+
+  <!-- OBJECTIVES -->
+  <div class="card">
+    <h2><span class="step-num">🎯</span> Learning objectives</h2>
+    <p>By the end of this lesson you should be able to:</p>
+    <ul class="objective-list">
+      <li><span class="badge obj">7MD.01</span> Understand what a data model is and why we use one.</li>
+      <li><span class="badge obj">7MD.07</span> Recognise examples of modelling and simulation in real life.</li>
+      <li><span class="badge obj">7MD.03</span> Use spreadsheets to calculate information using formulas.</li>
+      <li><span class="badge obj">7MD.03</span> Use conditional formatting to make important data stand out.</li>
+      <li><span class="badge obj">7CS.01</span> Identify key spreadsheet features: cell, cell reference, cell range, formula bar.</li>
+      <li><span class="badge obj">7CS.02</span> Understand how databases store and organise information.</li>
+    </ul>
+    <div class="success">
+      <strong>Success criteria:</strong> I can explain what a data model is · I can identify spreadsheet features · I can write a simple formula · I can apply conditional formatting · I know when to use a spreadsheet or a database.
+    </div>
+  </div>
+
+  <!-- STARTER -->
+  <div class="card">
+    <h2><span class="step-num">1</span> Starter — Think about modelling</h2>
+    <p>Discuss with a partner:</p>
+    <ul>
+      <li>What is a <strong>data model</strong>?</li>
+      <li>What is the difference between a <strong>model</strong> and a <strong>simulation</strong>?</li>
+      <li>Have you ever used software to plan something — a party, a trip, a budget? What did you use?</li>
+      <li>Can you think of a time a computer model helped someone make a decision?</li>
+    </ul>
+    <div class="tip">
+      <strong>Key idea:</strong> A model is a computer version of a real-life situation. It lets us test ideas <em>safely</em> and <em>quickly</em>.
+    </div>
+  </div>
+
+  <!-- WHAT IS A DATA MODEL -->
+  <div class="card">
+    <h2><span class="step-num">2</span> What is a data model?</h2>
+    <p>A <strong>data model</strong> is a computer representation of a real-life situation. It helps organise information so it is easier to understand and use.</p>
+    <h3>Tools used for modelling</h3>
+    <div class="factor-grid">
+      <div class="factor-card">
+        <strong>📊 Spreadsheets</strong>
+        <span>Useful for calculations, formulas and spotting patterns. A grid of rows and columns.</span>
+      </div>
+      <div class="factor-card">
+        <strong>🗄️ Databases</strong>
+        <span>Useful for storing large amounts of organised data in records and fields.</span>
+      </div>
+    </div>
+    <h3>Why model?</h3>
+    <p>Modelling allows ideas to be tested <strong>safely and quickly</strong> — without damaging equipment, risking lives, or spending real money.</p>
+  </div>
+
+  <!-- REAL-LIFE USES -->
+  <div class="card">
+    <h2><span class="step-num">3</span> Real-life uses of modelling</h2>
+    <p>Modelling can help with:</p>
+    <div class="factor-grid">
+      <div class="factor-card"><strong>🎉 Planning a birthday party</strong><span>Budget, quantities, prices.</span></div>
+      <div class="factor-card"><strong>✈️ Organising a holiday</strong><span>Costs, transport, timings.</span></div>
+      <div class="factor-card"><strong>🌦️ Predicting weather</strong><span>Simulations of atmosphere and temperature.</span></div>
+      <div class="factor-card"><strong>🚗 Predicting traffic</strong><span>Queue models and flow simulations.</span></div>
+      <div class="factor-card"><strong>🌍 Exploring climate change</strong><span>Impact of reduced pollution.</span></div>
+      <div class="factor-card"><strong>🛫 Training pilots</strong><span>Flight simulators — safe practice.</span></div>
+    </div>
+    <div class="note">
+      <strong>Compare options:</strong> Modelling helps us compare choices and predict what might happen before we commit to a real decision.
+    </div>
+  </div>
+
+  <!-- VOCABULARY -->
+  <div class="card">
+    <h2><span class="step-num">4</span> Key vocabulary</h2>
+    <table>
+      <tr><th>Term</th><th>Definition</th></tr>
+      <tr><td><strong>Model</strong></td><td>A computer representation of a real-life situation.</td></tr>
+      <tr><td><strong>Simulation</strong></td><td>A model that behaves like the real thing for safe testing.</td></tr>
+      <tr><td><strong>Spreadsheet</strong></td><td>A grid of rows and columns used to organise data and calculate values.</td></tr>
+      <tr><td><strong>Database</strong></td><td>A structured way to store information in records and fields.</td></tr>
+      <tr><td><strong>Cell</strong></td><td>A single box in a spreadsheet.</td></tr>
+      <tr><td><strong>Cell reference</strong></td><td>The address of a cell (e.g. <code>A2</code>).</td></tr>
+      <tr><td><strong>Cell range</strong></td><td>A group of cells (e.g. <code>G5:J10</code>).</td></tr>
+      <tr><td><strong>Formula bar</strong></td><td>Shows what is typed into a selected cell.</td></tr>
+      <tr><td><strong>Formula</strong></td><td>Instructions used to calculate something.</td></tr>
+      <tr><td><strong>Conditional formatting</strong></td><td>A tool that highlights cells based on rules.</td></tr>
+      <tr><td><strong>Factor</strong></td><td>Something that affects a model (e.g. price, quantity).</td></tr>
+    </table>
+  </div>
+
+  <!-- SPREADSHEET DEMO -->
+  <div class="card">
+    <h2><span class="step-num">5</span> Spreadsheet modelling example — Birthday Party</h2>
+    <p>Open <strong>Birthday Party Spreadsheet.xlsx</strong>. This is a data model of a party budget. The <strong>factors</strong> are the things that affect the model.</p>
+    <div class="factor-grid">
+      <div class="factor-card"><strong>Budget</strong><span>How much money you have (£100).</span></div>
+      <div class="factor-card"><strong>Item</strong><span>What you are buying.</span></div>
+      <div class="factor-card"><strong>Quantity</strong><span>How many you need.</span></div>
+      <div class="factor-card"><strong>Price each</strong><span>Cost of one item.</span></div>
+      <div class="factor-card"><strong>Cost</strong><span>Quantity × Price each.</span></div>
+      <div class="factor-card"><strong>Total cost</strong><span>SUM of all costs.</span></div>
+      <div class="factor-card"><strong>Still to spend</strong><span>Budget − Total cost.</span></div>
+    </div>
+
+    <h3>Formula examples</h3>
+    <ul>
+      <li><code>Cost = Quantity × Price Each</code> → <code>=C6*B6</code></li>
+      <li><code>Total Cost = SUM(D6:D13)</code> → <code>=SUM(D6:D13)</code></li>
+      <li><code>Still to Spend = Budget - Total Cost</code> → <code>=B3-D16</code></li>
+    </ul>
+
+    <h3>Creating functions in Excel</h3>
+    <ol>
+      <li>Click the cell where the answer should go.</li>
+      <li>Type <code>=</code>.</li>
+      <li>Type a function name (<code>SUM</code>, <code>AVERAGE</code>, etc.).</li>
+      <li>Add brackets and the cell range.</li>
+      <li>Press Enter.</li>
+    </ol>
+    <div class="flow">
+      <span class="box">Click cell</span>
+      <span class="arrow">→</span>
+      <span class="box">Type =</span>
+      <span class="arrow">→</span>
+      <span class="box">Function name</span>
+      <span class="arrow">→</span>
+      <span class="box">(range)</span>
+      <span class="arrow">→</span>
+      <span class="box">Enter</span>
+    </div>
+    <div class="tip">
+      <strong>Excel updates automatically:</strong> when you change a quantity or price, the cost, total cost and still-to-spend recalculate instantly. That's the power of a model.
+    </div>
+    <div class="note">
+      <strong>Watch out:</strong> every formula must start with <code>=</code>. If you forget the equals sign, Excel treats it as text, not a calculation.
+    </div>
+  </div>
+
+  <!-- CONDITIONAL FORMATTING -->
+  <div class="card">
+    <h2><span class="step-num">6</span> Conditional formatting</h2>
+    <p><strong>Conditional formatting</strong> highlights cells automatically when a rule is true. It makes important data stand out without you hunting for it.</p>
+    <h3>In the Birthday Party model</h3>
+    <ul>
+      <li>Highlight the <strong>Cost</strong> cells and apply a rule: <em>greater than 9</em> → red fill.</li>
+      <li>Highlight the <strong>Total cost</strong> cell and apply a rule: <em>greater than the budget</em> → red fill, so you immediately see if you are over budget.</li>
+    </ul>
+    <div class="tip">
+      <strong>Why it matters:</strong> in a real model with hundreds of rows, conditional formatting is how a user spots problems at a glance.
+    </div>
+  </div>
+
+  <!-- DATABASE -->
+  <div class="card">
+    <h2><span class="step-num">7</span> Database modelling</h2>
+    <p>A <strong>database</strong> stores information in a structured way — in <strong>records</strong> and <strong>fields</strong>. A record is one row (one person, one item); a field is one column (one piece of information).</p>
+    <h3>Example fields</h3>
+    <ul>
+      <li>Username</li>
+      <li>Password</li>
+      <li>Email</li>
+      <li>Age</li>
+      <li>Date joined</li>
+    </ul>
+    <p>To model real-life information, extra fields can be added if the model needs them.</p>
+
+    <h3>When to use a database instead of a spreadsheet</h3>
+    <ul>
+      <li>There is a <strong>lot of data</strong>.</li>
+      <li>You need to <strong>search or filter quickly</strong>.</li>
+      <li><strong>Many people</strong> need to access it.</li>
+      <li>Data must stay <strong>secure</strong>.</li>
+      <li>Information needs <strong>relationships</strong> — a relational database stores information in more than one linked table.</li>
+    </ul>
+    <div class="flow">
+      <span class="box">Spreadsheet = one flat table</span>
+      <span class="arrow">vs</span>
+      <span class="box">Database = many linked tables</span>
+    </div>
+  </div>
+
+  <!-- ADVANTAGES / DISADVANTAGES -->
+  <div class="card">
+    <h2><span class="step-num">8</span> Advantages and disadvantages of modelling</h2>
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✅ Advantages</h4>
+        <ul>
+          <li>Safe — no risk to people or equipment.</li>
+          <li>Fast — test many options quickly.</li>
+          <li>Good for predictions.</li>
+          <li>Helps compare choices.</li>
+          <li>Cheap — no damage to expensive equipment.</li>
+          <li>Can be changed — edit the model for different situations.</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>❌ Disadvantages</h4>
+        <ul>
+          <li>Might miss some real-life details.</li>
+          <li>Depends on accurate data — garbage in, garbage out.</li>
+          <li>There may be too many factors to make a truly representative simulation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITIES -->
+  <div class="card">
+    <h2><span class="step-num">9</span> Activities</h2>
+
+    <h3>Activity 1 — Keyword definitions (Worksheet 1)</h3>
+    <p>Complete the table with definitions for: <strong>factors, simulation, model, spreadsheet, database</strong>.</p>
+
+    <h3>Activity 2 — Label the spreadsheet (Worksheet 2)</h3>
+    <p>Using the screenshot, label: the <strong>formula bar</strong>, the <strong>cell</strong>, the <strong>cell reference</strong> (e.g. <code>A2</code>), and the <strong>cell range</strong> (e.g. <code>G5:J10</code>).</p>
+
+    <h3>Activity 3 — Birthday Party formulas (Worksheet 4)</h3>
+    <ol>
+      <li>In cell <code>D6</code>, enter the formula for the cost of the first item: <code>____</code></li>
+      <li>In cell <code>D16</code>, enter the formula for the total cost: <code>____</code></li>
+      <li>In cell <code>D17</code>, enter the formula for still to spend: <code>____</code></li>
+      <li>Complete: "Spreadsheets provide a tool called <strong>____ formatting</strong>, which can be used to highlight important information."</li>
+      <li>Tick the rule used to highlight the costs: Greater than 10 / Less than 10 / Greater than 9 / Less than 100.</li>
+      <li>Add conditional formatting to cell <code>D15</code> so it turns red if the total cost exceeds the party budget.</li>
+    </ol>
+
+    <h3>Activity 4 — Pros and cons (Worksheet 1, Q3)</h3>
+    <p>Choose a real-life scenario where computer simulations are used (e.g. flight training, weather forecasting, car safety testing). Write a short paragraph explaining how and where the simulation is used, then complete the pros/cons table.</p>
+
+    <div class="tip">
+      <strong>Need help?</strong> Use <strong>Worksheet 3</strong> for extra practice with formula structure, and the <strong>Introducing Spreadsheets.xlsx</strong> file to experiment with <code>SUM</code> and <code>AVERAGE</code>.
+    </div>
+  </div>
+
+  <!-- PLENARY -->
+  <div class="card">
+    <h2><span class="step-num">10</span> Plenary — Check your understanding</h2>
+    <ul>
+      <li>What is a data model?</li>
+      <li>Give one advantage and one disadvantage of using a model.</li>
+      <li>What is the difference between a spreadsheet and a database?</li>
+      <li>What does conditional formatting do?</li>
+      <li>Why must every formula start with <code>=</code>?</li>
+      <li>Name one real-life situation where a simulation is safer than the real thing.</li>
+    </ul>
+    <div class="success">
+      <strong>Checklist — you should now be able to:</strong>
+      <ul style="margin-bottom:0;">
+        <li>Read a spreadsheet model</li>
+        <li>Identify key spreadsheet features</li>
+        <li>Write simple formulas</li>
+        <li>Apply conditional formatting</li>
+        <li>Know when to use modelling or simulation</li>
+        <li>Understand database basics</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DIFFERENTIATION / HOMEWORK -->
+  <div class="card">
+    <h2><span class="step-num">11</span> Differentiation &amp; homework</h2>
+    <h3>Support</h3>
+    <ul>
+      <li>Use <strong>Worksheet 3</strong> — rearranging formula elements — before writing formulas from scratch.</li>
+      <li>Provide the teacher version of the Birthday Party spreadsheet as a reference.</li>
+      <li>Pair students for the spreadsheet tasks.</li>
+    </ul>
+    <h3>Stretch</h3>
+    <ul>
+      <li>Add a new item to the Birthday Party model and check that all formulas update.</li>
+      <li>Change the budget and observe how "still to spend" and conditional formatting react.</li>
+      <li>Try the <strong>School Trip.xlsx</strong> extension: use <code>SUM</code>, absolute cell referencing (<code>$P$1</code>) and fill-down to calculate total paid and balance for all students.</li>
+    </ul>
+    <h3>Homework</h3>
+    <ul>
+      <li>Complete <strong>Homework Activity 2.xlsx</strong>: format currency, apply conditional formatting (profit &gt; 10 in green), and improve the presentation.</li>
+      <li>Write a short paragraph: "Why is a simulation sometimes better than testing in real life?" Give one example.</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p>Cambridge Lower Secondary Computing 7 · Unit 7.4 Lesson 1 · Adapted for classroom use</p>
+</footer>
+
+</body>
+</html>
