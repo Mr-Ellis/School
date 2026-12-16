@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your First GitHub Page — IB CS Starter</title>
+<style>
+  :root {
+    --primary: #0f172a;
+    --accent: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #334155;
+    --muted: #64748b;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --blue: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 3rem 1rem 2rem;
+    text-align: center;
+    border-bottom: 6px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+  header h1 { font-size: 2rem; margin-bottom: .5rem; }
+  header p { color: #cbd5e1; max-width: 700px; margin: 0 auto; }
+  .blink { animation: blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+  /* progress bar */
+  .progress-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #1e293b;
+    padding: .8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 12px;
+    background: #334155;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--warn));
+    transition: width .4s ease;
+  }
+  .progress-label {
+    color: #e2e8f0;
+    font-size: .85rem;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,.06);
+    border-top: 4px solid var(--accent);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .card:hover { box-shadow: 0 10px 20px -5px rgba(0,0,0,.08); }
+  .card h2 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .step-num {
+    background: var(--accent);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .card p { margin-bottom: .8rem; }
+  .card ul, .card ol { margin-left: 1.4rem; margin-bottom: .8rem; }
+  .card li { margin-bottom: .4rem; }
+
+  .note {
+    background: #fffbeb;
+    border-left: 6px solid var(--warn);
+    padding: .9rem 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+    color: #78350f;
+    font-size: .95rem;
+  }
+  .tip {
+    background: #eff6ff;
+    border-left: 6px solid var(--blue);
+    padding: .9rem 1rem;
+    border-radius: 6px;
+    margin: 1rem 0;
+    color: #1e3a8a;
+    font-size: .95rem;
+  }
+
+  code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: .1rem .4rem;
+    border-radius: 4px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: .9em;
+  }
+
+  .code-container {
+    position: relative;
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    overflow-x: auto;
+  }
+  .code-container pre {
+    margin: 0;
+    color: #e2e8f0;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: .82rem;
+    line-height: 1.5;
+    white-space: pre;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #334155;
+    color: #fff;
+    border: 1px solid #475569;
+    padding: .35rem .7rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: .75rem;
+    transition: all .2s;
+  }
+  .copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .copy-btn.copied { background: var(--ok); border-color: var(--ok); }
+
+  /* checklist */
+  .checklist { list-style: none; margin: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: .6rem .8rem;
+    border-radius: 8px;
+    margin-bottom: .4rem;
+    background: #f8fafc;
+    transition: background .2s;
+  }
+  .checklist li.done { background: #ecfdf5; }
+  .checklist input[type="checkbox"] {
+    margin-top: .3rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--ok);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .checklist label { cursor: pointer; flex: 1; }
+  .checklist li.done label { text-decoration: line-through; color: var(--muted); }
+
+  /* demo box */
+  .demo-box {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+  }
+  .demo-box .big {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--warn);
+    min-height: 3rem;
+  }
+  .demo-box button {
+    margin-top: 1rem;
+  }
+
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: .7rem 1.4rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: .95rem;
+    transition: background .2s, transform .1s;
+  }
+  button:hover { background: #dc2626; }
+  button:active { transform: scale(.97); }
+  button.secondary { background: #64748b; }
+  button.secondary:hover { background: #475569; }
+
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 999;
+    animation: fall 2s linear forwards;
+  }
+  @keyframes fall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  .email-link { color: var(--accent); font-weight: bold; text-decoration: none; }
+  .email-link:hover { text-decoration: underline; }
+
+  .url-preview {
+    background: #f1f5f9;
+    border: 1px dashed #94a3b8;
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: .85rem;
+    color: #475569;
+    margin: .8rem 0;
+    word-break: break-all;
+  }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚀 Your First GitHub Page</h1>
+  <p>In about 15 minutes you'll have a real, live webpage on the internet — and you'll know how it got there.</p>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="progress-label" id="progress-label">0 / 9 done</div>
+</div>
+
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div class="card">
+    <h2><span class="step-num">1</span> Create a GitHub account</h2>
+    <p>Go to <a href="https://github.com" target="_blank">github.com</a> and sign up using your school email.</p>
+    <ul>
+      <li>Choose a <strong>professional username</strong> — you'll use it for years. Something like <code>max-mueller-isr</code>, not <code>xX_darklord_Xx</code>.</li>
+      <li>Verify your email when GitHub asks.</li>
+    </ul>
+    <div class="tip">
+      <strong>Already have an account?</strong> Just log in — you can skip to Step 2.
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">I have a GitHub account and I'm logged in.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="card">
+    <h2><span class="step-num">2</span> Create a repository</h2>
+    <p>A <strong>repository</strong> (repo) is just a folder on GitHub where your project lives.</p>
+    <ol>
+      <li>Click the <strong>+</strong> icon (top right) → <strong>New repository</strong>.</li>
+      <li>Name it <code>ib-dashboard</code>.</li>
+      <li>Set visibility to <strong>Public</strong>.</li>
+      <li>Tick <strong>Add a README file</strong>.</li>
+      <li>Click <strong>Create repository</strong>.</li>
+    </ol>
+    <div class="note">
+      <strong>Why Public?</strong> GitHub Pages (the free hosting we're about to use) only works on public repos with a free account. That's fine — this is a school project.
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c2"><label for="c2">I created a public repo called <code>ib-dashboard</code>.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="card">
+    <h2><span class="step-num">3</span> Create the <code>index.html</code> file</h2>
+    <p>GitHub Pages looks for a file called <code>index.html</code> — that's the first thing it shows when someone visits your site.</p>
+    <ol>
+      <li>Inside your repo, click <strong>Add file</strong> → <strong>Create new file</strong>.</li>
+      <li>In the filename box, type exactly <code>index.html</code>.</li>
+      <li>Paste the code from Step 5 below into the big text box.</li>
+      <li>Scroll down and click <strong>Commit changes</strong> → <strong>Commit changes</strong> again to confirm.</li>
+    </ol>
+    <div class="tip">
+      <strong>Commit</strong> = save. Every time you edit a file on GitHub, you "commit" the change. You'll do this a few times today.
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c3"><label for="c3">I created <code>index.html</code> in my repo.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="card">
+    <h2><span class="step-num">4</span> Turn on GitHub Pages</h2>
+    <p>This is the magic step that turns your repo into a real website.</p>
+    <ol>
+      <li>In your repo, click the <strong>Settings</strong> tab.</li>
+      <li>On the left sidebar, click <strong>Pages</strong>.</li>
+      <li>Under <strong>Build and deployment</strong>, set <strong>Source</strong> to <strong>Deploy from a branch</strong>.</li>
+      <li>Set <strong>Branch</strong> to <strong>main</strong>, folder <strong>/ (root)</strong>.</li>
+      <li>Click <strong>Save</strong>.</li>
+      <li>Wait 1–2 minutes, then refresh the page. A green box will appear with your live URL.</li>
+    </ol>
+    <div class="url-preview">
+      Your URL will look like:<br>
+      https://<strong>your-username</strong>.github.io/ib-dashboard/
+    </div>
+    <div class="note">
+      <strong>It's not instant.</strong> GitHub takes 1–2 minutes to build your site. If the green box isn't there after a minute, refresh the page.
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c4"><label for="c4">GitHub Pages is on and I can see my live URL.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="card">
+    <h2><span class="step-num">5</span> Paste this starter code</h2>
+    <p>This is your dashboard starter. It has a title, useful links, an exam countdown, and a notes box — all in one file, all saved in your browser.</p>
+    <div class="code-container">
+      <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copy Code</button>
+      <pre id="starter-code">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;My IB Dashboard&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --primary: #0f172a;
+      --accent: #ef4444;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #334155;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 6px solid var(--accent);
+    }
+    header h1 { font-size: 1.8rem; }
+    header p { color: #cbd5e1; max-width: 700px; margin: .5rem auto 0; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,.05);
+      border-top: 4px solid var(--accent);
+    }
+    .card h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 1rem; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .link-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.2rem;
+      transition: all .2s;
+    }
+    .link-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .link-card strong { display: block; color: var(--primary); margin-bottom: .3rem; }
+    .link-card span { color: var(--muted); font-size: .9rem; }
+    input, textarea {
+      width: 100%;
+      padding: .6rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font: inherit;
+      margin-bottom: .6rem;
+    }
+    textarea { min-height: 70px; resize: vertical; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: .6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: .95rem;
+    }
+    button:hover { background: #dc2626; }
+    button.small { padding: .3rem .7rem; font-size: .8rem; background: #64748b; }
+    button.small:hover { background: #475569; }
+    .item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: .8rem;
+      margin-bottom: .6rem;
+    }
+    .item .meta { color: var(--muted); font-size: .85rem; }
+    .empty { color: var(--muted); font-style: italic; }
+    footer { text-align: center; margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;📚 My IB Dashboard&lt;/h1&gt;
+    &lt;p&gt;My subjects, deadlines and notes — all in one page, stored on my own device.&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;div class="container"&gt;
+
+    &lt;div class="card"&gt;
+      &lt;h2&gt;🔗 Useful links&lt;/h2&gt;
+      &lt;div class="grid"&gt;
+        &lt;a class="link-card" href="https://www.ibo.org" target="_blank"&gt;
+          &lt;strong&gt;IBO&lt;/strong&gt;&lt;span&gt;Official IB site&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a class="link-card" href="https://ibpublishing.ibo.org" target="_blank"&gt;
+          &lt;strong&gt;IB Publishing&lt;/strong&gt;&lt;span&gt;Programme resources&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a class="link-card" href="https://managebac.com" target="_blank"&gt;
+          &lt;strong&gt;ManageBac&lt;/strong&gt;&lt;span&gt;Coursework &amp; deadlines&lt;/span&gt;
+        &lt;/a&gt;
+        &lt;a class="link-card" href="https://www.isr-school.de" target="_blank"&gt;
+          &lt;strong&gt;ISR&lt;/strong&gt;&lt;span&gt;School portal&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="card"&gt;
+      &lt;h2&gt;📅 Next exam&lt;/h2&gt;
+      &lt;input id="subject" placeholder="Subject (e.g. Maths AA)"&gt;
+      &lt;input id="date" type="date"&gt;
+      &lt;button onclick="addExam()"&gt;Add exam&lt;/button&gt;
+      &lt;div id="exams" style="margin-top:1rem;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="card"&gt;
+      &lt;h2&gt;📝 Quick notes&lt;/h2&gt;
+      &lt;textarea id="note" placeholder="Jot something down..."&gt;&lt;/textarea&gt;
+      &lt;button onclick="addNote()"&gt;Add note&lt;/button&gt;
+      &lt;div id="notes" style="margin-top:1rem;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+  &lt;footer&gt;Data is stored only in this browser. Nothing is uploaded.&lt;/footer&gt;
+
+  &lt;script&gt;
+    function load(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+      catch (e) { return fallback; }
+    }
+    function save(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+    function daysUntil(dateStr) {
+      const today = new Date(); today.setHours(0,0,0,0);
+      const d = new Date(dateStr); d.setHours(0,0,0,0);
+      return Math.round((d - today) / 86400000);
+    }
+
+    let exams = load('ib-exams', []);
+    function renderExams() {
+      const box = document.getElementById('exams');
+      const sorted = [...exams].sort((a,b) =&gt; new Date(a.date) - new Date(b.date));
+      if (!sorted.length) {
+        box.innerHTML = '&lt;div class="empty"&gt;No exams yet.&lt;/div&gt;';
+        return;
+      }
+      box.innerHTML = sorted.map(e =&gt; {
+        const d = daysUntil(e.date);
+        const label = d &lt; 0 ? 'past' : d === 0 ? 'today' : d + ' day' + (d === 1 ? '' : 's') + ' left';
+        return `&lt;div class="item"&gt;&lt;strong&gt;${e.subject}&lt;/strong&gt;
+                &lt;div class="meta"&gt;${e.date} — ${label}&lt;/div&gt;&lt;/div&gt;`;
+      }).join('');
+    }
+    function addExam() {
+      const subject = document.getElementById('subject').value.trim();
+      const date = document.getElementById('date').value;
+      if (!subject || !date) return;
+      exams.push({ subject, date });
+      save('ib-exams', exams);
+      document.getElementById('subject').value = '';
+      document.getElementById('date').value = '';
+      renderExams();
+    }
+
+    let notes = load('ib-notes', []);
+    function renderNotes() {
+      const box = document.getElementById('notes');
+      if (!notes.length) {
+        box.innerHTML = '&lt;div class="empty"&gt;No notes yet.&lt;/div&gt;';
+        return;
+      }
+      box.innerHTML = notes.map((n, i) =&gt;
+        `&lt;div class="item"&gt;${n.replace(/\n/g, '&lt;br&gt;')}
+         &lt;button class="small" onclick="deleteNote(${i})"&gt;Delete&lt;/button&gt;&lt;/div&gt;`
+      ).join('');
+    }
+    function addNote() {
+      const text = document.getElementById('note').value.trim();
+      if (!text) return;
+      notes.unshift(text);
+      save('ib-notes', notes);
+      document.getElementById('note').value = '';
+      renderNotes();
+    }
+    function deleteNote(i) {
+      notes.splice(i, 1);
+      save('ib-notes', notes);
+      renderNotes();
+    }
+
+    renderExams();
+    renderNotes();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c5"><label for="c5">I pasted the starter code into <code>index.html</code> and committed it.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="card">
+    <h2><span class="step-num">6</span> See it live!</h2>
+    <p>Open your GitHub Pages URL in a new tab. You should see your dashboard.</p>
+    <div class="tip">
+      <strong>Try it out:</strong> add an exam with a date next week. Add a note. Refresh the page — everything should still be there. That's <code>localStorage</code> working.
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c6"><label for="c6">I opened my live URL and my dashboard loads.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="card">
+    <h2><span class="step-num">7</span> Make it yours</h2>
+    <p>Now edit your live site. On GitHub, open <code>index.html</code>, click the <strong>pencil icon</strong> (edit), change something, and click <strong>Commit changes</strong>.</p>
+    <p>Things to try:</p>
+    <ul>
+      <li>Change the <code>&lt;h1&gt;</code> to your name.</li>
+      <li>Swap the four link cards for sites you actually use.</li>
+      <li>Change the colours in the <code>:root</code> section at the top.</li>
+    </ul>
+    <div class="note">
+      <strong>Remember:</strong> changes take about a minute to show up on your live URL. Refresh to see them.
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c7"><label for="c7">I edited my page and saw the change on my live URL.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="card">
+    <h2><span class="step-num">8</span> Test your understanding</h2>
+    <p>Click the button to see a random question. Try to answer it before revealing the answer.</p>
+    <div class="demo-box">
+      <div class="big" id="quiz-q">?</div>
+      <button onclick="nextQuestion()">New question</button>
+      <button class="secondary" onclick="showAnswer()">Show answer</button>
+      <p id="quiz-a" style="margin-top:1rem; color:#94a3b8; font-size:.9rem;"></p>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c8"><label for="c8">I tried at least three questions.</label></li>
+    </ul>
+  </div>
+
+  <!-- STEP 9 -->
+  <div class="card">
+    <h2><span class="step-num">9</span> You're done! 🎉</h2>
+    <p>You now have:</p>
+    <ul>
+      <li>A GitHub account</li>
+      <li>A public repository</li>
+      <li>A live webpage on the internet</li>
+      <li>A page you can actually use for school</li>
+    </ul>
+    <p>Share your URL with your teacher. That's your deliverable.</p>
+    <div class="tip">
+      <strong>Finished early?</strong> Ask DeepSeek: <em>"Add a 25-minute focus timer to my index.html. Keep everything else the same. Give me the complete updated file."</em>
+    </div>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c9"><label for="c9">I shared my live URL with my teacher.</label></li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p>Stuck? Ask a classmate, or contact Mr. Ellis at <a href="mailto:craig.ellis@isr-school.de" class="email-link">craig.ellis@isr-school.de</a></p>
+</footer>
+
+<script>
+  // --- progress tracking ---
+  const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+  const fill = document.getElementById('progress-fill');
+  const label = document.getElementById('progress-label');
+
+  function updateProgress() {
+    const done = [...checkboxes].filter(c => c.checked).length;
+    const pct = (done / checkboxes.length) * 100;
+    fill.style.width = pct + '%';
+    label.textContent = done + ' / ' + checkboxes.length + ' done';
+    checkboxes.forEach(c => {
+      c.closest('li').classList.toggle('done', c.checked);
+    });
+    if (done === checkboxes.length) {
+      confetti();
+    }
+  }
+
+  checkboxes.forEach(c => c.addEventListener('change', updateProgress));
+  updateProgress();
+
+  // --- copy code ---
+  function copyCode() {
+    const code = document.getElementById('starter-code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy Code';
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      alert('Copy failed — please select the code and copy it manually.');
+    });
+  }
+
+  // --- quiz ---
+  const questions = [
+    { q: 'What does "commit" mean on GitHub?', a: 'It saves your changes to the repository.' },
+    { q: 'Why must the file be called index.html?', a: 'GitHub Pages looks for index.html as the homepage of your site.' },
+    { q: 'What is a repository?', a: 'A folder on GitHub where your project files live.' },
+    { q: 'Where is the data from the exam countdown stored?', a: 'In your browser, using localStorage. It never leaves your device.' },
+    { q: 'How long does GitHub Pages take to update?', a: 'Usually about 1–2 minutes.' },
+    { q: 'Why does the repo need to be Public?', a: 'Free GitHub Pages hosting only works on public repositories.' },
+    { q: 'What does GitHub Pages do?', a: 'It turns your repository into a live website.' }
+  ];
+  let current = -1;
+
+  function nextQuestion() {
+    let i;
+    do { i = Math.floor(Math.random() * questions.length); }
+    while (i === current && questions.length > 1);
+    current = i;
+    document.getElementById('quiz-q').textContent = questions[i].q;
+    document.getElementById('quiz-a').textContent = '';
+  }
+
+  function showAnswer() {
+    if (current === -1) { nextQuestion(); return; }
+    document.getElementById('quiz-a').textContent = '✅ ' + questions[current].a;
+  }
+
+  // --- confetti ---
+  function confetti() {
+    const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.top = '-20px';
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDelay = Math.random() * 0.5 + 's';
+      piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 3000);
+    }
+  }
+</script>
+</body>
+</html>
