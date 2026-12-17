@@ -1,1 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8.4 Lesson 1 · Decomposition, Iterative Development &amp; Selection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0f4fb;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      padding: 2rem 1.5rem;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
 
+    .nav {
+      background: #0b2a4a;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0,20,40,0.08);
+    }
+    .nav a {
+      color: #e6edf5;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a i { font-size: 0.9rem; opacity: 0.7; }
+    .nav a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+    .nav .brand {
+      margin-right: auto;
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+    }
+    .nav .brand i { margin-right: 8px; color: #7bb3ff; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .page-header { margin-bottom: 2rem; }
+    .page-header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #0b2a4a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-header h1 i { color: #2a6f97; font-size: 2rem; }
+    .page-header .sub {
+      color: #475569;
+      font-size: 1rem;
+      background: #e9eff8;
+      display: inline-block;
+      padding: 0.3rem 1.4rem;
+      border-radius: 40px;
+      margin-top: 0.3rem;
+    }
+
+    .lesson-content {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.5rem;
+      border: 1px solid #e5edf5;
+      box-shadow: 0 4px 14px rgba(0, 20, 40, 0.04);
+    }
+    .lesson-content h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin: 1.8rem 0 0.8rem 0;
+      border-left: 5px solid #2a6f97;
+      padding-left: 15px;
+    }
+    .lesson-content h2:first-of-type { margin-top: 0; }
+    .lesson-content h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin: 1.2rem 0 0.4rem 0;
+    }
+    .lesson-content p { margin-bottom: 0.6rem; }
+    .lesson-content ul, .lesson-content ol {
+      padding-left: 1.6rem;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .lesson-content li { margin-bottom: 0.25rem; }
+
+    .objectives-box {
+      background: #eef6fc;
+      border-radius: 16px;
+      padding: 0.8rem 1.4rem;
+      margin: 0.5rem 0 1.2rem 0;
+      border-left: 4px solid #2a6f97;
+    }
+    .objectives-box strong { color: #0b2a4a; }
+    .objectives-box ul {
+      margin: 0.2rem 0 0 1.2rem;
+      padding-left: 0.5rem;
+    }
+    .objectives-box ul li { list-style-type: disc; font-size: 0.95rem; }
+
+    .highlight-box {
+      background: #eef6fc;
+      padding: 1rem 1.6rem;
+      border-radius: 16px;
+      border-left: 5px solid #2a6f97;
+      margin: 1rem 0;
+    }
+    .highlight-box strong { color: #0b2a4a; }
+    .highlight-box.green {
+      border-left-color: #4caf50;
+      background: #edf7ed;
+    }
+    .highlight-box.amber {
+      border-left-color: #f9a825;
+      background: #fff8e1;
+    }
+    .highlight-box.purple {
+      border-left-color: #8e24aa;
+      background: #f7edfa;
+    }
+
+    /* ===== STARTER CALLOUT ===== */
+    .starter-callout {
+      background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+      border: 2px solid #e65100;
+      border-radius: 20px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .starter-callout .badge {
+      background: #e65100;
+      color: white;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .starter-callout h3 {
+      margin-top: 0;
+      color: #7a3300;
+      font-size: 1.15rem;
+    }
+    .starter-callout p { margin-bottom: 0.3rem; color: #5a2900; }
+    .starter-callout a {
+      color: #e65100;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid #e65100;
+    }
+    .starter-callout a:hover { color: #7a3300; }
+
+    /* ===== MAIN TASK CALLOUT ===== */
+    .main-task {
+      background: linear-gradient(135deg, #fff8e1, #ffecb3);
+      border: 2px solid #f9a825;
+      border-radius: 20px;
+      padding: 1.4rem 1.8rem;
+      margin: 1.5rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .main-task .badge {
+      background: #f9a825;
+      color: #4a2c00;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .main-task h3 {
+      margin-top: 0;
+      color: #7a4b00;
+      font-size: 1.15rem;
+    }
+    .main-task p { margin-bottom: 0.3rem; color: #5a3a00; }
+
+    /* ===== COMPARISON GRID ===== */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .compare-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #dceaf7;
+      display: flex;
+      flex-direction: column;
+    }
+    .compare-card h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+    .compare-card ul { padding-left: 1.2rem; margin-bottom: 0; }
+    .compare-card li { font-size: 0.85rem; margin-bottom: 0.2rem; }
+
+    /* ===== INTERACTIVE MATCH GAME ===== */
+    .match-game {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .match-game h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .match-game .match-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1rem 0;
+      align-items: center;
+      min-height: 60px;
+    }
+    .match-game .match-row .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      border: 2.5px solid #b6cfe5;
+      border-radius: 12px;
+      background: white;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .match-game .match-row .chip:hover { transform: translateY(-2px); border-color: #7bb3ff; }
+    .match-game .match-row .chip.selected {
+      box-shadow: 0 0 0 3px #2a6f97;
+      border-color: #2a6f97;
+    }
+
+    .match-game .drop-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .match-game .drop-zone .slot {
+      flex: 1;
+      min-width: 130px;
+      padding: 0.7rem 1rem;
+      border: 2px dashed #b6cfe5;
+      border-radius: 12px;
+      background: white;
+      font-size: 0.82rem;
+      color: #64748b;
+      text-align: center;
+      transition: 0.2s;
+      cursor: pointer;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .match-game .drop-zone .slot:hover { border-color: #7bb3ff; background: #f0f7ff; }
+    .match-game .drop-zone .slot.correct {
+      background: #c8e6c9;
+      border-color: #2d8f2d;
+      border-style: solid;
+      color: #1b5e20;
+      font-weight: 600;
+    }
+    .match-game .drop-zone .slot.incorrect {
+      background: #ffcdd2;
+      border-color: #e53935;
+      color: #b71c1c;
+      animation: shake 0.4s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    .match-game .feedback {
+      margin-top: 0.8rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 1.4rem;
+    }
+    .match-game .feedback.ok { color: #2d8f2d; }
+    .match-game .feedback.no { color: #b71c1c; }
+
+    .btn {
+      background: linear-gradient(135deg, #1f6390, #0b2a4a);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(11,42,74,0.3); }
+    .btn.secondary {
+      background: white;
+      color: #1f6390;
+      border: 2px solid #b6cfe5;
+    }
+    .btn.secondary:hover { background: #f0f7ff; box-shadow: none; }
+
+    /* ===== SELF-CHECK QUIZ ===== */
+    .quiz {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .quiz h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz .q {
+      margin: 1rem 0;
+      padding: 0.9rem 1.2rem;
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #e5edf5;
+    }
+    .quiz .q p { font-weight: 600; margin-bottom: 0.6rem; }
+    .quiz .q button {
+      background: #eef6fc;
+      border: 1.5px solid #d4e3f0;
+      color: #0b2a4a;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      margin: 0.2rem 0.3rem 0.2rem 0;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+    .quiz .q button:hover { background: #dbeafe; border-color: #7bb3ff; }
+    .quiz .q button.correct { background: #c8e6c9; border-color: #2d8f2d; color: #1b5e20; font-weight: 700; }
+    .quiz .q button.incorrect { background: #ffcdd2; border-color: #e53935; color: #b71c1c; }
+    .quiz .q .answer-feedback { font-size: 0.82rem; margin-top: 0.4rem; min-height: 1.2rem; font-weight: 500; }
+    .quiz .q .answer-feedback.ok { color: #2d8f2d; }
+    .quiz .q .answer-feedback.no { color: #b71c1c; }
+
+    /* ===== CODE BLOCKS ===== */
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.4rem;
+      border-radius: 14px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0.8rem 0 1rem 0;
+    }
+    .code-block .kw { color: #93c5fd; }
+    .code-block .fn { color: #fbbf24; }
+    .code-block .str { color: #86efac; }
+    .code-block .cm { color: #94a3b8; font-style: italic; }
+    .code-block .num { color: #f9a8d4; }
+
+    /* ===== PSEUDOCODE BLOCK ===== */
+    .pseudo-block {
+      background: #f1f6fc;
+      border: 1px dashed #94b8d6;
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin: 0.8rem 0 1rem 0;
+      white-space: pre-wrap;
+    }
+
+    /* ===== PREDICT THE OUTPUT ===== */
+    .predict-box {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 20px;
+      padding: 1.4rem 1.6rem;
+      margin: 1.2rem 0;
+    }
+    .predict-box h3 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .predict-box .predict-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 0.8rem 0;
+      align-items: center;
+    }
+    .predict-box input[type="text"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.7rem 1.2rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+      background: white;
+      font-family: monospace;
+    }
+    .predict-box input[type="text"]:focus {
+      border-color: #1f6390;
+      box-shadow: 0 0 0 4px rgba(31, 99, 144, 0.15);
+    }
+    .predict-box .predict-result {
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 1.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      background: #eef6fc;
+      font-family: monospace;
+      word-break: break-word;
+    }
+
+    .resource-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.5rem;
+      background: white;
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      border: 1px solid #d4e3f0;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+    .resource-bar a {
+      color: #1f6390;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .resource-bar a:hover { text-decoration: underline; }
+    .resource-bar .label {
+      font-weight: 600;
+      color: #0b2a4a;
+      font-size: 0.85rem;
+    }
+
+    .keyword-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      background: #f1f6fc;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .keyword-row span {
+      background: white;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid #dce4ed;
+      font-size: 0.85rem;
+    }
+
+    .divider { margin: 2.5rem 0 0.5rem; border: 0; height: 1px; background: linear-gradient(to right, #d4e0ec, transparent); }
+
+    /* ===== EXTENSION TASKS ===== */
+    .extension-card {
+      background: linear-gradient(135deg, #eef6fc, #dbeafe);
+      border: 2px solid #2a6f97;
+      border-radius: 20px;
+      padding: 1.6rem 2rem;
+      margin: 1.2rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+    .extension-card .ext-icon {
+      font-size: 2rem;
+      color: #1f6390;
+      flex-shrink: 0;
+    }
+    .extension-card h4 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin-bottom: 0.4rem;
+    }
+    .extension-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin-bottom: 0.8rem;
+    }
+    .extension-card a.ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1f6390;
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 40px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .extension-card a.ext-link:hover {
+      background: #0b2a4a;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(11,42,74,0.3);
+    }
+
+    /* ===== ITERATIVE CYCLE ===== */
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+    .cycle-step {
+      background: #f8fafc;
+      border: 1px solid #dceaf7;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      text-align: center;
+    }
+    .cycle-step .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1f6390;
+      color: white;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .cycle-step h4 {
+      font-size: 0.95rem;
+      color: #0b2a4a;
+      margin-bottom: 0.2rem;
+    }
+    .cycle-step p {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; }
+      .nav { flex-direction: column; align-items: flex-start; border-radius: 30px; gap: 0.6rem; }
+      .nav .brand { margin-right: 0; }
+      .page-header h1 { font-size: 1.8rem; flex-wrap: wrap; }
+      .lesson-content { padding: 1.2rem 1.4rem; }
+      .resource-bar { flex-direction: column; align-items: flex-start; border-radius: 24px; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .main-task, .starter-callout { flex-direction: column; gap: 0.6rem; }
+      .extension-card { flex-direction: column; gap: 0.8rem; }
+      .cycle-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav">
+    <span class="brand"><i class="fas fa-graduation-cap"></i> IGCSE CompSci</span>
+    <a href="../../../year8-units.html"><i class="fas fa-arrow-left"></i> Year 8 Units</a>
+    <a href="../unit8-4-Testing-Conditions.html"><i class="fas fa-gamepad"></i> 8.4 Testing Conditions</a>
+  </nav>
+
+  <a href="../unit8-4-Testing-Conditions.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to 8.4 Testing Conditions</a>
+
+  <!-- ===== HEADER ===== -->
+  <div class="page-header">
+    <h1><i class="fas fa-gamepad"></i> Lesson 1 · Decomposition, Iterative Development &amp; Selection</h1>
+    <div class="sub"><i class="fas fa-arrow-right" style="margin-right:6px;"></i> Student's Book pages 93–103</div>
+  </div>
+
+  <!-- ===== RESOURCE BAR ===== -->
+  <div class="resource-bar">
+    <span class="label"><i class="fas fa-tools"></i> Tools:</span>
+    <a href="https://www.python.org/downloads/" target="_blank"><i class="fab fa-python"></i> Download Python &amp; IDLE</a>
+    <a href="https://www.youtube.com/watch?v=Z6l4C1F0h5A" target="_blank"><i class="fab fa-youtube"></i> Python IF Statements (Video)</a>
+  </div>
+
+  <!-- ===== LESSON CONTENT ===== -->
+  <div class="lesson-content">
+
+    <!-- Learning Objectives -->
+    <div class="objectives-box">
+      <strong><i class="fas fa-bullseye" style="color:#1f6390; margin-right:6px;"></i> Learning Objectives:</strong>
+      <ul>
+        <li>Explain what <strong>decomposition</strong> is and why it helps programmers.</li>
+        <li>Describe the stages of <strong>iterative development</strong>.</li>
+        <li>Follow and understand an algorithm presented as <strong>pseudocode</strong>.</li>
+        <li>Use <strong>selection</strong> (<code>if</code>, <code>elif</code>, <code>else</code>) in Python.</li>
+        <li>Predict the outcome of algorithms and check they meet expected outcomes.</li>
+      </ul>
+    </div>
+
+    <!-- ===== STARTER ===== -->
+    <div class="starter-callout">
+      <span class="badge">🔥 Starter</span>
+      <div>
+        <h3>Get Started: What Makes Up a Game?</h3>
+        <p>Look at a game you play. Discuss with a partner:</p>
+        <ul style="margin-top:0.3rem;">
+          <li>Does the player control a character? How?</li>
+          <li>Are there icons on the screen? What is their purpose?</li>
+          <li>Does the game have levels? What must the player do to move up?</li>
+        </ul>
+        <p>Writing a game is complex — but you can break it into smaller sub-tasks. That is what this unit is all about.</p>
+      </div>
+    </div>
+
+    <!-- ===== SCENARIO ===== -->
+    <h2>🎯 The Scenario: The Digital Treasure Chest</h2>
+    <p>Your school wants a new <strong>text-based quiz game</strong> for students aged 8 and older. Players complete puzzles to generate a code that unlocks a digital treasure chest.</p>
+    <ul>
+      <li>Questions cover <strong>anagrams</strong>, <strong>capital cities</strong>, and <strong>mental arithmetic</strong>.</li>
+      <li>The program collects the player's <strong>name</strong> and <strong>age</strong> — players must be at least 8.</li>
+      <li>The player chooses a <strong>puzzle room</strong>.</li>
+      <li>Correct answers earn <strong>points</strong> and <strong>letters</strong> for the code.</li>
+      <li>A high enough score unlocks the chest.</li>
+    </ul>
+
+    <div class="highlight-box">
+      <i class="fas fa-lightbulb" style="color:#1f6390; margin-right:8px;"></i>
+      <strong>Key idea:</strong> The team is behind schedule, so the game will be released <strong>in stages</strong>. You will build different parts of it throughout this unit.
+    </div>
+
+    <!-- ===== DECOMPOSITION ===== -->
+    <h2>🧩 Breaking Things Down (Decomposition)</h2>
+    <p>In everyday life you solve problems by breaking them into smaller steps. Getting to school involves: getting out of bed, making breakfast, getting washed, getting dressed, and travelling to school.</p>
+
+    <div class="highlight-box purple">
+      <i class="fas fa-puzzle-piece" style="color:#8e24aa; margin-right:8px;"></i>
+      <strong>Decomposition</strong> is the process of breaking a problem down into smaller sub-problems to make it easier to solve.
+    </div>
+
+    <p>Programmers use decomposition on computer-based problems. A football game can be broken down like this:</p>
+
+    <div class="compare-grid">
+      <div class="compare-card" style="background:#eef6fc;">
+        <h3><i class="fas fa-futbol" style="color:#1e88e5;"></i> Football Game</h3>
+        <ul>
+          <li><strong>Ball</strong> → movement, goal scored?</li>
+          <li><strong>Referee</strong></li>
+          <li><strong>Players</strong> → human controlled, computer controlled</li>
+          <li><strong>Crowd</strong></li>
+          <li><strong>Stadium</strong></li>
+        </ul>
+      </div>
+      <div class="compare-card" style="background:#eef6fc;">
+        <h3><i class="fas fa-user" style="color:#1e88e5;"></i> Human Controlled Player</h3>
+        <ul>
+          <li>Move player with joystick</li>
+          <li>Kick ball with button</li>
+          <li>Sprint using triggers</li>
+        </ul>
+      </div>
+      <div class="compare-card" style="background:#eef6fc;">
+        <h3><i class="fas fa-robot" style="color:#1e88e5;"></i> Computer Controlled Player</h3>
+        <ul>
+          <li>Difficulty level</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box green">
+      <i class="fas fa-check-circle" style="color:#2d8f2d; margin-right:8px;"></i>
+      <strong>Why decompose?</strong> Smaller sub-problems are easier to solve, can be tested independently, and allow multiple people to work on different parts of the same problem.
+    </div>
+
+    <!-- ===== INTERACTIVE: DECOMPOSITION MATCH ===== -->
+    <div class="match-game" id="decompMatchGame">
+      <h3><i class="fas fa-puzzle-piece" style="color:#2a6f97;"></i> Interactive: Match the Decomposition Term to its Meaning</h3>
+      <p style="font-size:0.9rem; color:#475569;">Click a term chip, then click the matching description slot. Get all four right to win!</p>
+
+      <div class="match-row" id="decompChips">
+        <div class="chip" data-answer="decomp">Decomposition</div>
+        <div class="chip" data-answer="iter">Iterative development</div>
+        <div class="chip" data-answer="algo">Algorithm</div>
+        <div class="chip" data-answer="flow">Flowchart</div>
+      </div>
+
+      <div class="drop-zone" id="decompDropZone">
+        <div class="slot" data-slot="decomp"><span>Breaking a problem into smaller sub-problems</span></div>
+        <div class="slot" data-slot="iter"><span>Developing and testing in repeated cycles</span></div>
+        <div class="slot" data-slot="algo"><span>Step-by-step instructions to solve a problem</span></div>
+        <div class="slot" data-slot="flow"><span>A visual representation of an algorithm</span></div>
+      </div>
+
+      <div class="feedback" id="decompMatchFeedback"></div>
+      <button class="btn secondary" id="resetDecompMatch" style="margin-top:0.8rem;"><i class="fas fa-rotate-left"></i> Reset</button>
+    </div>
+
+    <!-- ===== ITERATIVE DEVELOPMENT ===== -->
+    <h2>🔄 Iterative Development</h2>
+    <p><strong>Iterative development</strong> uses decomposition to break a problem into smaller sub-problems, which are developed and tested in repeated cycles — slowly adding more features each time.</p>
+
+    <div class="cycle-grid">
+      <div class="cycle-step">
+        <div class="num">1</div>
+        <h4>Plan</h4>
+        <p>Decide what to do and what success looks like.</p>
+      </div>
+      <div class="cycle-step">
+        <div class="num">2</div>
+        <h4>Design</h4>
+        <p>Map out a solution using algorithms and flowcharts.</p>
+      </div>
+      <div class="cycle-step">
+        <div class="num">3</div>
+        <h4>Develop</h4>
+        <p>Write the code for that part of the program.</p>
+      </div>
+      <div class="cycle-step">
+        <div class="num">4</div>
+        <h4>Test</h4>
+        <p>Check that the solution works as it should.</p>
+      </div>
+      <div class="cycle-step">
+        <div class="num">5</div>
+        <h4>Review &amp; Evaluate</h4>
+        <p>Check requirements were met, then plan the next iteration.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box amber">
+      <i class="fas fa-triangle-exclamation" style="color:#b45309; margin-right:8px;"></i>
+      <strong>Football game example:</strong> Plan the characters and controls → design the player-movement flowchart → code the movement → test each direction → review and prioritise what to add next (jump? kick?).
+    </div>
+
+    <!-- ===== SELECTION ===== -->
+    <h2>🔀 Making Choices (Selection)</h2>
+    <p>In games, the next thing to happen often depends on a decision. This is called <strong>selection</strong> — asking a question whose answer is TRUE or FALSE.</p>
+
+    <div class="highlight-box">
+      <i class="fas fa-question-circle" style="color:#1f6390; margin-right:8px;"></i>
+      <strong>Conditional operators:</strong>
+      <ul style="margin-top:0.3rem;">
+        <li><code>&lt;</code> less than &nbsp; <code>&gt;</code> greater than</li>
+        <li><code>==</code> equal to &nbsp; <code>!=</code> not equal to</li>
+        <li><code>&lt;=</code> less than or equal to &nbsp; <code>&gt;=</code> greater than or equal to</li>
+      </ul>
+    </div>
+
+    <h3>IF statements</h3>
+    <div class="code-block">
+      <span class="cm"># Simple IF example</span><br>
+      points = <span class="num">75</span><br>
+      <span class="kw">if</span> points &gt; <span class="num">100</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"An excellent score!"</span>)
+    </div>
+    <p>Nothing is output — because <code>points</code> is not greater than 100, the condition is FALSE.</p>
+
+    <h3>IF-ELSE statements</h3>
+    <div class="code-block">
+      <span class="cm"># IF-ELSE example</span><br>
+      points = <span class="num">75</span><br>
+      <span class="kw">if</span> points &gt; <span class="num">100</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"An excellent score!"</span>)<br>
+      <span class="kw">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Not enough to be excellent."</span>)
+    </div>
+    <p>Now the program outputs <code>Not enough to be excellent.</code> because the IF condition is FALSE.</p>
+
+    <h3>IF-ELIF-ELSE statements</h3>
+    <div class="code-block">
+      <span class="cm"># Compare two numbers</span><br>
+      number1 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a number: "</span>))<br>
+      number2 = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter another number: "</span>))<br>
+      <span class="kw">if</span> number1 &gt; number2:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"The first number is bigger."</span>)<br>
+      <span class="kw">elif</span> number2 &gt; number1:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"The second number is bigger."</span>)<br>
+      <span class="kw">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Both numbers are the same."</span>)
+    </div>
+    <p><strong>Important:</strong> <code>int()</code> is used so Python treats the input as integers. Without it, Python treats input as strings and cannot compare values correctly.</p>
+
+    <!-- ===== PSEUDOCODE PRACTICE ===== -->
+    <h2>📄 Pseudocode: Ride Height</h2>
+    <p>Pseudocode is a textual representation of an algorithm. Read the pseudocode below and predict what happens.</p>
+
+    <div class="pseudo-block">INPUT userHeight
+IF userHeight &lt; 130 THEN
+    OUTPUT "Sorry, you are too short for this ride."
+ELSE
+    OUTPUT "Welcome aboard!"
+    OUTPUT "Enjoy the ride."
+ENDIF</div>
+
+    <div class="predict-box" id="predictBox">
+      <h3><i class="fas fa-brain" style="color:#2a6f97;"></i> Predict the Output</h3>
+      <p style="font-size:0.9rem; color:#475569;">Enter a height in centimetres and see what the program would output.</p>
+      <div class="predict-row">
+        <input type="text" id="heightInput" placeholder="Enter a height, e.g. 140" value="140">
+        <button class="btn" id="predictBtn"><i class="fas fa-play"></i> Predict</button>
+      </div>
+      <div class="predict-result" id="predictResult">Output will appear here...</div>
+    </div>
+
+    <div class="highlight-box green">
+      <i class="fas fa-check-circle" style="color:#2d8f2d; margin-right:8px;"></i>
+      <strong>Check:</strong> If the user enters 140, the output is <code>Welcome aboard!</code> and <code>Enjoy the ride.</code> If they enter 120, the output is <code>Sorry, you are too short for this ride.</code>
+    </div>
+
+    <!-- ===== QUIZ GAME PART 1 CODE ===== -->
+    <h2>💻 First Look: Quiz Game (Part 1)</h2>
+    <p>Here is the first part of the quiz game. It checks the player's age and lets them choose a puzzle room.</p>
+
+    <div class="code-block">
+      <span class="cm">#Choose puzzle room</span><br>
+      <span class="kw">def</span> <span class="fn">puzzleRoom</span>(username):<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(username,<span class="str">"please choose a puzzle room to enter."</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"1. The Anagram Room"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"2. The World Room"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"3. The Mental Maths Room"</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>()<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;room = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter your choice 1/2/3 now: "</span>))<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> room == <span class="num">1</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Welcome to the Anagram Room"</span>,username)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">elif</span> room == <span class="num">2</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Welcome to the World Room"</span>,username)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Welcome to the Mental Maths Room"</span>,username)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">return</span> room<br><br>
+      <span class="cm">#Main program</span><br>
+      <span class="cm">#Check user age</span><br>
+      <span class="fn">print</span>(<span class="str">"Welcome to the quiz game."</span>)<br>
+      username = <span class="fn">input</span>(<span class="str">"Enter your chosen username: "</span>)<br>
+      userAge = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter your age: "</span>))<br>
+      MINAGE = <span class="num">8</span><br>
+      <span class="kw">if</span> userAge &lt; MINAGE:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Sorry. You are too young to play this game."</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">exit</span>()<br>
+      <span class="kw">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Let the game begin."</span>)<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>()<br><br>
+      room = <span class="fn">puzzleRoom</span>(username)
+    </div>
+
+    <div class="highlight-box amber">
+      <i class="fas fa-code" style="color:#b45309; margin-right:8px;"></i>
+      <strong>Spot the selection:</strong> There are three selection structures in this code:
+      <ul style="margin-top:0.3rem;">
+        <li><code>if room == 1: ... elif room == 2: ... else: ...</code> inside <code>puzzleRoom()</code></li>
+        <li><code>if userAge &lt; MINAGE: ... else: ...</code> in the main program</li>
+      </ul>
+      Both use conditions and conditional operators. Both are examples of selection.
+    </div>
+
+    <!-- ===== MAIN TASK ===== -->
+    <div class="main-task">
+      <span class="badge">⭐ Main Task</span>
+      <div>
+        <h3>📝 Build and Test: RideHeight.py</h3>
+        <p>Open Python IDLE. Create a new file and write the <strong>RideHeight</strong> program from the pseudocode above. Save it as <code>RideHeight.py</code>.</p>
+        <p><strong>Test 1:</strong> Run it with a height of 140 — does it output "Welcome aboard!" and "Enjoy the ride."?</p>
+        <p><strong>Test 2:</strong> Run it with a height of 120 — does it output "Sorry, you are too short for this ride."?</p>
+        <p>If both tests pass, your program works correctly. If not, debug and try again.</p>
+      </div>
+    </div>
+
+    <!-- ===== CLASS ACTIVITIES ===== -->
+    <h2>📝 Class Activities</h2>
+    <ul>
+      <li><strong>Decomposition diagram:</strong> Create a decomposition diagram for a platform game. Identify characters, collectable items, hazards, and background objects.</li>
+      <li><strong>Order the sub-tasks:</strong> Discuss with a partner which sub-tasks you would complete first and why.</li>
+      <li><strong>RideHeight.py:</strong> Write and test the pseudocode program in Python.</li>
+      <li><strong>Predict the output:</strong> Use the tool above to test different heights.</li>
+    </ul>
+
+    <!-- ===== EXTENSION TASKS ===== -->
+    <h2>🚀 Extension Tasks</h2>
+    <p>Finished early? Try one of these:</p>
+
+    <div class="extension-card">
+      <div class="ext-icon"><i class="fas fa-rocket"></i></div>
+      <div>
+        <h4>Choose Your Own Extension</h4>
+        <p>Explore AI, build games, practise Python, design databases, and much more. Pick something that sparks your curiosity.</p>
+        <a href="https://mr-ellis.github.io/School/" target="_blank" class="ext-link">
+          <i class="fas fa-arrow-up-right-from-square"></i> Open Mr. Ellis School Resources
+        </a>
+      </div>
+    </div>
+
+    <div class="highlight-box green">
+      <i class="fas fa-lightbulb" style="color:#2d8f2d; margin-right:8px;"></i>
+      <strong>Extension Challenge:</strong> Modify the RideHeight program so it uses <code>elif</code> to give a third message — e.g. "You need to be at least 130 cm, but you're close!" — for heights between 110 and 129.
+    </div>
+
+    <!-- ===== QUICK RECAP ===== -->
+    <h2>⚡ Quick Recap</h2>
+    <ul>
+      <li><strong>Decomposition</strong> = breaking a problem into smaller sub-problems.</li>
+      <li><strong>Iterative development</strong> = plan → design → develop → test → review, repeated.</li>
+      <li><strong>Selection</strong> = asking a TRUE/FALSE question to decide what happens next.</li>
+      <li><strong>Conditional operators</strong> = <code>&lt;</code>, <code>&gt;</code>, <code>==</code>, <code>!=</code>, <code>&lt;=</code>, <code>&gt;=</code>.</li>
+      <li><strong>if / elif / else</strong> = check multiple conditions in order.</li>
+      <li><strong>Pseudocode</strong> = a textual representation of an algorithm.</li>
+    </ul>
+
+    <!-- ===== SELF-CHECK QUIZ ===== -->
+    <div class="quiz" id="quiz">
+      <h3><i class="fas fa-circle-question" style="color:#2a6f97;"></i> Quick Self-Check</h3>
+      <p style="font-size:0.9rem; color:#475569;">Click an answer to see if you're right. This is just for you — no marks are recorded.</p>
+
+      <div class="q" data-correct="c">
+        <p>1. What is decomposition?</p>
+        <button data-opt="a">A. Deleting code you don't need</button>
+        <button data-opt="b">B. Writing code in a text editor</button>
+        <button data-opt="c">C. Breaking a problem into smaller sub-problems</button>
+        <button data-opt="d">D. Testing a program</button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="b">
+        <p>2. Which is NOT a stage of iterative development?</p>
+        <button data-opt="a">A. Plan</button>
+        <button data-opt="b">B. Delete</button>
+        <button data-opt="c">C. Test</button>
+        <button data-opt="d">D. Review and evaluate</button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="a">
+        <p>3. In Python, which operator checks if two values are equal?</p>
+        <button data-opt="a">A. <code>==</code></button>
+        <button data-opt="b">B. <code>=</code></button>
+        <button data-opt="c">C. <code>!=</code></button>
+        <button data-opt="d">D. <code>&gt;=</code></button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="d">
+        <p>4. What does <code>elif</code> mean in Python?</p>
+        <button data-opt="a">A. End the loop</button>
+        <button data-opt="b">B. Else</button>
+        <button data-opt="c">C. End if</button>
+        <button data-opt="d">D. Else if</button>
+        <div class="answer-feedback"></div>
+      </div>
+
+      <div class="q" data-correct="b">
+        <p>5. Why does the RideHeight program use <code>int()</code> on the input?</p>
+        <button data-opt="a">A. To make the input a string</button>
+        <button data-opt="b">B. To treat the input as a whole number so it can be compared</button>
+        <button data-opt="c">C. To print the input</button>
+        <button data-opt="d">D. To delete the input</button>
+        <div class="answer-feedback"></div>
+      </div>
+    </div>
+
+    <!-- ===== KEYWORDS ===== -->
+    <h2>🔑 Keywords</h2>
+    <div class="keyword-row">
+      <span>decomposition</span>
+      <span>iterative development</span>
+      <span>algorithm</span>
+      <span>flowchart</span>
+      <span>selection</span>
+      <span>condition</span>
+      <span>conditional operator</span>
+      <span>variable</span>
+      <span>indented</span>
+      <span>pseudocode</span>
+      <span>integer</span>
+      <span>data</span>
+      <span>string</span>
+      <span>text-based programming</span>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <hr class="divider" />
+  <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #5d7f9a; padding: 0.5rem 0; flex-wrap: wrap; gap: 0.5rem;">
+    <span><i class="fas fa-arrow-left" style="margin-right: 6px;"></i><a href="../unit8-4-Testing-Conditions.html" style="color: #1f6390; text-decoration: none;">Back to 8.4 Testing Conditions</a></span>
+    <span>8.4 Lesson 1 · Decomposition, Iterative Development &amp; Selection</span>
+  </div>
+
+</div>
+
+<script>
+  // ===== PREDICT THE OUTPUT: RIDE HEIGHT =====
+  (function() {
+    const input = document.getElementById('heightInput');
+    const btn = document.getElementById('predictBtn');
+    const result = document.getElementById('predictResult');
+
+    function predict() {
+      const raw = input.value.trim();
+      if (raw === '') {
+        result.textContent = 'Enter a height first...';
+        return;
+      }
+      const h = Number(raw);
+      if (isNaN(h)) {
+        result.textContent = 'Please enter a number (e.g. 140).';
+        return;
+      }
+      if (h < 130) {
+        result.textContent = 'Sorry, you are too short for this ride.';
+      } else {
+        result.textContent = 'Welcome aboard! Enjoy the ride.';
+      }
+    }
+
+    btn.addEventListener('click', predict);
+    input.addEventListener('input', predict);
+    predict();
+  })();
+
+  // ===== DECOMPOSITION MATCH GAME =====
+  (function() {
+    const chips = document.querySelectorAll('#decompChips .chip');
+    const slots = document.querySelectorAll('#decompDropZone .slot');
+    const feedback = document.getElementById('decompMatchFeedback');
+    const resetBtn = document.getElementById('resetDecompMatch');
+    let selectedChip = null;
+
+    function clearSelection() {
+      chips.forEach(c => c.classList.remove('selected'));
+      selectedChip = null;
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (chip.style.display === 'none') return;
+        clearSelection();
+        selectedChip = chip;
+        chip.classList.add('selected');
+      });
+    });
+
+    slots.forEach(slot => {
+      slot.addEventListener('click', () => {
+        if (slot.classList.contains('correct')) return;
+
+        if (!selectedChip) {
+          feedback.textContent = '👆 Pick a term first, then click a slot.';
+          feedback.className = 'feedback no';
+          return;
+        }
+
+        const chipAnswer = selectedChip.getAttribute('data-answer');
+        const slotAnswer = slot.getAttribute('data-slot');
+        const slotLabel = slot.querySelector('span') ? slot.querySelector('span').textContent : slot.textContent;
+        const chipLabel = selectedChip.textContent.trim();
+
+        if (chipAnswer === slotAnswer) {
+          slot.classList.add('correct');
+          slot.classList.remove('incorrect');
+          slot.innerHTML = '<span style="font-weight:700;">✅ ' + chipLabel + ' → ' + slotLabel + '</span>';
+          selectedChip.style.display = 'none';
+          clearSelection();
+          feedback.textContent = '✅ Correct!';
+          feedback.className = 'feedback ok';
+        } else {
+          slot.classList.add('incorrect');
+          feedback.textContent = '❌ Not quite — try again.';
+          feedback.className = 'feedback no';
+          setTimeout(() => slot.classList.remove('incorrect'), 800);
+          clearSelection();
+        }
+
+        const allFilled = document.querySelectorAll('#decompDropZone .slot.correct').length === 4;
+        if (allFilled) {
+          feedback.textContent = '🎉 All matched! Great work.';
+          feedback.className = 'feedback ok';
+        }
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      slots.forEach(s => {
+        s.classList.remove('correct', 'incorrect');
+        const slotKey = s.getAttribute('data-slot');
+        const label = slotKey === 'decomp' ? 'Breaking a problem into smaller sub-problems'
+          : slotKey === 'iter' ? 'Developing and testing in repeated cycles'
+          : slotKey === 'algo' ? 'Step-by-step instructions to solve a problem'
+          : 'A visual representation of an algorithm';
+        s.innerHTML = '<span>' + label + '</span>';
+      });
+      chips.forEach(c => { c.style.display = ''; c.classList.remove('selected'); });
+      feedback.textContent = '';
+      clearSelection();
+    });
+  })();
+
+  // ===== QUIZ =====
+  (function() {
+    const questions = document.querySelectorAll('#quiz .q');
+    questions.forEach(q => {
+      const correct = q.getAttribute('data-correct');
+      const buttons = q.querySelectorAll('button');
+      const fb = q.querySelector('.answer-feedback');
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('correct', 'incorrect'));
+          const chosen = btn.getAttribute('data-opt');
+          if (chosen === correct) {
+            btn.classList.add('correct');
+            fb.textContent = '✅ Correct!';
+            fb.className = 'answer-feedback ok';
+          } else {
+            btn.classList.add('incorrect');
+            fb.textContent = '❌ Not quite. Try again.';
+            fb.className = 'answer-feedback no';
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
