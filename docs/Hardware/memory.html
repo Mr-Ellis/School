@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4 · Memory: RAM, ROM & Virtual Memory</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f0f4fb;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .nav {
+      background: #0b2a4a;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.8rem;
+      margin-bottom: 2.8rem;
+      box-shadow: 0 8px 20px rgba(0,20,40,0.08);
+    }
+    .nav a {
+      color: #e6edf5;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav a i { font-size: 0.9rem; opacity: 0.7; }
+    .nav a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
+    .nav .brand {
+      margin-right: auto;
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+    }
+    .nav .brand i { margin-right: 8px; color: #7bb3ff; }
+
+    .main-title {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0b2a4a;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .main-title i { color: #2a6f97; font-size: 2.2rem; }
+    .subhead {
+      color: #475569;
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+      border-left: 4px solid #2a6f97;
+      padding-left: 1.2rem;
+      font-weight: 400;
+      background: #e9eff8;
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+    }
+
+    .section-head {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      margin: 2.8rem 0 1.5rem 0;
+      padding-bottom: 0.25rem;
+      border-bottom: 4px solid #cbddee;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-head i { color: #1f6390; font-size: 1.8rem; width: 2.2rem; }
+
+    .lesson-content {
+      background: white;
+      border-radius: 24px;
+      padding: 2rem 2.2rem;
+      margin-top: 1.5rem;
+      border: 1px solid #e5edf5;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.04);
+    }
+    .lesson-content h3 {
+      color: #0b2a4a;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lesson-content h3 i { color: #1f6390; }
+    .lesson-content h4 {
+      color: #1f6390;
+      font-size: 1.1rem;
+      margin: 1.8rem 0 0.5rem 0;
+    }
+    .lesson-content .key-point {
+      background: #e9eff8;
+      border-left: 4px solid #1f6390;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      margin: 0.8rem 0;
+    }
+    .lesson-content .key-point strong { color: #0b2a4a; }
+    .lesson-content ul {
+      padding-left: 1.5rem;
+      margin: 0.5rem 0 1rem 0;
+    }
+    .lesson-content ul li { margin-bottom: 0.3rem; }
+    .lesson-content .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin: 1rem 0;
+    }
+    .lesson-content .device-card {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #e5edf5;
+    }
+    .lesson-content .device-card h5 {
+      color: #0b2a4a;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .lesson-content .device-card p {
+      font-size: 0.9rem;
+      color: #475569;
+      margin: 0;
+    }
+    .lesson-content .device-card .tag {
+      display: inline-block;
+      background: #dceaf7;
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+      color: #13416b;
+      margin-top: 0.3rem;
+    }
+
+    .activity-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+      border: 2px solid #1f6390;
+      box-shadow: 0 4px 12px rgba(0, 20, 40, 0.06);
+    }
+    .activity-box strong { color: #0b2a4a; }
+    .activity-box .btn {
+      display: inline-block;
+      background: #1a5f87;
+      color: white;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 0.3rem;
+    }
+    .activity-box .btn:hover { background: #134f75; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.6rem 1.5rem 1.8rem;
+      box-shadow: 0 6px 18px rgba(0, 20, 40, 0.04), 0 1px 3px rgba(0,0,0,0.02);
+      border: 1px solid #e5edf5;
+      transition: 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover { border-color: #b6d0e8; box-shadow: 0 12px 28px rgba(0, 32, 64, 0.06); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .card-header h4 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #0b2a4a;
+      letter-spacing: -0.2px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.9rem;
+      margin: 0.4rem 0 0.6rem 0;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      align-items: center;
+      border-top: 1px solid #e8eff6;
+      padding-top: 0.9rem;
+    }
+    .card-actions .btn {
+      background: #ecf3fa;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #13416b;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: 0.15s;
+      cursor: pointer;
+    }
+    .card-actions .btn i { font-size: 0.8rem; }
+    .card-actions .btn:hover { background: #d6e4f2; border-color: #b6cfe5; }
+
+    .btn-theory {
+      background: #1a5f87 !important;
+      color: #fff !important;
+    }
+    .btn-theory:hover {
+      background: #134f75 !important;
+    }
+
+    .btn-locked {
+      background: #e8dfd0 !important;
+      color: #6a4e2e !important;
+      cursor: pointer;
+    }
+    .btn-locked i { color: #b8943e; }
+
+    .card-highlight {
+      border: 2px solid #f5b342;
+      background: #ffffff;
+      position: relative;
+    }
+    .card-highlight::after {
+      content: "⭐ Key Tool";
+      position: absolute;
+      top: -10px;
+      right: 16px;
+      background: #f5b342;
+      color: #0b2a4a;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .card-highlight:hover { border-color: #e09d2a; }
+
+    .cover-section {
+      margin-top: 0.4rem;
+      padding-top: 0.4rem;
+      border-top: 1px solid #eef2f6;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cover-section input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #0b2a4a;
+      cursor: pointer;
+    }
+    .cover-section label {
+      cursor: pointer;
+      font-weight: 500;
+      color: #0b2a4a;
+    }
+    .cover-section .teacher-badge {
+      font-size: 0.65rem;
+      background: #cbd5e1;
+      color: #334155;
+      padding: 1px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .cover-section .teacher-edit {
+      font-size: 0.75rem;
+      color: #6b7f8f;
+      background: #edf2f7;
+      padding: 2px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s;
+      margin-left: 6px;
+    }
+    .cover-section .teacher-edit:hover { background: #d5dce6; }
+
+    .divider-light { margin: 2.2rem 0 0.2rem; border: 0; height: 1px; background: linear-gradient(to right, #d4e0ec, transparent); }
+
+    .password-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    .password-modal.active { display: flex; }
+    .password-box {
+      background: white;
+      border-radius: 40px;
+      padding: 2.5rem 2.8rem;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    .password-box h3 { margin-bottom: 1rem; color: #0b2a4a; }
+    .password-box input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 2px solid #d4e0ec;
+      border-radius: 60px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+    .password-box input:focus { border-color: #1f6390; }
+    .password-box .btn {
+      background: #1f6390;
+      color: white;
+      border: none;
+      padding: 0.6rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .password-box .btn:hover { background: #134f75; }
+    .password-box .error { color: #b13a3a; font-size: 0.85rem; margin-top: 0.5rem; min-height: 1.5rem; }
+
+    /* --- Interactive components for Memory lesson --- */
+    .memory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-size: 0.9rem;
+    }
+    .memory-table th, .memory-table td {
+      border: 1px solid #d0ddeb;
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+    .memory-table th {
+      background: #0b2a4a;
+      color: white;
+      font-weight: 600;
+    }
+    .memory-table th:first-child { background: #13416b; }
+    .memory-table td:first-child { font-weight: 600; color: #0b2a4a; background: #f8fafc; }
+    .memory-table tr:nth-child(even) td:not(:first-child) { background: #fafcfe; }
+
+    .ram-rom-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+    .ram-rom-card {
+      flex: 1;
+      min-width: 260px;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 1.2rem;
+      border: 2px solid #cbddee;
+    }
+    .ram-rom-card h5 {
+      color: #0b2a4a;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ram-rom-card p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 0.4rem;
+    }
+    .ram-rom-card .mem-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 0.5rem;
+    }
+    .mem-badge.ram { background: #d4e6f5; color: #13416b; }
+    .mem-badge.rom { background: #dcfce7; color: #166534; }
+
+    .ram-rom-activity {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .ram-rom-question {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid #e5edf5;
+    }
+    .ram-rom-question p {
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #0b2a4a;
+      font-size: 0.95rem;
+    }
+    .ram-rom-options {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .ram-rom-opt {
+      padding: 0.4rem 1.4rem;
+      border-radius: 30px;
+      border: 2px solid #d0ddeb;
+      background: white;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .ram-rom-opt:hover { border-color: #1f6390; background: #e3eef8; }
+    .ram-rom-opt.correct { border-color: #22c55e; background: #dcfce7; }
+    .ram-rom-opt.incorrect { border-color: #ef4444; background: #fee2e2; }
+    .ram-rom-opt:disabled { cursor: default; opacity: 0.85; }
+    .ram-rom-fb {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 1.2rem;
+    }
+    .ram-rom-fb.good { color: #166534; }
+    .ram-rom-fb.bad { color: #991b1b; }
+
+    /* Virtual memory interactive */
+    .vm-sim {
+      background: #f8fafc;
+      border: 1px solid #d0ddeb;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .vm-programs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .vm-program {
+      background: white;
+      border: 2px solid #cbddee;
+      border-radius: 12px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      font-weight: 500;
+      color: #0b2a4a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+    .vm-program:hover { border-color: #1f6390; background: #e3eef8; }
+    .vm-program.selected { border-color: #1f6390; background: #d4e6f5; box-shadow: 0 0 0 2px #1f6390; }
+    .vm-memory {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .vm-block {
+      flex: 1;
+      min-width: 200px;
+      background: white;
+      border-radius: 12px;
+      padding: 1rem;
+      border: 1px solid #e5edf5;
+    }
+    .vm-block h5 {
+      color: #0b2a4a;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+    .vm-slots {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .vm-slot {
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      border: 1px dashed #cbd5e1;
+      min-height: 2.2rem;
+      display: flex;
+      align-items: center;
+      color: #64748b;
+    }
+    .vm-slot.filled {
+      background: #dbeafe;
+      border-color: #1f6390;
+      border-style: solid;
+      color: #0b2a4a;
+      font-weight: 500;
+    }
+    .vm-slot.swapped {
+      background: #fef3c7;
+      border-color: #f5b342;
+      border-style: solid;
+      color: #92400e;
+    }
+    .vm-controls {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+      align-items: center;
+    }
+    .vm-btn {
+      background: #1f6390;
+      color: white;
+      border: none;
+      padding: 0.4rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .vm-btn:hover { background: #134f75; }
+    .vm-info {
+      font-size: 0.85rem;
+      color: #475569;
+      margin-top: 0.8rem;
+      padding: 0.6rem 1rem;
+      background: #e9eff8;
+      border-radius: 8px;
+    }
+
+    .simple-explain {
+      background: #fffbeb;
+      border-left: 4px solid #f5b342;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+    .simple-explain strong { color: #0b2a4a; }
+
+    @media (max-width: 680px) {
+      body { padding: 1rem; }
+      .nav { flex-direction: column; align-items: flex-start; border-radius: 30px; gap: 0.6rem; }
+      .nav .brand { margin-right: 0; }
+      .main-title { font-size: 2rem; flex-wrap: wrap; }
+      .card-grid { grid-template-columns: 1fr; }
+      .password-box { padding: 1.8rem; }
+      .lesson-content { padding: 1.2rem; }
+      .activity-box { padding: 1rem; }
+      .lesson-content .device-grid { grid-template-columns: 1fr; }
+      .memory-table { font-size: 0.8rem; }
+      .memory-table th, .memory-table td { padding: 0.5rem 0.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="password-modal">
+      <div class="password-box">
+        <h3><i class="fas fa-lock" style="color:#1f6390;"></i> Protected Resource</h3>
+        <p style="color:#3b5f7a; margin-bottom:1.2rem;">Enter password to access lesson plan</p>
+        <input type="password" id="pwdInput" placeholder="password" autocomplete="off">
+        <button class="btn" id="pwdSubmitBtn"><i class="fas fa-key"></i> Unlock</button>
+        <div class="error" id="pwdError"></div>
+      </div>
+    </div>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="nav">
+        <span class="brand"><i class="fas fa-graduation-cap"></i> IGCSE CompSci</span>
+        <a href="../hardware-year9.html"><i class="fas fa-arrow-left"></i> Back to Hardware</a>
+        <a href="../year9.html"><i class="fas fa-arrow-left"></i> Year 9</a>
+    </nav>
+
+    <!-- ========== HEADER ========== -->
+    <div class="main-title">
+        <i class="fas fa-memory"></i> Memory: RAM, ROM &amp; Virtual Memory
+    </div>
+    <div class="subhead">
+        <i class="fas fa-check-circle" style="color:#1f7b4d; margin-right: 6px;"></i> 
+        Year 9 · Hardware · Primary storage, RAM, ROM and virtual memory
+    </div>
+
+    <!-- ========== STARTER ACTIVITY ========== -->
+    <div class="activity-box" style="margin-top: 1.5rem;">
+        <strong>🎯 Starter Activity – Blooket Quiz</strong>
+        <p>Test your knowledge of computer memory! Click the link below to join the live quiz.</p>
+        <a href="https://play.blooket.com/host/gold?id=63d2ad0e9ab102e328064ad6" target="_blank" class="btn"><i class="fas fa-rocket"></i> Launch Blooket Quiz</a>
+    </div>
+
+    <!-- ========== LESSON CONTENT ========== -->
+    <div class="lesson-content">
+
+        <h3><i class="fas fa-bullseye"></i> Learning Objectives</h3>
+        <ul>
+            <li>Understand the difference between <strong>primary</strong> and <strong>secondary</strong> storage</li>
+            <li>Explain the purpose and characteristics of <strong>RAM</strong> and <strong>ROM</strong></li>
+            <li>Explain what <strong>volatile</strong> and <strong>non-volatile</strong> mean</li>
+            <li>Describe how <strong>virtual memory</strong> works and why it is needed</li>
+            <li>Apply your knowledge to explain how memory affects computer performance</li>
+        </ul>
+
+        <h4>🧩 Primary Storage: RAM &amp; ROM</h4>
+        <p><strong>Primary storage</strong> is memory that the CPU can access <strong>directly</strong>. It is made up of <strong>RAM</strong> (Random Access Memory) and <strong>ROM</strong> (Read Only Memory).</p>
+
+        <div class="key-point">
+            <strong>📌 Key idea:</strong> Every program and every piece of data must be in primary storage before the CPU can process it. The CPU reads from and writes to primary storage using the address and data buses.
+        </div>
+
+        <div class="ram-rom-highlight">
+            <div class="ram-rom-card">
+                <span class="mem-badge ram">RAM</span>
+                <h5><i class="fas fa-microchip" style="color:#1f6390;"></i> Random Access Memory</h5>
+                <p><strong>Stores:</strong> the data, programs and parts of the operating system that are <strong>currently in use</strong>.</p>
+                <p><strong>Read/Write:</strong> can be read from and written to — its contents change constantly.</p>
+                <p><strong>Volatile:</strong> contents are <strong>lost</strong> when the power is turned off.</p>
+                <p><strong>Size:</strong> typically several gigabytes (GB).</p>
+            </div>
+            <div class="ram-rom-card">
+                <span class="mem-badge rom">ROM</span>
+                <h5><i class="fas fa-microchip" style="color:#2d7d46;"></i> Read Only Memory</h5>
+                <p><strong>Stores:</strong> the <strong>start-up instructions</strong> (bootloader) the computer needs when switched on.</p>
+                <p><strong>Read only:</strong> contents cannot normally be changed.</p>
+                <p><strong>Non-volatile:</strong> contents are <strong>kept</strong> when the power is turned off.</p>
+                <p><strong>Size:</strong> small — kilobytes or megabytes (MB).</p>
+            </div>
+        </div>
+
+        <table class="memory-table">
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>RAM</th>
+                    <th>ROM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>What does it stand for?</td>
+                    <td>Random Access Memory</td>
+                    <td>Read Only Memory</td>
+                </tr>
+                <tr>
+                    <td>What is often stored in it?</td>
+                    <td>Operating system, running programs, data currently being used</td>
+                    <td>Start-up instructions (bootstrap loader), BIOS</td>
+                </tr>
+                <tr>
+                    <td>What happens when power is turned off?</td>
+                    <td>Contents are <strong>lost</strong> — volatile</td>
+                    <td>Contents are <strong>retained</strong> — non-volatile</td>
+                </tr>
+                <tr>
+                    <td>Can you read from and write to it?</td>
+                    <td>Read and write</td>
+                    <td>Read only (written at manufacture)</td>
+                </tr>
+                <tr>
+                    <td>Typical size</td>
+                    <td>Gigabytes (GB)</td>
+                    <td>Kilobytes or megabytes (KB/MB)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="key-point">
+            <strong>📌 Key rule:</strong> <strong>RAM</strong> is <strong>volatile</strong> working memory — fast, writable, and emptied when power is off.<br>
+            <strong>ROM</strong> is <strong>non-volatile</strong> permanent memory — holds start-up instructions and cannot normally be written to.
+        </div>
+
+        <div class="simple-explain">
+            <strong>💡 Exam tip:</strong> If a question asks "why does a computer need both RAM and ROM?" the answer is: RAM is needed as fast working memory that can be written to, but it is empty at start-up. ROM is needed because something must already be in memory at start-up to load the operating system from secondary storage into RAM.
+        </div>
+
+        <!-- ===== INTERACTIVE: RAM OR ROM? ===== -->
+        <h4>🎯 Interactive: RAM or ROM?</h4>
+        <p>Read each statement and click whether it describes RAM or ROM.</p>
+
+        <div class="ram-rom-activity" id="ramRomActivity">
+            <div class="ram-rom-question" data-correct="ram">
+                <p>It is volatile — its contents are lost when the power is turned off.</p>
+                <div class="ram-rom-options">
+                    <button class="ram-rom-opt" data-opt="ram">RAM</button>
+                    <button class="ram-rom-opt" data-opt="rom">ROM</button>
+                </div>
+                <div class="ram-rom-fb"></div>
+            </div>
+            <div class="ram-rom-question" data-correct="rom">
+                <p>It stores the start-up instructions the computer needs when it is switched on.</p>
+                <div class="ram-rom-options">
+                    <button class="ram-rom-opt" data-opt="ram">RAM</button>
+                    <button class="ram-rom-opt" data-opt="rom">ROM</button>
+                </div>
+                <div class="ram-rom-fb"></div>
+            </div>
+            <div class="ram-rom-question" data-correct="ram">
+                <p>It holds the programs and data that are currently in use.</p>
+                <div class="ram-rom-options">
+                    <button class="ram-rom-opt" data-opt="ram">RAM</button>
+                    <button class="ram-rom-opt" data-opt="rom">ROM</button>
+                </div>
+                <div class="ram-rom-fb"></div>
+            </div>
+            <div class="ram-rom-question" data-correct="rom">
+                <p>It is non-volatile — its contents are kept when the power is turned off.</p>
+                <div class="ram-rom-options">
+                    <button class="ram-rom-opt" data-opt="ram">RAM</button>
+                    <button class="ram-rom-opt" data-opt="rom">ROM</button>
+                </div>
+                <div class="ram-rom-fb"></div>
+            </div>
+            <div class="ram-rom-question" data-correct="ram">
+                <p>It can be read from and written to, so its contents change constantly.</p>
+                <div class="ram-rom-options">
+                    <button class="ram-rom-opt" data-opt="ram">RAM</button>
+                    <button class="ram-rom-opt" data-opt="rom">ROM</button>
+                </div>
+                <div class="ram-rom-fb"></div>
+            </div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <!-- ===== VIRTUAL MEMORY ===== -->
+        <h4>💾 Virtual Memory</h4>
+        <p><strong>Virtual memory</strong> is an area of <strong>secondary storage</strong> (such as the hard drive or SSD) that is used as if it were extra RAM when RAM is full. Data is divided into <strong>pages</strong>, and pages are transferred between RAM and virtual memory as they are needed.</p>
+
+        <div class="key-point">
+            <strong>📌 Key idea:</strong> Virtual memory lets a computer run more, or larger, programs than its RAM could hold on its own. The operating system sets aside part of secondary storage to act as virtual memory.
+        </div>
+
+        <h4>How virtual memory works</h4>
+        <ul>
+            <li>Programs and data are loaded into RAM as normal.</li>
+            <li>When RAM is full and another page is needed, the operating system moves a page that is <strong>not currently being used</strong> out of RAM and into virtual memory.</li>
+            <li>The page that is needed is moved into the space this frees up in RAM.</li>
+            <li>If a page in virtual memory is needed again, it is moved back into RAM, and another page is moved out to make room.</li>
+            <li>The CPU can only use a page once it is <strong>back in RAM</strong>.</li>
+        </ul>
+
+        <div class="simple-explain">
+            <strong>💡 Why is virtual memory needed?</strong><br>
+            Without virtual memory, a computer whose RAM was full could not open another program, and a program needing more memory than the RAM has could stop working or crash. Virtual memory allows more programs to be open at once, and larger programs to run, than the RAM alone could hold.
+        </div>
+
+        <div class="key-point" style="background: #fef3c7; border-left-color: #f5b342;">
+            <strong>⚠️ The drawback: disk thrashing</strong><br>
+            Secondary storage is much slower than RAM, so moving pages back and forth takes time. If pages are swapped very often, the computer spends more time moving data than doing useful work and becomes very slow. This is called <strong>disk thrashing</strong>. The best way to reduce the need for virtual memory is to install more RAM.
+        </div>
+
+        <!-- ===== INTERACTIVE: VIRTUAL MEMORY SIMULATOR ===== -->
+        <h4>🎮 Interactive: Virtual Memory Simulator</h4>
+        <p>Click a program's page to make the CPU use it. Watch what happens when RAM becomes full — a page is swapped out to virtual memory.</p>
+
+        <div class="vm-sim" id="vmSim">
+            <div class="vm-programs" id="vmPrograms">
+                <div class="vm-program" data-page="A">🌐 Browser page A</div>
+                <div class="vm-program" data-page="B">🎮 Game page B</div>
+                <div class="vm-program" data-page="C">🎵 Music page C</div>
+                <div class="vm-program" data-page="D">📷 Photo page D</div>
+                <div class="vm-program" data-page="E">📝 Document page E</div>
+            </div>
+
+            <div class="vm-memory">
+                <div class="vm-block">
+                    <h5><i class="fas fa-microchip" style="color:#1f6390;"></i> RAM (3 frames)</h5>
+                    <div class="vm-slots" id="ramSlots">
+                        <div class="vm-slot" id="ramSlot0">free</div>
+                        <div class="vm-slot" id="ramSlot1">free</div>
+                        <div class="vm-slot" id="ramSlot2">free</div>
+                    </div>
+                </div>
+                <div class="vm-block">
+                    <h5><i class="fas fa-hard-drive" style="color:#92400e;"></i> Virtual Memory (HDD/SSD)</h5>
+                    <div class="vm-slots" id="vmSlots">
+                        <div class="vm-slot" id="vmSlot0">free</div>
+                        <div class="vm-slot" id="vmSlot1">free</div>
+                        <div class="vm-slot" id="vmSlot2">free</div>
+                        <div class="vm-slot" id="vmSlot3">free</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vm-controls">
+                <button class="vm-btn" id="vmResetBtn"><i class="fas fa-rotate-right"></i> Reset</button>
+                <span style="font-size:0.8rem; color:#475569;">Pages used: <span id="vmPagesUsed">0</span></span>
+                <span style="font-size:0.8rem; color:#475569;">Swaps: <span id="vmSwaps">0</span></span>
+            </div>
+            <div class="vm-info" id="vmInfo">
+                Click a page above to load it into RAM. When RAM is full, the least recently used page will be moved to virtual memory.
+            </div>
+        </div>
+
+        <div class="key-point" style="background: #e9eff8; border-left-color: #1f6390;">
+            <strong>📌 Key rule:</strong> Virtual memory is an area on secondary storage used as an extension of RAM. When RAM is full, the OS swaps out a page not currently in use to virtual memory, freeing RAM for the needed page. This is slower than using RAM directly.
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #e5edf5; margin: 2rem 0;">
+
+        <!-- ===== QUICK QUIZ ===== -->
+        <h4>📝 Quick Check Quiz</h4>
+        <p>Test your understanding with these questions.</p>
+
+        <div class="quiz-q">
+            <p>Which of the following BEST describes RAM?</p>
+            <div class="quiz-opts" data-answer="b">
+                <button class="quiz-opt" data-opt="a">Non-volatile memory that stores start-up instructions</button>
+                <button class="quiz-opt" data-opt="b">Volatile memory that holds programs and data currently in use</button>
+                <button class="quiz-opt" data-opt="c">Permanent storage for files and software</button>
+                <button class="quiz-opt" data-opt="d">Read-only memory that cannot be changed</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>What is the main difference between RAM and ROM?</p>
+            <div class="quiz-opts" data-answer="c">
+                <button class="quiz-opt" data-opt="a">RAM is non-volatile; ROM is volatile</button>
+                <button class="quiz-opt" data-opt="b">ROM can be read and written to; RAM cannot</button>
+                <button class="quiz-opt" data-opt="c">RAM is volatile and writable; ROM is non-volatile and read-only</button>
+                <button class="quiz-opt" data-opt="d">They are the same type of memory</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>What is virtual memory?</p>
+            <div class="quiz-opts" data-answer="a">
+                <button class="quiz-opt" data-opt="a">An area of secondary storage used as extra RAM when RAM is full</button>
+                <button class="quiz-opt" data-opt="b">A type of ROM that stores the bootloader</button>
+                <button class="quiz-opt" data-opt="c">A fast type of cache memory inside the CPU</button>
+                <button class="quiz-opt" data-opt="d">A cloud-based storage service</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>Why does increasing the amount of RAM improve the performance of a PC?</p>
+            <div class="quiz-opts" data-answer="d">
+                <button class="quiz-opt" data-opt="a">It makes the CPU run at a higher clock speed</button>
+                <button class="quiz-opt" data-opt="b">It permanently stores more files on the hard drive</button>
+                <button class="quiz-opt" data-opt="c">It increases the size of ROM</button>
+                <button class="quiz-opt" data-opt="d">More programs and data can be held in fast memory at the same time, reducing swapping to virtual memory</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-q">
+            <p>What is disk thrashing?</p>
+            <div class="quiz-opts" data-answer="b">
+                <button class="quiz-opt" data-opt="a">When the hard drive physically breaks down</button>
+                <button class="quiz-opt" data-opt="b">When pages are swapped between RAM and virtual memory so often that the computer becomes very slow</button>
+                <button class="quiz-opt" data-opt="c">When RAM is completely full and no program can run</button>
+                <button class="quiz-opt" data-opt="d">When ROM becomes corrupted</button>
+            </div>
+            <div class="quiz-fb" aria-live="polite"></div>
+        </div>
+
+    </div>
+
+    <!-- ========== KEY TOOLS CARDS ========== -->
+    <div class="card-grid" style="margin-top: 0.5rem;">
+
+        <!-- Lesson Presentation – KEY TOOL -->
+        <div class="card card-highlight">
+            <div class="card-header">
+                <h4>📊 Lesson Presentation</h4>
+            </div>
+            <p>Slides for the lesson – T4 Memory: RAM, ROM and virtual memory.</p>
+            <div class="card-actions">
+                <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F3%2520Architecture-storage%2FT4%2520Memory.pptx&wdOrigin=BROWSELINK" target="_blank" class="btn btn-theory"><i class="fas fa-desktop"></i> Open Slides</a>
+            </div>
+        </div>
+
+        <!-- AI Guide – KEY TOOL -->
+        <div class="card card-highlight">
+            <div class="card-header">
+                <h4>🤖 AI Guide</h4>
+            </div>
+            <p><strong>Your personal tutor!</strong> Ask the AI any question about memory, RAM, ROM or virtual memory.</p>
+            <div class="card-actions">
+                <a href="https://chatgpt.com/g/g-hyr9cmYPE-igcse-a-level-computer-science-guide" target="_blank" class="btn btn-theory"><i class="fas fa-robot"></i> Open AI Guide</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========== WORKSHEETS & EXTENSION ========== -->
+    <div class="lesson-content" style="margin-top: 1.5rem;">
+
+        <!-- ===== MAIN WORKSHEET (Schoolbox LMS link) ===== -->
+        <div class="activity-box" style="border-color: #2d7d46;">
+            <strong>📝 Worksheet – Memory: RAM, ROM &amp; Virtual Memory</strong>
+            <p>Follow the instructions in the lesson presentation to complete the worksheet on <strong>Schoolbox</strong>.</p>
+            <a href="https://lms.isr-school.com/" target="_blank" class="btn" style="background:#2d7d46;"><i class="fas fa-graduation-cap"></i> Open Worksheet on Schoolbox</a>
+        </div>
+
+        <!-- ===== EXTENSION WORKSHEET (Schoolbox LMS link) ===== -->
+        <div class="activity-box" style="border-color: #2d7d46;">
+            <strong>⭐ Extension Worksheet – Memory</strong>
+            <p>Follow the instructions in the lesson presentation to complete the <strong>extension worksheet</strong> on <strong>Schoolbox</strong>.</p>
+            <a href="https://lms.isr-school.com/" target="_blank" class="btn" style="background:#2d7d46;"><i class="fas fa-graduation-cap"></i> Open Extension on Schoolbox</a>
+        </div>
+
+        <div class="activity-box" style="border-color: #f5b342; background: #fffbeb; margin-top: 2rem;">
+            <strong>🏆 Finished Everything?</strong>
+            <p>If you have completed both the main worksheet and the extension worksheet, you may choose any of the activities on the homepage.</p>
+            <a href="https://mr-ellis.github.io/School/" target="_blank" class="btn" style="background:#f5b342; color: #0b2a4a;"><i class="fas fa-home"></i> Go to Homepage Resources</a>
+        </div>
+
+    </div>
+
+    <!-- ========== ADDITIONAL RESOURCES ========== -->
+    <div class="section-head">
+        <i class="fas fa-tools"></i> Additional Resources
+    </div>
+
+    <div class="card-grid">
+        <!-- Lesson Plan (Teacher only) -->
+        <div class="card">
+            <div class="card-header">
+                <h4>📋 Lesson Plan <span style="font-size:0.7rem; color:#6b7f8f; font-weight:400;">(Teacher only)</span></h4>
+            </div>
+            <p>Full lesson plan with starter, activities, and plenary.</p>
+            <div class="card-actions">
+                <button class="btn btn-locked unlock-btn" data-lesson="ARCH4"><i class="fas fa-lock"></i> Open Lesson Plan</button>
+            </div>
+            <div class="cover-section">
+                <input type="checkbox" class="cover-checkbox" data-lesson="ARCH4" id="cover-ARCH4">
+                <label for="cover-ARCH4">✓ Lesson delivered</label>
+                <span class="teacher-badge">Teacher only</span>
+                <span class="teacher-edit toggle-cover" data-lesson="ARCH4">(toggle)</span>
+            </div>
+        </div>
+
+        <!-- StudyThis Revision -->
+        <div class="card">
+            <div class="card-header">
+                <h4>📚 StudyThis Revision</h4>
+            </div>
+            <p>Revision notes for topic 3.2 Memory — including RAM, ROM and virtual memory.</p>
+            <div class="card-actions">
+                <a href="https://studythis.co.uk/revision/data_storage.html" target="_blank" class="btn btn-theory"><i class="fas fa-book"></i> Revision Notes</a>
+            </div>
+        </div>
+
+        <!-- The Computer Science Lab -->
+        <div class="card">
+            <div class="card-header">
+                <h4>🔬 The Computer Science Lab</h4>
+            </div>
+            <p>Chapter 3: Hardware — additional explanations and exercises.</p>
+            <div class="card-actions">
+                <a href="https://www.thecomputersciencelab.com/chapter-3-hardware" target="_blank" class="btn btn-theory"><i class="fas fa-flask"></i> Visit Site</a>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider-light">
+    <div style="display: flex; justify-content: flex-end; font-size: 0.8rem; color: #5d7f9a; padding: 0.8rem 0;">
+        <i class="fas fa-save" style="margin-right: 8px;"></i> progress saved automatically in your browser
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== COVER CHECKBOXES ==========
+        const checkboxes = document.querySelectorAll('.cover-checkbox');
+        const GRADE_PREFIX = 'year9_';
+
+        checkboxes.forEach(function(cb) {
+            const lessonKey = cb.getAttribute('data-lesson');
+            const storageKey = GRADE_PREFIX + 'covered_' + lessonKey;
+            const card = cb.closest('.card');
+
+            if (localStorage.getItem(storageKey) === 'true') {
+                cb.checked = true;
+                if (card) card.style.background = '#e6f7e6';
+            }
+
+            const toggleSpan = document.querySelector('.toggle-cover[data-lesson="' + lessonKey + '"]');
+            if (toggleSpan) {
+                toggleSpan.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const isChecked = !cb.checked;
+                    cb.checked = isChecked;
+                    localStorage.setItem(storageKey, isChecked ? 'true' : 'false');
+                    if (card) {
+                        if (isChecked) {
+                            card.style.background = '#e6f7e6';
+                        } else {
+                            card.style.background = '';
+                        }
+                    }
+                });
+            }
+
+            cb.addEventListener('change', function() {
+                localStorage.setItem(storageKey, this.checked ? 'true' : 'false');
+                if (card) {
+                    if (this.checked) {
+                        card.style.background = '#e6f7e6';
+                    } else {
+                        card.style.background = '';
+                    }
+                }
+            });
+        });
+
+        // ========== PASSWORD PROTECTION ==========
+        const modal = document.getElementById('passwordModal');
+        const pwdInput = document.getElementById('pwdInput');
+        const pwdError = document.getElementById('pwdError');
+        const pwdSubmitBtn = document.getElementById('pwdSubmitBtn');
+        let pendingPath = '';
+
+        const PDF_URLS = {
+            'ARCH4': 'https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F3%2520Architecture-storage%2FLesson%2520Plan%25204.docx&wdOrigin=BROWSELINK'
+        };
+
+        function openModal(path) {
+            pendingPath = path;
+            pwdInput.value = '';
+            pwdError.textContent = '';
+            modal.classList.add('active');
+            pwdInput.focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            pendingPath = '';
+        }
+
+        function attemptUnlock() {
+            const entered = pwdInput.value.trim();
+            if (entered === 'teacher') {
+                if (pendingPath) {
+                    window.open(pendingPath, '_blank');
+                }
+                closeModal();
+            } else {
+                pwdError.textContent = '❌ Incorrect password. Try again.';
+                pwdInput.value = '';
+                pwdInput.focus();
+            }
+        }
+
+        document.querySelectorAll('.unlock-btn').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const lesson = this.getAttribute('data-lesson');
+                const url = PDF_URLS[lesson];
+                if (url) {
+                    openModal(url);
+                } else {
+                    alert('No lesson plan found.');
+                }
+            });
+        });
+
+        pwdSubmitBtn.addEventListener('click', attemptUnlock);
+        pwdInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                attemptUnlock();
+            }
+        });
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // ========== RAM OR ROM? INTERACTIVE ==========
+        const ramRomActivity = document.getElementById('ramRomActivity');
+        if (ramRomActivity) {
+            ramRomActivity.querySelectorAll('.ram-rom-question').forEach(function(q) {
+                const correct = q.getAttribute('data-correct');
+                const fb = q.querySelector('.ram-rom-fb');
+                const btns = q.querySelectorAll('.ram-rom-opt');
+                let answered = false;
+
+                btns.forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        if (answered) return;
+                        answered = true;
+                        const chosen = btn.getAttribute('data-opt');
+
+                        btns.forEach(function(b) {
+                            b.disabled = true;
+                            if (b.getAttribute('data-opt') === correct) {
+                                b.classList.add('correct');
+                            }
+                        });
+
+                        if (chosen === correct) {
+                            btn.classList.add('correct');
+                            fb.textContent = '✅ Correct!';
+                            fb.className = 'ram-rom-fb good';
+                        } else {
+                            btn.classList.add('incorrect');
+                            fb.textContent = '❌ Not quite — the correct answer is highlighted in green.';
+                            fb.className = 'ram-rom-fb bad';
+                        }
+                    });
+                });
+            });
+        }
+
+        // ========== VIRTUAL MEMORY SIMULATOR ==========
+        (function() {
+            const programPages = document.querySelectorAll('.vm-program');
+            const ramSlots = [document.getElementById('ramSlot0'), document.getElementById('ramSlot1'), document.getElementById('ramSlot2')];
+            const vmSlots = [document.getElementById('vmSlot0'), document.getElementById('vmSlot1'), document.getElementById('vmSlot2'), document.getElementById('vmSlot3')];
+            const pagesUsedEl = document.getElementById('vmPagesUsed');
+            const swapsEl = document.getElementById('vmSwaps');
+            const infoEl = document.getElementById('vmInfo');
+
+            // Track state: each page has { name, location: 'ram' | 'vm' | 'unloaded', lastUsed: timestamp }
+            let pages = {};
+            const pageNames = ['A', 'B', 'C', 'D', 'E'];
+            pageNames.forEach(p => {
+                pages[p] = { location: 'unloaded', lastUsed: 0 };
+            });
+
+            let pagesUsed = 0;
+            let swaps = 0;
+
+            // RAM and VM slot contents (indices)
+            let ramContent = [null, null, null]; // page names
+            let vmContent = [null, null, null, null]; // page names
+
+            function updateUI() {
+                // Update RAM slots
+                ramSlots.forEach((slot, idx) => {
+                    if (ramContent[idx]) {
+                        slot.textContent = 'Page ' + ramContent[idx];
+                        slot.className = 'vm-slot filled';
+                    } else {
+                        slot.textContent = 'free';
+                        slot.className = 'vm-slot';
+                    }
+                });
+
+                // Update VM slots
+                vmSlots.forEach((slot, idx) => {
+                    if (vmContent[idx]) {
+                        slot.textContent = 'Page ' + vmContent[idx];
+                        slot.className = 'vm-slot swapped';
+                    } else {
+                        slot.textContent = 'free';
+                        slot.className = 'vm-slot';
+                    }
+                });
+
+                pagesUsedEl.textContent = pagesUsed;
+                swapsEl.textContent = swaps;
+
+                // Highlight selected program
+                programPages.forEach(p => {
+                    const page = p.getAttribute('data-page');
+                    if (pages[page].location === 'ram') {
+                        p.style.background = '#dbeafe';
+                        p.style.borderColor = '#1f6390';
+                    } else if (pages[page].location === 'vm') {
+                        p.style.background = '#fef3c7';
+                        p.style.borderColor = '#f5b342';
+                    } else {
+                        p.style.background = 'white';
+                        p.style.borderColor = '#cbddee';
+                    }
+                });
+            }
+
+            function findFreeRamSlot() {
+                return ramContent.indexOf(null);
+            }
+
+            function findFreeVmSlot() {
+                return vmContent.indexOf(null);
+            }
+
+            function evictFromRam() {
+                // Find least recently used page in RAM
+                let lruPage = null;
+                let lruTime = Infinity;
+                ramContent.forEach((page, idx) => {
+                    if (page && pages[page].lastUsed < lruTime) {
+                        lruTime = pages[page].lastUsed;
+                        lruPage = page;
+                    }
+                });
+
+                if (!lruPage) return;
+
+                // Move to VM
+                const ramIdx = ramContent.indexOf(lruPage);
+                const vmIdx = findFreeVmSlot();
+
+                if (vmIdx !== -1) {
+                    ramContent[ramIdx] = null;
+                    vmContent[vmIdx] = lruPage;
+                    pages[lruPage].location = 'vm';
+                    swaps++;
+                    infoEl.textContent = `Page ${lruPage} was swapped out to virtual memory.`;
+                } else {
+                    // VM is full — force swap (remove from VM and put back in RAM? Actually just overwrite oldest VM)
+                    // Find oldest in VM
+                    let oldestVmPage = null;
+                    let oldestTime = Infinity;
+                    vmContent.forEach(page => {
+                        if (page && pages[page].lastUsed < oldestTime) {
+                            oldestTime = pages[page].lastUsed;
+                            oldestVmPage = page;
+                        }
+                    });
+                    const oldVmIdx = vmContent.indexOf(oldestVmPage);
+                    vmContent[oldVmIdx] = lruPage;
+                    ramContent[ramIdx] = null;
+                    pages[lruPage].location = 'vm';
+                    pages[oldestVmPage].location = 'unloaded';
+                    swaps++;
+                    infoEl.textContent = `Page ${lruPage} swapped to VM (displacing page ${oldestVmPage}).`;
+                }
+            }
+
+            function loadPage(pageName) {
+                const now = Date.now();
+                pages[pageName].lastUsed = now;
+
+                if (pages[pageName].location === 'ram') {
+                    infoEl.textContent = `Page ${pageName} is already in RAM.`;
+                    return;
+                }
+
+                // Check if page is in VM — need to swap back
+                if (pages[pageName].location === 'vm') {
+                    const vmIdx = vmContent.indexOf(pageName);
+                    if (vmIdx !== -1) {
+                        // Need to put into RAM
+                        const ramIdx = findFreeRamSlot();
+                        if (ramIdx !== -1) {
+                            // Free RAM available
+                            vmContent[vmIdx] = null;
+                            ramContent[ramIdx] = pageName;
+                            pages[pageName].location = 'ram';
+                            swaps++;
+                            infoEl.textContent = `Page ${pageName} swapped back from virtual memory into RAM.`;
+                        } else {
+                            // RAM full — evict something
+                            evictFromRam();
+                            const newRamIdx = findFreeRamSlot();
+                            vmContent[vmIdx] = null;
+                            ramContent[newRamIdx] = pageName;
+                            pages[pageName].location = 'ram';
+                            swaps++;
+                            infoEl.textContent = `RAM was full. A page was swapped out to make room for ${pageName}.`;
+                        }
+                    }
+                    return;
+                }
+
+                // Page not loaded at all — load into RAM
+                const ramIdx = findFreeRamSlot();
+                if (ramIdx !== -1) {
+                    ramContent[ramIdx] = pageName;
+                    pages[pageName].location = 'ram';
+                    pagesUsed++;
+                    infoEl.textContent = `Page ${pageName} loaded into RAM.`;
+                } else {
+                    // RAM full — evict
+                    evictFromRam();
+                    const newRamIdx = findFreeRamSlot();
+                    ramContent[newRamIdx] = pageName;
+                    pages[pageName].location = 'ram';
+                    pagesUsed++;
+                    infoEl.textContent = `RAM was full. A page was swapped out to make room for ${pageName}.`;
+                }
+
+                updateUI();
+            }
+
+            // Event listeners
+            programPages.forEach(p => {
+                p.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    loadPage(page);
+                    updateUI();
+                });
+            });
+
+            document.getElementById('vmResetBtn').addEventListener('click', function() {
+                // Reset all
+                pages = {};
+                pageNames.forEach(p => {
+                    pages[p] = { location: 'unloaded', lastUsed: 0 };
+                });
+                pagesUsed = 0;
+                swaps = 0;
+                ramContent = [null, null, null];
+                vmContent = [null, null, null, null];
+                infoEl.textContent = 'Simulator reset. Click a page to begin.';
+                updateUI();
+            });
+
+            // Initial update
+            updateUI();
+        })();
+
+        // ========== QUIZ HANDLER ==========
+        document.querySelectorAll('.quiz-q').forEach(function(q) {
+            const opts = q.querySelector('.quiz-opts');
+            if (!opts) return;
+            const answer = opts.getAttribute('data-answer');
+            const fb = q.querySelector('.quiz-fb');
+            const buttons = q.querySelectorAll('.quiz-opt');
+
+            buttons.forEach(function(b) {
+                b.addEventListener('click', function() {
+                    if (b.disabled) return;
+                    const chosen = b.getAttribute('data-opt');
+                    buttons.forEach(function(other) {
+                        other.disabled = true;
+                        if (other.getAttribute('data-opt') === answer) {
+                            other.classList.add('correct');
+                        }
+                    });
+                    if (chosen === answer) {
+                        b.classList.add('correct');
+                        fb.textContent = '✅ Correct!';
+                        fb.className = 'quiz-fb good';
+                    } else {
+                        b.classList.add('incorrect');
+                        fb.textContent = '❌ Not quite — the correct answer is highlighted in green.';
+                        fb.className = 'quiz-fb bad';
+                    }
+                });
+            });
+        });
+
+    })();
+</script>
+
+</body>
+</html>
