@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A4.2.1 – Data Cleaning and Feature Selection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .command-term {
+            background: #ebf4ff;
+            border-left: 5px solid #0b2a4a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        .blooket-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .blooket-box .blooket-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .blooket-box .blooket-btn a { color: white; border-bottom: none; }
+        .blooket-box .blooket-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .task-block {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 6px 0;
+            margin: 12px 0;
+        }
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8eef4;
+            gap: 12px;
+        }
+        .task-row:last-child { border-bottom: none; }
+        .task-step {
+            font-weight: 700;
+            color: #0b2a4a;
+            background: #dce8f5;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            min-width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .task-row .task-desc { flex: 1; }
+        .task-row .task-desc a { border-bottom: 1px dotted #b21f1f; }
+
+        .task-row.task-starter {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            margin: 4px 0;
+        }
+        .task-row.task-starter .task-desc strong { color: #1a6b33; }
+
+        .task-1-resources {
+            background: #f1f6fc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+        }
+        .task-1-resources .pill {
+            background: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #dce4ed;
+            font-size: 0.85rem;
+        }
+
+        .code-lab-link {
+            background: #1a5f87;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 4px 0;
+        }
+        .code-lab-link a { color: white; border-bottom: 1px solid rgba(255,255,255,0.4); }
+        .code-lab-link a:hover { border-bottom: 2px solid white; color: #fdbb2d; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .method-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+        .method-card.static-card { border-top: 6px solid #1f6390; }
+        .method-card.dynamic-card { border-top: 6px solid #b21f1f; }
+        .method-card h5 {
+            color: #0b2a4a;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-card .method-icon { font-size: 1.5rem; }
+        .method-card ul.step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .method-card ul.step-list li {
+            position: relative;
+            padding: 0.6rem 0 0.6rem 2.4rem;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .method-card ul.step-list li:last-child { border-bottom: none; }
+        .method-card ul.step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            background: #1f6390;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .method-card.static-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list li::before { background: #b21f1f; }
+
+        .pro-con { margin-top: 0.8rem; font-size: 0.88rem; }
+        .pro-con .pro { color: #1a6b33; margin-bottom: 4px; }
+        .pro-con .con { color: #9f1239; }
+
+        /* ===== NEW: Dirty Data Fixer ===== */
+        .dirty-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1.4fr;
+            gap: 0.8rem;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.7rem;
+        }
+        .dirty-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #b21f1f;
+            background: #fff;
+            border: 1px dashed #e2c0c0;
+            border-radius: 8px;
+            padding: 0.4rem 0.7rem;
+        }
+        .dirty-row select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: #fff;
+        }
+        .dirty-row.correct { border-color: #2d7d46; background: #f1faf5; }
+        .dirty-row.wrong { border-color: #b21f1f; background: #fdf3f2; }
+        .dirty-feedback { font-size: 0.78rem; margin-top: 0.3rem; font-weight: 600; }
+
+        /* ===== NEW: Scale Converter ===== */
+        .scale-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .scale-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        .scale-card h4 {
+            font-size: 0.95rem;
+            color: #0b2a4a;
+            margin-bottom: 0.4rem;
+        }
+        .scale-formula {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 0.5rem;
+            margin-bottom: 0.6rem;
+            color: #334155;
+        }
+        .scale-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a5f87;
+        }
+        .scale-bar {
+            height: 10px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            margin-top: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .scale-bar .fill {
+            height: 100%;
+            border-radius: 8px;
+            background: linear-gradient(to right, #1a5f87, #2d7d46);
+            transition: width .3s;
+        }
+        .scale-input-row {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.6rem;
+        }
+        .scale-input-row input[type="number"] {
+            width: 90px;
+            padding: 0.35rem 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== NEW: Outlier & Duplicate Inspector ===== */
+        .inspector-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .inspector-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        .inspector-card h4 {
+            font-size: 0.95rem;
+            color: #0b2a4a;
+            margin-bottom: 0.5rem;
+        }
+        .dot-plot {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin: 0.6rem 0;
+            min-height: 32px;
+        }
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #1a5f87;
+            transition: .3s;
+        }
+        .dot.outlier { background: #b21f1f; }
+        .dot.removed { opacity: 0.15; }
+        .inspector-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.6rem;
+        }
+        .inspector-actions button {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 0.35rem 0.9rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .inspector-actions button.ghost {
+            background: #fff;
+            color: #1a5f87;
+            border: 1px solid #1a5f87;
+        }
+        .inspector-note {
+            font-size: 0.78rem;
+            color: #64748b;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== Single centred video card ===== */
+        .video-single {
+            max-width: 720px;
+            margin: 1.2rem auto;
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 14px;
+            padding: 1rem;
+        }
+        .video-single h4 {
+            color: #0b2a4a;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .video-single .ratio {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #000;
+        }
+        .video-single .ratio iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+        .video-single p {
+            font-size: 0.85rem;
+            color: #4a6a85;
+            margin-top: 0.6rem;
+        }
+
+        /* ===== Quiz ===== */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .task-1-resources { flex-direction: column; align-items: flex-start; }
+            .blooket-box { flex-direction: column; align-items: flex-start; }
+            .method-grid { grid-template-columns: 1fr; }
+            .dirty-row { grid-template-columns: 1fr; }
+            .scale-grid { grid-template-columns: 1fr; }
+            .inspector-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="index.html">← Back to A4 Unit</a>
+
+    <h1>A4.2.1 – Data Cleaning and Feature Selection</h1>
+
+    <h2>📌 Learning Objective</h2>
+    <p>By the end of this lesson, you will be able to:</p>
+    <ul>
+        <li><strong>Describe</strong> the significance of data cleaning in machine learning.</li>
+        <li><strong>Describe</strong> techniques for handling outliers, duplicates, incorrect data, irrelevant data, improperly formatted data and missing data.</li>
+        <li><strong>Describe</strong> normalization and standardization as crucial preprocessing steps.</li>
+        <li><strong>Explain</strong> the impact of data quality on model performance.</li>
+    </ul>
+
+    <h2>🎯 IB Command Term: <span class="badge">Describe</span></h2>
+    <div class="command-term">
+        <strong>Describe</strong> – <em>“Give a detailed account or picture of a situation, event, pattern or process.”</em><br><br>
+        The key word is <strong>detail</strong>. If you write "data cleaning makes data better" you get zero marks. If you write "<em>Outliers are values that lie far outside the normal range of the data. They can be detected statistically using the z-score or IQR method, or visually using box plots. Treatment options include removing them if they are due to errors, capping them to within bounds, or transforming them (e.g. log scale)</em>" you give the detailed account the command term demands. For every technique, describe <em>what the problem is</em>, <em>how to detect it</em>, and <em>how to treat it</em>.
+    </div>
+
+    <div class="blooket-box">
+        <span style="font-weight:700; color:#0b2a4a;">🎮 Starter Activity – Blooket</span>
+        <span style="color:#3d5f7a;">Warm up before we explore data cleaning.</span>
+        <span class="blooket-btn"><a href="https://play.blooket.com/host?id=68b039389d570785d69cb816" target="_blank">🚀 Launch Blooket</a></span>
+    </div>
+
+    <!-- ===== THE BIG IDEA ===== -->
+    <h2>💡 The Big Idea: Garbage In, Garbage Out</h2>
+
+    <p>In machine learning, <strong>data quality is often more important than model complexity</strong>. A sophisticated algorithm trained on poor-quality data will underperform, misclassify, or even propagate harmful biases. Data cleaning is the foundational preprocessing step that ensures training data is <strong>accurate, consistent and formatted</strong> in a way algorithms can process effectively.</p>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: Cooking With Bad Ingredients</div>
+        <p><strong>Data cleaning is like preparing ingredients before cooking.</strong> A world-class chef cannot make a great meal from rotten vegetables, bruised fruit or a pantry with duplicates and unlabelled jars. The chef washes the vegetables (removes outliers), sorts out the spoiled ones (removes incorrect data), labels the jars (transforms formats), and fills the missing salt (imputes missing values).</p>
+        <p><strong>Normalization and standardization are like adjusting the oven temperature.</strong> Some recipes assume ingredients are measured in grams, others in cups — the same recipe fails if you don't convert. Similarly, distance-based algorithms (KNN, SVM) and gradient-based models expect features on a consistent scale.</p>
+        <p><strong>The key insight:</strong> "Garbage in, garbage out." A model is only as good as the data it learns from.</p>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">Why this matters in the real world</div>
+        <p>Poor data quality leads to <strong>lower accuracy</strong> on both training and unseen test data, <strong>increased variance</strong> (overfitting), <strong>misleading feature importance</strong>, <strong>longer training times</strong> and <strong>biased outcomes</strong> — especially in sensitive domains like health and justice. Investing in data cleaning increases model robustness, reduces bias and allows algorithms to extract meaningful patterns.</p>
+    </div>
+
+    <!-- ===== VIDEO ===== -->
+    <h2>🎬 Watch: Cleaning Data</h2>
+    <p style="color:#4a6a85; font-size:0.95rem;">Watch this before reading the techniques below. Note down: what data quality problems are mentioned, and how each is handled.</p>
+
+    <div class="video-single">
+        <h4>Computerphile — Data Analysis 3: Cleaning Data</h4>
+        <div class="ratio">
+            <iframe src="https://www.youtube.com/embed/zVImIQuqjQ0" title="Computerphile — Data Analysis 3: Cleaning Data" allowfullscreen></iframe>
+        </div>
+        <p>An introduction to the data cleaning process in real-world data analysis.</p>
+    </div>
+
+    <!-- ===== IMPACT OF DATA QUALITY ===== -->
+    <h2>📉 The Impact of Data Quality</h2>
+
+    <table>
+        <tr><th>Poor data quality leads to…</th><th>Why</th></tr>
+        <tr><td><strong>Lower accuracy</strong></td><td>The model learns noise instead of real patterns.</td></tr>
+        <tr><td><strong>Increased variance / overfitting</strong></td><td>The model memorises anomalies and fails to generalise.</td></tr>
+        <tr><td><strong>Misleading feature importance</strong></td><td>Corrupted features distort correlations.</td></tr>
+        <tr><td><strong>Longer training times</strong></td><td>The optimiser wastes effort fitting noise.</td></tr>
+        <tr><td><strong>Biased or unethical outcomes</strong></td><td>Duplicates or skewed samples over-represent groups.</td></tr>
+    </table>
+
+    <!-- ===== CORE CLEANING TECHNIQUES ===== -->
+    <h2>🧹 Core Data Cleaning Techniques</h2>
+
+    <div class="method-grid">
+        <div class="method-card static-card">
+            <h5><span class="method-icon">📊</span> 1. Handling Outliers</h5>
+            <ul class="step-list">
+                <li><strong>What:</strong> Values that lie far outside the normal range of the data.</li>
+                <li><strong>Detection:</strong> Statistical (z-score, IQR method) or visual (box plots, scatter plots).</li>
+                <li><strong>Treatment:</strong> Remove if due to error; cap (clipping) to within bounds; or transform (e.g. log scale).</li>
+            </ul>
+        </div>
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">👯</span> 2. Duplicate Data</h5>
+            <ul class="step-list">
+                <li><strong>Problem:</strong> Duplicates over-emphasise certain examples and bias the model.</li>
+                <li><strong>Identification:</strong> Hash functions or row comparisons — exact or near-duplicates.</li>
+                <li><strong>Consolidation:</strong> Average, sum, or select the most recent record.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="method-grid">
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">❌</span> 3. Incorrect Data</h5>
+            <ul class="step-list">
+                <li><strong>Examples:</strong> Misspelled labels, numerical typos, corrupted fields.</li>
+                <li><strong>Detection:</strong> Cross-validation with external datasets; domain rules (e.g. age cannot be negative).</li>
+                <li><strong>Correction:</strong> Manual inspection or rule-based correction.</li>
+            </ul>
+        </div>
+        <div class="method-card static-card">
+            <h5><span class="method-icon">🗑️</span> 4. Irrelevant Data</h5>
+            <ul class="step-list">
+                <li><strong>Why:</strong> Irrelevant features introduce noise and slow learning.</li>
+                <li><strong>Technique:</strong> Feature selection — correlation analysis, mutual information.</li>
+                <li><strong>Note:</strong> This overlaps with A4.2.2 Feature Selection.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="method-grid">
+        <div class="method-card static-card">
+            <h5><span class="method-icon">🔧</span> 5. Improperly Formatted Data</h5>
+            <ul class="step-list">
+                <li><strong>Problem:</strong> Inconsistent formats — date-time fields, units of measurement.</li>
+                <li><strong>Solution:</strong> Use parsers and converters to unify formats (e.g. YYYY-MM-DD).</li>
+                <li><strong>Units:</strong> Ensure consistency — e.g. convert inches to centimetres.</li>
+            </ul>
+        </div>
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">🕳️</span> 6. Missing Data</h5>
+            <ul class="step-list">
+                <li><strong>Deletion:</strong> Drop rows or columns — only when data loss is minimal.</li>
+                <li><strong>Imputation:</strong> Mean / median / mode, forward-fill (time series), KNN imputation, regression-based prediction.</li>
+                <li><strong>Predictive modelling:</strong> Train a secondary model to predict the missing values.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===== NORMALIZATION VS STANDARDIZATION ===== -->
+    <h2>📐 Normalization vs. Standardization</h2>
+
+    <table>
+        <tr><th></th><th>Normalization (Min-Max)</th><th>Standardization (Z-Score)</th></tr>
+        <tr><td><strong>Formula</strong></td><td><code>x' = (x − min) / (max − min)</code></td><td><code>x' = (x − μ) / σ</code></td></tr>
+        <tr><td><strong>Range</strong></td><td>[0, 1]</td><td>Mean = 0, standard deviation = 1</td></tr>
+        <tr><td><strong>Use case</strong></td><td>Neural networks, KNN, SVM with RBF kernels</td><td>Logistic regression, linear regression — algorithms assuming Gaussian distribution</td></tr>
+    </table>
+
+    <!-- ===== ACTIVITY 1: DIRTY DATA FIXER ===== -->
+    <h2>🎯 Activity 1: Fix the Dirty Data</h2>
+    <p>Each row shows a data quality problem. Choose the technique that best fixes it. Check your answers when you're done.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">What cleaning technique is needed?</div>
+        <div id="dirtyZone"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkDirty()">Check answers</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildDirty()">Reset</button>
+        </div>
+        <p id="dirtyScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== ACTIVITY 2: SCALE CONVERTER ===== -->
+    <h2>🎯 Activity 2: Scale Converter</h2>
+    <p>Enter a value and see how it is transformed by normalization (min-max) and standardization (z-score). The bars show where the value sits on the transformed scale.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Min-Max vs Z-Score</div>
+        <div class="scale-input-row">
+            <label for="scaleInput" style="font-weight:600; color:#0b2a4a; font-size:0.9rem;">Your value (x):</label>
+            <input type="number" id="scaleInput" value="50" step="1">
+        </div>
+        <p style="font-size:0.82rem; color:#64748b; margin-top:0.4rem;">Dataset: min = 0, max = 100, mean (μ) = 40, standard deviation (σ) = 15.</p>
+
+        <div class="scale-grid">
+            <div class="scale-card">
+                <h4>Normalization (Min-Max)</h4>
+                <div class="scale-formula">x' = (x − min) / (max − min)</div>
+                <div class="scale-value" id="normValue">0.50</div>
+                <div class="scale-bar"><div class="fill" id="normFill" style="width:50%"></div></div>
+            </div>
+            <div class="scale-card">
+                <h4>Standardization (Z-Score)</h4>
+                <div class="scale-formula">x' = (x − μ) / σ</div>
+                <div class="scale-value" id="zValue">0.67</div>
+                <div class="scale-bar"><div class="fill" id="zFill" style="width:50%"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ACTIVITY 3: OUTLIER INSPECTOR ===== -->
+    <h2>🎯 Activity 3: Outlier Inspector</h2>
+    <p>This dataset has 12 points, one of which is an outlier. Try removing, capping or transforming it and see the effect on the range.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">What happens to the model if you…</div>
+        <div class="inspector-grid">
+            <div class="inspector-card">
+                <h4>Data points</h4>
+                <div class="dot-plot" id="dotPlot"></div>
+                <div class="inspector-actions">
+                    <button onclick="inspectorAction('remove')">Remove outlier</button>
+                    <button onclick="inspectorAction('cap')">Cap outlier</button>
+                    <button onclick="inspectorAction('transform')">Log-transform</button>
+                    <button class="ghost" onclick="inspectorAction('reset')">Reset</button>
+                </div>
+            </div>
+            <div class="inspector-card">
+                <h4>Effect on the range</h4>
+                <div id="rangeInfo" style="font-size:0.9rem;"></div>
+                <div class="inspector-note" id="rangeNote"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== EXAM ANALYSIS ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">A hospital is training a machine learning model to predict patient readmission risk from a dataset of 50,000 patient records. The dataset contains duplicate records, several missing values in the age field, some ages recorded as negative numbers, and one extremely high blood pressure reading. The dataset also has features measured on very different scales (age in years, weight in kilograms, blood pressure in mmHg).</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Describe the data cleaning steps the hospital should take to prepare this dataset for training. (6 marks)</p>
+
+        <button class="vocab-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>1. Remove or consolidate duplicate records:</strong> Identify exact or near-duplicate rows (using hash functions or row comparisons) and consolidate them (e.g. average, or select the most recent record) so certain patients are not over-represented.<br><br>
+            <strong>2. Correct incorrect data:</strong> Negative ages are clearly errors. Apply domain rules (age cannot be negative) to detect them and correct or remove them.<br><br>
+            <strong>3. Handle missing values:</strong> Age has several missing values. Either delete rows (only if the number of missing values is small) or impute — e.g. replace with the mean or median age, or use KNN / regression-based imputation.<br><br>
+            <strong>4. Handle outliers:</strong> The extremely high blood pressure reading is an outlier. Detect it statistically (z-score or IQR) or visually (box plot). If it is a data error, remove it; if it is genuine, cap it or transform it (e.g. log scale).<br><br>
+            <strong>5. Normalize or standardize features:</strong> The features are on very different scales. Apply min-max normalization or z-score standardization so distance-based or gradient-based algorithms are not dominated by large-valued features.<br><br>
+            <strong>Conclusion:</strong> Cleaning the data before training improves model accuracy, reduces overfitting, and avoids biased predictions.
+        </div>
+    </div>
+
+    <!-- ===== TASKS ===== -->
+    <h2>📖 Your Tasks</h2>
+    <div class="task-block">
+        <div class="task-row">
+            <span class="task-step">1</span>
+            <span class="task-desc">
+                <strong>Read &amp; Learn</strong> — Use the resources below to build your understanding of data cleaning.
+                <div class="task-1-resources">
+                    <span class="pill"><a href="https://faq.computersciencewiki.org/index.php/home/article/a4.2.1-describe-the-significance-of-data-cleaning-hl-only" target="_blank">🌐 CS Wiki (A4.2.1)</a></span>
+                    <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vSAfdjdd2pl48vdHvZWiaL2pKW9xS-74LCF6P-sedIdrxWhwhegUf8Matd0jMzSJlN3uQJPsGC6bC4p/pub?start=false&loop=false&delayms=3000&slide=id.h2b394114034a539c_0_1" target="_blank">📊 Lesson Slides (A4.2.1 &amp; 4.2.2)</a></span>
+                    <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vTrCvwCKiy-7xj45sVsNXDslLCrJOg1Teyvy66cLPW69maL5QBzbJYb2hwahqwKBCtIGJW-vI9w9tSi/pub?start=false&loop=false&delayms=3000&slide=id.g3ab61963dd6_0_93" target="_blank">📊 Data Preprocessing (HL)</a></span>
+                </div>
+                <span style="font-size:0.9rem; color:#4a6a85; display:block; margin-top:8px;">Focus on the <em>detail</em>: for each cleaning technique, know what the problem is, how to detect it, and how to treat it.</span>
+            </span>
+        </div>
+        <div class="task-row task-starter">
+            <span class="task-step">2</span>
+            <span class="task-desc">
+                <strong>Complete the Starter Activity</strong> — Work through the <strong>Describe</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vSAfdjdd2pl48vdHvZWiaL2pKW9xS-74LCF6P-sedIdrxWhwhegUf8Matd0jMzSJlN3uQJPsGC6bC4p/pub?start=false&loop=false&delayms=3000&slide=id.h2b394114034a539c_0_1" target="_blank">Lesson Slides</a>.<br>
+                Use <span class="code-lab-link"><a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank">🐍 Python Code Lab</a></span> to write your answers in a text file.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">3</span>
+            <span class="task-desc">
+                <strong>Deliberate Practice</strong> — Write a <strong>Describe</strong> answer to this question:<br>
+                <em>“Describe the significance of data cleaning in machine learning. In your answer, refer to at least four cleaning techniques and explain why normalization and standardization are important preprocessing steps.”</em><br><br>
+                Make sure to cover outliers, duplicates, missing data and incorrect data, as well as the impact on model performance.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">4</span>
+            <span class="task-desc"><strong>Plenary</strong> — Test yourself with the Blooket and try the self-marking quiz below.</span>
+        </div>
+    </div>
+
+    <div class="interactive-box">
+        <h3 style="margin-top:0;">Self-Marking Quiz</h3>
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 8</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="A4.1.2.html">← Previous: A4.1.2</a>
+        <a href="A4.2.2.html">Next: A4.2.2 →</a>
+    </div>
+
+    <div class="footer-meta">
+        A4.2.1 – Describe the significance of data cleaning (HL only) • IB Computer Science • Year 12
+    </div>
+</div>
+
+<script>
+// ==================== ACTIVITY 1: DIRTY DATA FIXER ====================
+const DIRTY_ITEMS = [
+    { bad: "Age = −5", answer: "Incorrect data — apply a domain rule and correct or remove" },
+    { bad: "Blood pressure = 4,000 (others 80–140)", answer: "Outlier — detect (z-score / IQR) and cap, transform or remove" },
+    { bad: "Two identical rows for the same patient", answer: "Duplicate — identify and consolidate" },
+    { bad: "Age field blank for 120 rows", answer: "Missing data — delete rows or impute (mean/median)" },
+    { bad: "Date stored as '03/04/21' and '2021-04-03'", answer: "Improperly formatted — parse and unify to one format" },
+    { bad: "A column with the customer's middle name", answer: "Irrelevant data — filter out with feature selection" }
+];
+
+const DIRTY_OPTIONS = [
+    "Outlier — detect (z-score / IQR) and cap, transform or remove",
+    "Duplicate — identify and consolidate",
+    "Incorrect data — apply a domain rule and correct or remove",
+    "Missing data — delete rows or impute (mean/median)",
+    "Improperly formatted — parse and unify to one format",
+    "Irrelevant data — filter out with feature selection"
+];
+
+function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildDirty() {
+    const zone = document.getElementById('dirtyZone');
+    zone.innerHTML = '';
+    document.getElementById('dirtyScore').textContent = '';
+    DIRTY_ITEMS.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'dirty-row';
+        row.dataset.index = i;
+        const opts = shuffle(DIRTY_OPTIONS).map(o => `<option value="${o}">${o}</option>`).join('');
+        row.innerHTML = `
+            <div>
+                <div class="dirty-cell">${item.bad}</div>
+                <div class="dirty-feedback" data-fb="${i}"></div>
+            </div>
+            <div>
+                <select data-dirty="${i}"><option value="">— choose a cleaning technique —</option>${opts}</select>
+            </div>
+        `;
+        zone.appendChild(row);
+    });
+}
+
+function checkDirty() {
+    let correct = 0;
+    document.querySelectorAll('#dirtyZone .dirty-row').forEach(row => {
+        const i = +row.dataset.index;
+        const sel = row.querySelector('select');
+        const fb = row.querySelector('.dirty-feedback');
+        row.classList.remove('correct', 'wrong');
+        fb.style.color = '';
+        if (!sel.value) { fb.textContent = 'Not answered.'; return; }
+        if (sel.value === DIRTY_ITEMS[i].answer) {
+            correct++;
+            row.classList.add('correct');
+            fb.style.color = '#1a6b33';
+            fb.textContent = '✓ Correct';
+        } else {
+            row.classList.add('wrong');
+            fb.style.color = '#b21f1f';
+            fb.textContent = '✗ Not quite — think about what kind of data problem this is.';
+        }
+    });
+    document.getElementById('dirtyScore').textContent = `Score: ${correct} / ${DIRTY_ITEMS.length}`;
+}
+
+// ==================== ACTIVITY 2: SCALE CONVERTER ====================
+function updateScale() {
+    const x = parseFloat(document.getElementById('scaleInput').value);
+    const min = 0, max = 100, mean = 40, sd = 15;
+
+    if (isNaN(x)) {
+        document.getElementById('normValue').textContent = '—';
+        document.getElementById('zValue').textContent = '—';
+        document.getElementById('normFill').style.width = '0%';
+        document.getElementById('zFill').style.width = '0%';
+        return;
+    }
+
+    const norm = (x - min) / (max - min);
+    const z = (x - mean) / sd;
+
+    document.getElementById('normValue').textContent = norm.toFixed(2);
+    document.getElementById('zValue').textContent = z.toFixed(2);
+
+    // For visual fill: norm maps 0..1; z maps roughly -3..3
+    document.getElementById('normFill').style.width = Math.max(0, Math.min(100, norm * 100)) + '%';
+    document.getElementById('zFill').style.width = Math.max(0, Math.min(100, ((z + 3) / 6) * 100)) + '%';
+}
+
+// ==================== ACTIVITY 3: OUTLIER INSPECTOR ====================
+const DOT_VALUES = [2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 45];
+
+function renderDots(values) {
+    const plot = document.getElementById('dotPlot');
+    plot.innerHTML = '';
+    values.forEach(v => {
+        const d = document.createElement('div');
+        d.className = 'dot';
+        if (v > 20) d.classList.add('outlier');
+        d.title = v;
+        plot.appendChild(d);
+    });
+}
+
+function rangeSummary(values) {
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const mean = values.reduce((a, b) => a + b, 0) / values.length;
+    return { min, max, mean };
+}
+
+function inspectorAction(action) {
+    let values = DOT_VALUES.slice();
+    let note = '';
+
+    if (action === 'remove') {
+        values = values.filter(v => v <= 20);
+        note = 'Removing the outlier shrinks the range dramatically — the model now sees the "normal" range clearly. Risk: if the outlier was genuine, you lose information.';
+    } else if (action === 'cap') {
+        values = values.map(v => v > 20 ? 10 : v);
+        note = 'Capping (clipping) keeps the point but limits its influence. The range is now much smaller — a good compromise if the outlier is real but extreme.';
+    } else if (action === 'transform') {
+        values = values.map(v => Math.log2(v + 1));
+        note = 'A log transform compresses large values, making the distribution closer to normal. The range is now much smaller, and the outlier no longer dominates.';
+    } else {
+        note = 'Original data: one extreme value (45) inflates the range and distorts the mean.';
+    }
+
+    renderDots(values);
+    const r = rangeSummary(values);
+    document.getElementById('rangeInfo').innerHTML =
+        `Min: <strong>${r.min.toFixed(1)}</strong><br>Max: <strong>${r.max.toFixed(1)}</strong><br>Range: <strong>${(r.max - r.min).toFixed(1)}</strong><br>Mean: <strong>${r.mean.toFixed(2)}</strong>`;
+    document.getElementById('rangeNote').textContent = note;
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ (correct option position varies: 0, 2, 1, 3, 2, 0, 3, 1) ====================
+const QUIZ = [
+    {
+        q: "Which of these is a consequence of poor data quality in a machine learning model?",
+        opts: ["Lower accuracy on unseen test data", "The model always trains faster", "Better generalisation", "Higher interpretability"],
+        a: 0,
+        why: "Poor data quality leads to lower accuracy on both training and unseen test data — the model learns noise instead of real patterns."
+    },
+    {
+        q: "Which method detects outliers statistically?",
+        opts: ["Averaging", "Z-score or IQR method", "Hash functions", "Forward fill"],
+        a: 2,
+        why: "Outliers can be detected statistically using the z-score or the IQR method, or visually using box plots and scatter plots."
+    },
+    {
+        q: "What is imputation?",
+        opts: ["Removing rows with missing values", "Replacing missing values with an estimated value (e.g. mean or median)", "Deleting duplicate records", "Converting units of measurement"],
+        a: 1,
+        why: "Imputation replaces missing values with an estimate — mean, median, mode, forward-fill, KNN, or regression-based prediction."
+    },
+    {
+        q: "When is deletion an appropriate strategy for missing data?",
+        opts: ["Always — it is the simplest approach", "When the dataset is large and the missing values are few", "When the data is numeric", "When the data is unlabelled"],
+        a: 3,
+        why: "Deletion is only appropriate when data loss is minimal — i.e. the missing values are a very small fraction of the dataset."
+    },
+    {
+        q: "What range does normalization (min-max scaling) produce?",
+        opts: ["Mean 0, standard deviation 1", "−1 to 1", "0 to 1", "Any range"],
+        a: 2,
+        why: "Min-max normalization scales values to the range [0, 1]. Standardization produces mean 0 and standard deviation 1."
+    },
+    {
+        q: "Which formula is used for standardization?",
+        opts: ["x' = (x − μ) / σ", "x' = (x − min) / (max − min)", "x' = x²", "x' = log(x)"],
+        a: 0,
+        why: "Standardization (z-score scaling) uses x' = (x − μ) / σ, giving a mean of 0 and standard deviation of 1."
+    },
+    {
+        q: "Why are duplicates a problem in a training dataset?",
+        opts: ["They make the data too small", "They always cause syntax errors", "They are impossible to detect", "They over-emphasise certain examples and bias the model"],
+        a: 3,
+        why: "Duplicates over-represent certain examples, which biases the model toward those examples."
+    },
+    {
+        q: "Which algorithm benefits most from normalization?",
+        opts: ["Decision trees", "KNN and SVM with RBF kernels", "Random forests", "Naive Bayes"],
+        a: 1,
+        why: "Distance-based algorithms like KNN and SVM with RBF kernels are sensitive to feature scale, so normalization (min-max scaling) is important."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+// ==================== INIT ====================
+buildDirty();
+updateScale();
+document.getElementById('scaleInput').addEventListener('input', updateScale);
+renderDots(DOT_VALUES);
+inspectorAction('reset');
+buildQuiz();
+</script>
+</body>
+</html>
