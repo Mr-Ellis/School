@@ -411,7 +411,7 @@
             font-size: 0.9rem;
         }
 
-        /* ===== NEW: Outlier & Duplicate Inspector ===== */
+        /* ===== NEW: Outlier Inspector (simplified) ===== */
         .inspector-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -431,21 +431,30 @@
         }
         .dot-plot {
             display: flex;
-            align-items: center;
-            gap: 4px;
+            align-items: flex-end;
+            gap: 5px;
             flex-wrap: wrap;
-            margin: 0.6rem 0;
-            min-height: 32px;
+            margin: 0.8rem 0;
+            min-height: 90px;
         }
-        .dot {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
+        .dot-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .dot-bar {
+            width: 18px;
             background: #1a5f87;
-            transition: .3s;
+            border-radius: 4px 4px 0 0;
+            transition: height .4s;
         }
-        .dot.outlier { background: #b21f1f; }
-        .dot.removed { opacity: 0.15; }
+        .dot-bar.outlier { background: #b21f1f; }
+        .dot-label {
+            font-size: 0.62rem;
+            color: #64748b;
+            font-weight: 600;
+        }
         .inspector-actions {
             display: flex;
             gap: 0.5rem;
@@ -468,9 +477,13 @@
             border: 1px solid #1a5f87;
         }
         .inspector-note {
-            font-size: 0.78rem;
-            color: #64748b;
-            margin-top: 0.5rem;
+            font-size: 0.82rem;
+            color: #334155;
+            margin-top: 0.6rem;
+            background: #fff;
+            border-left: 3px solid #1a5f87;
+            padding: 0.5rem 0.7rem;
+            border-radius: 0 6px 6px 0;
         }
 
         /* ===== Single centred video card ===== */
@@ -538,6 +551,35 @@
         }
         .vocab-btn:hover { background: #134f75; }
 
+        /* ===== Plain-English Scaling explainer ===== */
+        .scale-explain-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .scale-explain {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+        }
+        .scale-explain h4 {
+            color: #0b2a4a;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+        .scale-explain p { font-size: 0.9rem; color: #334155; margin-bottom: 0.5rem; }
+        .scale-explain .worked {
+            background: #eef4fc;
+            border-left: 3px solid #1a5f87;
+            border-radius: 0 6px 6px 0;
+            padding: 0.5rem 0.7rem;
+            font-size: 0.82rem;
+            font-family: 'Courier New', monospace;
+            color: #0b2a4a;
+        }
+
         @media (max-width: 700px) {
             .container { padding: 20px; }
             h1 { font-size: 1.8rem; }
@@ -548,6 +590,7 @@
             .dirty-row { grid-template-columns: 1fr; }
             .scale-grid { grid-template-columns: 1fr; }
             .inspector-grid { grid-template-columns: 1fr; }
+            .scale-explain-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -681,14 +724,40 @@
         </div>
     </div>
 
-    <!-- ===== NORMALIZATION VS STANDARDIZATION ===== -->
+    <!-- ===== NORMALIZATION VS STANDARDIZATION (plain English) ===== -->
     <h2>📐 Normalization vs. Standardization</h2>
+
+    <p>Why do we need these? Imagine a dataset with two features: <strong>age</strong> (range 0–90) and <strong>income</strong> (range 0–100,000). A distance-based algorithm like KNN measures how "far apart" two patients are. Because income's numbers are so much bigger, income would dominate the distance calculation and age would be almost ignored. <strong>Both normalization and standardization fix this by putting every feature on a comparable scale.</strong></p>
+
+    <div class="scale-explain-grid">
+        <div class="scale-explain">
+            <h4>🔹 Normalization (Min-Max Scaling)</h4>
+            <p><strong>In plain English:</strong> Squash every value into the range 0 to 1. The smallest value becomes 0, the largest becomes 1, and everything else is placed proportionally in between.</p>
+            <p><strong>Use it when:</strong> You know the min and max, and you need values strictly between 0 and 1 — e.g. for neural networks, KNN, or SVM with RBF kernels.</p>
+            <div class="worked">
+                x' = (x − min) / (max − min)<br>
+                Example: ages 20–80, value 50<br>
+                x' = (50 − 20) / (80 − 20) = 30/60 = <strong>0.5</strong>
+            </div>
+        </div>
+        <div class="scale-explain">
+            <h4>🔹 Standardization (Z-Score Scaling)</h4>
+            <p><strong>In plain English:</strong> Shift and scale the data so the average becomes 0 and the spread (standard deviation) becomes 1. A value of +2 means "two standard deviations above average".</p>
+            <p><strong>Use it when:</strong> The data is roughly bell-shaped (Gaussian), or you're using algorithms that assume this — e.g. logistic regression, linear regression.</p>
+            <div class="worked">
+                x' = (x − μ) / σ<br>
+                Example: mean 40, SD 15, value 50<br>
+                x' = (50 − 40) / 15 = 10/15 ≈ <strong>0.67</strong>
+            </div>
+        </div>
+    </div>
 
     <table>
         <tr><th></th><th>Normalization (Min-Max)</th><th>Standardization (Z-Score)</th></tr>
+        <tr><td><strong>What it does</strong></td><td>Rescales to 0–1</td><td>Centres on 0, spread of 1</td></tr>
         <tr><td><strong>Formula</strong></td><td><code>x' = (x − min) / (max − min)</code></td><td><code>x' = (x − μ) / σ</code></td></tr>
-        <tr><td><strong>Range</strong></td><td>[0, 1]</td><td>Mean = 0, standard deviation = 1</td></tr>
-        <tr><td><strong>Use case</strong></td><td>Neural networks, KNN, SVM with RBF kernels</td><td>Logistic regression, linear regression — algorithms assuming Gaussian distribution</td></tr>
+        <tr><td><strong>Range</strong></td><td>[0, 1]</td><td>Mean = 0, SD = 1</td></tr>
+        <tr><td><strong>Use case</strong></td><td>Neural networks, KNN, SVM with RBF kernels</td><td>Logistic regression, linear regression</td></tr>
     </table>
 
     <!-- ===== ACTIVITY 1: DIRTY DATA FIXER ===== -->
@@ -733,15 +802,15 @@
         </div>
     </div>
 
-    <!-- ===== ACTIVITY 3: OUTLIER INSPECTOR ===== -->
+    <!-- ===== ACTIVITY 3: OUTLIER INSPECTOR (simplified) ===== -->
     <h2>🎯 Activity 3: Outlier Inspector</h2>
-    <p>This dataset has 12 points, one of which is an outlier. Try removing, capping or transforming it and see the effect on the range.</p>
+    <p>This dataset has 12 values. Most are between 2 and 9, but one value is 45 — a clear outlier. Use the buttons to see how different treatments change the data.</p>
 
     <div class="interactive-box">
-        <div class="interactive-title">What happens to the model if you…</div>
+        <div class="interactive-title">What happens to the data if you…</div>
         <div class="inspector-grid">
             <div class="inspector-card">
-                <h4>Data points</h4>
+                <h4>Data points (bar height = value)</h4>
                 <div class="dot-plot" id="dotPlot"></div>
                 <div class="inspector-actions">
                     <button onclick="inspectorAction('remove')">Remove outlier</button>
@@ -789,7 +858,6 @@
                 <div class="task-1-resources">
                     <span class="pill"><a href="https://faq.computersciencewiki.org/index.php/home/article/a4.2.1-describe-the-significance-of-data-cleaning-hl-only" target="_blank">🌐 CS Wiki (A4.2.1)</a></span>
                     <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vSAfdjdd2pl48vdHvZWiaL2pKW9xS-74LCF6P-sedIdrxWhwhegUf8Matd0jMzSJlN3uQJPsGC6bC4p/pub?start=false&loop=false&delayms=3000&slide=id.h2b394114034a539c_0_1" target="_blank">📊 Lesson Slides (A4.2.1 &amp; 4.2.2)</a></span>
-                    <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vTrCvwCKiy-7xj45sVsNXDslLCrJOg1Teyvy66cLPW69maL5QBzbJYb2hwahqwKBCtIGJW-vI9w9tSi/pub?start=false&loop=false&delayms=3000&slide=id.g3ab61963dd6_0_93" target="_blank">📊 Data Preprocessing (HL)</a></span>
                 </div>
                 <span style="font-size:0.9rem; color:#4a6a85; display:block; margin-top:8px;">Focus on the <em>detail</em>: for each cleaning technique, know what the problem is, how to detect it, and how to treat it.</span>
             </span>
@@ -797,7 +865,7 @@
         <div class="task-row task-starter">
             <span class="task-step">2</span>
             <span class="task-desc">
-                <strong>Complete the Starter Activity</strong> — Work through the <strong>Describe</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vSAfdjdd2pl48vdHvZWiaL2pKW9xS-74LCF6P-sedIdrxWhwhegUf8Matd0jMzSJlN3uQJPsGC6bC4p/pub?start=false&loop=false&delayms=3000&slide=id.h2b394114034a539c_0_1" target="_blank">Lesson Slides</a>.<br>
+                <strong>Complete the Starter Activity</strong> — Work through the <strong>Describe</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vTrCvwCKiy-7xj45sVsNXDslLCrJOg1Teyvy66cLPW69maL5QBzbJYb2hwahqwKBCtIGJW-vI9w9tSi/pub?start=false&loop=false&delayms=3000&slide=id.g3ab61963dd6_0_93" target="_blank">Lesson Slides</a>.<br>
                 Use <span class="code-lab-link"><a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank">🐍 Python Code Lab</a></span> to write your answers in a text file.
             </span>
         </div>
@@ -926,7 +994,6 @@ function updateScale() {
     document.getElementById('normValue').textContent = norm.toFixed(2);
     document.getElementById('zValue').textContent = z.toFixed(2);
 
-    // For visual fill: norm maps 0..1; z maps roughly -3..3
     document.getElementById('normFill').style.width = Math.max(0, Math.min(100, norm * 100)) + '%';
     document.getElementById('zFill').style.width = Math.max(0, Math.min(100, ((z + 3) / 6) * 100)) + '%';
 }
@@ -937,12 +1004,22 @@ const DOT_VALUES = [2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 45];
 function renderDots(values) {
     const plot = document.getElementById('dotPlot');
     plot.innerHTML = '';
+    const maxVal = Math.max(...values, 1);
     values.forEach(v => {
-        const d = document.createElement('div');
-        d.className = 'dot';
-        if (v > 20) d.classList.add('outlier');
-        d.title = v;
-        plot.appendChild(d);
+        const wrap = document.createElement('div');
+        wrap.className = 'dot-wrap';
+        const bar = document.createElement('div');
+        bar.className = 'dot-bar';
+        if (v > 20) bar.classList.add('outlier');
+        const height = Math.max(4, (v / maxVal) * 75);
+        bar.style.height = height + 'px';
+        bar.title = 'Value: ' + v;
+        const label = document.createElement('div');
+        label.className = 'dot-label';
+        label.textContent = v > 20 ? '45' : '';
+        wrap.appendChild(bar);
+        wrap.appendChild(label);
+        plot.appendChild(wrap);
     });
 }
 
