@@ -1,1 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A4.1.1 Types of Machine Learning</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#1c2430; --muted:#5b6b7f;
+    --accent:#2f6fed; --accent-soft:#e8effd; --good:#1e8e5a; --bad:#c0392b;
+    --line:#dde3ec; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6;
+  }
+  header.page{
+    background:linear-gradient(135deg,#1c2a44,#2f4a7a); color:#fff;
+    padding:2.2rem 1.25rem 1.9rem;
+  }
+  header.page .wrap{max-width:960px;margin:0 auto}
+  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin:0 0 .4rem}
+  h1{margin:0 0 .5rem;font-size:1.9rem;line-height:1.2}
+  header.page p{margin:0;opacity:.9;max-width:64ch}
+  main{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+  section{margin:2rem 0}
+  h2{font-size:1.3rem;margin:0 0 .8rem;display:flex;align-items:center;gap:.5rem}
+  h2::before{content:"";width:6px;height:1.1em;background:var(--accent);border-radius:3px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .grid{display:grid;gap:1rem}
+  @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}}
+  ul.objectives{margin:0;padding-left:1.2rem}
+  ul.objectives li{margin:.35rem 0}
 
+  /* Accordion cards */
+  details.ml{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:.75rem;overflow:hidden}
+  details.ml summary{
+    cursor:pointer;padding:.9rem 1.1rem;font-weight:600;display:flex;align-items:center;gap:.7rem;
+    list-style:none;user-select:none;
+  }
+  details.ml summary::-webkit-details-marker{display:none}
+  details.ml summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:var(--accent);font-weight:400}
+  details.ml[open] summary::after{content:"–"}
+  details.ml[open] summary{border-bottom:1px solid var(--line);background:var(--accent-soft)}
+  .tag{font-size:.72rem;background:var(--accent);color:#fff;border-radius:999px;padding:.15rem .55rem;font-weight:600;letter-spacing:.03em}
+  .ml-body{padding:1rem 1.1rem 1.2rem}
+  .ml-body dl{margin:0}
+  .ml-body dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-top:.8rem}
+  .ml-body dt:first-child{margin-top:0}
+  .ml-body dd{margin:.15rem 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.3rem}
+  .chip{font-size:.82rem;background:#eef2f8;border:1px solid var(--line);border-radius:999px;padding:.12rem .6rem}
+
+  /* Matching activity */
+  .match-row{display:grid;gap:.6rem;margin-bottom:.9rem;padding:.8rem;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+  @media(min-width:720px){.match-row{grid-template-columns:1.1fr 1fr;align-items:center}}
+  .match-row .scenario{font-size:.94rem}
+  select{padding:.5rem .6rem;border-radius:8px;border:1px solid #c6d0de;font-size:.9rem;background:#fff;width:100%}
+  select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .match-row.correct{border-color:var(--good);background:#f1faf5}
+  .match-row.wrong{border-color:var(--bad);background:#fdf3f2}
+  .feedback{font-size:.85rem;margin-top:.4rem;font-weight:600}
+  .feedback.ok{color:var(--good)} .feedback.no{color:var(--bad)}
+  button{
+    background:var(--accent);color:#fff;border:0;border-radius:9px;padding:.65rem 1.2rem;
+    font-size:.92rem;font-weight:600;cursor:pointer;transition:.15s;
+  }
+  button:hover{background:#1c56c9}
+  button.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  button.ghost:hover{background:var(--accent-soft)}
+  .scoreline{margin-top:.8rem;font-weight:600}
+
+  /* Application cards */
+  .app-grid{display:grid;gap:.85rem}
+  @media(min-width:640px){.app-grid{grid-template-columns:1fr 1fr}}
+  .app{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+  .app h3{margin:0 0 .3rem;font-size:1rem}
+  .app p{margin:0;font-size:.9rem;color:var(--muted)}
+  .app .chip{margin-top:.5rem}
+
+  /* Quiz */
+  .q{border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;background:var(--card);margin-bottom:.85rem}
+  .q p.stem{margin:0 0 .65rem;font-weight:600}
+  .q label{display:block;padding:.4rem .55rem;border-radius:8px;cursor:pointer;font-size:.93rem}
+  .q label:hover{background:#f2f6fd}
+  .q input{margin-right:.55rem}
+  .q .mark{font-size:.88rem;font-weight:600;margin-top:.5rem;min-height:1.2em}
+  .q .mark.ok{color:var(--good)} .q .mark.no{color:var(--bad)}
+
+  /* Glossary */
+  .gloss{display:grid;gap:.6rem}
+  @media(min-width:720px){.gloss{grid-template-columns:1fr 1fr}}
+  .gloss div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;font-size:.9rem}
+  .gloss strong{color:var(--accent)}
+
+  footer{text-align:center;color:var(--muted);font-size:.82rem;padding:1.5rem}
+  details.teacher{background:#fff;border:1px dashed #b9c6d8;border-radius:12px;padding:.7rem 1rem;margin-top:1rem}
+  details.teacher summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+
+<header class="page">
+  <div class="wrap">
+    <p class="eyebrow">IB DP Computer Science · A4.1.1</p>
+    <h1>Types of Machine Learning</h1>
+    <p>Describe the different approaches to machine learning — supervised, unsupervised, reinforcement, deep and transfer learning — and explain how each is applied in the real world.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- OBJECTIVES -->
+  <section class="card">
+    <h2>Learning objectives</h2>
+    <ul class="objectives">
+      <li>Define machine learning and explain why it differs from traditional programming.</li>
+      <li>Describe the five main approaches: <strong>supervised</strong>, <strong>unsupervised</strong>, <strong>reinforcement</strong>, <strong>deep</strong> and <strong>transfer</strong> learning.</li>
+      <li>State the defining characteristic of each approach (data type, feedback, learning mechanism).</li>
+      <li>Identify which approach is being used in a given real-world scenario.</li>
+      <li>Give examples of real-world applications of each approach.</li>
+    </ul>
+  </section>
+
+  <!-- THE FIVE APPROACHES (deliberately non-canonical order) -->
+  <section>
+    <h2>The five approaches</h2>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:-.3rem">Click each card to expand. The order here is <em>not</em> the order of the summary table — use the characteristics, not the position.</p>
+
+    <details class="ml">
+      <summary><span class="tag">01</span> Deep Learning</summary>
+      <div class="ml-body">
+        <dl>
+          <dt>Core idea</dt>
+          <dd>A subfield of machine learning that uses <strong>multi-layered artificial neural networks</strong> to learn complex, hierarchical patterns from large amounts of data.</dd>
+          <dt>How it learns</dt>
+          <dd>Each layer of the network learns representations at increasing levels of abstraction — raw pixels become edges, then shapes, then objects. Feature extraction and decision-making happen in one integrated model.</dd>
+          <dt>Typical architectures</dt>
+          <dd><div class="chips"><span class="chip">CNNs — images</span><span class="chip">RNNs — sequences</span><span class="chip">Transformers — language</span><span class="chip">Autoencoders</span></div></dd>
+          <dt>Watch out for</dt>
+          <dd>It is not a separate *category* in the same sense as supervised/unsupervised — it is a technique that can be used <em>with</em> supervised or unsupervised learning. It needs large datasets and significant compute.</dd>
+          <dt>Applications</dt>
+          <dd><div class="chips"><span class="chip">Medical imaging</span><span class="chip">Facial recognition</span><span class="chip">Machine translation</span><span class="chip">Object detection</span></div></dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="ml">
+      <summary><span class="tag">02</span> Transfer Learning</summary>
+      <div class="ml-body">
+        <dl>
+          <dt>Core idea</dt>
+          <dd>Reuse a model that was trained on one task as the <strong>starting point</strong> for a second, related task.</dd>
+          <dt>How it learns</dt>
+          <dd>A pre-trained model (often trained on a very large dataset such as ImageNet) is adapted to a new, usually much smaller, dataset. Often only the final layers are retrained.</dd>
+          <dt>Why it matters</dt>
+          <dd>Saves time, data and compute. Enables high performance when labelled data for the new task is scarce.</dd>
+          <dt>Applications</dt>
+          <dd><div class="chips"><span class="chip">Medical imaging from small datasets</span><span class="chip">Low-resource language translation</span><span class="chip">Industry-specific chatbots</span><span class="chip">Voice recognition personalisation</span></div></dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="ml">
+      <summary><span class="tag">03</span> Reinforcement Learning</summary>
+      <div class="ml-body">
+        <dl>
+          <dt>Core idea</dt>
+          <dd>An <strong>agent</strong> learns to make decisions by taking <strong>actions</strong> in an <strong>environment</strong> in order to maximise a cumulative <strong>reward</strong>.</dd>
+          <dt>How it learns</dt>
+          <dd>Trial and error. The agent observes the state, acts, receives a reward or penalty, and updates its policy. There are no labelled examples — feedback is delayed and evaluative.</dd>
+          <dt>Key terms</dt>
+          <dd><div class="chips"><span class="chip">Agent</span><span class="chip">Environment</span><span class="chip">State</span><span class="chip">Action</span><span class="chip">Reward</span><span class="chip">Policy</span></div></dd>
+          <dt>Common algorithms</dt>
+          <dd><div class="chips"><span class="chip">Q-learning</span><span class="chip">Deep Q Networks</span><span class="chip">Policy gradient</span></div></dd>
+          <dt>Applications</dt>
+          <dd><div class="chips"><span class="chip">Robotics navigation</span><span class="chip">Game playing (AlphaGo)</span><span class="chip">Autonomous vehicle decisions</span><span class="chip">Energy grid optimisation</span></div></dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="ml">
+      <summary><span class="tag">04</span> Supervised Learning</summary>
+      <div class="ml-body">
+        <dl>
+          <dt>Core idea</dt>
+          <dd>Learns from data that is explicitly <strong>labelled</strong> with the correct output. The model maps inputs (features) to known outputs (labels).</dd>
+          <dt>How it learns</dt>
+          <dd>Training data contains both input and ground truth. The algorithm minimises the difference between its prediction and the label.</dd>
+          <dt>Common algorithms</dt>
+          <dd><div class="chips"><span class="chip">Linear regression</span><span class="chip">Logistic regression</span><span class="chip">Support Vector Machines</span><span class="chip">Decision trees</span><span class="chip">Random forests</span><span class="chip">k-Nearest Neighbours</span></div></dd>
+          <dt>Applications</dt>
+          <dd><div class="chips"><span class="chip">Spam detection</span><span class="chip">Fraud detection</span><span class="chip">Image classification</span><span class="chip">Medical diagnosis</span></div></dd>
+        </dl>
+      </div>
+    </details>
+
+    <details class="ml">
+      <summary><span class="tag">05</span> Unsupervised Learning</summary>
+      <div class="ml-body">
+        <dl>
+          <dt>Core idea</dt>
+          <dd>Learns from <strong>unlabelled</strong> data. The goal is to discover hidden structure — clusters, associations or lower-dimensional representations — without human-provided answers.</dd>
+          <dt>How it learns</dt>
+          <dd>The algorithm explores the data's structure on its own; there is no "correct output" during training.</dd>
+          <dt>Common algorithms</dt>
+          <dd><div class="chips"><span class="chip">k-Means clustering</span><span class="chip">DBSCAN</span><span class="chip">Hierarchical clustering</span><span class="chip">Principal Component Analysis</span></div></dd>
+          <dt>Applications</dt>
+          <dd><div class="chips"><span class="chip">Market basket analysis</span><span class="chip">Customer segmentation</span><span class="chip">Anomaly detection</span><span class="chip">Data compression</span></div></dd>
+        </dl>
+      </div>
+    </details>
+  </section>
+
+  <!-- MATCHING ACTIVITY -->
+  <section>
+    <h2>Match the scenario</h2>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:-.3rem">Choose the approach that best fits each scenario. Options are shuffled — check your answers when you're done.</p>
+    <div id="match-zone" class="card"></div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem">
+      <button id="match-check">Check answers</button>
+      <button id="match-reset" class="ghost">Reset</button>
+    </div>
+    <p class="scoreline" id="match-score"></p>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section>
+    <h2>Real-world applications</h2>
+    <div class="app-grid">
+      <div class="app">
+        <h3>Market basket analysis</h3>
+        <p>Finds products frequently bought together using association rules — typically an unsupervised technique.</p>
+        <span class="chip">Unsupervised</span>
+      </div>
+      <div class="app">
+        <h3>Medical imaging diagnostics</h3>
+        <p>Detects tumours and classifies radiographic scans using deep supervised learning (CNNs).</p>
+        <span class="chip">Deep + Supervised</span>
+      </div>
+      <div class="app">
+        <h3>Natural language processing</h3>
+        <p>Translation, summarisation and chatbot conversation using transformer networks.</p>
+        <span class="chip">Deep Learning</span>
+      </div>
+      <div class="app">
+        <h3>Object detection &amp; classification</h3>
+        <p>CNNs localise and classify objects in real-time video feeds, e.g. in surveillance systems.</p>
+        <span class="chip">Deep Learning</span>
+      </div>
+      <div class="app">
+        <h3>Robotics navigation</h3>
+        <p>Agents optimise paths through trial-and-error interaction with their environment.</p>
+        <span class="chip">Reinforcement</span>
+      </div>
+      <div class="app">
+        <h3>Sentiment analysis</h3>
+        <p>Assesses tone or mood in customer feedback and social media posts.</p>
+        <span class="chip">Supervised / Deep</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section>
+    <h2>Check your understanding</h2>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:-.3rem">Ten questions. Answer options are shuffled each time the page loads — don't rely on the order.</p>
+    <div id="quiz-zone"></div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem">
+      <button id="quiz-check">Mark quiz</button>
+      <button id="quiz-reset" class="ghost">Try again</button>
+    </div>
+    <p class="scoreline" id="quiz-score"></p>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section>
+    <h2>Glossary</h2>
+    <div class="gloss">
+      <div><strong>Feature</strong> — a measurable property of the input data.</div>
+      <div><strong>Label</strong> — the correct output used during supervised learning.</div>
+      <div><strong>Labelled data</strong> — data tagged with the correct output; used in supervised learning.</div>
+      <div><strong>Unlabelled data</strong> — data with no tags; used in unsupervised learning.</div>
+      <div><strong>Agent</strong> — the learner/decision-maker in reinforcement learning.</div>
+      <div><strong>Environment</strong> — the external system the RL agent interacts with.</div>
+      <div><strong>Reward</strong> — feedback signal indicating how well the agent is doing.</div>
+      <div><strong>Artificial neural network (ANN)</strong> — layered, brain-inspired computational model; the basis of deep learning.</div>
+      <div><strong>Overfitting</strong> — model learns noise in training data and fails to generalise.</div>
+      <div><strong>Activation function</strong> — introduces non-linearity in a neural network (e.g. ReLU, sigmoid).</div>
+      <div><strong>Hyperparameter</strong> — setting chosen before training (e.g. learning rate).</div>
+      <div><strong>Model</strong> — a representation learned from data that can make predictions.</div>
+    </div>
+  </section>
+
+  <details class="teacher">
+    <summary>Teacher notes</summary>
+    <p style="font-size:.9rem;color:var(--muted)">This page is designed so that the sequence of definitions does <em>not</em> mirror the summary table on the FAQ page. Discussion prompt: <em>"How would you identify which type of machine learning is being used?"</em> — answer in terms of (1) whether labels exist, (2) whether there is an agent/environment, (3) whether a pre-trained model is being reused, (4) whether a multi-layer neural network is involved. Analogies: supervised ≈ learning with a teacher; unsupervised ≈ exploring a new city without a map.</p>
+  </details>
+
+</main>
+
+<footer>A4.1.1 — Types of Machine Learning · IB DP Computer Science</footer>
+
+<script>
+/* ---------- helpers ---------- */
+function shuffle(a){
+  const arr=a.slice();
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+/* ---------- MATCHING ACTIVITY ---------- */
+const MATCH_ITEMS = [
+  {scenario:"A model is trained on 10,000 emails, each already marked 'spam' or 'not spam'.", answer:"Supervised Learning"},
+  {scenario:"A retailer groups customers by purchasing behaviour without any pre-existing categories.", answer:"Unsupervised Learning"},
+  {scenario:"A robot learns to walk by falling over and receiving a penalty, then being rewarded for standing.", answer:"Reinforcement Learning"},
+  {scenario:"A system reuses a network trained on millions of general photos to identify skin lesions from only 500 labelled scans.", answer:"Transfer Learning"},
+  {scenario:"A multi-layer neural network converts spoken audio directly into text.", answer:"Deep Learning"},
+  {scenario:"A bank flags unusual card transactions that don't match a customer's normal pattern.", answer:"Unsupervised Learning"},
+  {scenario:"AlphaGo improves its strategy by playing millions of games against itself.", answer:"Reinforcement Learning"},
+  {scenario:"A CNN recognises faces in a security camera feed.", answer:"Deep Learning"}
+];
+const MATCH_OPTIONS = ["Supervised Learning","Unsupervised Learning","Reinforcement Learning","Deep Learning","Transfer Learning"];
+
+function buildMatch(){
+  const zone=document.getElementById('match-zone');
+  zone.innerHTML='';
+  MATCH_ITEMS.forEach((item,i)=>{
+    const row=document.createElement('div');
+    row.className='match-row';
+    row.dataset.index=i;
+    const opts=shuffle(MATCH_OPTIONS).map(o=>`<option value="${o}">${o}</option>`).join('');
+    row.innerHTML=`
+      <div class="scenario"><strong>${i+1}.</strong> ${item.scenario}</div>
+      <div>
+        <select data-match="${i}"><option value="">— choose —</option>${opts}</select>
+        <div class="feedback" data-fb="${i}"></div>
+      </div>`;
+    zone.appendChild(row);
+  });
+  document.getElementById('match-score').textContent='';
+}
+
+document.getElementById('match-check').addEventListener('click',()=>{
+  let correct=0;
+  document.querySelectorAll('#match-zone .match-row').forEach(row=>{
+    const i=+row.dataset.index;
+    const sel=row.querySelector('select');
+    const fb=row.querySelector('.feedback');
+    row.classList.remove('correct','wrong');
+    fb.className='feedback';
+    if(!sel.value){ fb.textContent='Not answered.'; return; }
+    if(sel.value===MATCH_ITEMS[i].answer){
+      correct++; row.classList.add('correct'); fb.classList.add('ok'); fb.textContent='✓ Correct';
+    } else {
+      row.classList.add('wrong'); fb.classList.add('no'); fb.textContent='✗ Not quite — reconsider the data/feedback involved.';
+    }
+  });
+  document.getElementById('match-score').textContent=`Score: ${correct} / ${MATCH_ITEMS.length}`;
+});
+document.getElementById('match-reset').addEventListener('click',buildMatch);
+
+/* ---------- QUIZ ---------- */
+const QUIZ = [
+  {q:"A model learns from a dataset where every example has a known correct answer. Which approach is this?",
+   options:["Supervised learning","Reinforcement learning","Unsupervised learning","Transfer learning"], answer:"Supervised learning"},
+  {q:"Which approach involves an agent, an environment and a reward signal?",
+   options:["Reinforcement learning","Deep learning","Supervised learning","Unsupervised learning"], answer:"Reinforcement learning"},
+  {q:"Which of these is a typical unsupervised learning task?",
+   options:["Customer segmentation","Spam classification","Game playing","Face recognition"], answer:"Customer segmentation"},
+  {q:"A pre-trained ImageNet model is adapted to classify X-rays. This is…",
+   options:["Transfer learning","Reinforcement learning","Unsupervised learning","Linear regression"], answer:"Transfer learning"},
+  {q:"Which architecture is most associated with image data?",
+   options:["Convolutional neural network","Recurrent neural network","Transformer","Q-network"], answer:"Convolutional neural network"},
+  {q:"What is the key characteristic of supervised learning?",
+   options:["Data is labelled with the correct output","The agent receives rewards","There are no labels at all","Only one neuron is used"], answer:"Data is labelled with the correct output"},
+  {q:"k-Means clustering is an example of…",
+   options:["Unsupervised learning","Supervised learning","Reinforcement learning","Transfer learning"], answer:"Unsupervised learning"},
+  {q:"Which application is most associated with reinforcement learning?",
+   options:["Robotics navigation","Market basket analysis","Email spam detection","Optical character recognition"], answer:"Robotics navigation"},
+  {q:"What is 'deep' in deep learning?",
+   options:["The number of layers in a neural network","The size of the dataset","The learning rate","The reward function"], answer:"The number of layers in a neural network"},
+  {q:"Why is transfer learning useful in medical imaging?",
+   options:["It can work well with a small amount of labelled medical data","It requires no data at all","It avoids using neural networks","It removes the need for evaluation"], answer:"It can work well with a small amount of labelled medical data"}
+];
+
+function buildQuiz(){
+  const zone=document.getElementById('quiz-zone');
+  zone.innerHTML='';
+  QUIZ.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='q';
+    div.dataset.index=i;
+    const opts=shuffle(item.options).map((o,j)=>`<label><input type="radio" name="q${i}" value="${o}">${o}</label>`).join('');
+    div.innerHTML=`<p class="stem">${i+1}. ${item.q}</p>${opts}<div class="mark" data-mark="${i}"></div>`;
+    zone.appendChild(div);
+  });
+  document.getElementById('quiz-score').textContent='';
+}
+
+document.getElementById('quiz-check').addEventListener('click',()=>{
+  let correct=0;
+  document.querySelectorAll('#quiz-zone .q').forEach(div=>{
+    const i=+div.dataset.index;
+    const chosen=div.querySelector(`input[name="q${i}"]:checked`);
+    const mark=div.querySelector('.mark');
+    mark.className='mark';
+    if(!chosen){ mark.textContent='Not answered.'; return; }
+    if(chosen.value===QUIZ[i].answer){
+      correct++; mark.classList.add('ok'); mark.textContent='✓ Correct';
+    } else {
+      mark.classList.add('no'); mark.textContent='✗ Incorrect';
+    }
+  });
+  document.getElementById('quiz-score').textContent=`Score: ${correct} / ${QUIZ.length}`;
+});
+document.getElementById('quiz-reset').addEventListener('click',buildQuiz);
+
+/* ---------- init ---------- */
+buildMatch();
+buildQuiz();
+</script>
+</body>
+</html>
