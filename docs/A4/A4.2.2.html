@@ -1,1 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A4.2.2 – Feature Selection</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .command-term {
+            background: #ebf4ff;
+            border-left: 5px solid #0b2a4a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
 
+        .blooket-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .blooket-box .blooket-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .blooket-box .blooket-btn a { color: white; border-bottom: none; }
+        .blooket-box .blooket-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .task-block {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 6px 0;
+            margin: 12px 0;
+        }
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8eef4;
+            gap: 12px;
+        }
+        .task-row:last-child { border-bottom: none; }
+        .task-step {
+            font-weight: 700;
+            color: #0b2a4a;
+            background: #dce8f5;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            min-width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .task-row .task-desc { flex: 1; }
+        .task-row .task-desc a { border-bottom: 1px dotted #b21f1f; }
+
+        .task-row.task-starter {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            margin: 4px 0;
+        }
+        .task-row.task-starter .task-desc strong { color: #1a6b33; }
+
+        .task-1-resources {
+            background: #f1f6fc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+        }
+        .task-1-resources .pill {
+            background: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #dce4ed;
+            font-size: 0.85rem;
+        }
+
+        .code-lab-link {
+            background: #1a5f87;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 4px 0;
+        }
+        .code-lab-link a { color: white; border-bottom: 1px solid rgba(255,255,255,0.4); }
+        .code-lab-link a:hover { border-bottom: 2px solid white; color: #fdbb2d; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .method-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+        .method-card.static-card { border-top: 6px solid #1f6390; }
+        .method-card.dynamic-card { border-top: 6px solid #b21f1f; }
+        .method-card h5 {
+            color: #0b2a4a;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-card .method-icon { font-size: 1.5rem; }
+        .method-card ul.step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .method-card ul.step-list li {
+            position: relative;
+            padding: 0.6rem 0 0.6rem 2.4rem;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .method-card ul.step-list li:last-child { border-bottom: none; }
+        .method-card ul.step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            background: #1f6390;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .method-card.static-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list li::before { background: #b21f1f; }
+
+        /* ===== NEW: Feature Selection Sorter ===== */
+        .fs-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.6rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .fs-name {
+            font-weight: 600;
+            color: #0b2a4a;
+            min-width: 160px;
+            font-size: 0.9rem;
+        }
+        .fs-buttons {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+        .fs-buttons button {
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #334155;
+        }
+        .fs-buttons button.selected {
+            background: #1a5f87;
+            color: #fff;
+            border-color: #1a5f87;
+        }
+        .fs-row.correct { border-color: #2d7d46; background: #f1faf5; }
+        .fs-row.wrong { border-color: #b21f1f; background: #fdf3f2; }
+        .fs-feedback { font-size: 0.78rem; margin-top: 0.3rem; font-weight: 600; }
+
+        /* ===== NEW: Feature Card Game ===== */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0.7rem;
+            margin: 1rem 0;
+        }
+        .feature-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 10px;
+            padding: 0.7rem;
+            text-align: center;
+            cursor: pointer;
+            transition: .15s;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #0b2a4a;
+        }
+        .feature-card:hover { border-color: #1a5f87; }
+        .feature-card.selected { background: #eef4fc; border-color: #1a5f87; }
+        .feature-card.kept { background: #d1fae5; border-color: #2d7d46; opacity: 0.7; cursor: default; }
+        .feature-card.removed { background: #ffe4e6; border-color: #b21f1f; opacity: 0.7; cursor: default; }
+        .feature-card .tag {
+            display: block;
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 2px;
+            color: #64748b;
+        }
+        .feature-card.kept .tag { color: #1a6b33; }
+        .feature-card.removed .tag { color: #b21f1f; }
+
+        /* ===== NEW: Strategy Explorer ===== */
+        .strategy-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .strategy-tabs button {
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            border: 2px solid #cbddee;
+            background: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #0b2a4a;
+        }
+        .strategy-tabs button.active {
+            background: #0b2a4a;
+            color: #fff;
+            border-color: #0b2a4a;
+        }
+        .strategy-panel {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 12px;
+            padding: 1.2rem;
+            display: none;
+        }
+        .strategy-panel.active { display: block; }
+        .strategy-panel h4 { color: #0b2a4a; margin-bottom: 0.6rem; }
+        .strategy-panel p { font-size: 0.9rem; color: #334155; margin-bottom: 0.5rem; }
+        .strategy-panel ul { padding-left: 1.2rem; font-size: 0.88rem; color: #334155; }
+        .strategy-panel li { margin-bottom: 0.25rem; }
+
+        /* ===== Quiz ===== */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .task-1-resources { flex-direction: column; align-items: flex-start; }
+            .blooket-box { flex-direction: column; align-items: flex-start; }
+            .method-grid { grid-template-columns: 1fr; }
+            .feature-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="index.html">← Back to A4 Unit</a>
+
+    <h1>A4.2.2 – Feature Selection</h1>
+
+    <h2>📌 Learning Objective</h2>
+    <p>By the end of this lesson, you will be able to:</p>
+    <ul>
+        <li><strong>Describe</strong> the role of feature selection in machine learning.</li>
+        <li><strong>Describe</strong> the three main strategies: filter methods, wrapper methods, and embedded methods.</li>
+        <li><strong>Explain</strong> how feature selection improves model performance, reduces overfitting, and enhances interpretability.</li>
+        <li><strong>Compare</strong> feature selection with feature extraction.</li>
+    </ul>
+
+    <h2>🎯 IB Command Term: <span class="badge">Describe</span></h2>
+    <div class="command-term">
+        <strong>Describe</strong> – <em>“Give a detailed account or picture of a situation, event, pattern or process.”</em><br><br>
+        The key word is <strong>detail</strong>. If you write "feature selection picks important columns" you get zero marks. If you write "<em>Filter methods use statistical tests to rank features independently of any machine learning model. They are fast and model-agnostic, but they ignore interactions between features. Common techniques include correlation coefficients and mutual information</em>" you give the detailed account the command term demands. For each strategy, describe <em>how it works</em>, <em>its advantages</em>, and <em>its disadvantages</em>.
+    </div>
+
+    <div class="blooket-box">
+        <span style="font-weight:700; color:#0b2a4a;">🎮 Starter Activity – Blooket</span>
+        <span style="color:#3d5f7a;">Warm up before we explore feature selection.</span>
+        <span class="blooket-btn"><a href="https://play.blooket.com/host?id=68b039389d570785d69cb816" target="_blank">🚀 Launch Blooket</a></span>
+    </div>
+
+    <!-- ===== THE BIG IDEA ===== -->
+    <h2>💡 The Big Idea: Focus on What Matters</h2>
+
+    <p>In machine learning, <strong>feature selection</strong> is the process of identifying and retaining only the most relevant input variables (features) from a dataset. It is a vital step in the data preprocessing pipeline that directly impacts model accuracy, interpretability, training time, and generalization. By removing irrelevant, redundant, or noisy features, we reduce the dimensionality of the data and allow learning algorithms to focus on the attributes that matter most.</p>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: Packing for a Trip</div>
+        <p><strong>Feature selection is like packing a suitcase for a trip.</strong> You don't throw everything in — you take only what you'll actually need. If you pack irrelevant items (a snowsuit for a beach holiday), you waste space and it's harder to find what you need. Similarly, irrelevant features add noise and slow down the model.</p>
+        <p><strong>Feature extraction is like making a recipe out of multiple ingredients.</strong> Instead of choosing between ingredients, you combine them into something new. Both reduce the number of columns, but feature selection keeps a subset of the original columns, while feature extraction creates new ones.</p>
+        <p><strong>The key insight:</strong> Less is more — fewer, better features lead to faster, more accurate, and more understandable models.</p>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">Why this matters in the real world</div>
+        <p>Feature selection improves <strong>model performance</strong> by removing noisy inputs, <strong>reduces overfitting</strong> because simpler models generalize better, <strong>shortens training time</strong> because fewer features mean less computation, and <strong>enhances interpretability</strong> — especially important in regulated fields like healthcare and finance where decisions must be explainable.</p>
+    </div>
+
+    <!-- ===== WHY IT MATTERS ===== -->
+    <h2>📈 Why Feature Selection Matters</h2>
+
+    <table>
+        <tr><th>Benefit</th><th>Why</th></tr>
+        <tr><td><strong>Improves model performance</strong></td><td>Removes irrelevant or redundant inputs that dilute the model's ability to find patterns.</td></tr>
+        <tr><td><strong>Reduces overfitting</strong></td><td>Less complex models generalize better to unseen data.</td></tr>
+        <tr><td><strong>Shortens training time</strong></td><td>Fewer features mean faster computation and lower memory usage.</td></tr>
+        <tr><td><strong>Enhances interpretability</strong></td><td>Easier to understand models with fewer variables — especially important in healthcare and finance.</td></tr>
+    </table>
+
+    <!-- ===== FEATURE SELECTION VS EXTRACTION ===== -->
+    <h2>🔍 Feature Selection vs. Feature Extraction</h2>
+
+    <table>
+        <tr><th></th><th>Feature Selection</th><th>Feature Extraction</th></tr>
+        <tr><td><strong>What it does</strong></td><td>Keeps a subset of the original features.</td><td>Transforms features into a new set (e.g. Principal Component Analysis).</td></tr>
+        <tr><td><strong>Example</strong></td><td>Dropping a column that has no correlation with what you're predicting.</td><td>Combining 100 columns into 10 new "super-columns".</td></tr>
+    </table>
+
+    <!-- ===== STRATEGIES ===== -->
+    <h2>🧠 The Three Strategies</h2>
+
+    <div class="method-grid">
+        <div class="method-card static-card">
+            <h5><span class="method-icon">🔍</span> 1. Filter Methods</h5>
+            <ul class="step-list">
+                <li><strong>How it works:</strong> Use statistical tests or heuristics to rank features by relevance — independently of any machine learning model.</li>
+                <li><strong>Common techniques:</strong> Correlation coefficient, chi-square test, mutual information, variance thresholding.</li>
+                <li><strong>Advantages:</strong> Fast and scalable; model-agnostic.</li>
+                <li><strong>Disadvantages:</strong> Ignores feature interactions; may miss context-specific relevance.</li>
+            </ul>
+        </div>
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">🔁</span> 2. Wrapper Methods</h5>
+            <ul class="step-list">
+                <li><strong>How it works:</strong> Select subsets of features and evaluate their performance using a specific machine learning model.</li>
+                <li><strong>Common techniques:</strong> Recursive Feature Elimination (RFE), sequential feature selection (forward or backward).</li>
+                <li><strong>Advantages:</strong> Takes feature interactions into account; tailored to a specific algorithm.</li>
+                <li><strong>Disadvantages:</strong> Computationally expensive; prone to overfitting on small datasets.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="method-grid">
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">⚙️</span> 3. Embedded Methods</h5>
+            <ul class="step-list">
+                <li><strong>How it works:</strong> Perform feature selection during the model training process. The algorithm itself identifies important features.</li>
+                <li><strong>Common techniques:</strong> L1 regularization (Lasso), decision tree-based feature importance, regularized logistic regression.</li>
+                <li><strong>Advantages:</strong> Efficient and integrated into training; balances performance with feature reduction.</li>
+                <li><strong>Disadvantages:</strong> Model-specific; not easily transferable.</li>
+            </ul>
+        </div>
+        <div class="method-card static-card">
+            <h5><span class="method-icon">📊</span> Summary Table</h5>
+            <table style="margin:0; font-size:0.78rem;">
+                <tr><th>Type</th><th>Uses model?</th><th>Handles interactions?</th><th>Speed</th></tr>
+                <tr><td>Filter</td><td>No</td><td>No</td><td>Fast</td></tr>
+                <tr><td>Wrapper</td><td>Yes</td><td>Yes</td><td>Slow</td></tr>
+                <tr><td>Embedded</td><td>Yes</td><td>Yes</td><td>Medium</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- ===== ACTIVITY 1: STRATEGY SORTER ===== -->
+    <h2>🎯 Activity 1: Sort the Strategy</h2>
+    <p>Each row describes a feature selection technique. Choose whether it is a filter, wrapper, or embedded method. Check your answers when you're done.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Which strategy is this?</div>
+        <div id="fsZone"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkFS()">Check answers</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildFS()">Reset</button>
+        </div>
+        <p id="fsScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== ACTIVITY 2: FEATURE CARD GAME ===== -->
+    <h2>🎯 Activity 2: Keep or Drop?</h2>
+    <p>Below is a set of features for a model that predicts whether a student will pass an exam. Click a feature to decide whether to keep it or drop it. Your goal: keep the features that are relevant to the prediction and drop the rest.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Feature selection decision</div>
+        <div class="feature-grid" id="featureGrid"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkFeatureGame()">Check choices</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildFeatureGame()">Reset</button>
+        </div>
+        <p id="featureScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== ACTIVITY 3: STRATEGY EXPLORER ===== -->
+    <h2>🎯 Activity 3: Explore the Strategies</h2>
+    <p>Click a tab to see how each strategy works, its advantages, and its disadvantages.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Strategy explorer</div>
+        <div class="strategy-tabs">
+            <button class="active" onclick="showStrategy('filter')">Filter</button>
+            <button onclick="showStrategy('wrapper')">Wrapper</button>
+            <button onclick="showStrategy('embedded')">Embedded</button>
+        </div>
+
+        <div class="strategy-panel active" id="panel-filter">
+            <h4>Filter Methods</h4>
+            <p><strong>How it works:</strong> Statistical tests rank features by relevance without using a machine learning model.</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Very fast — can handle thousands of features.</li>
+                <li>Works with any model (model-agnostic).</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Ignores interactions between features.</li>
+                <li>May drop features that are useful only in combination with others.</li>
+            </ul>
+            <p><strong>Example:</strong> Dropping features with very low correlation to the target variable.</p>
+        </div>
+
+        <div class="strategy-panel" id="panel-wrapper">
+            <h4>Wrapper Methods</h4>
+            <p><strong>How it works:</strong> Try different subsets of features, train a model on each, and see which subset performs best.</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Takes feature interactions into account.</li>
+                <li>Tailored to the specific model you're using.</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Computationally expensive — many models to train.</li>
+                <li>Can overfit on small datasets.</li>
+            </ul>
+            <p><strong>Example:</strong> Recursive Feature Elimination (RFE) — repeatedly remove the least important feature and retrain.</p>
+        </div>
+
+        <div class="strategy-panel" id="panel-embedded">
+            <h4>Embedded Methods</h4>
+            <p><strong>How it works:</strong> Feature selection happens during model training. The algorithm itself decides which features matter.</p>
+            <p><strong>Advantages:</strong></p>
+            <ul>
+                <li>Efficient — selection is part of training.</li>
+                <li>Balances performance and feature reduction.</li>
+            </ul>
+            <p><strong>Disadvantages:</strong></p>
+            <ul>
+                <li>Model-specific — not easily transferred to other algorithms.</li>
+            </ul>
+            <p><strong>Example:</strong> Lasso regression — shrinks coefficients of unimportant features to zero.</p>
+        </div>
+    </div>
+
+    <!-- ===== EXAM ANALYSIS ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">A hospital is building a machine learning model to predict whether a patient will develop diabetes. The dataset has 200 columns, including age, weight, blood pressure, genetic markers, and many columns that are irrelevant (like the patient's favourite colour or the hospital's parking space number). The model is currently slow to train and overfitting.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Describe how feature selection could improve the model. Refer to at least two strategies and explain why they are appropriate. (6 marks)</p>
+
+        <button class="vocab-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>1. Why feature selection helps:</strong> The dataset has 200 columns, many of which are irrelevant (e.g. favourite colour, parking space number). Removing irrelevant and redundant features reduces the risk of overfitting, speeds up training, and improves interpretability.<br><br>
+            <strong>2. Filter methods:</strong> Use a statistical test (e.g. correlation coefficient) to rank features by their relevance to diabetes. This is fast and model-agnostic, so it can quickly eliminate obviously irrelevant columns like favourite colour.<br><br>
+            <strong>3. Wrapper methods:</strong> Use Recursive Feature Elimination (RFE) with a decision tree model. This takes feature interactions into account (e.g. age and weight together may be more informative than either alone) and tailors the selection to the specific model.<br><br>
+            <strong>4. Embedded methods:</strong> Use Lasso regression, which automatically shrinks coefficients of unimportant features to zero during training. This is efficient and balances performance with feature reduction.<br><br>
+            <strong>Conclusion:</strong> Using a combination of filter methods (to quickly remove obviously irrelevant features) and wrapper/embedded methods (to fine-tune the most useful features) will reduce overfitting, speed up training, and improve interpretability.
+        </div>
+    </div>
+
+    <!-- ===== TASKS ===== -->
+    <h2>📖 Your Tasks</h2>
+    <div class="task-block">
+        <div class="task-row">
+            <span class="task-step">1</span>
+            <span class="task-desc">
+                <strong>Read &amp; Learn</strong> — Use the resources below to build your understanding of feature selection.
+                <div class="task-1-resources">
+                    <span class="pill"><a href="https://faq.computersciencewiki.org/index.php/home/article/a4.2.2-describe-the-role-of-feature-selection-hl-only" target="_blank">🌐 CS Wiki (A4.2.2)</a></span>
+                    <span class="pill"><a href="https://github.com/Mr-Ellis/School/blob/main/docs/ebooks/DP%20Computer%20Science_%20A4.2.2.pdf" target="_blank">📖 eBook (A4.2.2)</a></span>
+                </div>
+                <span style="font-size:0.9rem; color:#4a6a85; display:block; margin-top:8px;">Focus on the <em>detail</em>: for each strategy, know how it works, its advantages, and its disadvantages.</span>
+            </span>
+        </div>
+        <div class="task-row task-starter">
+            <span class="task-step">2</span>
+            <span class="task-desc">
+                <strong>Complete the Starter Activity</strong> — Work through the <strong>Describe</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vSAfdjdd2pl48vdHvZWiaL2pKW9xS-74LCF6P-sedIdrxWhwhegUf8Matd0jMzSJlN3uQJPsGC6bC4p/pub?start=false&loop=false&delayms=3000&slide=id.h2b394114034a539c_0_1" target="_blank">Lesson Slides</a>.<br>
+                Use <span class="code-lab-link"><a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank">🐍 Python Code Lab</a></span> to write your answers in a text file.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">3</span>
+            <span class="task-desc">
+                <strong>Deliberate Practice</strong> — Write a <strong>Describe</strong> answer to this question:<br>
+                <em>“Describe the role of feature selection in machine learning. In your answer, explain at least two strategies and their advantages and disadvantages.”</em><br><br>
+                Make sure to cover filter, wrapper, and embedded methods, and explain how feature selection differs from feature extraction.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">4</span>
+            <span class="task-desc"><strong>Plenary</strong> — Test yourself with the Blooket and try the self-marking quiz below.</span>
+        </div>
+    </div>
+
+    <div class="interactive-box">
+        <h3 style="margin-top:0;">Self-Marking Quiz</h3>
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 8</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="A4.2.1.html">← Previous: A4.2.1</a>
+        <a href="A4.2.3.html">Next: A4.2.3 →</a>
+    </div>
+
+    <div class="footer-meta">
+        A4.2.2 – Describe the role of feature selection (HL only) • IB Computer Science • Year 12
+    </div>
+</div>
+
+<script>
+// ==================== ACTIVITY 1: STRATEGY SORTER ====================
+const FS_ITEMS = [
+    { name: "Correlation coefficient", answer: "filter" },
+    { name: "Chi-square test", answer: "filter" },
+    { name: "Mutual information", answer: "filter" },
+    { name: "Recursive Feature Elimination (RFE)", answer: "wrapper" },
+    { name: "Forward selection", answer: "wrapper" },
+    { name: "Lasso regression (L1)", answer: "embedded" },
+    { name: "Decision tree feature importance", answer: "embedded" },
+    { name: "Regularized logistic regression", answer: "embedded" }
+];
+
+function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildFS() {
+    const zone = document.getElementById('fsZone');
+    zone.innerHTML = '';
+    document.getElementById('fsScore').textContent = '';
+    const shuffled = shuffle(FS_ITEMS);
+    shuffled.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'fs-row';
+        row.dataset.index = i;
+        row.dataset.answer = item.answer;
+        row.innerHTML = `
+            <div class="fs-name">${item.name}</div>
+            <div class="fs-buttons">
+                <button data-val="filter">Filter</button>
+                <button data-val="wrapper">Wrapper</button>
+                <button data-val="embedded">Embedded</button>
+            </div>
+            <div class="fs-feedback"></div>
+        `;
+        row.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (row.dataset.locked === 'true') return;
+                row.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                row.dataset.selected = btn.dataset.val;
+            });
+        });
+        zone.appendChild(row);
+    });
+}
+
+function checkFS() {
+    let correct = 0;
+    document.querySelectorAll('#fsZone .fs-row').forEach(row => {
+        const selected = row.dataset.selected;
+        const answer = row.dataset.answer;
+        const fb = row.querySelector('.fs-feedback');
+        row.classList.remove('correct', 'wrong');
+        fb.style.color = '';
+        if (!selected) { fb.textContent = 'Not answered.'; return; }
+        if (selected === answer) {
+            correct++;
+            row.classList.add('correct');
+            fb.style.color = '#1a6b33';
+            fb.textContent = '✓ Correct';
+        } else {
+            row.classList.add('wrong');
+            fb.style.color = '#b21f1f';
+            fb.textContent = '✗ Not quite';
+        }
+    });
+    document.getElementById('fsScore').textContent = `Score: ${correct} / ${FS_ITEMS.length}`;
+}
+
+// ==================== ACTIVITY 2: FEATURE CARD GAME ====================
+const FEATURES = [
+    { name: "Hours studied", keep: true },
+    { name: "Attendance rate", keep: true },
+    { name: "Favourite colour", keep: false },
+    { name: "Previous exam score", keep: true },
+    { name: "Parking space number", keep: false },
+    { name: "Homework completion", keep: true },
+    { name: "Shoe size", keep: false },
+    { name: "Sleep hours per night", keep: true }
+];
+
+let featureState = {};
+
+function buildFeatureGame() {
+    const grid = document.getElementById('featureGrid');
+    grid.innerHTML = '';
+    featureState = {};
+    document.getElementById('featureScore').textContent = '';
+    const shuffled = shuffle(FEATURES);
+    shuffled.forEach((f, i) => {
+        const card = document.createElement('div');
+        card.className = 'feature-card';
+        card.dataset.index = i;
+        card.dataset.keep = f.keep;
+        card.innerHTML = `<span class="tag">Click to toggle</span>${f.name}`;
+        card.addEventListener('click', () => {
+            if (card.classList.contains('kept') || card.classList.contains('removed')) return;
+            const current = featureState[i];
+            if (current === 'kept') {
+                featureState[i] = 'removed';
+                card.classList.remove('kept');
+                card.classList.add('removed');
+                card.querySelector('.tag').textContent = 'Removed';
+            } else {
+                featureState[i] = 'kept';
+                card.classList.remove('removed');
+                card.classList.add('kept');
+                card.querySelector('.tag').textContent = 'Kept';
+            }
+        });
+        grid.appendChild(card);
+    });
+}
+
+function checkFeatureGame() {
+    let correct = 0;
+    document.querySelectorAll('#featureGrid .feature-card').forEach(card => {
+        const i = +card.dataset.index;
+        const shouldKeep = card.dataset.keep === 'true';
+        const chosen = featureState[i];
+        if ((shouldKeep && chosen === 'kept') || (!shouldKeep && chosen === 'removed')) {
+            correct++;
+            card.classList.add('correct');
+        } else {
+            card.classList.add('wrong');
+        }
+    });
+    document.getElementById('featureScore').textContent = `Score: ${correct} / ${FEATURES.length}`;
+}
+
+// ==================== ACTIVITY 3: STRATEGY EXPLORER ====================
+function showStrategy(name) {
+    document.querySelectorAll('.strategy-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.strategy-tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    event.target.classList.add('active');
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ (correct option position varies) ====================
+const QUIZ = [
+    {
+        q: "What is feature selection?",
+        opts: ["Choosing the most relevant input variables and dropping the rest", "Transforming features into a new set", "Training a model on all available data", "Deleting rows with missing values"],
+        a: 0,
+        why: "Feature selection is the process of identifying and retaining only the most relevant input variables (features) from a dataset."
+    },
+    {
+        q: "Which strategy uses statistical tests to rank features independently of a machine learning model?",
+        opts: ["Wrapper methods", "Embedded methods", "Filter methods", "Feature extraction"],
+        a: 2,
+        why: "Filter methods use statistical tests or heuristics to rank features by relevance — independently of any machine learning model."
+    },
+    {
+        q: "What is a disadvantage of wrapper methods?",
+        opts: ["They ignore feature interactions", "They are computationally expensive", "They cannot use a model", "They always drop important features"],
+        a: 1,
+        why: "Wrapper methods are computationally expensive because they train many models to evaluate different feature subsets."
+    },
+    {
+        q: "Which technique is an example of an embedded method?",
+        opts: ["Correlation coefficient", "Recursive Feature Elimination (RFE)", "Chi-square test", "Lasso regression (L1 regularization)"],
+        a: 3,
+        why: "Lasso regression (L1 regularization) is an embedded method — it performs feature selection during model training."
+    },
+    {
+        q: "What is the main difference between feature selection and feature extraction?",
+        opts: ["Feature selection creates new features; feature extraction keeps a subset", "Feature selection keeps a subset of original features; feature extraction creates new ones", "They are the same thing", "Feature selection only works on images"],
+        a: 1,
+        why: "Feature selection retains a subset of the original features. Feature extraction transforms features into a new set."
+    },
+    {
+        q: "Why does feature selection help with interpretability?",
+        opts: ["It makes the model more complex", "It increases the number of features", "Fewer features make the model easier to understand", "It removes the need for training data"],
+        a: 2,
+        why: "A model with fewer variables is easier to understand — especially important in regulated fields like healthcare and finance."
+    },
+    {
+        q: "Which method handles feature interactions?",
+        opts: ["Filter methods", "Wrapper methods", "Embedded methods", "Feature extraction"],
+        a: 1,
+        why: "Wrapper methods evaluate subsets of features using a specific model, so they take feature interactions into account."
+    },
+    {
+        q: "Why does feature selection reduce overfitting?",
+        opts: ["It makes the model more complex", "It removes irrelevant inputs so the model generalizes better", "It increases the number of features", "It eliminates the need for a test set"],
+        a: 1,
+        why: "Less complex models (fewer irrelevant features) generalize better to unseen data, reducing the risk of overfitting."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+// ==================== INIT ====================
+buildFS();
+buildFeatureGame();
+buildQuiz();
+</script>
+</body>
+</html>
