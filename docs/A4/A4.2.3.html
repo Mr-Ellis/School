@@ -1,1 +1,945 @@
-hh
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A4.2.3 – Dimensionality Reduction</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        .command-term {
+            background: #ebf4ff;
+            border-left: 5px solid #0b2a4a;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        .blooket-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .blooket-box .blooket-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .blooket-box .blooket-btn a { color: white; border-bottom: none; }
+        .blooket-box .blooket-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .task-block {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 6px 0;
+            margin: 12px 0;
+        }
+        .task-row {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e8eef4;
+            gap: 12px;
+        }
+        .task-row:last-child { border-bottom: none; }
+        .task-step {
+            font-weight: 700;
+            color: #0b2a4a;
+            background: #dce8f5;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            min-width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .task-row .task-desc { flex: 1; }
+        .task-row .task-desc a { border-bottom: 1px dotted #b21f1f; }
+
+        .task-row.task-starter {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            margin: 4px 0;
+        }
+        .task-row.task-starter .task-desc strong { color: #1a6b33; }
+
+        .task-1-resources {
+            background: #f1f6fc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 16px;
+        }
+        .task-1-resources .pill {
+            background: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #dce4ed;
+            font-size: 0.85rem;
+        }
+
+        .code-lab-link {
+            background: #1a5f87;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 4px 0;
+        }
+        .code-lab-link a { color: white; border-bottom: 1px solid rgba(255,255,255,0.4); }
+        .code-lab-link a:hover { border-bottom: 2px solid white; color: #fdbb2d; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .method-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 16px;
+            padding: 1.4rem;
+        }
+        .method-card.static-card { border-top: 6px solid #1f6390; }
+        .method-card.dynamic-card { border-top: 6px solid #b21f1f; }
+        .method-card h5 {
+            color: #0b2a4a;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-card .method-icon { font-size: 1.5rem; }
+        .method-card ul.step-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .method-card ul.step-list li {
+            position: relative;
+            padding: 0.6rem 0 0.6rem 2.4rem;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.92rem;
+            color: #334155;
+        }
+        .method-card ul.step-list li:last-child { border-bottom: none; }
+        .method-card ul.step-list li::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.6rem;
+            width: 1.6rem;
+            height: 1.6rem;
+            background: #1f6390;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .method-card.static-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list { counter-reset: step; }
+        .method-card.dynamic-card ul.step-list li::before { background: #b21f1f; }
+
+        /* ===== NEW: Dimension Visualiser ===== */
+        .dim-controls {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .dim-controls button {
+            background: #fff;
+            border: 2px solid #cbddee;
+            border-radius: 30px;
+            padding: 0.4rem 1.1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #0b2a4a;
+        }
+        .dim-controls button.active {
+            background: #1a5f87;
+            color: #fff;
+            border-color: #1a5f87;
+        }
+        .dim-visual {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 12px;
+            padding: 1.2rem;
+            min-height: 160px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            align-content: flex-start;
+        }
+        .dim-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #1a5f87;
+            animation: pop .3s ease;
+        }
+        @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+        .dim-note {
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: #334155;
+            background: #eef4fc;
+            border-left: 3px solid #1a5f87;
+            padding: 0.5rem 0.7rem;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* ===== NEW: Curse of Dimensionality cards ===== */
+        .curse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .curse-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .curse-card:hover { border-color: #1a5f87; }
+        .curse-card.open { border-color: #b21f1f; background: #fff5f5; }
+        .curse-card h4 {
+            font-size: 0.95rem;
+            color: #0b2a4a;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .curse-card .curse-icon { font-size: 1.2rem; }
+        .curse-card .curse-detail {
+            display: none;
+            font-size: 0.82rem;
+            color: #334155;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #e2e8f0;
+        }
+        .curse-card.open .curse-detail { display: block; }
+        .curse-card .curse-hint {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.4rem;
+        }
+        .curse-card.open .curse-hint { display: none; }
+
+        /* ===== NEW: Benefit ranking activity ===== */
+        .benefit-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.5rem;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .benefit-row .benefit-name { font-weight: 600; color: #0b2a4a; font-size: 0.88rem; }
+        .benefit-row .benefit-buttons { display: flex; gap: 0.4rem; }
+        .benefit-row .benefit-buttons button {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #334155;
+        }
+        .benefit-row .benefit-buttons button.selected {
+            background: #1a5f87;
+            color: #fff;
+            border-color: #1a5f87;
+        }
+        .benefit-row.correct { border-color: #2d7d46; background: #f1faf5; }
+        .benefit-row.wrong { border-color: #b21f1f; background: #fdf3f2; }
+
+        /* ===== Quiz ===== */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .task-1-resources { flex-direction: column; align-items: flex-start; }
+            .blooket-box { flex-direction: column; align-items: flex-start; }
+            .method-grid { grid-template-columns: 1fr; }
+            .curse-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="index.html">← Back to A4 Unit</a>
+
+    <h1>A4.2.3 – Dimensionality Reduction</h1>
+
+    <h2>📌 Learning Objective</h2>
+    <p>By the end of this lesson, you will be able to:</p>
+    <ul>
+        <li><strong>Describe</strong> the importance of dimensionality reduction in machine learning.</li>
+        <li><strong>Describe</strong> the curse of dimensionality and its consequences: overfitting, computational complexity, data sparsity, ineffective distance metrics, sample size requirements, and visualisation challenges.</li>
+        <li><strong>Explain</strong> how dimensionality reduction improves model performance, reduces computation, and helps visualisation.</li>
+        <li><strong>Compare</strong> feature selection and feature extraction as approaches to dimensionality reduction.</li>
+    </ul>
+
+    <h2>🎯 IB Command Term: <span class="badge">Describe</span></h2>
+    <div class="command-term">
+        <strong>Describe</strong> – <em>“Give a detailed account or picture of a situation, event, pattern or process.”</em><br><br>
+        The key word is <strong>detail</strong>. If you write "dimensionality reduction makes data smaller" you get zero marks. If you write "<em>The curse of dimensionality is the exponential increase in computational complexity and data requirements as the number of features increases. One consequence is overfitting: in high-dimensional spaces, models may learn noise rather than signal. Another is data sparsity: as dimensions increase, data points become sparse, and distance-based algorithms lose effectiveness</em>" you give the detailed account the command term demands.
+    </div>
+
+    <div class="blooket-box">
+        <span style="font-weight:700; color:#0b2a4a;">🎮 Starter Activity – Blooket</span>
+        <span style="color:#3d5f7a;">Warm up before we explore dimensionality reduction.</span>
+        <span class="blooket-btn"><a href="https://play.blooket.com/host?id=68b039389d570785d69cb816" target="_blank">🚀 Launch Blooket</a></span>
+    </div>
+
+    <!-- ===== THE BIG IDEA ===== -->
+    <h2>💡 The Big Idea: Too Many Columns</h2>
+
+    <p>Dimensionality reduction is the process of reducing the number of input variables — or features — in a dataset while retaining the most relevant information for learning. When the number of features grows relative to the number of data samples, models can become inaccurate, unstable, and computationally expensive. This phenomenon is known as the <strong>curse of dimensionality</strong>.</p>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: Finding a Needle in a Haystack</div>
+        <p><strong>Dimensionality reduction is like shrinking a haystack.</strong> Imagine you're looking for a needle in a haystack. If the haystack has 10 pieces of hay, it's easy. If it has 10 million pieces, it's nearly impossible. In high-dimensional data, every extra feature is another piece of hay. Reducing dimensions makes the needle (the useful signal) easier to find.</p>
+        <p><strong>The curse of dimensionality is like trying to fill a room with confetti.</strong> With 1 dimension (a line), 100 pieces of confetti are packed densely. With 3 dimensions (a room), they're scattered sparsely. In 100 dimensions, the confetti is so sparse that finding a neighbour is almost impossible.</p>
+        <p><strong>The key insight:</strong> More features are not always better. Reducing dimensions can make models faster, more accurate, and more understandable.</p>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">Why this matters in the real world</div>
+        <p>High-dimensional data is everywhere: images have millions of pixels, genomes have thousands of genes, and text has thousands of words. Dimensionality reduction makes it possible to train models on this data without overfitting, to run them faster, and to visualise them in 2D or 3D for human interpretation.</p>
+    </div>
+
+    <!-- ===== THE CURSE OF DIMENSIONALITY ===== -->
+    <h2>⚠️ The Curse of Dimensionality</h2>
+
+    <p>The term refers to the exponential increase in computational complexity and data requirements as the number of dimensions (features) increases. Click each card to see its consequence.</p>
+
+    <div class="curse-grid" id="curseGrid"></div>
+
+    <!-- ===== BENEFITS ===== -->
+    <h2>✅ Benefits of Dimensionality Reduction</h2>
+
+    <table>
+        <tr><th>Benefit</th><th>Why</th></tr>
+        <tr><td><strong>Improved model performance</strong></td><td>Reduces overfitting by eliminating noise and irrelevant features.</td></tr>
+        <tr><td><strong>Faster computation</strong></td><td>Models train and predict more quickly with fewer dimensions.</td></tr>
+        <tr><td><strong>Better generalization</strong></td><td>Simpler models tend to generalize better to unseen data.</td></tr>
+        <tr><td><strong>Lower memory usage</strong></td><td>Reduced dimensionality results in smaller model size and less memory consumption.</td></tr>
+        <tr><td><strong>Enhanced visualization</strong></td><td>Helps project high-dimensional data into 2D or 3D for interpretation and anomaly detection.</td></tr>
+    </table>
+
+    <!-- ===== TWO WAYS ===== -->
+    <h2>🔧 Two Ways to Reduce Dimensions</h2>
+
+    <div class="method-grid">
+        <div class="method-card static-card">
+            <h5><span class="method-icon">🗂️</span> Feature Selection</h5>
+            <ul class="step-list">
+                <li><strong>What it does:</strong> Chooses a subset of the original variables.</li>
+                <li><strong>Example:</strong> Dropping columns with no correlation to the target.</li>
+                <li><strong>Note:</strong> Covered in A4.2.2.</li>
+            </ul>
+        </div>
+        <div class="method-card dynamic-card">
+            <h5><span class="method-icon">🧬</span> Feature Extraction</h5>
+            <ul class="step-list">
+                <li><strong>What it does:</strong> Creates new variables that are combinations or transformations of the originals.</li>
+                <li><strong>Example:</strong> Combining 100 columns into 10 new "super-columns".</li>
+                <li><strong>Note:</strong> Techniques like PCA or t-SNE fall under feature extraction, but the IB syllabus focuses on the purpose and outcomes rather than algorithmic implementations.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===== ACTIVITY 1: DIMENSION VISUALISER ===== -->
+    <h2>🎯 Activity 1: The Sparsity Problem</h2>
+    <p>This visualiser shows how data becomes sparse as dimensions increase. Click the buttons to see the same number of data points in 1D, 2D, 3D, and 5D.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Watch the data spread out</div>
+        <div class="dim-controls">
+            <button class="active" onclick="setDim(1, this)">1D</button>
+            <button onclick="setDim(2, this)">2D</button>
+            <button onclick="setDim(3, this)">3D</button>
+            <button onclick="setDim(5, this)">5D</button>
+        </div>
+        <div class="dim-visual" id="dimVisual"></div>
+        <div class="dim-note" id="dimNote"></div>
+    </div>
+
+    <!-- ===== ACTIVITY 2: BENEFIT RANKING ===== -->
+    <h2>🎯 Activity 2: Benefit or Consequence?</h2>
+    <p>Each row describes something that happens with high-dimensional data. Is it a <strong>benefit</strong> of dimensionality reduction or a <strong>consequence</strong> of the curse of dimensionality? Choose one.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Benefit or consequence?</div>
+        <div id="benefitZone"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkBenefits()">Check answers</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildBenefits()">Reset</button>
+        </div>
+        <p id="benefitScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== EXAM ANALYSIS ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">A medical research team is building a machine learning model to predict heart disease. Their dataset has 5,000 patient records and 2,000 features, including genetic markers, lifestyle factors, and blood test results. The model is currently overfitting, training is very slow, and the team cannot visualise the data to understand patterns.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Describe how dimensionality reduction could help the team. Refer to at least three consequences of the curse of dimensionality and explain how dimensionality reduction addresses them. (6 marks)</p>
+
+        <button class="vocab-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>1. Overfitting:</strong> With 2,000 features and only 5,000 records, the model may learn noise rather than signal. Dimensionality reduction removes irrelevant or redundant features, reducing overfitting and improving generalization.<br><br>
+            <strong>2. Computational complexity:</strong> Many algorithms scale poorly with dimensionality. Reducing the number of features speeds up training and reduces memory usage.<br><br>
+            <strong>3. Data sparsity:</strong> In high-dimensional space, data points become sparse, and distance-based algorithms lose effectiveness. Dimensionality reduction brings points closer together in a lower-dimensional space, making distance metrics meaningful again.<br><br>
+            <strong>4. Visualization:</strong> Humans can only interpret 2D or 3D data. Dimensionality reduction allows the team to project the data into 2D or 3D to explore patterns and anomalies.<br><br>
+            <strong>Conclusion:</strong> Dimensionality reduction addresses the curse of dimensionality by reducing the number of features while preserving the most relevant information. This improves model performance, speeds up computation, and enables visualization.
+        </div>
+    </div>
+
+    <!-- ===== TASKS ===== -->
+    <h2>📖 Your Tasks</h2>
+    <div class="task-block">
+        <div class="task-row">
+            <span class="task-step">1</span>
+            <span class="task-desc">
+                <strong>Read &amp; Learn</strong> — Use the resources below to build your understanding of dimensionality reduction.
+                <div class="task-1-resources">
+                    <span class="pill"><a href="https://faq.computersciencewiki.org/index.php/home/article/a4.2.3-describe-the-importance-of-dimensionality-reduction-hl-only" target="_blank">🌐 CS Wiki (A4.2.3)</a></span>
+                    <span class="pill"><a href="https://docs.google.com/presentation/d/e/2PACX-1vTMZpgwsZzal-Mv9NtsOI5N4NfdqfyC3J5UrP3UbGSVBCk4iar5Pl3XOyJDBbKQYDaTwfEa4fF_QK4U/pub?start=false&loop=false&delayms=3000&slide=id.p" target="_blank">📊 Lesson Slides (A4.2.3)</a></span>
+                    <span class="pill"><a href="https://thecomputingteacher.net/lessonplans/IB%20Computer%20Science/ebooks/DP%20Computer%20Science_%20A4.2.3.pdf" target="_blank">📖 eBook (A4.2.3)</a></span>
+                </div>
+                <span style="font-size:0.9rem; color:#4a6a85; display:block; margin-top:8px;">Focus on the <em>detail</em>: know the consequences of the curse of dimensionality and how dimensionality reduction addresses them.</span>
+            </span>
+        </div>
+        <div class="task-row task-starter">
+            <span class="task-step">2</span>
+            <span class="task-desc">
+                <strong>Complete the Starter Activity</strong> — Work through the <strong>Describe</strong> questions from the <a href="https://docs.google.com/presentation/d/e/2PACX-1vTrCvwCKiy-7xj45sVsNXDslLCrJOg1Teyvy66cLPW69maL5QBzbJYb2hwahqwKBCtIGJW-vI9w9tSi/pub?start=false&loop=false&delayms=3000&slide=id.g3ab61963dd6_0_93" target="_blank">Lesson Slides</a>.<br>
+                Use <span class="code-lab-link"><a href="https://jamesabela.github.io/jsfun/pythoncopy?blank" target="_blank">🐍 Python Code Lab</a></span> to write your answers in a text file.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">3</span>
+            <span class="task-desc">
+                <strong>Deliberate Practice</strong> — Write a <strong>Describe</strong> answer to this question:<br>
+                <em>“Describe the importance of dimensionality reduction in machine learning. In your answer, explain at least three consequences of the curse of dimensionality and how dimensionality reduction addresses them.”</em><br><br>
+                Make sure to cover overfitting, computational complexity, data sparsity, and visualisation.
+            </span>
+        </div>
+        <div class="task-row">
+            <span class="task-step">4</span>
+            <span class="task-desc"><strong>Plenary</strong> — Test yourself with the Blooket and try the self-marking quiz below.</span>
+        </div>
+    </div>
+
+    <div class="interactive-box">
+        <h3 style="margin-top:0;">Self-Marking Quiz</h3>
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 8</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="A4.2.2.html">← Previous: A4.2.2</a>
+        <a href="A4.3.1.html">Next: A4.3.1 →</a>
+    </div>
+
+    <div class="footer-meta">
+        A4.2.3 – Describe the importance of dimensionality reduction (HL only) • IB Computer Science • Year 12
+    </div>
+</div>
+
+<script>
+// ==================== ACTIVITY: CURSE OF DIMENSIONALITY CARDS ====================
+const CURSE_ITEMS = [
+    {
+        title: "Overfitting",
+        icon: "📈",
+        detail: "In high-dimensional spaces, models may learn noise rather than signal. With too many irrelevant features, models become too complex and fail to generalize to unseen data."
+    },
+    {
+        title: "Computational Complexity",
+        icon: "⚙️",
+        detail: "Many algorithms scale poorly with dimensionality, especially those involving matrix operations. Training time and memory usage grow rapidly as the number of features increases."
+    },
+    {
+        title: "Data Sparsity",
+        icon: "🕸️",
+        detail: "As dimensions increase, data points become sparse in the feature space. Distance and density-based algorithms lose effectiveness due to the lack of meaningful proximity between points."
+    },
+    {
+        title: "Ineffective Distance Metrics",
+        icon: "📏",
+        detail: "In high dimensions, the difference between the nearest and farthest neighbours diminishes (distance concentration). Algorithms that rely on geometric intuition degrade in performance."
+    },
+    {
+        title: "Sample Size Requirements",
+        icon: "👥",
+        detail: "To learn reliably in higher dimensions, exponentially more samples are required. In practice, datasets often have far fewer samples than would be ideal for a given number of features."
+    },
+    {
+        title: "Visualization Challenges",
+        icon: "👁️",
+        detail: "Human interpretation is limited to 2D or 3D. Dimensionality reduction allows for data exploration and pattern recognition in reduced feature spaces."
+    }
+];
+
+function buildCurse() {
+    const grid = document.getElementById('curseGrid');
+    grid.innerHTML = '';
+    CURSE_ITEMS.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'curse-card';
+        card.innerHTML = `
+            <h4><span class="curse-icon">${item.icon}</span>${item.title}</h4>
+            <div class="curse-hint">Click to reveal</div>
+            <div class="curse-detail">${item.detail}</div>
+        `;
+        card.addEventListener('click', () => card.classList.toggle('open'));
+        grid.appendChild(card);
+    });
+}
+
+// ==================== ACTIVITY 1: DIMENSION VISUALISER ====================
+const TOTAL_POINTS = 80;
+
+function setDim(dim, btn) {
+    document.querySelectorAll('.dim-controls button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    const visual = document.getElementById('dimVisual');
+    visual.innerHTML = '';
+
+    // Simulate points in a 2D grid
+    const cols = 20;
+    const rows = 4;
+    const cells = cols * rows;
+    const occupied = new Set();
+    while (occupied.size < TOTAL_POINTS) {
+        occupied.add(Math.floor(Math.random() * cells));
+    }
+
+    // Higher dimensions = more sparsity: spread points over more cells
+    const sparsityFactor = dim === 1 ? 0.25 : dim === 2 ? 0.5 : dim === 3 ? 0.75 : 1;
+    const activeCells = Math.floor(cells * sparsityFactor);
+    const visiblePoints = Math.min(TOTAL_POINTS, Math.floor(TOTAL_POINTS * (1 - sparsityFactor * 0.7)));
+
+    let shown = 0;
+    for (let i = 0; i < cells && shown < visiblePoints; i++) {
+        if (occupied.has(i)) {
+            const dot = document.createElement('div');
+            dot.className = 'dim-dot';
+            dot.style.opacity = 0.3 + 0.7 * Math.random();
+            visual.appendChild(dot);
+            shown++;
+        } else {
+            const spacer = document.createElement('div');
+            spacer.style.width = '14px';
+            spacer.style.height = '14px';
+            visual.appendChild(spacer);
+        }
+    }
+
+    const notes = {
+        1: 'In 1D, data points are packed closely on a line. Distance between points is meaningful, and models can find patterns easily.',
+        2: 'In 2D, points spread out over a plane. Distance is still meaningful, but patterns are harder to see.',
+        3: 'In 3D, points spread over a volume. The space is much larger, so points are sparser — finding neighbours is harder.',
+        5: 'In 5D (and beyond), the space is vast and points are extremely sparse. Distance metrics lose meaning, and models struggle to find patterns. This is the curse of dimensionality.'
+    };
+    document.getElementById('dimNote').textContent = notes[dim];
+}
+
+// ==================== ACTIVITY 2: BENEFIT OR CONSEQUENCE ====================
+const BENEFIT_ITEMS = [
+    { name: "Reduces overfitting by eliminating noise", answer: "benefit" },
+    { name: "Training time and memory usage grow rapidly", answer: "consequence" },
+    { name: "Models train and predict more quickly", answer: "benefit" },
+    { name: "Data points become sparse in high dimensions", answer: "consequence" },
+    { name: "Simpler models generalize better to unseen data", answer: "benefit" },
+    { name: "Distance between nearest and farthest neighbours diminishes", answer: "consequence" },
+    { name: "Helps project high-dimensional data into 2D or 3D", answer: "benefit" },
+    { name: "Exponentially more samples are required to learn reliably", answer: "consequence" }
+];
+
+function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildBenefits() {
+    const zone = document.getElementById('benefitZone');
+    zone.innerHTML = '';
+    document.getElementById('benefitScore').textContent = '';
+    const shuffled = shuffle(BENEFIT_ITEMS);
+    shuffled.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'benefit-row';
+        row.dataset.index = i;
+        row.dataset.answer = item.answer;
+        row.innerHTML = `
+            <div class="benefit-name">${item.name}</div>
+            <div class="benefit-buttons">
+                <button data-val="benefit">Benefit</button>
+                <button data-val="consequence">Consequence</button>
+            </div>
+        `;
+        row.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (row.dataset.locked === 'true') return;
+                row.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                row.dataset.selected = btn.dataset.val;
+            });
+        });
+        zone.appendChild(row);
+    });
+}
+
+function checkBenefits() {
+    let correct = 0;
+    document.querySelectorAll('#benefitZone .benefit-row').forEach(row => {
+        const selected = row.dataset.selected;
+        const answer = row.dataset.answer;
+        row.classList.remove('correct', 'wrong');
+        if (!selected) return;
+        if (selected === answer) {
+            correct++;
+            row.classList.add('correct');
+        } else {
+            row.classList.add('wrong');
+        }
+    });
+    document.getElementById('benefitScore').textContent = `Score: ${correct} / ${BENEFIT_ITEMS.length}`;
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ ====================
+const QUIZ = [
+    {
+        q: "What is the curse of dimensionality?",
+        opts: ["The exponential increase in computational complexity and data requirements as features increase", "The tendency of models to train too fast", "The need for more labels", "The difficulty of visualising 2D data"],
+        a: 0,
+        why: "The curse of dimensionality refers to the exponential increase in computational complexity and data requirements as the number of dimensions (features) increases."
+    },
+    {
+        q: "Which of these is a consequence of the curse of dimensionality?",
+        opts: ["Improved distance metrics", "Data points become sparse in high-dimensional space", "Models become simpler", "Training time decreases"],
+        a: 1,
+        why: "As dimensions increase, data points become sparse in the feature space, which makes distance and density-based algorithms lose effectiveness."
+    },
+    {
+        q: "Why does dimensionality reduction help with overfitting?",
+        opts: ["It makes the model more complex", "It removes noise and irrelevant features, reducing model complexity", "It increases the number of features", "It removes the need for a test set"],
+        a: 1,
+        why: "Dimensionality reduction reduces overfitting by eliminating noise and irrelevant features, so the model is simpler and generalises better."
+    },
+    {
+        q: "What happens to distance metrics in high-dimensional space?",
+        opts: ["They become more accurate", "The difference between nearest and farthest neighbours diminishes", "They become unnecessary", "They always improve"],
+        a: 1,
+        why: "In high dimensions, the difference between the nearest and farthest neighbours diminishes — this is called distance concentration."
+    },
+    {
+        q: "Which of these is a benefit of dimensionality reduction?",
+        opts: ["Slower training times", "Lower memory usage", "More features to learn from", "Higher overfitting"],
+        a: 1,
+        why: "Reduced dimensionality results in smaller model size and less memory consumption."
+    },
+    {
+        q: "What is the difference between feature selection and feature extraction?",
+        opts: ["Feature selection keeps a subset of original features; feature extraction creates new combinations", "Feature selection creates new features; feature extraction keeps a subset", "They are the same thing", "Feature selection only works on images"],
+        a: 0,
+        why: "Feature selection retains a subset of the original variables; feature extraction creates new variables that are combinations or transformations of the originals."
+    },
+    {
+        q: "Why is dimensionality reduction useful for visualisation?",
+        opts: ["It makes the data larger", "Humans can only interpret 2D or 3D data, so reducing dimensions helps project data for exploration", "It removes the need for any data", "It always improves accuracy"],
+        a: 1,
+        why: "Human interpretation is limited to 2D or 3D. Dimensionality reduction allows projection of high-dimensional data into 2D or 3D for exploration and anomaly detection."
+    },
+    {
+        q: "To learn reliably in higher dimensions, what is required?",
+        opts: ["Fewer samples", "Exponentially more samples", "No samples", "Only categorical data"],
+        a: 1,
+        why: "To learn reliably in higher dimensions, exponentially more samples are required. In practice, datasets often have far fewer samples than would be ideal."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+// ==================== INIT ====================
+buildCurse();
+setDim(1);
+buildBenefits();
+buildQuiz();
+</script>
+</body>
+</html>
