@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study 2027 – Image Generation &amp; Diffusion Models</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        /* Video card */
+        .video-single {
+            max-width: 720px;
+            margin: 1.2rem auto;
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 14px;
+            padding: 1rem;
+        }
+        .video-single h4 {
+            color: #0b2a4a;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .video-single .ratio {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #000;
+        }
+        .video-single .ratio iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+        .video-single p {
+            font-size: 0.85rem;
+            color: #4a6a85;
+            margin-top: 0.6rem;
+        }
+
+        /* Simulator embed */
+        .sim-embed {
+            max-width: 860px;
+            margin: 1.2rem auto;
+            background: #f8fafc;
+            border: 2px solid #1a5f87;
+            border-radius: 14px;
+            padding: 1rem;
+        }
+        .sim-embed h4 {
+            color: #0b2a4a;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .sim-embed iframe {
+            width: 100%;
+            height: 640px;
+            border: 0;
+            border-radius: 10px;
+            background: #fff;
+        }
+        .sim-embed p {
+            font-size: 0.82rem;
+            color: #4a6a85;
+            margin-top: 0.6rem;
+        }
+
+        /* Starter box */
+        .starter-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .starter-box .starter-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .starter-box .starter-btn a { color: white; border-bottom: none; }
+        .starter-box .starter-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        /* Technique cards */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .tech-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 14px;
+            padding: 1.1rem 1.2rem;
+        }
+        .tech-card h4 {
+            font-size: 0.98rem;
+            color: #0b2a4a;
+            margin-bottom: 0.4rem;
+        }
+        .tech-card p { font-size: 0.86rem; color: #334155; margin-bottom: 0.4rem; }
+        .tech-card ul { font-size: 0.84rem; color: #334155; padding-left: 1.1rem; }
+        .tech-card li { margin-bottom: 0.2rem; }
+        .tech-card .tech-tag {
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #dceaf7;
+            color: #13416b;
+            display: inline-block;
+        }
+
+        /* Guided reading */
+        .reading-list { list-style: none; padding: 0; margin: 1rem 0; }
+        .reading-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .reading-list li .rl-num {
+            background: #1a5f87;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .reading-list li .rl-body { flex: 1; }
+        .reading-list li .rl-body strong { color: #0b2a4a; }
+
+        .answer-reveal { margin-top: 0.6rem; }
+        .answer-toggle-btn {
+            background: #fff;
+            color: #1a5f87;
+            border: 1.5px solid #1a5f87;
+            border-radius: 20px;
+            padding: 0.3rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .answer-toggle-btn:hover { background: #eef4fc; }
+        .answer-toggle-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .answer-content {
+            display: none;
+            margin-top: 0.6rem;
+            background: #fff;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 0.8rem 1rem;
+            font-size: 0.86rem;
+            color: #1a6b33;
+        }
+        .answer-content.open { display: block; }
+        .answer-content ul { margin: 0.3rem 0 0 1.1rem; }
+        .answer-content li { margin-bottom: 0.25rem; }
+
+        .teacher-lock {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+            color: #64748b;
+            flex-wrap: wrap;
+        }
+        .teacher-lock button {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .teacher-lock button:hover { background: #134f75; }
+        .teacher-lock .lock-status { font-weight: 700; color: #1a6b33; }
+        .teacher-lock .lock-status.locked { color: #b21f1f; }
+
+        /* Masked password modal */
+        .pwd-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .pwd-modal.active { display: flex; }
+        .pwd-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            border-top: 6px solid #b21f1f;
+        }
+        .pwd-box h3 { margin: 0 0 0.7rem; color: #0b2a4a; font-size: 1.25rem; }
+        .pwd-box p { color: #4a6a85; font-size: 0.9rem; margin-bottom: 1.1rem; }
+        .pwd-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #cbddee;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            outline: none;
+            font-family: inherit;
+            letter-spacing: 0.15em;
+        }
+        .pwd-box input:focus { border-color: #1a5f87; }
+        .pwd-box .pwd-btn {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            padding: 0.65rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .pwd-box .pwd-btn:hover { background: #134f75; }
+        .pwd-box .pwd-error {
+            color: #b21f1f;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            min-height: 1.3rem;
+        }
+
+        /* Interactive boxes */
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+
+        /* Terminology match */
+        .match-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1.4fr;
+            gap: 0.8rem;
+            align-items: center;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.7rem;
+        }
+        .match-row .match-term {
+            font-weight: 700;
+            color: #0b2a4a;
+            font-size: 0.88rem;
+        }
+        .match-row select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            background: #fff;
+        }
+        .match-row.correct { border-color: #2d7d46; background: #f1faf5; }
+        .match-row.wrong { border-color: #b21f1f; background: #fdf3f2; }
+        .match-feedback { font-size: 0.78rem; margin-top: 0.3rem; font-weight: 600; }
+
+        /* Which generation type */
+        .gen-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .gen-row .gen-scenario { font-size: 0.88rem; color: #334155; margin-bottom: 0.5rem; }
+        .gen-row .gen-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .gen-row .gen-buttons button {
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #334155;
+        }
+        .gen-row .gen-buttons button.selected {
+            background: #1a5f87;
+            color: #fff;
+            border-color: #1a5f87;
+        }
+        .gen-row.correct { border-color: #2d7d46; background: #f1faf5; }
+        .gen-row.wrong { border-color: #b21f1f; background: #fdf3f2; }
+        .gen-feedback { font-size: 0.75rem; font-weight: 600; margin-top: 0.4rem; }
+
+        /* Quiz */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .starter-box { flex-direction: column; align-items: flex-start; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .match-row { grid-template-columns: 1fr; }
+            .sim-embed iframe { height: 480px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="CaseStudy2027-1.html">← Previous: CaseStudy2027-1</a>
+
+    <h1>Case Study 2027 – Image Generation &amp; Diffusion Models</h1>
+
+    <!-- ===== WHAT WE ARE LEARNING ===== -->
+    <h2>📌 In This Lesson</h2>
+    <p>You are learning about the <strong>image generation techniques</strong> that Visionary Studios is considering, and in depth about <strong>diffusion models</strong> — the technique at the heart of Challenge 1.</p>
+
+    <div class="plain-box">
+        <div class="plain-title">Remember from Lesson 1</div>
+        <p>The case study is examined in <strong>Paper 1, Section B</strong>. SL prepares the first 2 challenges; HL prepares all 4. Every answer must reference <strong>your own research</strong> and the <strong>case study</strong>.</p>
+    </div>
+
+    <!-- ===== STARTER: BLOOKET & QUIZLET ===== -->
+    <h2>🎮 Key Words Practice</h2>
+
+    <div class="starter-box">
+        <span style="font-weight:700; color:#0b2a4a;">Practice the SL key terms</span>
+        <span style="color:#3d5f7a;">Use the Blooket and Quizlet to test your recall of the image generation and diffusion terminology.</span>
+        <span class="starter-btn"><a href="https://play.blooket.com/host?id=6a2fb34f2d7142818a222977" target="_blank">🚀 Launch Blooket (SL)</a></span>
+        <span class="starter-btn" style="background:#1a5f87;"><a href="https://quizlet.com/de/1189561067/case-study-may-27-exams-flash-cards/" target="_blank">🃏 Open Quizlet (SL)</a></span>
+    </div>
+
+    <!-- ===== THE FOUR TECHNIQUES ===== -->
+    <h2>🖼️ Image Generation Techniques</h2>
+
+    <p>The booklet identifies <strong>four image generation techniques</strong> that Visionary Studios is considering. You need to know what each one does and when it is useful.</p>
+
+    <div class="tech-grid">
+        <div class="tech-card">
+            <h4>1. Text-to-image generation</h4>
+            <p>Generates images from textual prompts — translating detailed descriptions into visual outputs.</p>
+            <p><strong>Examples:</strong> DALL·E, Stable Diffusion.</p>
+            <p><strong>Useful for:</strong> Concept art and advertising, where specific themes or styles are required.</p>
+            <span class="tech-tag">SL + HL</span>
+        </div>
+        <div class="tech-card">
+            <h4>2. Conditional image generation</h4>
+            <p>Generates images based on specific inputs — class labels, sketches, segmentation maps — so outputs align with predefined objectives or artistic styles.</p>
+            <ul>
+                <li><strong>Class-conditional:</strong> generates specific categories (animals, landscapes).</li>
+                <li><strong>Image-to-image translation:</strong> sketch → realistic rendering; black-and-white → colour.</li>
+            </ul>
+            <span class="tech-tag">SL + HL</span>
+        </div>
+        <div class="tech-card">
+            <h4>3. Unconditional image generation</h4>
+            <p>Generates images <strong>without predefined inputs</strong>, relying solely on learned patterns from training data.</p>
+            <p><strong>Useful for:</strong> exploratory creativity, abstract art, novel/unexpected visuals, and creating synthetic datasets for AI training.</p>
+            <span class="tech-tag">SL + HL</span>
+        </div>
+        <div class="tech-card">
+            <h4>4. Diffusion models</h4>
+            <p>Generates images by an <strong>iterative denoising process</strong> — starting with noise injection and refining over multiple steps into coherent outputs.</p>
+            <p><strong>Useful for:</strong> photorealistic images. Requires significant computational resources.</p>
+            <span class="tech-tag">SL + HL</span>
+        </div>
+    </div>
+
+    <!-- ===== DIFFUSION IN DEPTH ===== -->
+    <h2>🌊 Diffusion Models – In Depth</h2>
+
+    <p>Diffusion models are at the heart of <strong>Challenge 1</strong>. You need to understand how the denoising process works.</p>
+
+    <h3>The denoising process</h3>
+    <ol style="margin: 0.6rem 0 1rem 1.4rem; font-size: 0.92rem;">
+        <li><strong>Noise injection</strong> — random noise is introduced as the starting point for image generation.</li>
+        <li><strong>Iterative denoising</strong> — a neural denoiser (typically a <strong>convolutional neural network, CNN</strong>) gradually reconstructs features over multiple steps.</li>
+        <li><strong>Coherent output</strong> — the noise is refined into a coherent image.</li>
+    </ol>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: Developing a Photograph</div>
+        <p><strong>A diffusion model is like developing a photograph from pure static.</strong> You start with a noisy, static-filled image. Step by step, the denoiser reveals the picture — first the rough shapes, then the detail. Each step removes a little more noise. After enough steps, a clear image emerges.</p>
+        <p><strong>The training data decides what appears.</strong> A model trained on animal images might reveal cats and dogs; a model trained on images of cities might produce urban scenes.</p>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">DDPM</div>
+        <p>Modern diffusion models are based on the <strong>Denoising Diffusion Probabilistic Model (DDPM)</strong>, which formalises the process of gradually adding and removing noise during training and generation.</p>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">The computational demand (Challenge 1)</div>
+        <p>While diffusion models excel at producing photorealistic images, their iterative nature requires <strong>significant computational resources</strong>. Optimising this process is crucial for practical applications in creative industries — which is exactly what Challenge 1 asks you to investigate.</p>
+    </div>
+
+    <!-- ===== VIDEO 1: AI IMAGE GENERATORS ===== -->
+    <h2>🎬 Watch: How AI Image Generators Work</h2>
+    <p style="color:#4a6a85; font-size:0.95rem;">This video explains how diffusion models generate images from noise. Watch it before the simulator below.</p>
+
+    <div class="video-single">
+        <h4>Computerphile — How AI Image Generators Work (Stable Diffusion / DALL·E)</h4>
+        <div class="ratio">
+            <iframe src="https://www.youtube.com/embed/1CIpzeNxIhU" title="Computerphile — How AI Image Generators Work" allowfullscreen></iframe>
+        </div>
+        <p>An introduction to how diffusion models generate images.</p>
+    </div>
+
+    <!-- ===== VIDEO 2: CNN ===== -->
+    <h2>🎬 Watch: Convolutional Neural Networks</h2>
+    <p style="color:#4a6a85; font-size:0.95rem;">The booklet says the neural denoiser is "typically a convolutional neural network (CNN)". This video explains what a CNN is.</p>
+
+    <div class="video-single">
+        <h4>Computerphile — CNN: Convolutional Neural Networks Explained</h4>
+        <div class="ratio">
+            <iframe src="https://www.youtube.com/embed/py5byOOHZM8" title="Computerphile — CNN: Convolutional Neural Networks Explained" allowfullscreen></iframe>
+        </div>
+        <p>An introduction to convolutional neural networks — the type of network typically used as the denoiser in a diffusion model.</p>
+    </div>
+
+    <!-- ===== DIFFUSION SIMULATOR ===== -->
+    <h2>🧪 Try It: Diffusion Simulator</h2>
+    <p style="color:#4a6a85; font-size:0.95rem;">Watch the denoising process step by step. The canvas starts as pure random noise. Press <strong>Denoise step</strong> (or <strong>Play</strong>) to remove a little noise each step and watch the picture emerge. More steps give a cleaner image but a higher compute cost.</p>
+
+    <div class="sim-embed">
+        <h4>Diffusion Denoising Simulator</h4>
+        <iframe src="https://brookebit.com/diffusion" title="Diffusion Denoising Simulator" loading="lazy"></iframe>
+        <p>Try changing the target picture to see how the training data decides what appears. Notice the compute cost counter — this is the computational demand at the heart of Challenge 1.</p>
+    </div>
+
+    <!-- ===== GUIDED READING ===== -->
+    <h2>🔍 Guided Reading – Image Generation &amp; Diffusion</h2>
+
+    <p>Re-read pages 3–4 of the case study booklet, then <strong>answer these questions in your own notes</strong>. After you have written your answers, use the <strong>Show answer</strong> button to check your work.</p>
+
+    <div class="teacher-lock" id="teacherLock">
+        <span>🔒 Answers are <span class="lock-status" id="lockStatus">locked</span> for students.</span>
+        <button onclick="openPwdModal()" id="teacherLockBtn">Teacher: unlock answers</button>
+    </div>
+
+    <ul class="reading-list">
+        <li>
+            <span class="rl-num">1</span>
+            <div class="rl-body">
+                <strong>What is text-to-image generation?</strong> Name two examples.
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Text-to-image generation uses models to generate images from textual prompts, translating detailed descriptions into visual outputs. Examples include <strong>DALL·E</strong> and <strong>Stable Diffusion</strong>. It is particularly useful for concept art and advertising, where specific themes or styles are required.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">2</span>
+            <div class="rl-body">
+                <strong>What is conditional image generation, and what are its two sub-types?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Conditional image generation generates images based on specific inputs (class labels, sketches, segmentation maps) so outputs align with predefined objectives or artistic styles. The two sub-types are:
+                        <ul>
+                            <li><strong>Class-conditional models</strong> — generate specific categories of images, such as animals or landscapes.</li>
+                            <li><strong>Image-to-image translation</strong> — transforms one image type into another, e.g. turning sketches into realistic renderings, or converting black-and-white images into colour.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">3</span>
+            <div class="rl-body">
+                <strong>What is unconditional image generation used for?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Unconditional models generate images without predefined inputs, relying solely on learned patterns from training data. This is useful for exploratory creativity, abstract art and generating novel, unexpected visuals. It is also valuable for creating synthetic datasets for AI training.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">4</span>
+            <div class="rl-body">
+                <strong>Explain the diffusion denoising process in your own words.</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Diffusion models generate images by an iterative denoising process. They begin with <strong>noise injection</strong> — random noise as the starting point. A neural denoiser, typically a <strong>convolutional neural network (CNN)</strong>, gradually reconstructs features over multiple steps, removing a little noise each time, until the noise is refined into a coherent, photorealistic image. The content that emerges is determined by the dataset used to train the model.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">5</span>
+            <div class="rl-body">
+                <strong>What is DDPM, and why does it matter?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <strong>DDPM</strong> stands for <strong>Denoising Diffusion Probabilistic Model</strong>. It formalises the process of gradually adding and removing noise during training and generation. Modern diffusion models are based on it.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">6</span>
+            <div class="rl-body">
+                <strong>Why is the computational demand of diffusion models a challenge for Visionary Studios?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Diffusion models excel at producing photorealistic images, but their <strong>iterative nature requires significant computational resources</strong>. The multiple denoising steps mean higher compute cost per image, so optimising the process is crucial for practical applications in creative industries — exactly the focus of Challenge 1.
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+
+    <!-- ===== ACTIVITY 1: TERMINOLOGY MATCH ===== -->
+    <h2>🎯 Activity 1: Terminology Match</h2>
+    <p>Match each term to its correct meaning.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Match the terms</div>
+        <div id="matchZone"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkMatch()">Check answers</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildMatch()">Reset</button>
+        </div>
+        <p id="matchScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== ACTIVITY 2: WHICH GENERATION TYPE ===== -->
+    <h2>🎯 Activity 2: Which Generation Type?</h2>
+    <p>Read each scenario and choose the image generation technique that best fits.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Choose the technique</div>
+        <div id="genZone"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkGen()">Check answers</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildGen()">Reset</button>
+        </div>
+        <p id="genScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== EXAM QUESTION ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">Visionary Studios wants to generate photorealistic images for advertising campaigns. They are considering diffusion models for this task.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Describe how a diffusion model generates an image, and explain one challenge this presents for Visionary Studios. (6 marks)</p>
+
+        <button class="vocab-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>How it generates an image (3 marks):</strong> Diffusion models use an iterative denoising process. They begin with <strong>noise injection</strong>, introducing random noise as the starting point. A neural denoiser — typically a <strong>convolutional neural network (CNN)</strong> — then gradually reconstructs features over multiple steps, removing noise each time until the noise is refined into a coherent image. The content that emerges is determined by the dataset the model was trained on.<br><br>
+            <strong>One challenge (3 marks):</strong> The <strong>iterative nature requires significant computational resources</strong> — each denoising step is another pass through the CNN, so generating a single image means many compute passes. For Visionary Studios, this means higher compute cost per image and pressure on their infrastructure, so optimising the denoising process is crucial for practical applications in advertising campaigns.
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="CaseStudy2027-1.html">← Previous: CaseStudy2027-1</a>
+        <a href="CaseStudy2027-3.html">Next: CaseStudy2027-3 →</a>
+    </div>
+
+    <div class="footer-meta">
+        Case Study 2027 – Image Generation &amp; Diffusion Models • IB Computer Science • Year 12
+    </div>
+</div>
+
+<!-- ===== MASKED PASSWORD MODAL ===== -->
+<div class="pwd-modal" id="pwdModal">
+    <div class="pwd-box">
+        <h3>🔒 Teacher Access</h3>
+        <p>Enter the teacher password to unlock the guided reading answers.</p>
+        <input type="password" id="pwdInput" placeholder="Enter password" autocomplete="off">
+        <button class="pwd-btn" onclick="submitPwd()">Unlock</button>
+        <div class="pwd-error" id="pwdError"></div>
+    </div>
+</div>
+
+<script>
+// ==================== TEACHER LOCK ====================
+const TEACHER_PASSWORD = 'Password262026';
+let answersLocked = true;
+
+function openPwdModal() {
+    document.getElementById('pwdInput').value = '';
+    document.getElementById('pwdError').textContent = '';
+    document.getElementById('pwdModal').classList.add('active');
+    document.getElementById('pwdInput').focus();
+}
+function closePwdModal() {
+    document.getElementById('pwdModal').classList.remove('active');
+}
+function submitPwd() {
+    const entered = document.getElementById('pwdInput').value.trim();
+    if (entered === TEACHER_PASSWORD) {
+        answersLocked = false;
+        document.getElementById('lockStatus').textContent = 'unlocked';
+        document.getElementById('lockStatus').classList.remove('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: lock answers';
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = false);
+        closePwdModal();
+    } else {
+        document.getElementById('pwdError').textContent = '❌ Incorrect password. Try again.';
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('pwdInput').focus();
+    }
+}
+function toggleTeacherLock() {
+    if (!answersLocked) {
+        answersLocked = true;
+        document.getElementById('lockStatus').textContent = 'locked';
+        document.getElementById('lockStatus').classList.add('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: unlock answers';
+        document.querySelectorAll('.answer-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => {
+            b.disabled = true;
+            b.textContent = 'Show answer';
+        });
+    } else {
+        openPwdModal();
+    }
+}
+function toggleAnswer(btn) {
+    if (answersLocked) return;
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    btn.textContent = isOpen ? 'Hide answer' : 'Show answer';
+}
+document.getElementById('pwdModal').addEventListener('click', function(e) {
+    if (e.target === this) closePwdModal();
+});
+document.getElementById('pwdInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitPwd(); }
+});
+document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = true);
+
+// ==================== ACTIVITY 1: TERMINOLOGY MATCH ====================
+const MATCH_ITEMS = [
+    { term: "Noise injection", answer: "Introducing random noise as the starting point for image generation" },
+    { term: "Denoising", answer: "The process of removing noise step by step to reveal an image" },
+    { term: "Diffusion model", answer: "A model that generates images by an iterative denoising process" },
+    { term: "DDPM", answer: "The denoising diffusion probabilistic model that formalises the gradual adding and removing of noise" },
+    { term: "CNN", answer: "A convolutional neural network — the type of network typically used as the denoiser" },
+    { term: "Text-to-image generation", answer: "Generating an image from a textual prompt" },
+    { term: "Image-to-image translation", answer: "Transforming one image type into another, e.g. sketch to realistic rendering" },
+    { term: "Unconditional image generation", answer: "Generating images without predefined inputs" }
+];
+
+const MATCH_OPTIONS = [
+    "Introducing random noise as the starting point for image generation",
+    "The process of removing noise step by step to reveal an image",
+    "A model that generates images by an iterative denoising process",
+    "The denoising diffusion probabilistic model that formalises the gradual adding and removing of noise",
+    "A convolutional neural network — the type of network typically used as the denoiser",
+    "Generating an image from a textual prompt",
+    "Transforming one image type into another, e.g. sketch to realistic rendering",
+    "Generating images without predefined inputs"
+];
+
+function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildMatch() {
+    const zone = document.getElementById('matchZone');
+    zone.innerHTML = '';
+    document.getElementById('matchScore').textContent = '';
+    MATCH_ITEMS.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'match-row';
+        row.dataset.index = i;
+        const opts = shuffle(MATCH_OPTIONS).map(o => `<option value="${o}">${o}</option>`).join('');
+        row.innerHTML = `
+            <div class="match-term">${item.term}</div>
+            <div>
+                <select data-match="${i}"><option value="">— choose a meaning —</option>${opts}</select>
+                <div class="match-feedback" data-fb="${i}"></div>
+            </div>
+        `;
+        zone.appendChild(row);
+    });
+}
+
+function checkMatch() {
+    let correct = 0;
+    document.querySelectorAll('#matchZone .match-row').forEach(row => {
+        const i = +row.dataset.index;
+        const sel = row.querySelector('select');
+        const fb = row.querySelector('.match-feedback');
+        row.classList.remove('correct', 'wrong');
+        fb.style.color = '';
+        if (!sel.value) { fb.textContent = 'Not answered.'; return; }
+        if (sel.value === MATCH_ITEMS[i].answer) {
+            correct++;
+            row.classList.add('correct');
+            fb.style.color = '#1a6b33';
+            fb.textContent = '✓ Correct';
+        } else {
+            row.classList.add('wrong');
+            fb.style.color = '#b21f1f';
+            fb.textContent = '✗ Not quite';
+        }
+    });
+    document.getElementById('matchScore').textContent = `Score: ${correct} / ${MATCH_ITEMS.length}`;
+}
+
+// ==================== ACTIVITY 2: WHICH GENERATION TYPE ====================
+const GEN_ITEMS = [
+    { scenario: "A designer types a detailed description of a futuristic city and the model produces an image matching it.", answer: "Text-to-image" },
+    { scenario: "A model generates a picture of a cat because it was told the class label is 'animals'.", answer: "Conditional" },
+    { scenario: "A rough pencil sketch is transformed into a realistic rendered image.", answer: "Image-to-image" },
+    { scenario: "A model produces abstract, unexpected visuals with no prompt or label at all.", answer: "Unconditional" },
+    { scenario: "A model starts from random noise and removes noise step by step to reveal a photorealistic image.", answer: "Diffusion model" },
+    { scenario: "A black-and-white photograph is converted into a colour image by the model.", answer: "Image-to-image" }
+];
+
+const GEN_OPTIONS = ["Text-to-image", "Conditional", "Image-to-image", "Unconditional", "Diffusion model"];
+
+function buildGen() {
+    const zone = document.getElementById('genZone');
+    zone.innerHTML = '';
+    document.getElementById('genScore').textContent = '';
+    GEN_ITEMS.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'gen-row';
+        row.dataset.index = i;
+        const btns = shuffle(GEN_OPTIONS).map(o => `<button data-val="${o}">${o}</button>`).join('');
+        row.innerHTML = `
+            <div class="gen-scenario">${item.scenario}</div>
+            <div class="gen-buttons">${btns}</div>
+            <div class="gen-feedback"></div>
+        `;
+        row.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                row.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                row.dataset.selected = btn.dataset.val;
+            });
+        });
+        zone.appendChild(row);
+    });
+}
+
+function checkGen() {
+    let correct = 0;
+    document.querySelectorAll('#genZone .gen-row').forEach(row => {
+        const i = +row.dataset.index;
+        const selected = row.dataset.selected;
+        const fb = row.querySelector('.gen-feedback');
+        row.classList.remove('correct', 'wrong');
+        fb.style.color = '';
+        if (!selected) { fb.textContent = 'Not answered.'; return; }
+        if (selected === GEN_ITEMS[i].answer) {
+            correct++;
+            row.classList.add('correct');
+            fb.style.color = '#1a6b33';
+            fb.textContent = '✓ Correct';
+        } else {
+            row.classList.add('wrong');
+            fb.style.color = '#b21f1f';
+            fb.textContent = '✗ Not quite';
+        }
+    });
+    document.getElementById('genScore').textContent = `Score: ${correct} / ${GEN_ITEMS.length}`;
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ ====================
+const QUIZ = [
+    {
+        q: "Which technique generates images from textual prompts?",
+        opts: ["Text-to-image generation", "Unconditional image generation", "Image-to-image translation", "Conditional image generation"],
+        a: 0,
+        why: "Text-to-image generation models such as DALL·E and Stable Diffusion generate images from textual prompts."
+    },
+    {
+        q: "What does a diffusion model start with?",
+        opts: ["A clear image", "A text prompt", "Random noise (noise injection)", "A segmentation map"],
+        a: 2,
+        why: "Diffusion models begin with noise injection — introducing random noise as the starting point for image generation."
+    },
+    {
+        q: "What type of network is typically used as the denoiser in a diffusion model?",
+        opts: ["A support vector machine", "A convolutional neural network (CNN)", "A decision tree", "A k-Nearest Neighbours classifier"],
+        a: 1,
+        why: "The neural denoiser is typically a convolutional neural network (CNN)."
+    },
+    {
+        q: "What does DDPM stand for?",
+        opts: ["Deep Data Processing Model", "Denoising Diffusion Probabilistic Model", "Dynamic Diffusion Process Method", "Data Distribution Predictive Model"],
+        a: 1,
+        why: "DDPM stands for Denoising Diffusion Probabilistic Model. Modern diffusion models are based on it."
+    },
+    {
+        q: "Which technique generates images WITHOUT predefined inputs?",
+        opts: ["Conditional image generation", "Text-to-image generation", "Unconditional image generation", "Image-to-image translation"],
+        a: 2,
+        why: "Unconditional models generate images without predefined inputs, relying solely on learned patterns from training data."
+    },
+    {
+        q: "Which sub-type of conditional generation turns a sketch into a realistic rendering?",
+        opts: ["Class-conditional", "Image-to-image translation", "Unconditional generation", "Diffusion denoising"],
+        a: 1,
+        why: "Image-to-image translation transforms one image type into another — e.g. turning sketches into realistic renderings or converting black-and-white images into colour."
+    },
+    {
+        q: "Why is the computational demand of diffusion models a challenge?",
+        opts: ["They require no resources", "The iterative denoising requires significant computational resources", "They cannot generate photorealistic images", "They only work with text"],
+        a: 1,
+        why: "Diffusion models excel at producing photorealistic images, but their iterative nature requires significant computational resources."
+    },
+    {
+        q: "What determines the nature of the content a diffusion model generates?",
+        opts: ["The number of steps", "The dataset used to train the model", "The colour of the noise", "The size of the output image"],
+        a: 1,
+        why: "The nature of the generated content is determined by the dataset used to train the model — e.g. a model trained on animal images might reveal cats and dogs."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+// ==================== INIT ====================
+buildMatch();
+buildGen();
+buildQuiz();
+</script>
+</body>
+</html>
