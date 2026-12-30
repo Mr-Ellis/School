@@ -312,6 +312,9 @@
             font-size: 0.95rem;
             margin-bottom: 0.6rem;
         }
+        .walkthrough-step .answer-block {
+            margin-top: 0.8rem;
+        }
 
         @media (max-width: 700px) {
             .container { padding: 1.5rem; }
@@ -340,8 +343,8 @@
                 <li>What the <strong>15-mark scenario question</strong> is and where it sits in Paper 2.</li>
                 <li>How examiners mark it using <strong>AO2</strong> and <strong>AO3</strong> bands (AO1 is not assessed here).</li>
                 <li>A repeatable <strong>6-step method</strong> for tackling any scenario.</li>
+                <li>A <strong>guided walkthrough</strong> that builds a solution step by step in pseudocode and Python.</li>
                 <li><strong>Past exam questions</strong> with requirements and solution outlines.</li>
-                <li>A <strong>guided walkthrough</strong> and an <strong>interactive exercise</strong> where you write your own solution.</li>
             </ul>
         </div>
 
@@ -471,6 +474,255 @@ OUTPUT "Teams scoring 45 or more: ", HighCount</code></pre>
                     <li>The comparison uses <strong>strictly greater than</strong> (<code>></code>), so a later team with an equal total cannot replace the first winner. That is the tie-breaking rule.</li>
                     <li><strong>Highest ← -1</strong> is seeded before the loop, because a team total could be 0 (all scores 0), and if <code>Highest</code> started at 0, a team with total 0 would never be recorded as the best.</li>
                 </ul>
+            </div>
+        </div>
+
+        <!-- GUIDED WALKTHROUGH (moved before past papers) -->
+        <h2>Guided Walkthrough</h2>
+        <div class="card">
+            <p><strong>Exercise:</strong> A school records the scores of <strong>four teams</strong> across <strong>two rounds</strong>. Team names are stored in a 1D array <code>TeamName[1:4]</code>, and each score is stored in a 2D array <code>Score[1:4, 1:2]</code>. Every score must be an <strong>integer from 0 to 10 inclusive</strong>.</p>
+            <ul style="padding-left:1.5rem; margin:0.5rem 0; font-size:0.95rem;">
+                <li><strong>R1:</strong> Input each team name and both round scores, validating each score.</li>
+                <li><strong>R2:</strong> Calculate and output each team's total.</li>
+                <li><strong>R3:</strong> Find and output the team with the highest total (first entered wins a tie).</li>
+                <li><strong>R4:</strong> Count and output how many teams scored <strong>15 or more</strong> overall.</li>
+            </ul>
+
+            <p style="margin-top:1rem;">Work through each step below. Click the button to reveal the answer, and watch the solution build up as you go.</p>
+
+            <!-- Step 1 -->
+            <div class="walkthrough-step">
+                <h4>Step 1: Which loop is most appropriate for the four teams?</h4>
+                <p>Think about whether the number of teams is known in advance.</p>
+                <button class="reveal-btn" data-target="wt-step1" aria-expanded="false" onclick="revealStep('wt-step1','build-step1')">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
+                </button>
+                <div id="wt-step1" class="reveal-content">
+                    <p><strong>Count-controlled FOR loop.</strong> There are exactly 4 teams, so <code>FOR Team ← 1 TO 4</code> is the right choice. A WHILE loop would also work, but FOR is clearer when the count is known.</p>
+                    <div class="answer-block">
+                        <h4><span class="tag tag-pseudocode">Pseudocode</span></h4>
+                        <pre><code>FOR Team ← 1 TO 4</code></pre>
+                        <h4><span class="tag tag-python">Python</span></h4>
+                        <pre><code>for team in range(4):</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="walkthrough-step">
+                <h4>Step 2: How should the two rounds inside each team be handled?</h4>
+                <p>Think about whether the rounds are also a fixed count.</p>
+                <button class="reveal-btn" data-target="wt-step2" aria-expanded="false" onclick="revealStep('wt-step2','build-step2')">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
+                </button>
+                <div id="wt-step2" class="reveal-content">
+                    <p><strong>A nested FOR loop.</strong> Each team has exactly 2 rounds, so <code>FOR Round ← 1 TO 2</code> goes inside the team loop. This is a nested loop: the inner loop runs completely for each outer iteration.</p>
+                    <div class="answer-block">
+                        <h4><span class="tag tag-pseudocode">Pseudocode</span></h4>
+                        <pre><code>FOR Team ← 1 TO 4
+    FOR Round ← 1 TO 2</code></pre>
+                        <h4><span class="tag tag-python">Python</span></h4>
+                        <pre><code>for team in range(4):
+    for round_no in range(2):</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="walkthrough-step">
+                <h4>Step 3: Where should the team total be initialised?</h4>
+                <p>Think about whether the total is per team or across all teams.</p>
+                <button class="reveal-btn" data-target="wt-step3" aria-expanded="false" onclick="revealStep('wt-step3','build-step3')">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
+                </button>
+                <div id="wt-step3" class="reveal-content">
+                    <p><strong>Inside the outer loop, before the inner loop.</strong> <code>Total[Team] ← 0</code> must run once per team. If it were before the outer loop, all teams would share one running total — wrong.</p>
+                    <div class="answer-block">
+                        <h4><span class="tag tag-pseudocode">Pseudocode</span></h4>
+                        <pre><code>FOR Team ← 1 TO 4
+    Total[Team] ← 0
+    FOR Round ← 1 TO 2</code></pre>
+                        <h4><span class="tag tag-python">Python</span></h4>
+                        <pre><code>for team in range(4):
+    total[team] = 0
+    for round_no in range(2):</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="walkthrough-step">
+                <h4>Step 4: How should invalid scores be rejected?</h4>
+                <p>Think about repeating the input until the value is valid.</p>
+                <button class="reveal-btn" data-target="wt-step4" aria-expanded="false" onclick="revealStep('wt-step4','build-step4')">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
+                </button>
+                <div id="wt-step4" class="reveal-content">
+                    <p><strong>A REPEAT…UNTIL loop around the input.</strong> The condition <code>UNTIL Score[Team, Round] >= 0 AND Score[Team, Round] <= 10</code> keeps asking until the score is in range. The AND is important so both boundaries are accepted.</p>
+                    <div class="answer-block">
+                        <h4><span class="tag tag-pseudocode">Pseudocode</span></h4>
+                        <pre><code>FOR Team ← 1 TO 4
+    Total[Team] ← 0
+    FOR Round ← 1 TO 2
+        REPEAT
+            OUTPUT "Enter round score (0 to 10)"
+            INPUT Score[Team, Round]
+        UNTIL Score[Team, Round] >= 0 AND Score[Team, Round] <= 10
+        Total[Team] ← Total[Team] + Score[Team, Round]</code></pre>
+                        <h4><span class="tag tag-python">Python</span></h4>
+                        <pre><code>for team in range(4):
+    total[team] = 0
+    for round_no in range(2):
+        while True:
+            s = int(input("Enter round score (0 to 10): "))
+            if 0 <= s <= 10:
+                score[team][round_no] = s
+                break
+        total[team] += score[team][round_no]</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="walkthrough-step">
+                <h4>Step 5: Where should HighCount be initialised, and how is it updated?</h4>
+                <p>Think about whether the count is per team or across all teams.</p>
+                <button class="reveal-btn" data-target="wt-step5" aria-expanded="false" onclick="revealStep('wt-step5','build-step5')">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
+                </button>
+                <div id="wt-step5" class="reveal-content">
+                    <p><strong>Before the outer loop, and incremented inside it.</strong> <code>HighCount ← 0</code> goes before <code>FOR Team ← 1 TO 4</code>. Inside the loop, after the total is known, <code>IF Total[Team] >= 15 THEN HighCount ← HighCount + 1</code>.</p>
+                    <div class="answer-block">
+                        <h4><span class="tag tag-pseudocode">Pseudocode</span></h4>
+                        <pre><code>HighCount ← 0
+FOR Team ← 1 TO 4
+    ...
+    IF Total[Team] >= 15 THEN
+        HighCount ← HighCount + 1
+    ENDIF</code></pre>
+                        <h4><span class="tag tag-python">Python</span></h4>
+                        <pre><code>high_count = 0
+for team in range(4):
+    ...
+    if total[team] >= 15:
+        high_count += 1</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="walkthrough-step">
+                <h4>Step 6: How do you make the first-entered team win a tie?</h4>
+                <p>Think about the comparison operator in the maximum search.</p>
+                <button class="reveal-btn" data-target="wt-step6" aria-expanded="false" onclick="revealStep('wt-step6','build-step6')">
+                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
+                </button>
+                <div id="wt-step6" class="reveal-content">
+                    <p><strong>Use strictly greater than (<code>></code>).</strong> <code>IF Total[Team] > Highest THEN</code> only updates the winner when a team is <em>strictly</em> better. An equal total does not replace the current winner, so the first team entered keeps the title. Also seed <code>Highest ← -1</code> so a total of 0 can still be recorded.</p>
+                    <div class="answer-block">
+                        <h4><span class="tag tag-pseudocode">Pseudocode</span></h4>
+                        <pre><code>Highest ← -1
+BestTeam ← ""
+FOR Team ← 1 TO 4
+    ...
+    IF Total[Team] > Highest THEN
+        Highest ← Total[Team]
+        BestTeam ← TeamName[Team]
+    ENDIF</code></pre>
+                        <h4><span class="tag tag-python">Python</span></h4>
+                        <pre><code>highest = -1
+best_team = ""
+for team in range(4):
+    ...
+    if total[team] > highest:
+        highest = total[team]
+        best_team = team_name[team]</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="walkthrough-step">
+                <h4>Step 7: Now write the complete solution</h4>
+                <p>Use the decisions from steps 1–6 to write your own pseudocode or Python in the box below. Your work is saved automatically in your browser.</p>
+                <textarea class="exercise-textarea" id="exerciseAnswer" placeholder="Write your pseudocode or Python here..."></textarea>
+
+                <div class="teacher-locked" style="margin-top:1rem;">
+                    <h3><i class="fas fa-clipboard-list" style="color:#64748b;"></i> Model Answer <span class="lock-subtitle">(Teacher only)</span></h3>
+                    <button class="btn btn-locked" onclick="document.getElementById('teacherPanelModel').classList.toggle('show')">
+                        <i class="fas fa-lock"></i> Unlock Model Answer
+                    </button>
+                    <div id="teacherPanelModel" class="teacher-unlock-panel">
+                        <input type="password" id="modelPassword" placeholder="Enter password" />
+                        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="checkPassword('modelPassword', 'modelAnswerContent')">
+                            Unlock &amp; Show
+                        </button>
+                        <div id="modelAnswerContent" style="display:none; margin-top:1rem;">
+                            <h3 style="margin-top:0;">Model answer (pseudocode)</h3>
+                            <pre><code>DECLARE TeamName : ARRAY[1:4] OF STRING
+DECLARE Score : ARRAY[1:4, 1:2] OF INTEGER
+DECLARE Total : ARRAY[1:4] OF INTEGER
+DECLARE Team, Round : INTEGER
+DECLARE Highest, BestTeam : INTEGER
+DECLARE HighCount : INTEGER
+
+HighCount ← 0
+Highest ← -1
+
+FOR Team ← 1 TO 4
+    OUTPUT "Enter team name"
+    INPUT TeamName[Team]
+    Total[Team] ← 0
+    FOR Round ← 1 TO 2
+        REPEAT
+            OUTPUT "Enter round score (0 to 10)"
+            INPUT Score[Team, Round]
+        UNTIL Score[Team, Round] >= 0 AND Score[Team, Round] <= 10
+        Total[Team] ← Total[Team] + Score[Team, Round]
+    NEXT Round
+    OUTPUT TeamName[Team], " total: ", Total[Team]
+    IF Total[Team] >= 15 THEN
+        HighCount ← HighCount + 1
+    ENDIF
+    IF Total[Team] > Highest THEN
+        Highest ← Total[Team]
+        BestTeam ← TeamName[Team]
+    ENDIF
+NEXT Team
+
+OUTPUT "Highest total: ", BestTeam, " with ", Highest
+OUTPUT "Teams scoring 15 or more: ", HighCount</code></pre>
+                            <h3>Model answer (Python)</h3>
+                            <pre><code>team_name = [""] * 4
+score = [[0] * 2 for _ in range(4)]
+total = [0] * 4
+
+high_count = 0
+highest = -1
+best_team = ""
+
+for team in range(4):
+    team_name[team] = input("Enter team name: ")
+    for round_no in range(2):
+        while True:
+            s = int(input(f"Enter round {round_no + 1} score (0 to 10): "))
+            if 0 <= s <= 10:
+                score[team][round_no] = s
+                break
+            print("Invalid score. Try again.")
+        total[team] += score[team][round_no]
+    print(team_name[team], "total:", total[team])
+    if total[team] >= 15:
+        high_count += 1
+    if total[team] > highest:
+        highest = total[team]
+        best_team = team_name[team]
+
+print("Highest total:", best_team, "with", highest)
+print("Teams scoring 15 or more:", high_count)</code></pre>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -843,169 +1095,6 @@ OUTPUT "Winner: ", Name[Winner], " with average ", Average[Winner]</code></pre>
             </div>
         </div>
 
-        <!-- GUIDED WALKTHROUGH -->
-        <h2>Guided Walkthrough</h2>
-        <div class="card">
-            <p><strong>Exercise:</strong> A school records the scores of <strong>four teams</strong> across <strong>two rounds</strong>. Team names are stored in a 1D array <code>TeamName[1:4]</code>, and each score is stored in a 2D array <code>Score[1:4, 1:2]</code>. Every score must be an <strong>integer from 0 to 10 inclusive</strong>.</p>
-            <ul style="padding-left:1.5rem; margin:0.5rem 0; font-size:0.95rem;">
-                <li><strong>R1:</strong> Input each team name and both round scores, validating each score.</li>
-                <li><strong>R2:</strong> Calculate and output each team's total.</li>
-                <li><strong>R3:</strong> Find and output the team with the highest total (first entered wins a tie).</li>
-                <li><strong>R4:</strong> Count and output how many teams scored <strong>15 or more</strong> overall.</li>
-            </ul>
-
-            <p style="margin-top:1rem;">Work through each step below. Click the button to check your thinking before moving on.</p>
-
-            <div class="walkthrough-step">
-                <h4>Step 1: Which loop is most appropriate for the four teams?</h4>
-                <p>Think about whether the number of teams is known in advance.</p>
-                <button class="reveal-btn" data-target="wt-step1" aria-expanded="false">
-                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
-                </button>
-                <div id="wt-step1" class="reveal-content">
-                    <p><strong>Count-controlled FOR loop.</strong> There are exactly 4 teams, so <code>FOR Team ← 1 TO 4</code> is the right choice. A WHILE loop would also work, but FOR is clearer when the count is known.</p>
-                </div>
-            </div>
-
-            <div class="walkthrough-step">
-                <h4>Step 2: How should the two rounds inside each team be handled?</h4>
-                <p>Think about whether the rounds are also a fixed count.</p>
-                <button class="reveal-btn" data-target="wt-step2" aria-expanded="false">
-                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
-                </button>
-                <div id="wt-step2" class="reveal-content">
-                    <p><strong>A nested FOR loop.</strong> Each team has exactly 2 rounds, so <code>FOR Round ← 1 TO 2</code> goes inside the team loop. This is a nested loop: the inner loop runs completely for each outer iteration.</p>
-                </div>
-            </div>
-
-            <div class="walkthrough-step">
-                <h4>Step 3: Where should the team total be initialised?</h4>
-                <p>Think about whether the total is per team or across all teams.</p>
-                <button class="reveal-btn" data-target="wt-step3" aria-expanded="false">
-                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
-                </button>
-                <div id="wt-step3" class="reveal-content">
-                    <p><strong>Inside the outer loop, before the inner loop.</strong> <code>Total[Team] ← 0</code> must run once per team. If it were before the outer loop, all teams would share one running total — wrong.</p>
-                </div>
-            </div>
-
-            <div class="walkthrough-step">
-                <h4>Step 4: How should invalid scores be rejected?</h4>
-                <p>Think about repeating the input until the value is valid.</p>
-                <button class="reveal-btn" data-target="wt-step4" aria-expanded="false">
-                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
-                </button>
-                <div id="wt-step4" class="reveal-content">
-                    <p><strong>A REPEAT…UNTIL loop around the input.</strong> The condition <code>UNTIL Score[Team, Round] >= 0 AND Score[Team, Round] <= 10</code> keeps asking until the score is in range. The AND is important so both boundaries are accepted.</p>
-                </div>
-            </div>
-
-            <div class="walkthrough-step">
-                <h4>Step 5: Where should HighCount be initialised, and how is it updated?</h4>
-                <p>Think about whether the count is per team or across all teams.</p>
-                <button class="reveal-btn" data-target="wt-step5" aria-expanded="false">
-                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
-                </button>
-                <div id="wt-step5" class="reveal-content">
-                    <p><strong>Before the outer loop, and incremented inside it.</strong> <code>HighCount ← 0</code> goes before <code>FOR Team ← 1 TO 4</code>. Inside the loop, after the total is known, <code>IF Total[Team] >= 15 THEN HighCount ← HighCount + 1</code>.</p>
-                </div>
-            </div>
-
-            <div class="walkthrough-step">
-                <h4>Step 6: How do you make the first-entered team win a tie?</h4>
-                <p>Think about the comparison operator in the maximum search.</p>
-                <button class="reveal-btn" data-target="wt-step6" aria-expanded="false">
-                    <i class="fas fa-lock" aria-hidden="true"></i> Check answer
-                </button>
-                <div id="wt-step6" class="reveal-content">
-                    <p><strong>Use strictly greater than (<code>></code>).</strong> <code>IF Total[Team] > Highest THEN</code> only updates the winner when a team is <em>strictly</em> better. An equal total does not replace the current winner, so the first team entered keeps the title. Also seed <code>Highest ← -1</code> so a total of 0 can still be recorded.</p>
-                </div>
-            </div>
-
-            <div class="walkthrough-step">
-                <h4>Step 7: Now write the complete solution</h4>
-                <p>Use the decisions from steps 1–6 to write your own pseudocode or Python in the box below. Then reveal the model answer to compare.</p>
-                <textarea class="exercise-textarea" id="exerciseAnswer" placeholder="Write your pseudocode or Python here..."></textarea>
-
-                <div class="teacher-locked" style="margin-top:1rem;">
-                    <h3><i class="fas fa-clipboard-list" style="color:#64748b;"></i> Model Answer <span class="lock-subtitle">(Teacher only)</span></h3>
-                    <button class="btn btn-locked" onclick="document.getElementById('teacherPanelModel').classList.toggle('show')">
-                        <i class="fas fa-lock"></i> Unlock Model Answer
-                    </button>
-                    <div id="teacherPanelModel" class="teacher-unlock-panel">
-                        <input type="password" id="modelPassword" placeholder="Enter password" />
-                        <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="checkPassword('modelPassword', 'modelAnswerContent')">
-                            Unlock &amp; Show
-                        </button>
-                        <div id="modelAnswerContent" style="display:none; margin-top:1rem;">
-                            <h3 style="margin-top:0;">Model answer (pseudocode)</h3>
-                            <pre><code>DECLARE TeamName : ARRAY[1:4] OF STRING
-DECLARE Score : ARRAY[1:4, 1:2] OF INTEGER
-DECLARE Total : ARRAY[1:4] OF INTEGER
-DECLARE Team, Round : INTEGER
-DECLARE Highest, BestTeam : INTEGER
-DECLARE HighCount : INTEGER
-
-HighCount ← 0
-Highest ← -1
-
-FOR Team ← 1 TO 4
-    OUTPUT "Enter team name"
-    INPUT TeamName[Team]
-    Total[Team] ← 0
-    FOR Round ← 1 TO 2
-        REPEAT
-            OUTPUT "Enter round score (0 to 10)"
-            INPUT Score[Team, Round]
-        UNTIL Score[Team, Round] >= 0 AND Score[Team, Round] <= 10
-        Total[Team] ← Total[Team] + Score[Team, Round]
-    NEXT Round
-    OUTPUT TeamName[Team], " total: ", Total[Team]
-    IF Total[Team] >= 15 THEN
-        HighCount ← HighCount + 1
-    ENDIF
-    IF Total[Team] > Highest THEN
-        Highest ← Total[Team]
-        BestTeam ← TeamName[Team]
-    ENDIF
-NEXT Team
-
-OUTPUT "Highest total: ", BestTeam, " with ", Highest
-OUTPUT "Teams scoring 15 or more: ", HighCount</code></pre>
-                            <h3>Model answer (Python)</h3>
-                            <pre><code>team_name = [""] * 4
-score = [[0] * 2 for _ in range(4)]
-total = [0] * 4
-
-high_count = 0
-highest = -1
-best_team = ""
-
-for team in range(4):
-    team_name[team] = input("Enter team name: ")
-    for round_no in range(2):
-        while True:
-            s = int(input(f"Enter round {round_no + 1} score (0 to 10): "))
-            if 0 <= s <= 10:
-                score[team][round_no] = s
-                break
-            print("Invalid score. Try again.")
-        total[team] += score[team][round_no]
-    print(team_name[team], "total:", total[team])
-    if total[team] >= 15:
-        high_count += 1
-    if total[team] > highest:
-        highest = total[team]
-        best_team = team_name[team]
-
-print("Highest total:", best_team, "with", highest)
-print("Teams scoring 15 or more:", high_count)</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <!-- PRACTICE TASKS (LOCKED TEACHER ANSWERS) -->
         <h2>Practice Tasks</h2>
         <div class="card">
@@ -1189,8 +1278,7 @@ OUTPUT "Books with fewer than 5 loans: ", LowCount</code></pre>
             var content = document.getElementById(contentId);
             if (!input || !content) return;
 
-            // Teacher password — change this value to whatever you want
-            var TEACHER_PASSWORD = "teacher123";
+            var TEACHER_PASSWORD = "Password262026";
 
             if (input.value === TEACHER_PASSWORD) {
                 content.style.display = "block";
@@ -1203,6 +1291,21 @@ OUTPUT "Books with fewer than 5 loans: ", LowCount</code></pre>
                 alert("Incorrect password. Please ask your teacher.");
             }
         }
+
+        // Persist student textarea content in localStorage
+        (function () {
+            var textarea = document.getElementById('exerciseAnswer');
+            if (!textarea) return;
+
+            var saved = localStorage.getItem('walkthroughAnswer');
+            if (saved) {
+                textarea.value = saved;
+            }
+
+            textarea.addEventListener('input', function () {
+                localStorage.setItem('walkthroughAnswer', textarea.value);
+            });
+        })();
     </script>
 </body>
 </html>
