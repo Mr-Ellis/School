@@ -313,7 +313,7 @@
         .method-card.dynamic-card ul.step-list { counter-reset: step; }
         .method-card.dynamic-card ul.step-list li::before { background: #b21f1f; }
 
-        /* ===== NEW: Dimension Visualiser ===== */
+        /* ===== Dimension visualiser ===== */
         .dim-controls {
             display: flex;
             gap: 0.6rem;
@@ -335,25 +335,31 @@
             color: #fff;
             border-color: #1a5f87;
         }
-        .dim-visual {
+        .dim-stage {
             background: #f8fafc;
             border: 2px solid #cbddee;
             border-radius: 12px;
             padding: 1.2rem;
-            min-height: 160px;
+            min-height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+        .dim-legend {
             display: flex;
+            gap: 1.2rem;
             flex-wrap: wrap;
-            gap: 4px;
-            align-content: flex-start;
+            margin-top: 0.8rem;
+            font-size: 0.78rem;
+            color: #475569;
         }
-        .dim-dot {
-            width: 14px;
-            height: 14px;
+        .legend-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            background: #1a5f87;
-            animation: pop .3s ease;
+            margin-right: 4px;
+            vertical-align: middle;
         }
-        @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
         .dim-note {
             margin-top: 0.8rem;
             font-size: 0.85rem;
@@ -363,8 +369,74 @@
             padding: 0.5rem 0.7rem;
             border-radius: 0 6px 6px 0;
         }
+        .dim-dot {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #1a5f87;
+            transform: translate(-50%, -50%);
+            transition: all .4s ease;
+        }
+        .dim-dot.nearest { background: #2d7d46; box-shadow: 0 0 0 3px rgba(45,125,70,0.25); }
+        .dim-dot.farthest { background: #b21f1f; box-shadow: 0 0 0 3px rgba(178,31,31,0.25); }
+        .dim-axis {
+            position: absolute;
+            background: #cbd5e1;
+        }
+        .dim-label {
+            position: absolute;
+            font-size: 0.68rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.8rem;
+            height: 160px;
+            padding: 0 0.5rem;
+        }
+        .bar-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            gap: 4px;
+        }
+        .bar-rect {
+            width: 100%;
+            max-width: 70px;
+            border-radius: 6px 6px 0 0;
+            transition: height .4s ease;
+        }
+        .bar-rect.near { background: #2d7d46; }
+        .bar-rect.far { background: #b21f1f; }
+        .bar-label {
+            font-size: 0.68rem;
+            color: #64748b;
+            font-weight: 600;
+            text-align: center;
+        }
+        .bar-value {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0b2a4a;
+        }
+        .ratio-badge {
+            display: inline-block;
+            margin-top: 0.6rem;
+            background: #0b2a4a;
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
 
-        /* ===== NEW: Curse of Dimensionality cards ===== */
+        /* ===== Curse of Dimensionality cards ===== */
         .curse-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -408,7 +480,7 @@
         }
         .curse-card.open .curse-hint { display: none; }
 
-        /* ===== NEW: Benefit ranking activity ===== */
+        /* ===== Benefit / consequence activity ===== */
         .benefit-row {
             display: flex;
             align-items: center;
@@ -565,28 +637,34 @@
             <ul class="step-list">
                 <li><strong>What it does:</strong> Creates new variables that are combinations or transformations of the originals.</li>
                 <li><strong>Example:</strong> Combining 100 columns into 10 new "super-columns".</li>
-                <li><strong>Note:</strong> Techniques like PCA or t-SNE fall under feature extraction, but the IB syllabus focuses on the purpose and outcomes rather than algorithmic implementations.</li>
+                <li><strong>Note:</strong> The IB syllabus focuses on the purpose and outcomes of dimensionality reduction rather than specific algorithmic implementations.</li>
             </ul>
         </div>
     </div>
 
     <!-- ===== ACTIVITY 1: DIMENSION VISUALISER ===== -->
-    <h2>🎯 Activity 1: The Sparsity Problem</h2>
-    <p>This visualiser shows how data becomes sparse as dimensions increase. Click the buttons to see the same number of data points in 1D, 2D, 3D, and 5D.</p>
+    <h2>🎯 Activity 1: The Curse of Dimensionality</h2>
+    <p>Watch how the <strong>same 20 points</strong> behave as you add dimensions. Notice what happens to the distance between the nearest neighbour (green) and the farthest neighbour (red).</p>
 
     <div class="interactive-box">
-        <div class="interactive-title">Watch the data spread out</div>
+        <div class="interactive-title">Nearest vs farthest neighbour</div>
         <div class="dim-controls">
             <button class="active" onclick="setDim(1, this)">1D</button>
             <button onclick="setDim(2, this)">2D</button>
             <button onclick="setDim(3, this)">3D</button>
             <button onclick="setDim(5, this)">5D</button>
         </div>
-        <div class="dim-visual" id="dimVisual"></div>
+
+        <div class="dim-stage" id="dimStage"></div>
+        <div class="dim-legend">
+            <span><span class="legend-dot" style="background:#1a5f87;"></span> data point</span>
+            <span><span class="legend-dot" style="background:#2d7d46;"></span> nearest neighbour</span>
+            <span><span class="legend-dot" style="background:#b21f1f;"></span> farthest neighbour</span>
+        </div>
         <div class="dim-note" id="dimNote"></div>
     </div>
 
-    <!-- ===== ACTIVITY 2: BENEFIT RANKING ===== -->
+    <!-- ===== ACTIVITY 2: BENEFIT OR CONSEQUENCE ===== -->
     <h2>🎯 Activity 2: Benefit or Consequence?</h2>
     <p>Each row describes something that happens with high-dimensional data. Is it a <strong>benefit</strong> of dimensionality reduction or a <strong>consequence</strong> of the curse of dimensionality? Choose one.</p>
 
@@ -675,7 +753,7 @@
 </div>
 
 <script>
-// ==================== ACTIVITY: CURSE OF DIMENSIONALITY CARDS ====================
+// ==================== CURSE OF DIMENSIONALITY CARDS ====================
 const CURSE_ITEMS = [
     {
         title: "Overfitting",
@@ -726,52 +804,146 @@ function buildCurse() {
 }
 
 // ==================== ACTIVITY 1: DIMENSION VISUALISER ====================
-const TOTAL_POINTS = 80;
+const DIM_POINTS_1D = [0.08, 0.14, 0.22, 0.27, 0.35, 0.42, 0.48, 0.55, 0.61, 0.66,
+                       0.72, 0.78, 0.83, 0.87, 0.91, 0.94, 0.96, 0.10, 0.30, 0.60];
+const DIM_POINTS_2D = [
+  [0.10,0.20],[0.18,0.35],[0.25,0.15],[0.30,0.55],[0.38,0.28],[0.45,0.62],
+  [0.50,0.18],[0.55,0.45],[0.62,0.72],[0.68,0.30],[0.72,0.58],[0.78,0.22],
+  [0.82,0.65],[0.88,0.40],[0.92,0.78],[0.15,0.72],[0.35,0.85],[0.60,0.10],
+  [0.75,0.88],[0.40,0.05]
+];
 
 function setDim(dim, btn) {
-    document.querySelectorAll('.dim-controls button').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
+  document.querySelectorAll('.dim-controls button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const stage = document.getElementById('dimStage');
+  const note = document.getElementById('dimNote');
+  stage.innerHTML = '';
 
-    const visual = document.getElementById('dimVisual');
-    visual.innerHTML = '';
+  if (dim === 1) {
+    stage.innerHTML = '<div class="dim-axis" style="left:5%;right:5%;top:50%;height:2px;"></div>' +
+                      '<div class="dim-label" style="left:5%;top:58%;">0</div>' +
+                      '<div class="dim-label" style="right:5%;top:58%;">1</div>';
+    const pts = DIM_POINTS_1D.map((v, i) => ({ v, i }));
+    const ref = pts[0].v;
+    let nearest = null, farthest = null;
+    pts.forEach(p => {
+      if (p.v === ref) return;
+      if (!nearest || Math.abs(p.v - ref) < Math.abs(nearest.v - ref)) nearest = p;
+      if (!farthest || Math.abs(p.v - ref) > Math.abs(farthest.v - ref)) farthest = p;
+    });
+    pts.forEach(p => {
+      const dot = document.createElement('div');
+      dot.className = 'dim-dot';
+      if (p === nearest) dot.classList.add('nearest');
+      if (p === farthest) dot.classList.add('farthest');
+      dot.style.left = (5 + p.v * 90) + '%';
+      dot.style.top = '50%';
+      stage.appendChild(dot);
+    });
+    note.textContent = '1D: Points sit on a line. The nearest neighbour (green) is very close; the farthest (red) is far. The gap between them is large — the distance measure is meaningful.';
+  }
 
-    // Simulate points in a 2D grid
-    const cols = 20;
-    const rows = 4;
-    const cells = cols * rows;
-    const occupied = new Set();
-    while (occupied.size < TOTAL_POINTS) {
-        occupied.add(Math.floor(Math.random() * cells));
+  else if (dim === 2) {
+    stage.innerHTML = '<div class="dim-axis" style="left:5%;bottom:8%;width:90%;height:2px;"></div>' +
+                      '<div class="dim-axis" style="left:5%;bottom:8%;width:2px;height:84%;"></div>';
+    const pts = DIM_POINTS_2D.map(([x, y], i) => ({ x, y, i }));
+    const ref = pts[0];
+    let nearest = null, farthest = null;
+    pts.forEach(p => {
+      if (p === ref) return;
+      const d = Math.hypot(p.x - ref.x, p.y - ref.y);
+      if (!nearest || d < Math.hypot(nearest.x - ref.x, nearest.y - ref.y)) nearest = p;
+      if (!farthest || d > Math.hypot(farthest.x - ref.x, farthest.y - ref.y)) farthest = p;
+    });
+    pts.forEach(p => {
+      const dot = document.createElement('div');
+      dot.className = 'dim-dot';
+      if (p === nearest) dot.classList.add('nearest');
+      if (p === farthest) dot.classList.add('farthest');
+      dot.style.left = (5 + p.x * 88) + '%';
+      dot.style.top = (8 + (1 - p.y) * 82) + '%';
+      stage.appendChild(dot);
+    });
+    note.textContent = '2D: Points spread across a plane. The nearest neighbour is still close, but the farthest is farther away. Distance is still meaningful.';
+  }
+
+  else if (dim === 3) {
+    stage.innerHTML = '<div class="dim-axis" style="left:5%;bottom:8%;width:90%;height:2px;"></div>' +
+                      '<div class="dim-axis" style="left:5%;bottom:8%;width:2px;height:84%;"></div>';
+    const pts = [];
+    for (let i = 0; i < 20; i++) {
+      pts.push({ x: Math.random(), y: Math.random(), z: Math.random() });
     }
+    const ref = pts[0];
+    let nearest = null, farthest = null;
+    pts.forEach(p => {
+      if (p === ref) return;
+      const d = Math.sqrt((p.x-ref.x)**2 + (p.y-ref.y)**2 + (p.z-ref.z)**2);
+      if (!nearest || d < Math.sqrt((nearest.x-ref.x)**2 + (nearest.y-ref.y)**2 + (nearest.z-ref.z)**2)) nearest = p;
+      if (!farthest || d > Math.sqrt((farthest.x-ref.x)**2 + (farthest.y-ref.y)**2 + (farthest.z-ref.z)**2)) farthest = p;
+    });
+    const proj = (p) => ({ px: p.x + 0.5 * p.z, py: p.y + 0.3 * p.z });
+    pts.forEach(p => {
+      const { px, py } = proj(p);
+      const dot = document.createElement('div');
+      dot.className = 'dim-dot';
+      if (p === nearest) dot.classList.add('nearest');
+      if (p === farthest) dot.classList.add('farthest');
+      dot.style.left = (8 + px * 70) + '%';
+      dot.style.top = (8 + (1 - py) * 80) + '%';
+      dot.style.opacity = 0.4 + p.z * 0.6;
+      stage.appendChild(dot);
+    });
+    note.textContent = '3D: Points spread over a volume. The nearest neighbour is still close, but the farthest is now farther away — the gap is widening.';
+  }
 
-    // Higher dimensions = more sparsity: spread points over more cells
-    const sparsityFactor = dim === 1 ? 0.25 : dim === 2 ? 0.5 : dim === 3 ? 0.75 : 1;
-    const activeCells = Math.floor(cells * sparsityFactor);
-    const visiblePoints = Math.min(TOTAL_POINTS, Math.floor(TOTAL_POINTS * (1 - sparsityFactor * 0.7)));
-
-    let shown = 0;
-    for (let i = 0; i < cells && shown < visiblePoints; i++) {
-        if (occupied.has(i)) {
-            const dot = document.createElement('div');
-            dot.className = 'dim-dot';
-            dot.style.opacity = 0.3 + 0.7 * Math.random();
-            visual.appendChild(dot);
-            shown++;
-        } else {
-            const spacer = document.createElement('div');
-            spacer.style.width = '14px';
-            spacer.style.height = '14px';
-            visual.appendChild(spacer);
-        }
+  else if (dim === 5) {
+    const nearestDists = [];
+    const farthestDists = [];
+    for (let trial = 0; trial < 8; trial++) {
+      const pts = [];
+      for (let i = 0; i < 20; i++) {
+        pts.push([Math.random(), Math.random(), Math.random(), Math.random(), Math.random()]);
+      }
+      const ref = pts[0];
+      let nearest = Infinity, farthest = 0;
+      pts.forEach(p => {
+        if (p === ref) return;
+        const d = Math.sqrt(p.reduce((s, v, i) => s + (v - ref[i])**2, 0));
+        if (d < nearest) nearest = d;
+        if (d > farthest) farthest = d;
+      });
+      nearestDists.push(nearest);
+      farthestDists.push(farthest);
     }
+    const avgNear = nearestDists.reduce((a, b) => a + b, 0) / nearestDists.length;
+    const avgFar = farthestDists.reduce((a, b) => a + b, 0) / farthestDists.length;
+    const ratio = avgFar / avgNear;
 
-    const notes = {
-        1: 'In 1D, data points are packed closely on a line. Distance between points is meaningful, and models can find patterns easily.',
-        2: 'In 2D, points spread out over a plane. Distance is still meaningful, but patterns are harder to see.',
-        3: 'In 3D, points spread over a volume. The space is much larger, so points are sparser — finding neighbours is harder.',
-        5: 'In 5D (and beyond), the space is vast and points are extremely sparse. Distance metrics lose meaning, and models struggle to find patterns. This is the curse of dimensionality.'
-    };
-    document.getElementById('dimNote').textContent = notes[dim];
+    const chart = document.createElement('div');
+    chart.className = 'bar-chart';
+    const maxVal = Math.max(avgFar, 2);
+    chart.innerHTML = `
+      <div class="bar-col">
+        <div class="bar-value">${avgNear.toFixed(2)}</div>
+        <div class="bar-rect near" style="height:${(avgNear / maxVal) * 140}px;"></div>
+        <div class="bar-label">Nearest<br>neighbour</div>
+      </div>
+      <div class="bar-col">
+        <div class="bar-value">${avgFar.toFixed(2)}</div>
+        <div class="bar-rect far" style="height:${(avgFar / maxVal) * 140}px;"></div>
+        <div class="bar-label">Farthest<br>neighbour</div>
+      </div>
+    `;
+    stage.appendChild(chart);
+    const badge = document.createElement('div');
+    badge.style.textAlign = 'center';
+    badge.innerHTML = `<span class="ratio-badge">Farthest ÷ Nearest = ${ratio.toFixed(1)}×</span>`;
+    stage.appendChild(badge);
+
+    note.textContent = `5D: The distance between the nearest and farthest neighbour has collapsed to only ${ratio.toFixed(1)}× apart. In high dimensions, every point is roughly the same distance from every other point — distance metrics lose their meaning. This is distance concentration, a key consequence of the curse of dimensionality.`;
+  }
 }
 
 // ==================== ACTIVITY 2: BENEFIT OR CONSEQUENCE ====================
