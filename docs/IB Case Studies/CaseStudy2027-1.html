@@ -254,6 +254,70 @@
             flex-shrink: 0;
             margin-top: 2px;
         }
+        .reading-list li .rl-body { flex: 1; }
+        .reading-list li .rl-body strong { color: #0b2a4a; }
+
+        /* Answer dropdown */
+        .answer-reveal {
+            margin-top: 0.6rem;
+        }
+        .answer-toggle-btn {
+            background: #fff;
+            color: #1a5f87;
+            border: 1.5px solid #1a5f87;
+            border-radius: 20px;
+            padding: 0.3rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .answer-toggle-btn:hover { background: #eef4fc; }
+        .answer-content {
+            display: none;
+            margin-top: 0.6rem;
+            background: #fff;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 0.8rem 1rem;
+            font-size: 0.86rem;
+            color: #1a6b33;
+        }
+        .answer-content.open { display: block; }
+        .answer-content ul { margin: 0.3rem 0 0 1.1rem; }
+        .answer-content li { margin-bottom: 0.25rem; }
+
+        /* Teacher lock panel */
+        .teacher-lock {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+        .teacher-lock button {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .teacher-lock button:hover { background: #134f75; }
+        .teacher-lock .lock-status {
+            font-weight: 700;
+            color: #1a6b33;
+        }
+        .teacher-lock .lock-status.locked { color: #b21f1f; }
 
         .analogy-box {
             background: #fff8e7;
@@ -391,7 +455,7 @@
     <div class="booklet-panel">
         <h3>📖 Read the Case Study Booklet</h3>
         <p>You will spend most of this lesson reading the official case study booklet for the first time. Open it now and read it carefully, from start to finish.</p>
-        <a class="booklet-btn" href="https://raw.githubusercontent.com/Mr-Ellis/School/main/docs/IB%20Case%20Studies/d_4_comsc_css_2606_1_e.pdf" target="_blank">Open the Case Study Booklet (PDF) →</a>
+        <a class="booklet-btn" href="https://docs.google.com/viewer?url=https://raw.githubusercontent.com/Mr-Ellis/School/main/docs/IB%20Case%20Studies/d_4_comsc_css_2606_1_e.pdf&embedded=true" target="_blank">Open the Case Study Booklet (PDF) →</a>
     </div>
 
     <!-- ===== WHERE IT APPEARS IN THE EXAM ===== -->
@@ -444,16 +508,124 @@
     <!-- ===== GUIDED READING ===== -->
     <h2>🔍 First Reading – Guided Questions</h2>
 
-    <p>As you read the booklet for the first time, answer these questions in your notes. They will help you find the important parts.</p>
+    <p>As you read the booklet for the first time, <strong>answer these questions in your own notes</strong>. This is the most important part of the lesson — you must build your own understanding, not just copy answers. After you have written your answers, use the <strong>Show answer</strong> button to check your work.</p>
+
+    <!-- Teacher lock -->
+    <div class="teacher-lock" id="teacherLock">
+        <span>🔒 Answers are <span class="lock-status" id="lockStatus">locked</span> for students.</span>
+        <button onclick="toggleTeacherLock()" id="teacherLockBtn">Teacher: unlock answers</button>
+    </div>
 
     <ul class="reading-list">
-        <li><span class="rl-num">1</span><div><strong>Who is Visionary Studios and what do they want?</strong> Find the scenario section (page 3 of the booklet).</div></li>
-        <li><span class="rl-num">2</span><div><strong>What are the four image generation techniques?</strong> Find the "Image generation techniques" section (pages 3–4).</div></li>
-        <li><span class="rl-num">3</span><div><strong>How does a diffusion model generate an image?</strong> Find the "Diffusion models" section (page 4) and explain the denoising process in your own words.</div></li>
-        <li><span class="rl-num">4</span><div><strong>What are the five evaluation criteria?</strong> Find the "Evaluating generative AI models" section (page 6).</div></li>
-        <li><span class="rl-num">5</span><div><strong>What are the three ethical and legal considerations?</strong> Find the "Ethical and legal considerations" section (page 6).</div></li>
-        <li><span class="rl-num">6</span><div><strong>What are the four challenges?</strong> Find the "Challenges faced" section (page 7). Which two are SL + HL, and which two are HL only?</div></li>
-        <li><span class="rl-num">7</span><div><strong>What are the key terms?</strong> Find the "Additional terminology" section (page 8). Make a list of the SL + HL terms and the HL-only terms.</div></li>
+        <li>
+            <span class="rl-num">1</span>
+            <div class="rl-body">
+                <strong>Who is Visionary Studios and what do they want?</strong> Find the scenario section (page 3 of the booklet).
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Visionary Studios is a creative design company. It is evaluating generative AI models to streamline the production of high-quality images for advertising campaigns, concept art and digital media. It is exploring advanced architectures such as diffusion models, GANs and hybrid models.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">2</span>
+            <div class="rl-body">
+                <strong>What are the four image generation techniques?</strong> Find the "Image generation techniques" section (pages 3–4).
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <ul>
+                            <li><strong>Text-to-image generation</strong> — models such as DALL·E and Stable Diffusion generate images from textual prompts.</li>
+                            <li><strong>Conditional image generation</strong> — class-conditional (animals, landscapes) and image-to-image translation (sketch → realistic, B&W → colour); uses segmentation maps.</li>
+                            <li><strong>Unconditional image generation</strong> — generates images without predefined inputs, relying solely on learned patterns from training data.</li>
+                            <li><strong>Diffusion models</strong> — generate images by an iterative denoising process, starting with noise injection and refining over multiple steps into coherent outputs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">3</span>
+            <div class="rl-body">
+                <strong>How does a diffusion model generate an image?</strong> Find the "Diffusion models" section (page 4) and explain the denoising process in your own words.
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        A diffusion model starts with <strong>noise injection</strong> — introducing random noise as the starting point. It then uses a neural denoiser (typically a <strong>convolutional neural network, CNN</strong>) to gradually reconstruct features over multiple steps. Each step removes a little noise, and the image is refined into a coherent output. The nature of the generated content is determined by the dataset the model was trained on. Modern diffusion models are based on the <strong>DDPM</strong> (denoising diffusion probabilistic model), which formalises the gradual adding and removing of noise during training and generation.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">4</span>
+            <div class="rl-body">
+                <strong>What are the five evaluation criteria?</strong> Find the "Evaluating generative AI models" section (page 6).
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <ul>
+                            <li><strong>Output quality</strong> — high-resolution, photorealistic, stylistically coherent images that align with project goals.</li>
+                            <li><strong>Computational efficiency</strong> — can the company's existing infrastructure support training and deployment without significant delays or resource constraints?</li>
+                            <li><strong>Training stability</strong> — some models may produce repetitive or suboptimal outputs, while others train more reliably but slower.</li>
+                            <li><strong>Flexibility and scalability</strong> — how adaptable is the model to different use cases (advertising, concept art, branded assets)? How scalable to future creative projects?</li>
+                            <li><strong>Consistency</strong> — <em>character consistency</em> (embedding-based approaches) and <em>style adherence</em> (conditional models must align with the intended style or theme specified by prompts).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">5</span>
+            <div class="rl-body">
+                <strong>What are the three ethical and legal considerations?</strong> Find the "Ethical and legal considerations" section (page 6).
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <ul>
+                            <li><strong>Dataset curation</strong> — training datasets must be carefully curated to avoid copyrighted material and comply with intellectual property laws.</li>
+                            <li><strong>Bias and fairness</strong> — assess datasets for potential biases that could result in exclusionary or inaccurate representations in generated outputs (bias mitigation).</li>
+                            <li><strong>Transparency and AI disclosure</strong> — establish clear guidelines for disclosing the use of AI-generated content in the creative process to maintain trust with clients and audiences.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">6</span>
+            <div class="rl-body">
+                <strong>What are the four challenges?</strong> Find the "Challenges faced" section (page 7). Which two are SL + HL, and which two are HL only?
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <strong>SL + HL:</strong>
+                        <ul>
+                            <li>Managing the iterative denoising process in diffusion models and addressing their computational demands for generating photorealistic images.</li>
+                            <li>Navigating the ethical considerations of using large datasets for training generative AI models, focusing on intellectual property and bias mitigation.</li>
+                        </ul>
+                        <strong>HL only:</strong>
+                        <ul>
+                            <li>Balancing the performance of generator and discriminator networks in GANs to produce realistic images.</li>
+                            <li>Evaluating how a hybrid model could balance the strengths and weaknesses of VAEs, GANs, flow-based models and diffusion models.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">7</span>
+            <div class="rl-body">
+                <strong>What are the key terms?</strong> Find the "Additional terminology" section (page 8). Make a list of the SL + HL terms and the HL-only terms.
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <strong>SL + HL:</strong> Bias mitigation, Character consistency, Convolutional neural network (CNN), Dataset curation, Denoising, Denoising diffusion probabilistic model (DDPM), Diffusion model, Embedding-based approach, Image generation, Conditional, Unconditional, Image-to-image translation, Noise injection, Segmentation map, Text-to-image generation, Training stability.<br><br>
+                        <strong>HL only:</strong> Adversarial dynamic, D-dimensional noise vector, Generative adversarial network (GAN), Discriminator, Generator, Hybrid model, Flow-based model, Variational autoencoder (VAE), Latent space, Mode collapse.
+                    </div>
+                </div>
+            </div>
+        </li>
     </ul>
 
     <!-- ===== KEY TERMINOLOGY ===== -->
@@ -539,6 +711,45 @@
 </div>
 
 <script>
+// ==================== TEACHER LOCK ====================
+const TEACHER_PASSWORD = 'Password262026';
+let answersLocked = true;
+
+function toggleTeacherLock() {
+    if (answersLocked) {
+        const pwd = prompt('Enter teacher password to unlock answers:');
+        if (pwd === TEACHER_PASSWORD) {
+            answersLocked = false;
+            document.getElementById('lockStatus').textContent = 'unlocked';
+            document.getElementById('lockStatus').classList.remove('locked');
+            document.getElementById('teacherLockBtn').textContent = 'Teacher: lock answers';
+            document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = false);
+        } else if (pwd !== null) {
+            alert('Incorrect password.');
+        }
+    } else {
+        answersLocked = true;
+        document.getElementById('lockStatus').textContent = 'locked';
+        document.getElementById('lockStatus').classList.add('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: unlock answers';
+        document.querySelectorAll('.answer-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => {
+            b.disabled = true;
+            b.textContent = 'Show answer';
+        });
+    }
+}
+
+function toggleAnswer(btn) {
+    if (answersLocked) return;
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    btn.textContent = isOpen ? 'Hide answer' : 'Show answer';
+}
+
+// Start locked for students
+document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = true);
+
 // ==================== ACTIVITY: EXAM FACTS MATCH ====================
 const FACT_ITEMS = [
     { name: "How many marks is Section B at SL?", answer: "12 marks" },
