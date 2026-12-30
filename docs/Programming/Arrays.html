@@ -482,6 +482,20 @@
             color: #334155;
         }
 
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.3rem;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+        .tag-python { background: #dbeafe; color: #1e40af; }
+        .tag-pseudocode { background: #ede9fe; color: #5b21b6; }
+
         @media (max-width: 700px) {
             .container { padding: 1.5rem; }
             h1 { font-size: 1.5rem; flex-wrap: wrap; }
@@ -722,14 +736,85 @@ NEXT s</code></pre>
                 <strong>⚠️ Nested loops:</strong> A 2D array needs a <strong>loop inside a loop</strong>. The outer loop moves through rows (students); the inner loop moves through columns (marks).
             </div>
 
-            <h3>Quick Check</h3>
-            <p>Predict the output. Write your answers down, then click to reveal.</p>
+            <!-- RECEIPT WALKTHROUGH -->
+            <h3 style="margin-top:2rem;">Worked Example: Shopping Receipt</h3>
+            <p>This program calculates the total cost of a shopping receipt, using the <strong>price</strong> and <strong>quantity</strong> of each item. Let's break it down.</p>
 
-            <p><strong>(a)</strong> What does <code>ages = [15, 14, 15]</code> followed by <code>ages[1]</code> return in Python?</p>
-            <p><strong>(b)</strong> What is <code>len(["a", "b", "c", "d"])</code>?</p>
-            <p><strong>(c)</strong> In <code>FOR i ← 1 TO LENGTH(Usernames)</code>, what is the first index checked?</p>
-            <p><strong>(d)</strong> What kind of search checks every element in order?</p>
-            <p><strong>(e)</strong> In a 2D array <code>Mark[3][5]</code>, what does the <code>3</code> refer to?</p>
+            <h4 style="font-size:1rem; color:#214a7a; margin:1.2rem 0 0.4rem;">1. The receipt</h4>
+            <pre><code>receipt = [[0.99, 2], [1.28, 3], [3.69, 1],
+           [0.49, 4], [8.29, 1]]</code></pre>
+            <p>This is a <strong>2D list</strong> (a list containing other lists). Each inner list contains:</p>
+            <ul style="padding-left:1.5rem; margin:0.5rem 0; font-size:0.95rem;">
+                <li><strong>First value:</strong> Price of the item</li>
+                <li><strong>Second value:</strong> Quantity purchased</li>
+            </ul>
+            <p>For example, <code>[0.99, 2]</code> means 2 items costing £0.99 each.</p>
+
+            <h4 style="font-size:1rem; color:#214a7a; margin:1.2rem 0 0.4rem;">2. Initialise the total</h4>
+            <pre><code>grandTotal = 0</code></pre>
+            <p>We start with a total of zero.</p>
+
+            <h4 style="font-size:1rem; color:#214a7a; margin:1.2rem 0 0.4rem;">3. The loop</h4>
+            <pre><code>for i in range(len(receipt)):</code></pre>
+            <ul style="padding-left:1.5rem; margin:0.5rem 0; font-size:0.95rem;">
+                <li><code>len(receipt)</code> returns <strong>5</strong> because there are 5 inner lists.</li>
+                <li><code>range(5)</code> generates <strong>0, 1, 2, 3, 4</strong>.</li>
+                <li><code>i</code> represents the index of each item in the receipt.</li>
+                <li>The loop runs <strong>5 times</strong>.</li>
+            </ul>
+
+            <h4 style="font-size:1rem; color:#214a7a; margin:1.2rem 0 0.4rem;">4. Calculate the subtotal</h4>
+            <pre><code>subtotal = receipt[i][0] * receipt[i][1]</code></pre>
+            <p>This is the important part: <code>receipt[i][0]</code> gets the <strong>price</strong>; <code>receipt[i][1]</code> gets the <strong>quantity</strong>.</p>
+            <p>For the first iteration (<code>i = 0</code>):</p>
+            <pre><code>receipt[0][0]  # 0.99
+receipt[0][1]  # 2
+subtotal = 0.99 * 2 = 1.98</code></pre>
+
+            <h4 style="font-size:1rem; color:#214a7a; margin:1.2rem 0 0.4rem;">5. Add to the running total</h4>
+            <pre><code>grandTotal = grandTotal + subtotal</code></pre>
+            <p>Each subtotal is added to the existing total. Here is what happens during each iteration:</p>
+            <table>
+                <thead>
+                    <tr><th>i</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Running total</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>0</td><td>0.99</td><td>2</td><td>1.98</td><td>1.98</td></tr>
+                    <tr><td>1</td><td>1.28</td><td>3</td><td>3.84</td><td>5.82</td></tr>
+                    <tr><td>2</td><td>3.69</td><td>1</td><td>3.69</td><td>9.51</td></tr>
+                    <tr><td>3</td><td>0.49</td><td>4</td><td>1.96</td><td>11.47</td></tr>
+                    <tr><td>4</td><td>8.29</td><td>1</td><td>8.29</td><td>19.76</td></tr>
+                </tbody>
+            </table>
+
+            <h4 style="font-size:1rem; color:#214a7a; margin:1.2rem 0 0.4rem;">6. Print the result</h4>
+            <pre><code>print(round(grandTotal, 2))</code></pre>
+            <p><code>round(grandTotal, 2)</code> rounds the total to 2 decimal places. Output: <strong>19.76</strong>.</p>
+
+            <div class="info-box">
+                <strong>💡 The key concept to understand</strong><br>
+                Look carefully at <code>receipt[i][0]</code>. There are <strong>two indexes</strong>:
+                <ul style="padding-left:1.5rem; margin:0.5rem 0;">
+                    <li><code>[i]</code> selects <strong>which inner list</strong> (which item).</li>
+                    <li><code>[0]</code> selects the <strong>first element</strong> inside that list (the price).</li>
+                </ul>
+                For example: <code>receipt[2]</code> is <code>[3.69, 1]</code>; <code>receipt[2][0]</code> is <code>3.69</code>; <code>receipt[2][1]</code> is <code>1</code>.
+            </div>
+
+            <div class="success-box">
+                <strong>✅ In simple terms:</strong> The program goes through each item, multiplies its price by its quantity, and adds the result to a running total.
+            </div>
+
+            <!-- QUICK CHECK -->
+            <h3>Quick Check</h3>
+            <p>Predict the output. Write your answers down, then click to reveal. Questions are labelled <span class="tag tag-pseudocode">Pseudocode</span> or <span class="tag tag-python">Python</span> so you know which language to read.</p>
+
+            <p><strong>(a)</strong> <span class="tag tag-python">Python</span> What does <code>ages = [15, 14, 15]</code> followed by <code>ages[1]</code> return?</p>
+            <p><strong>(b)</strong> <span class="tag tag-python">Python</span> What is <code>len(["a", "b", "c", "d"])</code>?</p>
+            <p><strong>(c)</strong> <span class="tag tag-pseudocode">Pseudocode</span> In <code>FOR i ← 1 TO LENGTH(Usernames)</code>, what is the first index checked?</p>
+            <p><strong>(d)</strong> <span class="tag tag-pseudocode">Pseudocode</span> What kind of search checks every element in order?</p>
+            <p><strong>(e)</strong> <span class="tag tag-pseudocode">Pseudocode</span> In a 2D array <code>Mark[3][5]</code>, what does the <code>3</code> refer to?</p>
+            <p><strong>(f)</strong> <span class="tag tag-python">Python</span> In <code>receipt[i][0]</code>, what does the <code>0</code> select?</p>
 
             <button class="reveal-btn" data-target="ans-arrays" aria-expanded="false">
                 <i class="fas fa-lock" aria-hidden="true"></i> Click to reveal the answers
@@ -740,11 +825,12 @@ NEXT s</code></pre>
                         <tr><th>Question</th><th>Working</th><th>Answer</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>(a) <code>ages[1]</code></td><td>Python indexes start at 0</td><td><strong>14</strong></td></tr>
-                        <tr><td>(b) <code>len(...)</code></td><td>Four items</td><td><strong>4</strong></td></tr>
-                        <tr><td>(c) Pseudocode FOR loop</td><td>Pseudocode indexes start at 1</td><td><strong>1</strong></td></tr>
-                        <tr><td>(d) Search type</td><td>Checks each item in turn</td><td><strong>Linear search</strong></td></tr>
-                        <tr><td>(e) <code>Mark[3][5]</code></td><td>First index is the row</td><td><strong>Student 3 (row 3)</strong></td></tr>
+                        <tr><td>(a) <span class="tag tag-python">Python</span> <code>ages[1]</code></td><td>Python indexes start at 0</td><td><strong>14</strong></td></tr>
+                        <tr><td>(b) <span class="tag tag-python">Python</span> <code>len(...)</code></td><td>Four items</td><td><strong>4</strong></td></tr>
+                        <tr><td>(c) <span class="tag tag-pseudocode">Pseudocode</span> FOR loop</td><td>Pseudocode indexes start at 1</td><td><strong>1</strong></td></tr>
+                        <tr><td>(d) <span class="tag tag-pseudocode">Pseudocode</span> Search type</td><td>Checks each item in turn</td><td><strong>Linear search</strong></td></tr>
+                        <tr><td>(e) <span class="tag tag-pseudocode">Pseudocode</span> <code>Mark[3][5]</code></td><td>First index is the row</td><td><strong>Student 3 (row 3)</strong></td></tr>
+                        <tr><td>(f) <span class="tag tag-python">Python</span> <code>receipt[i][0]</code></td><td>Second index selects inside the inner list</td><td><strong>The price (first element)</strong></td></tr>
                     </tbody>
                 </table>
             </div>
@@ -754,64 +840,23 @@ NEXT s</code></pre>
         <h2>Tasks &amp; Activities</h2>
 
         <div class="tasks-container">
-            <!-- Main Programming Task -->
+            <!-- Main Programming Practice -->
             <div class="task-box" style="border-left: 4px solid #3b82f6;">
-                <h4><i class="fas fa-code" style="color:#3b82f6;"></i> Main Programming Task – Temperature Tracker</h4>
-                <p>Write a program that stores the <strong>temperature for each month</strong> of the year in an array and then displays them.</p>
-                <ul style="padding-left:1.5rem; margin-bottom:1rem; font-size:0.95rem;">
-                    <li>Create a list of the 12 month names.</li>
-                    <li>Create an array (list) of 12 temperatures, initialised to 0.</li>
-                    <li>Use a <code>FOR</code> loop to ask the user for each month's temperature.</li>
-                    <li>Use a second <code>FOR</code> loop to print each month and its temperature.</li>
-                </ul>
-
+                <h4><i class="fas fa-code" style="color:#3b82f6;"></i> Main Programming Practice – Levels 9, 10 &amp; 11</h4>
+                <p>Complete the practical programming activities. Work through <strong>Levels 9, 10 and 11</strong> of the Cambridge IGCSE Python programming exercises.</p>
                 <div class="info-box" style="margin-bottom:1rem;">
-                    <strong>💡 Example:</strong><br>
-                    <code>Enter temperature for month January</code><br>
-                    <code>12</code><br>
-                    …<br>
-                    <code>January   12</code><br>
-                    <code>February   14</code>
+                    <strong>💡 Pseudocode or Python?</strong> The exercises on this site are <strong>Python</strong> questions — you write and run Python code. Some tasks may show pseudocode in the instructions, but your answers should be in Python.
                 </div>
-
-                <details style="background:#fff; padding:1rem; border-radius:0.4rem; border:1px solid #cbd5e1; cursor:pointer;">
-                    <summary style="font-weight:600; color:#1e293b;">Click to expand Trace &amp; Solution</summary>
-                    <div style="margin-top:1rem; cursor:default;">
-                        <p>Trace for the first two months:</p>
-                        <pre><code>i = 0 → months[0] = "January" → input 12 → temperature[0] = 12
-i = 1 → months[1] = "February" → input 14 → temperature[1] = 14
-...</code></pre>
-
-                        <button class="reveal-btn" data-target="ans-temp" aria-expanded="false">
-                            <i class="fas fa-lock" aria-hidden="true"></i> Click to reveal solution
-                        </button>
-                        <div id="ans-temp" class="reveal-content">
-                            <pre><code>months = ["January", "February", "March", "April",
-          "May", "June", "July", "August", "September",
-          "October", "November", "December"]
-
-temperature = [0] * 12
-
-for i in range(12):
-    print("Enter temperature for month", months[i])
-    temperature[i] = int(input())
-
-for i in range(12):
-    print(months[i], "  ", temperature[i])</code></pre>
-                            <p><strong>Line-by-line:</strong></p>
-                            <ul class="explain-list">
-                                <li><span class="line-num">1</span><div><span class="line-code">months = [...]</span><br><span class="line-desc">A list of the 12 month names.</span></div></li>
-                                <li><span class="line-num">2</span><div><span class="line-code">temperature = [0] * 12</span><br><span class="line-desc">Creates a list of 12 zeros — one per month.</span></div></li>
-                                <li><span class="line-num">3</span><div><span class="line-code">for i in range(12):</span><br><span class="line-desc">Loops through indexes 0 to 11.</span></div></li>
-                                <li><span class="line-num">4</span><div><span class="line-code">    temperature[i] = int(input())</span><br><span class="line-desc">Stores the temperature at the current index.</span></div></li>
-                                <li><span class="line-num">5</span><div><span class="line-code">for i in range(12):</span><br><span class="line-desc">Second loop to print the results.</span></div></li>
-                            </ul>
-                            <div class="warn-box">
-                                <strong>⚠️ Off-by-one:</strong> <code>range(12)</code> gives 0–11 — twelve values, matching the 12 months. <code>range(1, 12)</code> would give 1–11 and miss January.
-                            </div>
-                        </div>
-                    </div>
-                </details>
+                <ul style="padding-left:1.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                    <li><strong>Level 9</strong> – array/list basics: declaring, indexing, and traversing.</li>
+                    <li><strong>Level 10</strong> – searching and processing arrays with loops.</li>
+                    <li><strong>Level 11</strong> – 2D arrays and nested loops.</li>
+                </ul>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://jamesabela.github.io/jsfun/cambridge0265_2029_commands/index.html" target="_blank" rel="noopener" class="btn btn-primary">
+                        <i class="fas fa-book"></i> Open Programming Exercises (Levels 9–11)
+                    </a>
+                </div>
 
                 <h3 style="margin-top:1.5rem; font-size:1.05rem;"><i class="fas fa-terminal"></i> Try It: Write and Run the Code</h3>
                 <p style="font-size:0.9rem; color:#475569;">Type your program below and press <strong>Ctrl + Enter</strong> to run it. The editor starts blank.</p>
@@ -874,7 +919,7 @@ for i in range(12):
             <!-- Finished Everything -->
             <div class="task-box finished">
                 <h4><i class="fas fa-check-circle" style="color:#475569;"></i> Finished Everything?</h4>
-                <p>If you have completed the programming task, Worksheet 4, and the extension activities, you may choose any of the activities on the homepage.</p>
+                <p>If you have completed the programming practice (Levels 9–11), Worksheet 4, and the extension activities, you may choose any of the activities on the homepage.</p>
                 <div class="button-grid" style="margin-top:0.5rem;">
                     <a href="../index.html" class="btn btn-secondary">
                         <i class="fas fa-home" aria-hidden="true"></i> Go to Homepage Resources
