@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library Routines · IGCSE Computer Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ---------- Reset & base ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #f3f6fc;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            color: #1e2b3c;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -10px rgba(0, 20, 50, 0.1);
+            padding: 2rem 2rem 2.5rem;
+            border: 1px solid #d9e2ef;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1f6390;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            transition: 0.2s;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2a4a;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 3px solid #cbd5e1;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1a3e6b;
+            margin: 2.5rem 0 1rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #214a7a;
+            margin: 1.5rem 0 0.6rem;
+        }
+
+        .card {
+            background: #f8fafc;
+            border-radius: 1rem;
+            padding: 1.5rem 1.8rem;
+            margin: 1.2rem 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* ---------- Key Tool Cards ---------- */
+        .key-tools-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .key-tool-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #475569;
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+        .key-tool-card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: #0a2a4a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .key-tool-card p { font-size: 0.95rem; color: #4b6a8b; margin-bottom: 1.2rem; flex-grow: 1; }
+        .key-tool-card .btn { align-self: flex-start; margin-top: auto; }
+
+        /* ---------- Task Boxes ---------- */
+        .tasks-container {
+            background: #fff;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1rem 0 2rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .task-box {
+            border-radius: 0.5rem;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+        }
+        .task-box:last-child { margin-bottom: 0; }
+
+        .task-box.worksheet { border-left: 4px solid #059669; }
+        .task-box.extension { border-left: 4px solid #d97706; }
+        .task-box.finished { border-left: 4px solid #475569; background: #f1f5f9; }
+
+        .task-box h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #0a2a4a;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .task-box p { font-size: 0.95rem; margin-bottom: 0.8rem; }
+
+        /* ---------- Lesson Plan Toggle ---------- */
+        .teacher-locked {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        .teacher-locked h3 { margin-top: 0; font-size: 1.05rem; color: #0a2a4a; }
+        .teacher-locked .lock-subtitle { font-size: 0.8rem; color: #6b7280; font-weight: 400; }
+        .teacher-locked p { font-size: 0.9rem; color: #4b6a8b; margin-bottom: 1rem; }
+
+        .btn-locked {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            justify-content: center;
+            width: 100%;
+        }
+        .btn-locked:hover { background: #e2e8f0; }
+
+        .teacher-unlock-panel {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #cbd5e1;
+        }
+        .teacher-unlock-panel.show { display: block; }
+        .teacher-unlock-panel input {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            font-family: monospace;
+        }
+
+        /* ---------- Resources Grid ---------- */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .resource-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.8rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+        }
+        .resource-card h3 {
+            font-size: 1.05rem;
+            margin-top: 0;
+            color: #0a2a4a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .resource-card p {
+            font-size: 0.9rem;
+            color: #4b6a8b;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+        .resource-card .btn { align-self: flex-start; margin-top: auto; }
+
+        /* ---------- Misc Boxes ---------- */
+        .tip-box {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .tip-box strong { color: #166534; }
+
+        .warn-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .warn-box strong { color: #991b1b; }
+
+        .info-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .info-box strong { color: #1e40af; }
+
+        .success-box {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+        .success-box strong { color: #166534; }
+
+        .objectives-box {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0 2rem;
+            color: white;
+        }
+        .objectives-box h3 {
+            color: #f8fafc;
+            margin-top: 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 0.5rem;
+        }
+        .objectives-box ul { padding-left: 1.5rem; margin-top: 1rem; }
+        .objectives-box li { margin-bottom: 0.5rem; color: #cbd5e1; font-size: 0.95rem; }
+        .objectives-box li::marker { color: #94a3b8; }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            color: #b91c1c;
+            border: 1px solid #e2e8f0;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem 1.2rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin: 0.8rem 0;
+        }
+        pre code { background: none; padding: 0; color: inherit; border: none; font-size: inherit; }
+
+        /* ---------- Side-by-Side Code Comparison ---------- */
+        .code-compare {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+            background: #fff;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+        .code-compare .code-col {
+            padding: 1rem;
+        }
+        .code-compare .code-col:first-child {
+            background: #f8fafc;
+            border-right: 1px solid #cbd5e1;
+        }
+        .code-compare .code-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .code-compare pre {
+            margin: 0;
+            background: transparent;
+            color: #1e293b;
+            font-size: 0.85rem;
+            padding: 0;
+            border: none;
+        }
+        .code-compare pre code {
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-size: inherit;
+        }
+        .code-compare .code-col:first-child pre {
+            color: #1e3a8a; /* Dark blue for pseudocode */
+        }
+
+        .ide-wrapper {
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-top: 1rem;
+            background: #1e293b;
+        }
+        .ide-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 520px;
+            border: none;
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+            align-items: center;
+        }
+
+        /* ---------- Professional Buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 1.2rem;
+            border-radius: 0.4rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-primary:hover { background: #2563eb; }
+
+        .btn-secondary { background: #f1f5f9; color: #1e293b; border-color: #cbd5e1; }
+        .btn-secondary:hover { background: #e2e8f0; }
+
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+
+        .reveal-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.4rem;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1e293b;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+            transition: background 0.15s;
+        }
+        .reveal-btn:hover { background: #e2e8f0; }
+        .reveal-btn i { font-size: 0.8rem; }
+
+        .reveal-content {
+            display: none;
+            margin-top: 0.8rem;
+            background: #f8fafc;
+            border-radius: 0.4rem;
+            padding: 1rem 1.4rem;
+            border-left: 4px solid #3b82f6;
+            font-size: 0.95rem;
+            animation: fadeIn 0.3s ease;
+        }
+        .reveal-content.show { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+        th, td { border: 1px solid #cbd5e1; padding: 0.6rem 0.9rem; text-align: left; vertical-align: top; }
+        th { background: #f1f5f9; color: #0f172a; font-weight: 600; }
+        tr:nth-child(even) td { background: #f8fafc; }
+
+        .footer-note {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .explain-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 0.8rem 0;
+            counter-reset: line;
+        }
+        .explain-list li {
+            display: flex;
+            gap: 0.7rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: 0.4rem;
+            margin-bottom: 0.3rem;
+            font-size: 0.92rem;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            align-items: flex-start;
+        }
+        .explain-list li .line-num {
+            flex-shrink: 0;
+            background: #475569;
+            color: white;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 0.1rem;
+        }
+        .explain-list li .line-code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #b91c1c;
+            background: #f1f5f9;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.15rem;
+        }
+        .explain-list li .line-desc {
+            color: #334155;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.3rem;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+        .tag-python { background: #dbeafe; color: #1e40af; }
+        .tag-pseudocode { background: #ede9fe; color: #5b21b6; }
+
+        @media (max-width: 700px) {
+            .container { padding: 1.5rem; }
+            h1 { font-size: 1.5rem; flex-wrap: wrap; }
+            .button-grid { flex-direction: column; }
+            .ide-wrapper iframe { height: 420px; }
+            .key-tools-grid { grid-template-columns: 1fr; }
+            .resources-grid { grid-template-columns: 1fr; }
+            .code-compare { grid-template-columns: 1fr; }
+            .code-compare .code-col:first-child { border-right: none; border-bottom: 1px solid #cbd5e1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <a href="../index.html" class="back-link">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Programming Concepts
+        </a>
+
+        <h1>Library Routines</h1>
+
+        <!-- OBJECTIVES -->
+        <div class="objectives-box">
+            <h3><i class="fas fa-bullseye" aria-hidden="true"></i> Learning Objectives</h3>
+            <ul>
+                <li>Understand what a <strong>library routine</strong> is and why programmers use them.</li>
+                <li>Use <strong>ROUND</strong> to round numbers to a given number of decimal places.</li>
+                <li>Use <strong>RANDOM</strong> to generate random numbers and simulate dice rolls.</li>
+                <li>Use <strong>MOD</strong> and <strong>DIV</strong> to get the remainder and whole-number quotient.</li>
+                <li>Use <strong>string handling</strong> routines: <code>LENGTH</code>, <code>LCASE</code>, <code>UCASE</code>, <code>SUBSTRING</code>.</li>
+            </ul>
+        </div>
+
+        <!-- STARTER -->
+        <h2>Starter Activities</h2>
+        <div class="card">
+            <p>Join the interactive starter activity using the code provided on the board.</p>
+            <div class="button-grid">
+                <a href="https://play.blooket.com/host?id=63d2ade80aaf4cdb7da42b31" target="_blank" rel="noopener" class="btn btn-primary">
+                    <i class="fas fa-gamepad" aria-hidden="true"></i> Launch Blooket
+                </a>
+                <a href="https://jamesabela.github.io/jsfun/linksides.html?left=TGlicmFyeSByb3V0aW5lClN0cnVjdHVyZSBkaWFncmFtClByb2NlZHVyZQpGdW5jdGlvbg==&right=QSBzdGFuZGFyZCBzdWJyb3V0aW5lIHRoYXQgaXMgYXZhaWxhYmxlIGZvciBpbW1lZGlhdGUgdXNlLgpBbiBvdmVydmlldyBvZiBhIHByb2dyYW0gb3Igc3Vicm91dGluZS4KQSBzdWJyb3V0aW5lIHRoYXQgbWF5IG5vdCByZXR1cm4gYSB2YWx1ZS4KQSBzdWJyb3V0aW5lIHRoYXQgY2FuIGJlIHVzZWQgaW4gYW4gYXNzaWdubWVudCBzdGF0ZW1lbnQu" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-link" aria-hidden="true"></i> Match the Terms
+                </a>
+            </div>
+            <div class="info-box" style="margin-top:1rem;">
+                <strong>💡 Starter question:</strong> What is an algorithm for finding the <strong>minimum number</strong> from an array of numbers? Why don't programmers need to program this algorithm every time they need to find the minimum?
+            </div>
+        </div>
+
+        <!-- REFERENCE MATERIALS -->
+        <h2>Lesson Reference Content</h2>
+
+        <div class="card">
+            <h3>What is a Library Routine?</h3>
+            <p>A <strong>library routine</strong> is ready-written code that comes with the programming language. Programmers don't need to "re-invent the wheel" every time — they make use of routines that have already been written and tested.</p>
+
+            <div class="info-box">
+                <strong>💡 Think of it like a box:</strong> You don't need to know how the algorithm works inside in order to use it. You put inputs in, and you get an output. What happens inside is not important.
+            </div>
+
+            <table>
+                <thead>
+                    <tr><th>Routine</th><th>What it does</th><th>Pseudocode</th><th>Python</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>ROUND</strong></td><td>Rounds to a number of decimal places</td><td><code>ROUND(5.287, 2)</code> → <code>5.29</code></td><td><code>round(5.287, 2)</code></td></tr>
+                    <tr><td><strong>RANDOM</strong></td><td>Random number from 0 to 1</td><td><code>RANDOM()</code></td><td><code>random.random()</code></td></tr>
+                    <tr><td><strong>MOD</strong></td><td>Remainder after division</td><td><code>5 MOD 2</code> → <code>1</code></td><td><code>5 % 2</code></td></tr>
+                    <tr><td><strong>DIV</strong></td><td>Whole-number quotient</td><td><code>7 DIV 3</code> → <code>2</code></td><td><code>7 // 3</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3>Rounding Numbers: ROUND</h3>
+            <p>The <code>ROUND</code> function rounds a number to the number of decimal places given as <code>&lt;places&gt;</code>.</p>
+            <div class="code-compare">
+                <div class="code-col">
+                    <div class="code-header"><i class="fas fa-file-alt"></i> Pseudocode</div>
+                    <pre><code>ROUND(18.7356, 1)   # returns 18.7
+ROUND(Distance, 2)  # nearest cm
+ROUND(Age, 0)       # nearest whole year</code></pre>
+                </div>
+                <div class="code-col">
+                    <div class="code-header"><i class="fab fa-python"></i> Python</div>
+                    <pre><code>round(18.7356, 1)   # 18.7
+round(distance, 2)
+round(age, 0)</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>💡 Example:</strong> <code>ROUND(5.287, 2)</code> returns <code>5.29</code>.
+            </div>
+
+            <h3>Random Numbers: RANDOM</h3>
+            <p>A random number between 0 and 1 is generated with <code>RANDOM()</code>. This returns a number such as <code>0.13984</code>.</p>
+            <p>A random number between 0 and 100 can then be generated with <code>RANDOM() * 100</code>.</p>
+
+            <div class="info-box">
+                <strong>💡 How to create a random integer between 0 and 100?</strong><br>
+                <code>ROUND(RANDOM() * 100, 0)</code> — but note that 0 and 100 will be generated less often. Only 0.0–0.49 rounds to 0, and only 99.5–100.0 rounds to 100.
+                <br>A better way: <code>ROUND((RANDOM() * 100) + 0.5, 0)</code>.
+            </div>
+
+            <div class="code-compare">
+                <div class="code-col">
+                    <div class="code-header"><i class="fas fa-file-alt"></i> Pseudocode</div>
+                    <pre><code>INPUT Die
+Dice ← ROUND((RANDOM() * 6) + 0.5, 0)
+OUTPUT Dice</code></pre>
+                </div>
+                <div class="code-col">
+                    <div class="code-header"><i class="fab fa-python"></i> Python</div>
+                    <pre><code>import random
+dice = random.randint(1, 6)
+print(dice)</code></pre>
+                </div>
+            </div>
+
+            <div class="warn-box">
+                <strong>⚠️ Importing a library:</strong> Many languages require a library to be imported before the routines can be used. In Python, <code>import random</code> imports the random library of functions.
+            </div>
+
+            <h3>MOD and DIV</h3>
+            <p>Some languages use <code>MOD</code> and <code>DIV</code> as library routines. In IGCSE pseudocode they are operators:</p>
+            <table>
+                <thead>
+                    <tr><th>Operation</th><th>Pseudocode</th><th>Python</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Remainder</td><td><code>5 MOD 2</code></td><td><code>5 % 2</code></td><td><code>1</code></td></tr>
+                    <tr><td>Whole-number division</td><td><code>7 DIV 3</code></td><td><code>7 // 3</code></td><td><code>2</code></td></tr>
+                </tbody>
+            </table>
+
+            <h3>String Handling</h3>
+            <p>Strings are handled with four routines: <code>LENGTH</code>, <code>SUBSTRING</code>, <code>UCASE</code> and <code>LCASE</code>.</p>
+            <table>
+                <thead>
+                    <tr><th>Pseudocode</th><th>What it does</th><th>Example</th><th>Python</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>LENGTH(Word)</code></td><td>Number of characters</td><td><code>LENGTH("Computer")</code> is <code>8</code></td><td><code>len(word)</code></td></tr>
+                    <tr><td><code>SUBSTRING(Word, Start, Length)</code></td><td>Part of a string</td><td><code>SUBSTRING("Computer", 1, 3)</code> is <code>"Com"</code></td><td><code>word[0:3]</code></td></tr>
+                    <tr><td><code>UCASE(Word)</code></td><td>In upper case</td><td><code>"COMPUTER"</code></td><td><code>word.upper()</code></td></tr>
+                    <tr><td><code>LCASE(Word)</code></td><td>In lower case</td><td><code>"computer"</code></td><td><code>word.lower()</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="code-compare">
+                <div class="code-col">
+                    <div class="code-header"><i class="fas fa-file-alt"></i> Pseudocode</div>
+                    <pre><code>Word ← "Computer"
+Size ← LENGTH(Word)
+First ← SUBSTRING(Word, 1, 3)
+Shout ← UCASE(Word)
+OUTPUT Size, " ", First, " ", Shout</code></pre>
+                </div>
+                <div class="code-col">
+                    <div class="code-header"><i class="fab fa-python"></i> Python</div>
+                    <pre><code>word = "Computer"
+size = len(word)
+first = word[0:3]
+shout = word.upper()
+print(size, first, shout)</code></pre>
+                </div>
+            </div>
+
+            <h3>Standard Methods of Solution</h3>
+            <p>In IGCSE you are expected to cover a number of standard methods of solution such as:</p>
+            <ul style="padding-left:1.5rem; margin:0.5rem 0; font-size:0.95rem;">
+                <li>Searching (linear)</li>
+                <li>Sorting (bubble sort)</li>
+                <li>Totalling</li>
+                <li>Counting</li>
+                <li>Maximum, minimum and average</li>
+            </ul>
+            <p>Library routines are also available to save programming these from scratch.</p>
+
+            <h3>Quick Check</h3>
+            <p>Predict the output. Write your answers down, then click to reveal. Questions are labelled <span class="tag tag-pseudocode">Pseudocode</span> or <span class="tag tag-python">Python</span> so you know which language to read.</p>
+
+            <p><strong>(a)</strong> <span class="tag tag-pseudocode">Pseudocode</span> What does <code>ROUND(73.28379, 2)</code> return?</p>
+            <p><strong>(b)</strong> <span class="tag tag-pseudocode">Pseudocode</span> What does <code>MOD(17, 5)</code> return?</p>
+            <p><strong>(c)</strong> <span class="tag tag-pseudocode">Pseudocode</span> What does <code>DIV(17, 5)</code> return?</p>
+            <p><strong>(d)</strong> <span class="tag tag-python">Python</span> What is the output of <code>len("Computer")</code>?</p>
+            <p><strong>(e)</strong> <span class="tag tag-python">Python</span> What is the output of <code>"Computer"[0:3]</code>?</p>
+            <p><strong>(f)</strong> <span class="tag tag-pseudocode">Pseudocode</span> What range of numbers does <code>RANDOM()</code> return?</p>
+
+            <button class="reveal-btn" data-target="ans-library" aria-expanded="false">
+                <i class="fas fa-lock" aria-hidden="true"></i> Click to reveal the answers
+            </button>
+            <div id="ans-library" class="reveal-content">
+                <table>
+                    <thead>
+                        <tr><th>Question</th><th>Working</th><th>Answer</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>(a) <span class="tag tag-pseudocode">Pseudocode</span> <code>ROUND(73.28379, 2)</code></td><td>2 decimal places</td><td><strong>73.28</strong></td></tr>
+                        <tr><td>(b) <span class="tag tag-pseudocode">Pseudocode</span> <code>MOD(17, 5)</code></td><td>17 ÷ 5 = 3 remainder 2</td><td><strong>2</strong></td></tr>
+                        <tr><td>(c) <span class="tag tag-pseudocode">Pseudocode</span> <code>DIV(17, 5)</code></td><td>Whole-number quotient</td><td><strong>3</strong></td></tr>
+                        <tr><td>(d) <span class="tag tag-python">Python</span> <code>len("Computer")</code></td><td>8 characters</td><td><strong>8</strong></td></tr>
+                        <tr><td>(e) <span class="tag tag-python">Python</span> <code>"Computer"[0:3]</code></td><td>Characters at indexes 0, 1, 2</td><td><strong>"Com"</strong></td></tr>
+                        <tr><td>(f) <span class="tag tag-pseudocode">Pseudocode</span> <code>RANDOM()</code></td><td>Between 0 and 1</td><td><strong>0 to 1 (any number between)</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TASKS SECTION -->
+        <h2>Tasks &amp; Activities</h2>
+
+        <div class="tasks-container">
+            <!-- Main Programming Practice -->
+            <div class="task-box" style="border-left: 4px solid #3b82f6;">
+                <h4><i class="fas fa-code" style="color:#3b82f6;"></i> Main Programming Practice – Level 14</h4>
+                <p>Complete the practical programming activities. Work through <strong>Level 14: Random, Statistics and Rounding</strong> of the Cambridge IGCSE Python programming exercises.</p>
+                <div class="info-box" style="margin-bottom:1rem;">
+                    <strong>💡 Pseudocode or Python?</strong> The exercises on this site are <strong>Python</strong> questions — you write and run Python code. Some tasks may show pseudocode in the instructions, but your answers should be in Python.
+                </div>
+                <ul style="padding-left:1.5rem; margin-bottom:1rem; font-size:0.95rem;">
+                    <li><strong>Level 14</strong> – <code>import random</code>, <code>random.randint()</code>, <code>random.randrange()</code>, <code>import statistics</code>, <code>statistics.mean()</code>, <code>round()</code>.</li>
+                </ul>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://jamesabela.github.io/jsfun/cambridge0265_2029_commands/index.html" target="_blank" rel="noopener" class="btn btn-primary">
+                        <i class="fas fa-book"></i> Open Programming Exercises (Level 14)
+                    </a>
+                </div>
+
+                <h3 style="margin-top:1.5rem; font-size:1.05rem;"><i class="fas fa-terminal"></i> Try It: Write and Run the Code</h3>
+                <p style="font-size:0.9rem; color:#475569;">Type your program below and press <strong>Ctrl + Enter</strong> to run it. The editor starts blank.</p>
+                <div class="ide-wrapper">
+                    <iframe
+                        src="https://create.withcode.uk/embed/blank"
+                        title="Python Code Lab — blank editor"
+                        loading="lazy"
+                        style="width:100%; height:520px; border:none;"
+                    ></iframe>
+                </div>
+            </div>
+
+            <!-- LESSON SLIDES -->
+            <div class="key-tool-card" style="margin-bottom: 1rem; border-top-color: #3b82f6; box-shadow: none; border: 1px solid #cbd5e1; border-left: 4px solid #3b82f6; border-radius: 0.5rem; background: #f8fafc; padding: 1.2rem 1.5rem;">
+                <h4 style="font-size: 1.05rem; font-weight: 700; color: #0a2a4a; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-file-powerpoint" style="color:#3b82f6;"></i> Lesson Slides
+                </h4>
+                <p style="font-size: 0.95rem; margin-bottom: 0.8rem;">Slides for the lesson – T5 Library routines. Follow these instructions for the worksheet task below.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F9%2520Programming-concepts%2FT5%2520Library%2520routines.pptx&wdOrigin=BROWSELINK" target="_blank" rel="noopener" class="btn btn-primary">
+                        <i class="fas fa-desktop" aria-hidden="true"></i> Open Slides
+                    </a>
+                </div>
+            </div>
+
+            <!-- Theory Worksheet -->
+            <div class="task-box worksheet">
+                <h4><i class="fas fa-file-alt" style="color:#059669;"></i> Worksheet 5 – Library Routines</h4>
+                <p>Follow the instructions in the lesson presentation to complete Worksheet 5 on <strong>Schoolbox</strong>. Tasks cover ROUND, RANDOM, MOD, DIV, and string handling.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://lms.isr-school.com/" target="_blank" rel="noopener" class="btn btn-success">
+                        <i class="fas fa-external-link-alt"></i> Open Schoolbox (LMS)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Homework -->
+            <div class="task-box extension">
+                <h4><i class="fas fa-home" style="color:#d97706;"></i> Homework 5 – Library Routines</h4>
+                <p>Complete Homework 5. The questions cover RANDOM, ROUND, and Python library routines such as <code>max()</code>, <code>statistics.mean()</code> and <code>sort()</code>.</p>
+                <div class="info-box" style="margin-bottom:1rem;">
+                    <strong>💡 Question 1:</strong> An algorithm uses <code>RANDOM()</code>, multiplies by 6, and rounds to 0 decimal places. What is the problem with using this to simulate a six-sided dice roll?
+                </div>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F9%2520Programming-concepts%2FT5%2520Homework%25205.docx&wdOrigin=BROWSELINK" target="_blank" rel="noopener" class="btn btn-primary" style="background:#d97706; border-color:#d97706;">
+                        <i class="fas fa-file-word"></i> Open Homework 5
+                    </a>
+                </div>
+            </div>
+
+            <!-- Finished Everything -->
+            <div class="task-box finished">
+                <h4><i class="fas fa-check-circle" style="color:#475569;"></i> Finished Everything?</h4>
+                <p>If you have completed the programming practice (Level 14), Worksheet 5, and Homework 5, you may choose any of the activities on the homepage.</p>
+                <div class="button-grid" style="margin-top:0.5rem;">
+                    <a href="../index.html" class="btn btn-secondary">
+                        <i class="fas fa-home" aria-hidden="true"></i> Go to Homepage Resources
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADDITIONAL RESOURCES -->
+        <h2>Additional Resources</h2>
+
+        <div class="resources-grid">
+            <!-- Lesson Plan -->
+            <div class="teacher-locked">
+                <h3><i class="fas fa-clipboard-list" style="color:#64748b;"></i> Lesson Plan <span class="lock-subtitle">(Teacher only)</span></h3>
+                <p>Full lesson plan with starter, activities, and plenary.</p>
+
+                <button class="btn btn-locked" onclick="document.getElementById('teacherPanel').classList.toggle('show')">
+                    <i class="fas fa-lock"></i> Open Lesson Plan
+                </button>
+
+                <div id="teacherPanel" class="teacher-unlock-panel">
+                    <input type="password" placeholder="Enter password" />
+                    <a href="https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fraw.githubusercontent.com%2FMr-Ellis%2FSchool%2Frefs%2Fheads%2Fmain%2Fdocs%2FResources%2FIGCSE%2520Computer%2520Science%2F9%2520Programming-concepts%2FLesson%2520Plan%25205.docx&wdOrigin=BROWSELINK" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;">
+                        Unlock &amp; Open
+                    </a>
+                </div>
+            </div>
+
+            <!-- AI Guide -->
+            <div class="resource-card">
+                <h3><i class="fas fa-robot" style="color:#475569;"></i> AI Guide</h3>
+                <p><strong>Your personal tutor!</strong> Ask the AI any question about library routines, ROUND, RANDOM, MOD, DIV, or string handling.</p>
+                <a href="https://chatgpt.com/g/g-hyr9cmYPE-igcse-a-level-computer-science-guide" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-comments"></i> Open AI Guide
+                </a>
+            </div>
+
+            <!-- StudyThis -->
+            <div class="resource-card">
+                <h3><i class="fas fa-book-open" style="color:#475569;"></i> StudyThis Revision</h3>
+                <p>Revision notes for library routines and programming concepts, with pseudocode and Python side by side.</p>
+                <a href="https://studythis.co.uk/revision/programming_concepts.html#library-routines" target="_blank" rel="noopener" class="btn btn-secondary">
+                    <i class="fas fa-book"></i> Revision Notes
+                </a>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer-note">
+            <p>Library Routines · IGCSE Computer Science</p>
+            <p><i class="fas fa-lightbulb" aria-hidden="true"></i> Trace before you code. Trace after you code. Tracing is how you <em>see</em> what an algorithm is doing.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // --- REVEAL BUTTONS ---
+        document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var target = document.getElementById(btn.getAttribute('data-target'));
+                if (!target) return;
+
+                var isOpen = target.classList.toggle('show');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+                var icon = btn.querySelector('i');
+                if (isOpen) {
+                    icon.className = 'fas fa-unlock';
+                    icon.style.color = '#059669';
+                    btn.style.borderColor = '#059669';
+                    btn.style.backgroundColor = '#f0fdf4';
+                } else {
+                    icon.className = 'fas fa-lock';
+                    icon.style.color = '';
+                    btn.style.borderColor = '';
+                    btn.style.backgroundColor = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
