@@ -258,9 +258,7 @@
         .reading-list li .rl-body strong { color: #0b2a4a; }
 
         /* Answer dropdown */
-        .answer-reveal {
-            margin-top: 0.6rem;
-        }
+        .answer-reveal { margin-top: 0.6rem; }
         .answer-toggle-btn {
             background: #fff;
             color: #1a5f87;
@@ -275,6 +273,7 @@
             gap: 6px;
         }
         .answer-toggle-btn:hover { background: #eef4fc; }
+        .answer-toggle-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .answer-content {
             display: none;
             margin-top: 0.6rem;
@@ -301,6 +300,7 @@
             margin: 1rem 0;
             font-size: 0.82rem;
             color: #64748b;
+            flex-wrap: wrap;
         }
         .teacher-lock button {
             background: #1a5f87;
@@ -313,11 +313,64 @@
             cursor: pointer;
         }
         .teacher-lock button:hover { background: #134f75; }
-        .teacher-lock .lock-status {
-            font-weight: 700;
-            color: #1a6b33;
-        }
+        .teacher-lock .lock-status { font-weight: 700; color: #1a6b33; }
         .teacher-lock .lock-status.locked { color: #b21f1f; }
+
+        /* Masked password modal */
+        .pwd-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .pwd-modal.active { display: flex; }
+        .pwd-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            border-top: 6px solid #b21f1f;
+        }
+        .pwd-box h3 { margin: 0 0 0.7rem; color: #0b2a4a; font-size: 1.25rem; }
+        .pwd-box p { color: #4a6a85; font-size: 0.9rem; margin-bottom: 1.1rem; }
+        .pwd-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #cbddee;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            outline: none;
+            font-family: inherit;
+            letter-spacing: 0.15em;
+        }
+        .pwd-box input:focus { border-color: #1a5f87; }
+        .pwd-box .pwd-btn {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            padding: 0.65rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .pwd-box .pwd-btn:hover { background: #134f75; }
+        .pwd-box .pwd-error {
+            color: #b21f1f;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            min-height: 1.3rem;
+        }
 
         .analogy-box {
             background: #fff8e7;
@@ -513,7 +566,7 @@
     <!-- Teacher lock -->
     <div class="teacher-lock" id="teacherLock">
         <span>🔒 Answers are <span class="lock-status" id="lockStatus">locked</span> for students.</span>
-        <button onclick="toggleTeacherLock()" id="teacherLockBtn">Teacher: unlock answers</button>
+        <button onclick="openPwdModal()" id="teacherLockBtn">Teacher: unlock answers</button>
     </div>
 
     <ul class="reading-list">
@@ -710,24 +763,51 @@
     </div>
 </div>
 
+<!-- ===== MASKED PASSWORD MODAL ===== -->
+<div class="pwd-modal" id="pwdModal">
+    <div class="pwd-box">
+        <h3>🔒 Teacher Access</h3>
+        <p>Enter the teacher password to unlock the guided reading answers.</p>
+        <input type="password" id="pwdInput" placeholder="Enter password" autocomplete="off">
+        <button class="pwd-btn" onclick="submitPwd()">Unlock</button>
+        <div class="pwd-error" id="pwdError"></div>
+    </div>
+</div>
+
 <script>
 // ==================== TEACHER LOCK ====================
 const TEACHER_PASSWORD = 'Password262026';
 let answersLocked = true;
 
-function toggleTeacherLock() {
-    if (answersLocked) {
-        const pwd = prompt('Enter teacher password to unlock answers:');
-        if (pwd === TEACHER_PASSWORD) {
-            answersLocked = false;
-            document.getElementById('lockStatus').textContent = 'unlocked';
-            document.getElementById('lockStatus').classList.remove('locked');
-            document.getElementById('teacherLockBtn').textContent = 'Teacher: lock answers';
-            document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = false);
-        } else if (pwd !== null) {
-            alert('Incorrect password.');
-        }
+function openPwdModal() {
+    document.getElementById('pwdInput').value = '';
+    document.getElementById('pwdError').textContent = '';
+    document.getElementById('pwdModal').classList.add('active');
+    document.getElementById('pwdInput').focus();
+}
+
+function closePwdModal() {
+    document.getElementById('pwdModal').classList.remove('active');
+}
+
+function submitPwd() {
+    const entered = document.getElementById('pwdInput').value.trim();
+    if (entered === TEACHER_PASSWORD) {
+        answersLocked = false;
+        document.getElementById('lockStatus').textContent = 'unlocked';
+        document.getElementById('lockStatus').classList.remove('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: lock answers';
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = false);
+        closePwdModal();
     } else {
+        document.getElementById('pwdError').textContent = '❌ Incorrect password. Try again.';
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('pwdInput').focus();
+    }
+}
+
+function toggleTeacherLock() {
+    if (!answersLocked) {
         answersLocked = true;
         document.getElementById('lockStatus').textContent = 'locked';
         document.getElementById('lockStatus').classList.add('locked');
@@ -737,6 +817,8 @@ function toggleTeacherLock() {
             b.disabled = true;
             b.textContent = 'Show answer';
         });
+    } else {
+        openPwdModal();
     }
 }
 
@@ -746,6 +828,19 @@ function toggleAnswer(btn) {
     const isOpen = content.classList.toggle('open');
     btn.textContent = isOpen ? 'Hide answer' : 'Show answer';
 }
+
+// Close modal on backdrop click
+document.getElementById('pwdModal').addEventListener('click', function(e) {
+    if (e.target === this) closePwdModal();
+});
+
+// Enter key submits password
+document.getElementById('pwdInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        submitPwd();
+    }
+});
 
 // Start locked for students
 document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = true);
