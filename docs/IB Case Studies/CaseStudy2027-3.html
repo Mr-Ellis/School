@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study 2027 – Evaluating Generative AI Models</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        /* Starter box */
+        .starter-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .starter-box .starter-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .starter-box .starter-btn a { color: white; border-bottom: none; }
+        .starter-box .starter-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        /* Criteria cards */
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .criteria-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 14px;
+            padding: 1.1rem 1.2rem;
+        }
+        .criteria-card h4 {
+            font-size: 0.98rem;
+            color: #0b2a4a;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .criteria-card .crit-icon { font-size: 1.3rem; }
+        .criteria-card p { font-size: 0.86rem; color: #334155; margin-bottom: 0.4rem; }
+        .criteria-card .crit-tag {
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 10px;
+            border-radius: 20px;
+            background: #dceaf7;
+            color: #13416b;
+            display: inline-block;
+        }
+
+        /* Guided reading */
+        .reading-list { list-style: none; padding: 0; margin: 1rem 0; }
+        .reading-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .reading-list li .rl-num {
+            background: #1a5f87;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .reading-list li .rl-body { flex: 1; }
+        .reading-list li .rl-body strong { color: #0b2a4a; }
+
+        .answer-reveal { margin-top: 0.6rem; }
+        .answer-toggle-btn {
+            background: #fff;
+            color: #1a5f87;
+            border: 1.5px solid #1a5f87;
+            border-radius: 20px;
+            padding: 0.3rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .answer-toggle-btn:hover { background: #eef4fc; }
+        .answer-toggle-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .answer-content {
+            display: none;
+            margin-top: 0.6rem;
+            background: #fff;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 0.8rem 1rem;
+            font-size: 0.86rem;
+            color: #1a6b33;
+        }
+        .answer-content.open { display: block; }
+        .answer-content ul { margin: 0.3rem 0 0 1.1rem; }
+        .answer-content li { margin-bottom: 0.25rem; }
+
+        .teacher-lock {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+            color: #64748b;
+            flex-wrap: wrap;
+        }
+        .teacher-lock button {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .teacher-lock button:hover { background: #134f75; }
+        .teacher-lock .lock-status { font-weight: 700; color: #1a6b33; }
+        .teacher-lock .lock-status.locked { color: #b21f1f; }
+
+        /* Masked password modal */
+        .pwd-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .pwd-modal.active { display: flex; }
+        .pwd-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            border-top: 6px solid #b21f1f;
+        }
+        .pwd-box h3 { margin: 0 0 0.7rem; color: #0b2a4a; font-size: 1.25rem; }
+        .pwd-box p { color: #4a6a85; font-size: 0.9rem; margin-bottom: 1.1rem; }
+        .pwd-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #cbddee;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            outline: none;
+            font-family: inherit;
+            letter-spacing: 0.15em;
+        }
+        .pwd-box input:focus { border-color: #1a5f87; }
+        .pwd-box .pwd-btn {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            padding: 0.65rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .pwd-box .pwd-btn:hover { background: #134f75; }
+        .pwd-box .pwd-error {
+            color: #b21f1f;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            min-height: 1.3rem;
+        }
+
+        /* Interactive boxes */
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+
+        /* Criteria ranker */
+        .rank-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .rank-row .rank-name { font-weight: 600; color: #0b2a4a; font-size: 0.88rem; flex: 1; min-width: 180px; }
+        .rank-row .rank-controls { display: flex; gap: 0.3rem; }
+        .rank-row .rank-controls button {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #334155;
+        }
+        .rank-row .rank-controls button:hover { background: #eef4fc; }
+        .rank-row .rank-num {
+            background: #1a5f87;
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Criteria match */
+        .crit-match-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .crit-match-row .crit-scenario { font-size: 0.88rem; color: #334155; margin-bottom: 0.5rem; }
+        .crit-match-row .crit-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .crit-match-row .crit-buttons button {
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #334155;
+        }
+        .crit-match-row .crit-buttons button.selected {
+            background: #1a5f87;
+            color: #fff;
+            border-color: #1a5f87;
+        }
+        .crit-match-row.correct { border-color: #2d7d46; background: #f1faf5; }
+        .crit-match-row.wrong { border-color: #b21f1f; background: #fdf3f2; }
+        .crit-feedback { font-size: 0.75rem; font-weight: 600; margin-top: 0.4rem; }
+
+        /* Quiz */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .starter-box { flex-direction: column; align-items: flex-start; }
+            .criteria-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="CaseStudy2027-2.html">← Previous: CaseStudy2027-2</a>
+
+    <h1>Case Study 2027 – Evaluating Generative AI Models</h1>
+
+    <!-- ===== IN THIS LESSON ===== -->
+    <h2>📌 In This Lesson</h2>
+    <p>Visionary Studios needs to assess the feasibility and impact of integrating generative AI. This lesson covers the <strong>five evaluation criteria</strong> they use to decide which model to adopt.</p>
+
+    <div class="plain-box">
+        <div class="plain-title">Remember from Lesson 1</div>
+        <p>The case study is examined in <strong>Paper 1, Section B</strong>. Every answer must reference <strong>your own research</strong> and the <strong>case study</strong>.</p>
+    </div>
+
+    <!-- ===== STARTER: BLOOKET & QUIZLET ===== -->
+    <h2>🎮 Key Words Practice</h2>
+
+    <div class="starter-box">
+        <span style="font-weight:700; color:#0b2a4a;">Practice the SL key terms</span>
+        <span style="color:#3d5f7a;">Use the Blooket and Quizlet to test your recall of the evaluation criteria terminology.</span>
+        <span class="starter-btn"><a href="https://play.blooket.com/host?id=6a2fb34f2d7142818a222977" target="_blank">🚀 Launch Blooket (SL)</a></span>
+        <span class="starter-btn" style="background:#1a5f87;"><a href="https://quizlet.com/de/1189561067/case-study-may-27-exams-flash-cards/" target="_blank">🃏 Open Quizlet (SL)</a></span>
+    </div>
+
+    <!-- ===== THE FIVE CRITERIA ===== -->
+    <h2>📊 The Five Evaluation Criteria</h2>
+
+    <p>Visionary Studios aims to assess the feasibility and impact of integrating generative AI by considering five key factors. You will find these on page 6 of the booklet.</p>
+
+    <div class="criteria-grid">
+        <div class="criteria-card">
+            <h4><span class="crit-icon">🎨</span> 1. Output quality</h4>
+            <p>How effectively can the model produce high-resolution, photorealistic, stylistically coherent images that align with project goals?</p>
+            <span class="crit-tag">SL + HL</span>
+        </div>
+        <div class="criteria-card">
+            <h4><span class="crit-icon">⚡</span> 2. Computational efficiency</h4>
+            <p>Can the company's existing infrastructure support the training and deployment of the chosen model without significant delays or resource constraints?</p>
+            <span class="crit-tag">SL + HL</span>
+        </div>
+        <div class="criteria-card">
+            <h4><span class="crit-icon">🎯</span> 3. Training stability</h4>
+            <p>Training generative models can be difficult to stabilise. Some models may produce repetitive or suboptimal outputs, while others train more reliably but require longer training times and greater computational resources.</p>
+            <span class="crit-tag">SL + HL</span>
+        </div>
+        <div class="criteria-card">
+            <h4><span class="crit-icon">🔧</span> 4. Flexibility and scalability</h4>
+            <p>How adaptable is the model to different use cases, such as advertising campaigns, concept art and branded assets? How scalable is the model to the demands of future creative projects?</p>
+            <span class="crit-tag">SL + HL</span>
+        </div>
+    </div>
+
+    <div class="criteria-grid" style="grid-template-columns: 1fr;">
+        <div class="criteria-card">
+            <h4><span class="crit-icon">🔗</span> 5. Consistency</h4>
+            <p>Ensuring consistent outputs is critical for maintaining brand identity and artistic coherence. This includes:</p>
+            <ul style="font-size:0.86rem; color:#334155; padding-left:1.1rem;">
+                <li><strong>Character consistency</strong> — models must be capable of generating uniform appearances for recurring characters or motifs across multiple images. <em>Embedding-based approaches</em> can help achieve this consistency.</li>
+                <li><strong>Style adherence</strong> — conditional models, such as text-to-image generators, must ensure that generated images align with the intended artistic style or theme specified by prompts.</li>
+            </ul>
+            <span class="crit-tag">SL + HL</span>
+        </div>
+    </div>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: Choosing a Camera</div>
+        <p><strong>Evaluating a generative AI model is like choosing a camera for a studio.</strong> You don't just ask "does it take pictures?" You ask: are the pictures high quality (output quality)? Can our computers handle the files (computational efficiency)? Does it work reliably every time (training stability)? Can we use it for portraits, landscapes and product shots (flexibility)? Will the colours match across an entire campaign (consistency)?</p>
+        <p><strong>The key insight:</strong> Visionary Studios must weigh all five criteria — not just output quality.</p>
+    </div>
+
+    <!-- ===== GUIDED READING ===== -->
+    <h2>🔍 Guided Reading – Evaluating Models</h2>
+
+    <p>Re-read page 6 of the case study booklet, then <strong>answer these questions in your own notes</strong>. After you have written your answers, use the <strong>Show answer</strong> button to check your work.</p>
+
+    <div class="teacher-lock" id="teacherLock">
+        <span>🔒 Answers are <span class="lock-status" id="lockStatus">locked</span> for students.</span>
+        <button onclick="openPwdModal()" id="teacherLockBtn">Teacher: unlock answers</button>
+    </div>
+
+    <ul class="reading-list">
+        <li>
+            <span class="rl-num">1</span>
+            <div class="rl-body">
+                <strong>What is output quality, and why does it matter?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Output quality measures how effectively the model can produce <strong>high-resolution, photorealistic, stylistically coherent images</strong> that align with project goals. It matters because Visionary Studios produces advertising campaigns and concept art where visual quality is central to the work.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">2</span>
+            <div class="rl-body">
+                <strong>What is computational efficiency?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Computational efficiency asks whether the company's <strong>existing infrastructure</strong> can support the training and deployment of the chosen model <strong>without significant delays or resource constraints</strong>.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">3</span>
+            <div class="rl-body">
+                <strong>Why is training stability a problem for generative models?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Training generative models can be difficult to stabilise. Some models may produce <strong>repetitive or suboptimal outputs</strong>, while others train more reliably but require <strong>longer training times and greater computational resources</strong>. This creates a trade-off between reliability and cost.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">4</span>
+            <div class="rl-body">
+                <strong>What does flexibility and scalability mean for Visionary Studios?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        Flexibility asks how adaptable the model is to <strong>different use cases</strong> — advertising campaigns, concept art and branded assets. Scalability asks how well the model can scale to the demands of <strong>future creative projects</strong>.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">5</span>
+            <div class="rl-body">
+                <strong>What are the two aspects of consistency?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <ul>
+                            <li><strong>Character consistency</strong> — models must be capable of generating uniform appearances for recurring characters or motifs across multiple images. <em>Embedding-based approaches</em> can help achieve this consistency.</li>
+                            <li><strong>Style adherence</strong> — conditional models, such as text-to-image generators, must ensure that generated images align with the intended artistic style or theme specified by prompts.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+
+    <!-- ===== ACTIVITY 1: CRITERIA RANKER ===== -->
+    <h2>🎯 Activity 1: Criteria Ranker</h2>
+    <p>Imagine Visionary Studios is launching a new advertising campaign with a recurring mascot character. Rank the five criteria from <strong>most important</strong> (1) to <strong>least important</strong> (5) for this campaign. Use the ↑ and ↓ buttons to reorder.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Rank the criteria</div>
+        <div id="rankZone"></div>
+        <p style="font-size:0.82rem; color:#64748b; margin-top:0.6rem;">There is no single correct order — this is about justifying your reasoning. Discuss your ranking with a partner: why did you put your top criterion first?</p>
+    </div>
+
+    <!-- ===== ACTIVITY 2: MATCH PROBLEM TO CRITERION ===== -->
+    <h2>🎯 Activity 2: Match the Problem to the Criterion</h2>
+    <p>Each scenario describes a problem Visionary Studios might encounter. Which of the five evaluation criteria does it relate to?</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Which criterion?</div>
+        <div id="critMatchZone"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkCritMatch()">Check answers</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildCritMatch()">Reset</button>
+        </div>
+        <p id="critMatchScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== EXAM QUESTION ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">Visionary Studios is evaluating two generative AI models. Model A produces extremely high-quality photorealistic images but requires very expensive hardware and takes days to train. Model B produces slightly lower-quality images but trains quickly and runs on the studio's existing computers.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Describe two evaluation criteria that Visionary Studios should use to compare these models, and explain how each criterion applies to the two models. (6 marks)</p>
+
+        <button class="vocab-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>1. Output quality (3 marks):</strong> This criterion asks how effectively the model produces high-resolution, photorealistic, stylistically coherent images that align with project goals. Model A scores highly on output quality — it produces extremely high-quality photorealistic images. Model B produces slightly lower-quality images, so it is weaker on this criterion.<br><br>
+            <strong>2. Computational efficiency (3 marks):</strong> This criterion asks whether the company's existing infrastructure can support the training and deployment of the model without significant delays or resource constraints. Model A is weak here — it requires very expensive hardware and takes days to train. Model B is strong — it trains quickly and runs on the studio's existing computers.<br><br>
+            <strong>Conclusion:</strong> Visionary Studios must weigh Model A's superior output quality against its poor computational efficiency, and Model B's lower output quality against its strong computational efficiency. The right choice depends on which criterion matters most for the studio's specific projects.
+        </div>
+    </div>
+
+    <!-- ===== SELF-MARKING QUIZ ===== -->
+    <h2>✅ Self-Marking Quiz</h2>
+    <div class="interactive-box">
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 8</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="CaseStudy2027-2.html">← Previous: CaseStudy2027-2</a>
+        <a href="CaseStudy2027-4.html">Next: CaseStudy2027-4 →</a>
+    </div>
+
+    <div class="footer-meta">
+        Case Study 2027 – Evaluating Generative AI Models • IB Computer Science • Year 12
+    </div>
+</div>
+
+<!-- ===== MASKED PASSWORD MODAL ===== -->
+<div class="pwd-modal" id="pwdModal">
+    <div class="pwd-box">
+        <h3>🔒 Teacher Access</h3>
+        <p>Enter the teacher password to unlock the guided reading answers.</p>
+        <input type="password" id="pwdInput" placeholder="Enter password" autocomplete="off">
+        <button class="pwd-btn" onclick="submitPwd()">Unlock</button>
+        <div class="pwd-error" id="pwdError"></div>
+    </div>
+</div>
+
+<script>
+// ==================== TEACHER LOCK ====================
+const TEACHER_PASSWORD = 'Password262026';
+let answersLocked = true;
+
+function openPwdModal() {
+    document.getElementById('pwdInput').value = '';
+    document.getElementById('pwdError').textContent = '';
+    document.getElementById('pwdModal').classList.add('active');
+    document.getElementById('pwdInput').focus();
+}
+function closePwdModal() {
+    document.getElementById('pwdModal').classList.remove('active');
+}
+function submitPwd() {
+    const entered = document.getElementById('pwdInput').value.trim();
+    if (entered === TEACHER_PASSWORD) {
+        answersLocked = false;
+        document.getElementById('lockStatus').textContent = 'unlocked';
+        document.getElementById('lockStatus').classList.remove('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: lock answers';
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = false);
+        closePwdModal();
+    } else {
+        document.getElementById('pwdError').textContent = '❌ Incorrect password. Try again.';
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('pwdInput').focus();
+    }
+}
+function toggleTeacherLock() {
+    if (!answersLocked) {
+        answersLocked = true;
+        document.getElementById('lockStatus').textContent = 'locked';
+        document.getElementById('lockStatus').classList.add('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: unlock answers';
+        document.querySelectorAll('.answer-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => {
+            b.disabled = true;
+            b.textContent = 'Show answer';
+        });
+    } else {
+        openPwdModal();
+    }
+}
+function toggleAnswer(btn) {
+    if (answersLocked) return;
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    btn.textContent = isOpen ? 'Hide answer' : 'Show answer';
+}
+document.getElementById('pwdModal').addEventListener('click', function(e) {
+    if (e.target === this) closePwdModal();
+});
+document.getElementById('pwdInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitPwd(); }
+});
+document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = true);
+
+// ==================== ACTIVITY 1: CRITERIA RANKER ====================
+const CRITERIA = [
+    "Output quality",
+    "Computational efficiency",
+    "Training stability",
+    "Flexibility and scalability",
+    "Consistency"
+];
+
+function renderRank() {
+    const zone = document.getElementById('rankZone');
+    zone.innerHTML = '';
+    CRITERIA.forEach((c, i) => {
+        const row = document.createElement('div');
+        row.className = 'rank-row';
+        row.innerHTML = `
+            <span class="rank-num">${i + 1}</span>
+            <span class="rank-name">${c}</span>
+            <span class="rank-controls">
+                <button onclick="moveUp(${i})" ${i === 0 ? 'disabled' : ''}>↑</button>
+                <button onclick="moveDown(${i})" ${i === CRITERIA.length - 1 ? 'disabled' : ''}>↓</button>
+            </span>
+        `;
+        zone.appendChild(row);
+    });
+}
+
+function moveUp(i) {
+    if (i === 0) return;
+    [CRITERIA[i - 1], CRITERIA[i]] = [CRITERIA[i], CRITERIA[i - 1]];
+    renderRank();
+}
+function moveDown(i) {
+    if (i === CRITERIA.length - 1) return;
+    [CRITERIA[i + 1], CRITERIA[i]] = [CRITERIA[i], CRITERIA[i + 1]];
+    renderRank();
+}
+
+// ==================== ACTIVITY 2: MATCH PROBLEM TO CRITERION ====================
+const CRIT_MATCH = [
+    { scenario: "The generated images are blurry and not photorealistic.", answer: "Output quality" },
+    { scenario: "The model takes days to train and needs hardware the studio doesn't own.", answer: "Computational efficiency" },
+    { scenario: "The model keeps producing repetitive, suboptimal outputs.", answer: "Training stability" },
+    { scenario: "The model works for concept art but cannot handle branded assets.", answer: "Flexibility and scalability" },
+    { scenario: "A recurring mascot looks different in every image the model generates.", answer: "Consistency" },
+    { scenario: "The model's outputs don't match the artistic style specified in the prompt.", answer: "Consistency" }
+];
+
+const CRIT_OPTIONS = ["Output quality", "Computational efficiency", "Training stability", "Flexibility and scalability", "Consistency"];
+
+function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildCritMatch() {
+    const zone = document.getElementById('critMatchZone');
+    zone.innerHTML = '';
+    document.getElementById('critMatchScore').textContent = '';
+    CRIT_MATCH.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'crit-match-row';
+        row.dataset.index = i;
+        const btns = shuffle(CRIT_OPTIONS).map(o => `<button data-val="${o}">${o}</button>`).join('');
+        row.innerHTML = `
+            <div class="crit-scenario">${item.scenario}</div>
+            <div class="crit-buttons">${btns}</div>
+            <div class="crit-feedback"></div>
+        `;
+        row.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                row.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                row.dataset.selected = btn.dataset.val;
+            });
+        });
+        zone.appendChild(row);
+    });
+}
+
+function checkCritMatch() {
+    let correct = 0;
+    document.querySelectorAll('#critMatchZone .crit-match-row').forEach(row => {
+        const i = +row.dataset.index;
+        const selected = row.dataset.selected;
+        const fb = row.querySelector('.crit-feedback');
+        row.classList.remove('correct', 'wrong');
+        fb.style.color = '';
+        if (!selected) { fb.textContent = 'Not answered.'; return; }
+        if (selected === CRIT_MATCH[i].answer) {
+            correct++;
+            row.classList.add('correct');
+            fb.style.color = '#1a6b33';
+            fb.textContent = '✓ Correct';
+        } else {
+            row.classList.add('wrong');
+            fb.style.color = '#b21f1f';
+            fb.textContent = '✗ Not quite';
+        }
+    });
+    document.getElementById('critMatchScore').textContent = `Score: ${correct} / ${CRIT_MATCH.length}`;
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ ====================
+const QUIZ = [
+    {
+        q: "Which criterion asks whether the model produces high-resolution, photorealistic images?",
+        opts: ["Output quality", "Computational efficiency", "Training stability", "Consistency"],
+        a: 0,
+        why: "Output quality asks how effectively the model produces high-resolution, photorealistic, stylistically coherent images that align with project goals."
+    },
+    {
+        q: "Which criterion asks whether the company's existing infrastructure can support training and deployment?",
+        opts: ["Output quality", "Computational efficiency", "Training stability", "Flexibility and scalability"],
+        a: 1,
+        why: "Computational efficiency asks whether the company's existing infrastructure can support the training and deployment of the chosen model without significant delays or resource constraints."
+    },
+    {
+        q: "What is training stability?",
+        opts: ["How fast the model trains", "Whether the model produces repetitive or suboptimal outputs, or trains reliably but slowly", "The number of training images", "The colour of the training data"],
+        a: 1,
+        why: "Training stability refers to whether training is reliable. Some models may produce repetitive or suboptimal outputs, while others train more reliably but require longer training times and greater computational resources."
+    },
+    {
+        q: "What does flexibility and scalability mean?",
+        opts: ["How many images the model can generate", "How adaptable the model is to different use cases and how scalable it is to future projects", "How large the model file is", "How many GPUs the model needs"],
+        a: 1,
+        why: "Flexibility and scalability asks how adaptable the model is to different use cases (advertising campaigns, concept art, branded assets) and how scalable it is to the demands of future creative projects."
+    },
+    {
+        q: "What is character consistency?",
+        opts: ["The model produces consistent lighting", "Models must generate uniform appearances for recurring characters or motifs across multiple images", "The model always uses the same colour palette", "The model produces consistent file sizes"],
+        a: 1,
+        why: "Character consistency means models must be capable of generating uniform appearances for recurring characters or motifs across multiple images. Embedding-based approaches can help achieve this."
+    },
+    {
+        q: "What is style adherence?",
+        opts: ["The model uses the same style every time", "Conditional models must ensure generated images align with the intended artistic style or theme specified by prompts", "The model always uses the same brush strokes", "The model adheres to a fixed resolution"],
+        a: 1,
+        why: "Style adherence means conditional models, such as text-to-image generators, must ensure that generated images align with the intended artistic style or theme specified by prompts."
+    },
+    {
+        q: "How many evaluation criteria does the case study identify?",
+        opts: ["3", "4", "5", "6"],
+        a: 2,
+        why: "The case study identifies five evaluation criteria: output quality, computational efficiency, training stability, flexibility and scalability, and consistency."
+    },
+    {
+        q: "Which of these is NOT one of the five evaluation criteria?",
+        opts: ["Output quality", "Computational efficiency", "Energy consumption", "Consistency"],
+        a: 2,
+        why: "Energy consumption is not one of the five evaluation criteria. The five are: output quality, computational efficiency, training stability, flexibility and scalability, and consistency."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+// ==================== INIT ====================
+renderRank();
+buildCritMatch();
+buildQuiz();
+</script>
+</body>
+</html>
