@@ -435,7 +435,11 @@
         .scale-col h4 { font-size: 0.95rem; color: #0b2a4a; margin-bottom: 0.5rem; }
         .scale-col.benefit { border-top: 5px solid #2d7d46; }
         .scale-col.risk { border-top: 5px solid #b21f1f; }
-        .scale-col .arg-card {
+        .scale-drop {
+            min-height: 120px;
+            padding-top: 0.2rem;
+        }
+        .scale-drop .arg-card {
             background: #fff;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
@@ -443,11 +447,7 @@
             margin-bottom: 0.4rem;
             font-size: 0.82rem;
             cursor: pointer;
-            transition: .15s;
         }
-        .scale-col .arg-card:hover { border-color: #1a5f87; }
-        .scale-col .arg-card.selected { border-color: #1a5f87; background: #eef4fc; }
-        .scale-col .arg-card.placed { opacity: 0.35; pointer-events: none; }
         .scale-pool {
             display: flex;
             flex-wrap: wrap;
@@ -662,9 +662,11 @@
         <div class="scale-grid">
             <div class="scale-col benefit" id="benefitCol" data-side="benefit">
                 <h4>✅ Benefits</h4>
+                <div class="scale-drop" id="benefitDrop"></div>
             </div>
             <div class="scale-col risk" id="riskCol" data-side="risk">
                 <h4>❌ Risks</h4>
+                <div class="scale-drop" id="riskDrop"></div>
             </div>
         </div>
         <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
@@ -827,7 +829,8 @@ function buildScale() {
         el.textContent = item.text;
         el.dataset.side = item.side;
         el.dataset.index = i;
-        el.addEventListener('click', () => {
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
             if (el.classList.contains('placed')) return;
             document.querySelectorAll('.pool-item').forEach(p => p.classList.remove('selected'));
             el.classList.add('selected');
@@ -835,27 +838,44 @@ function buildScale() {
         });
         pool.appendChild(el);
     });
-    // clear columns except h4
-    document.getElementById('benefitCol').innerHTML = '<h4>✅ Benefits</h4>';
-    document.getElementById('riskCol').innerHTML = '<h4>❌ Risks</h4>';
+    document.getElementById('benefitDrop').innerHTML = '';
+    document.getElementById('riskDrop').innerHTML = '';
 }
 
-function dropIntoColumn(col) {
+function dropIntoDrop(dropEl) {
     if (!selectedPoolItem) return;
+    const col = dropEl.closest('.scale-col');
     const side = col.dataset.side;
     const itemSide = selectedPoolItem.dataset.side;
     const argCard = document.createElement('div');
     argCard.className = 'arg-card';
     argCard.textContent = selectedPoolItem.textContent;
     argCard.dataset.correct = (side === itemSide) ? 'true' : 'false';
-    col.appendChild(argCard);
+    // clicking a placed card returns it to the pool
+    argCard.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const pool = document.getElementById('scalePool');
+        const returnItem = document.createElement('div');
+        returnItem.className = 'pool-item';
+        returnItem.textContent = argCard.textContent;
+        returnItem.dataset.side = itemSide;
+        returnItem.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            document.querySelectorAll('.pool-item').forEach(p => p.classList.remove('selected'));
+            returnItem.classList.add('selected');
+            selectedPoolItem = returnItem;
+        });
+        pool.appendChild(returnItem);
+        argCard.remove();
+    });
+    dropEl.appendChild(argCard);
     selectedPoolItem.classList.add('placed');
     selectedPoolItem.classList.remove('selected');
     selectedPoolItem = null;
 }
 
-document.getElementById('benefitCol').addEventListener('click', function() { dropIntoColumn(this); });
-document.getElementById('riskCol').addEventListener('click', function() { dropIntoColumn(this); });
+document.getElementById('benefitDrop').addEventListener('click', function() { dropIntoDrop(this); });
+document.getElementById('riskDrop').addEventListener('click', function() { dropIntoDrop(this); });
 
 function checkScale() {
     let correct = 0;
