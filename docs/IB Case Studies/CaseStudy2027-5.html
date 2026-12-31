@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study 2027 – GANs (HL Only)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4fb;
+            color: #1e293b;
+            padding: 24px;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #b21f1f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-link:hover { color: #0b2a4a; text-decoration: underline; }
+        h1 {
+            font-size: 2.2rem;
+            color: #0b2a4a;
+            border-bottom: 4px solid #fdbb2d;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #0b2a4a;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-left: 5px solid #b21f1f;
+            padding-left: 15px;
+        }
+        h3 { color: #0b2a4a; margin-top: 25px; margin-bottom: 10px; }
+        .badge {
+            display: inline-block;
+            background: #b21f1f;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #0b2a4a;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f7fafc; }
+        a {
+            color: #b21f1f;
+            text-decoration: none;
+            border-bottom: 1px dotted #b21f1f;
+        }
+        a:hover {
+            color: #0b2a4a;
+            border-bottom: 2px solid #0b2a4a;
+        }
+        hr {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 30px 0;
+        }
+        .footer-meta {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #4a5568;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+        }
+        .lesson-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lesson-nav a { border-bottom: none; font-weight: 500; }
+
+        /* Video card */
+        .video-single {
+            max-width: 720px;
+            margin: 1.2rem auto;
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 14px;
+            padding: 1rem;
+        }
+        .video-single h4 {
+            color: #0b2a4a;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .video-single .ratio {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #000;
+        }
+        .video-single .ratio iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+        .video-single p {
+            font-size: 0.85rem;
+            color: #4a6a85;
+            margin-top: 0.6rem;
+        }
+
+        /* Simulator link panel */
+        .sim-link-panel {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: #f8fafc;
+            border: 2px solid #1a5f87;
+            border-radius: 14px;
+            padding: 1.2rem 1.5rem;
+            margin: 1.2rem 0;
+        }
+        .sim-link-panel .sim-link-text {
+            flex: 1;
+            min-width: 260px;
+        }
+        .sim-link-panel .sim-link-text h4 {
+            color: #0b2a4a;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+        .sim-link-panel .sim-link-text p {
+            font-size: 0.85rem;
+            color: #4a6a85;
+            margin: 0;
+        }
+        .sim-link-btn {
+            display: inline-block;
+            background: #1a5f87;
+            color: #fff;
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border-bottom: none;
+            white-space: nowrap;
+        }
+        .sim-link-btn:hover { background: #0b2a4a; color: #fff; border-bottom: none; }
+
+        /* Starter box */
+        .starter-box {
+            background: #eef4fc;
+            border: 2px solid #b21f1f;
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin: 10px 0 25px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 24px;
+        }
+        .starter-box .starter-btn {
+            background: #b21f1f;
+            color: white;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+        }
+        .starter-box .starter-btn a { color: white; border-bottom: none; }
+        .starter-box .starter-btn a:hover { color: #fdbb2d; border-bottom: none; }
+
+        .analogy-box {
+            background: #fff8e7;
+            border-left: 5px solid #d97706;
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+        .analogy-box .analogy-title {
+            font-weight: 700;
+            color: #8a5a0b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 8px;
+        }
+        .analogy-box p { margin-bottom: 8px; font-style: italic; color: #4a3a0b; }
+        .analogy-box p:last-child { margin-bottom: 0; }
+
+        .plain-box {
+            background: #e6f5e6;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .plain-box .plain-title {
+            font-weight: 700;
+            color: #1a6b33;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .plain-box p { margin-bottom: 8px; }
+        .plain-box p:last-child { margin-bottom: 0; }
+
+        .warn-box {
+            background: #fdf3f2;
+            border-left: 4px solid #b21f1f;
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin: 15px 0;
+        }
+        .warn-box .warn-title {
+            font-weight: 700;
+            color: #b21f1f;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+        .warn-box p { margin-bottom: 8px; font-size: 0.92rem; color: #5a1a1a; }
+        .warn-box p:last-child { margin-bottom: 0; }
+
+        /* GAN role cards */
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .role-card {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 14px;
+            padding: 1.1rem 1.2rem;
+        }
+        .role-card.generator { border-top: 5px solid #1f6390; }
+        .role-card.discriminator { border-top: 5px solid #b21f1f; }
+        .role-card h4 {
+            font-size: 0.98rem;
+            color: #0b2a4a;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .role-card .role-icon { font-size: 1.3rem; }
+        .role-card p { font-size: 0.86rem; color: #334155; margin-bottom: 0.4rem; }
+        .role-card ul { font-size: 0.84rem; color: #334155; padding-left: 1.1rem; }
+        .role-card li { margin-bottom: 0.2rem; }
+        .role-card .role-tag {
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .role-card.generator .role-tag { background: #dceaf7; color: #13416b; }
+        .role-card.discriminator .role-tag { background: #f7d9d9; color: #a13232; }
+
+        /* Guided reading */
+        .reading-list { list-style: none; padding: 0; margin: 1rem 0; }
+        .reading-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .reading-list li .rl-num {
+            background: #1a5f87;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .reading-list li .rl-body { flex: 1; }
+        .reading-list li .rl-body strong { color: #0b2a4a; }
+
+        .answer-reveal { margin-top: 0.6rem; }
+        .answer-toggle-btn {
+            background: #fff;
+            color: #1a5f87;
+            border: 1.5px solid #1a5f87;
+            border-radius: 20px;
+            padding: 0.3rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .answer-toggle-btn:hover { background: #eef4fc; }
+        .answer-toggle-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .answer-content {
+            display: none;
+            margin-top: 0.6rem;
+            background: #fff;
+            border-left: 4px solid #2d7d46;
+            border-radius: 0 8px 8px 0;
+            padding: 0.8rem 1rem;
+            font-size: 0.86rem;
+            color: #1a6b33;
+        }
+        .answer-content.open { display: block; }
+        .answer-content ul { margin: 0.3rem 0 0 1.1rem; }
+        .answer-content li { margin-bottom: 0.25rem; }
+
+        .teacher-lock {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+            color: #64748b;
+            flex-wrap: wrap;
+        }
+        .teacher-lock button {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .teacher-lock button:hover { background: #134f75; }
+        .teacher-lock .lock-status { font-weight: 700; color: #1a6b33; }
+        .teacher-lock .lock-status.locked { color: #b21f1f; }
+
+        /* Masked password modal */
+        .pwd-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .pwd-modal.active { display: flex; }
+        .pwd-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 2.2rem;
+            max-width: 380px;
+            width: 90%;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            border-top: 6px solid #b21f1f;
+        }
+        .pwd-box h3 { margin: 0 0 0.7rem; color: #0b2a4a; font-size: 1.25rem; }
+        .pwd-box p { color: #4a6a85; font-size: 0.9rem; margin-bottom: 1.1rem; }
+        .pwd-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #cbddee;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            outline: none;
+            font-family: inherit;
+            letter-spacing: 0.15em;
+        }
+        .pwd-box input:focus { border-color: #1a5f87; }
+        .pwd-box .pwd-btn {
+            background: #1a5f87;
+            color: #fff;
+            border: none;
+            padding: 0.65rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .pwd-box .pwd-btn:hover { background: #134f75; }
+        .pwd-box .pwd-error {
+            color: #b21f1f;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            min-height: 1.3rem;
+        }
+
+        /* Interactive boxes */
+        .interactive-box {
+            background: #fff;
+            border: 2px solid #1a5f87;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .interactive-title {
+            color: #0b2a4a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .vocab-btn {
+            background: #1a5f87;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .vocab-btn:hover { background: #134f75; }
+
+        /* GAN diagram labelling */
+        .gan-diagram {
+            background: #f8fafc;
+            border: 2px solid #cbddee;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+        }
+        .gan-diagram-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.6rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #0b2a4a;
+        }
+        .gan-box {
+            background: #fff;
+            border: 2px solid #cbddee;
+            border-radius: 10px;
+            padding: 0.5rem 0.9rem;
+            min-width: 100px;
+            text-align: center;
+        }
+        .gan-box.blue { border-color: #1a5f87; background: #eef4fc; }
+        .gan-box.red { border-color: #b21f1f; background: #fff5f5; }
+        .gan-arrow { color: #64748b; font-size: 1.2rem; }
+        .label-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+        .label-pool button {
+            background: #fff;
+            border: 2px solid #cbddee;
+            border-radius: 8px;
+            padding: 0.4rem 0.9rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #0b2a4a;
+        }
+        .label-pool button:hover { border-color: #1a5f87; background: #eef4fc; }
+        .label-pool button.selected { border-color: #1a5f87; background: #eef4fc; }
+        .label-pool button.placed { opacity: 0.35; pointer-events: none; }
+        .label-slot {
+            background: #fff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8;
+            min-width: 120px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .label-slot.filled { border-style: solid; border-color: #1a5f87; color: #0b2a4a; background: #eef4fc; }
+        .label-slot.correct { border-color: #2d7d46; background: #f1faf5; color: #1a6b33; }
+        .label-slot.wrong { border-color: #b21f1f; background: #fdf3f2; color: #b21f1f; }
+
+        /* Mode collapse vs balance */
+        .mc-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            margin-bottom: 0.6rem;
+        }
+        .mc-row .mc-scenario { font-size: 0.88rem; color: #334155; margin-bottom: 0.5rem; }
+        .mc-row .mc-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .mc-row .mc-buttons button {
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #334155;
+        }
+        .mc-row .mc-buttons button.selected {
+            background: #1a5f87;
+            color: #fff;
+            border-color: #1a5f87;
+        }
+        .mc-row.correct { border-color: #2d7d46; background: #f1faf5; }
+        .mc-row.wrong { border-color: #b21f1f; background: #fdf3f2; }
+        .mc-feedback { font-size: 0.75rem; font-weight: 600; margin-top: 0.4rem; }
+
+        /* Quiz */
+        .quiz-opt {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 8px 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #1e293b;
+        }
+        .quiz-opt:hover { background: #f8fafc; border-color: #94a3b8; }
+        .quiz-opt.correct { background: #d1fae5; border-color: #059669; font-weight: bold; color: #065f46; }
+        .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; font-weight: bold; color: #9f1239; }
+        .quiz-fb { display: none; margin-top: 10px; font-size: 0.9rem; color: #475569; }
+        .quiz-fb.show { display: block; }
+
+        @media (max-width: 700px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            table { font-size: 0.85rem; }
+            .starter-box { flex-direction: column; align-items: flex-start; }
+            .role-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <a class="back-link" href="CaseStudy2027-4.html">← Previous: CaseStudy2027-4</a>
+
+    <h1>Case Study 2027 – GANs <span class="badge">HL Only</span></h1>
+
+    <!-- ===== IN THIS LESSON ===== -->
+    <h2>📌 In This Lesson</h2>
+    <p>This lesson covers <strong>Generative Adversarial Networks (GANs)</strong> — the technique behind <strong>Challenge 3 (HL only)</strong>. You need to understand how the generator and discriminator compete, why balancing them is difficult, and what happens when the balance fails.</p>
+
+    <div class="warn-box">
+        <div class="warn-title">⚠️ HL Only</div>
+        <p>SL students are <strong>not</strong> expected to know about GANs. This lesson is for HL students preparing Challenge 3: <em>“Balancing the performance of generator and discriminator networks in GANs to produce realistic images.”</em></p>
+    </div>
+
+    <!-- ===== STARTER: BLOOKET & QUIZLET ===== -->
+    <h2>🎮 Key Words Practice</h2>
+
+    <div class="starter-box">
+        <span style="font-weight:700; color:#0b2a4a;">Practice the HL key terms</span>
+        <span style="color:#3d5f7a;">Use the Blooket and Quizlet to test your recall of the GAN terminology.</span>
+        <span class="starter-btn"><a href="https://play.blooket.com/host?id=6a2fb3bb2d7142818a222986" target="_blank">🚀 Launch Blooket (HL)</a></span>
+        <span class="starter-btn" style="background:#1a5f87;"><a href="https://quizlet.com/de/1189561269/case-study-may-27-exams-hl-only-flash-cards/" target="_blank">🃏 Open Quizlet (HL)</a></span>
+    </div>
+
+    <!-- ===== WHAT IS A GAN ===== -->
+    <h2>⚔️ What Is a GAN?</h2>
+
+    <p>A <strong>Generative Adversarial Network (GAN)</strong> creates realistic images through an adversarial process involving two neural networks: a <strong>generator</strong> and a <strong>discriminator</strong> [citation:4]. The two networks are trained together in a competitive framework.</p>
+
+    <div class="role-grid">
+        <div class="role-card generator">
+            <h4><span class="role-icon">🎨</span> The Generator</h4>
+            <p><strong>What it does:</strong> Produces synthetic images by transforming a <strong>D-dimensional noise vector</strong> into candidate images.</p>
+            <ul>
+                <li>It <strong>never sees the real images</strong> directly.</li>
+                <li>It learns only from whether the discriminator was fooled.</li>
+                <li>Its output is the <strong>synthetic image</strong>.</li>
+            </ul>
+            <span class="role-tag">Produces</span>
+        </div>
+        <div class="role-card discriminator">
+            <h4><span class="role-icon">🔍</span> The Discriminator</h4>
+            <p><strong>What it does:</strong> Compares the generator's candidates against real images from the training data and judges each as <strong>real or fake</strong>.</p>
+            <ul>
+                <li>Its feedback is what the generator improves against.</li>
+                <li>It does <strong>not</strong> generate corrections or repair images.</li>
+                <li>Its output is a <strong>judgement, score, or probability</strong>.</li>
+            </ul>
+            <span class="role-tag">Judges</span>
+        </div>
+    </div>
+
+    <div class="plain-box">
+        <div class="plain-title">The adversarial dynamic</div>
+        <p>This adversarial dynamic is key to a GAN's ability to produce sharp, high-quality images. The generator improves by learning to <strong>deceive</strong> the discriminator, and the discriminator becomes better at <strong>distinguishing</strong> real images from fake ones [citation:4]. The original GAN paper describes this as a <strong>two-player minimax game</strong> [citation:2].</p>
+    </div>
+
+    <div class="analogy-box">
+        <div class="analogy-title">Analogy: The Counterfeiter and the Police Officer</div>
+        <p><strong>The generator is like a counterfeiter.</strong> It makes fake banknotes and tries to pass them off as real. It never sees the real banknotes directly — it only learns from whether the police officer was fooled.</p>
+        <p><strong>The discriminator is like a police officer.</strong> It examines banknotes and decides whether they are genuine or counterfeit. The better the counterfeiter gets, the better the officer must become — and vice versa.</p>
+        <p><strong>The key insight:</strong> The competition between them is what drives the quality of the fakes. But if one side becomes too strong, the competition breaks down.</p>
+    </div>
+
+    <!-- ===== WHERE GANS STRUGGLE ===== -->
+    <h2>⚠️ Where GANs Struggle</h2>
+
+    <p>GAN training is <strong>highly sensitive</strong> and prone to issues such as <strong>instability</strong> or <strong>mode collapse</strong>, where the generator produces limited variations instead of capturing the full diversity of the dataset [citation:4]. Various mitigation techniques have been developed to address this issue.</p>
+
+    <table>
+        <tr><th>Problem</th><th>What it means</th></tr>
+        <tr><td><strong>Training instability</strong></td><td>A broad condition in which learning fails to converge reliably or fluctuates unpredictably. Can arise when the generator and discriminator improve at incompatible rates [citation:2].</td></tr>
+        <tr><td><strong>Mode collapse</strong></td><td>A specific GAN failure in which the generator produces too little variety. A narrow set of outputs repeatedly succeeds in fooling the discriminator [citation:2].</td></tr>
+    </table>
+
+    <div class="warn-box">
+        <div class="warn-title">⚠️ Common misconception</div>
+        <p><strong>Mode collapse does not mean the model has crashed.</strong> It means the generator has settled on a few outputs that fool the discriminator and stopped producing variety. The training is still running; it has just lost diversity.</p>
+    </div>
+
+    <!-- ===== VIDEO ===== -->
+    <h2>🎬 Watch: Generative Adversarial Networks</h2>
+    <p style="color:#4a6a85; font-size:0.95rem;">This video explains the generator/discriminator adversarial dynamic. Watch it before the simulator below.</p>
+
+    <div class="video-single">
+        <h4>Computerphile — Generative Adversarial Networks (GANs)</h4>
+        <div class="ratio">
+            <iframe src="https://www.youtube.com/embed/dCKbRCUyop8" title="Computerphile — Generative Adversarial Networks (GANs)" allowfullscreen></iframe>
+        </div>
+        <p>A clear conceptual explanation of the counterfeiter vs police officer minimax game [citation:1].</p>
+    </div>
+
+    <!-- ===== GAN SIMULATOR (LINKED) ===== -->
+    <h2>🧪 Try It: GAN Simulator</h2>
+    <p style="color:#4a6a85; font-size:0.95rem;">Watch the adversarial loop in action on the brookebit simulator. Keep the two strengths close and train — realism and variety climb together. Push the generator well above the discriminator to trigger mode collapse; push the discriminator well above the generator to stall training.</p>
+
+    <div class="sim-link-panel">
+        <div class="sim-link-text">
+            <h4>GAN Loop Simulator</h4>
+            <p>Opens in a new tab. Try pushing generator strength high to see mode collapse, or discriminator strength high to see training stall. Notice how the balance between the two networks affects realism and variety.</p>
+        </div>
+        <a class="sim-link-btn" href="https://brookebit.com/gan" target="_blank">Open the GAN Simulator →</a>
+    </div>
+
+    <!-- ===== GUIDED READING ===== -->
+    <h2>🔍 Guided Reading – GANs</h2>
+
+    <p>Re-read pages 5 of the case study booklet, then <strong>answer these questions in your own notes</strong>. After you have written your answers, use the <strong>Show answer</strong> button to check your work.</p>
+
+    <div class="teacher-lock" id="teacherLock">
+        <span>🔒 Answers are <span class="lock-status" id="lockStatus">locked</span> for students.</span>
+        <button onclick="openPwdModal()" id="teacherLockBtn">Teacher: unlock answers</button>
+    </div>
+
+    <ul class="reading-list">
+        <li>
+            <span class="rl-num">1</span>
+            <div class="rl-body">
+                <strong>What is a GAN, and what are its two networks?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        A <strong>Generative Adversarial Network (GAN)</strong> creates realistic images through an adversarial process involving two neural networks: a <strong>generator</strong> and a <strong>discriminator</strong>. The two networks are trained together in a competitive framework.
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">2</span>
+            <div class="rl-body">
+                <strong>What does the generator do, and what does it <em>not</em> see?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        The generator produces synthetic images by transforming a <strong>D-dimensional noise vector</strong> into candidate images. It <strong>never sees the real images</strong> directly — it learns only from whether the discriminator was fooled [citation:4].
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">3</span>
+            <div class="rl-body">
+                <strong>What does the discriminator do?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        The discriminator compares the generator's candidates against <strong>real images from the training data</strong> and judges each as <strong>real or fake</strong>. Its feedback is what the generator improves against. It does not generate corrections or repair images [citation:2][citation:4].
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">4</span>
+            <div class="rl-body">
+                <strong>What is the adversarial dynamic, and why is it important?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        The generator improves by learning to <strong>deceive</strong> the discriminator, and the discriminator becomes better at <strong>distinguishing</strong> real images from fake ones. This adversarial dynamic is key to a GAN's ability to produce <strong>sharp, high-quality images</strong> [citation:4]. The original GAN paper describes it as a <strong>two-player minimax game</strong> [citation:2].
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">5</span>
+            <div class="rl-body">
+                <strong>What is mode collapse?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        <strong>Mode collapse</strong> occurs when the generator produces a limited range of outputs instead of capturing the full diversity of the dataset. A narrow set of outputs repeatedly succeeds in fooling the discriminator. The training is still running — it has just lost diversity [citation:2][citation:4].
+                    </div>
+                </div>
+            </div>
+        </li>
+        <li>
+            <span class="rl-num">6</span>
+            <div class="rl-body">
+                <strong>Why is balancing the generator and discriminator difficult?</strong>
+                <div class="answer-reveal">
+                    <button class="answer-toggle-btn" onclick="toggleAnswer(this)">Show answer</button>
+                    <div class="answer-content">
+                        If the discriminator becomes <strong>too strong too quickly</strong>, the generator gets no useful feedback and training stalls. If the generator <strong>races ahead</strong>, mode collapse sets in. One network can become too capable relative to the other — balance does not mean equal losses, but an interaction that supports useful learning [citation:4][citation:10].
+                    </div>
+                </div>
+            </div>
+        </li>
+    </ul>
+
+    <!-- ===== ACTIVITY 1: GAN DIAGRAM LABELLING ===== -->
+    <h2>🎯 Activity 1: Label the GAN Diagram</h2>
+    <p>Click a label from the pool, then click a slot in the diagram to place it.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">Label the GAN loop</div>
+
+        <div class="gan-diagram">
+            <div class="gan-diagram-row">
+                <span class="label-slot" data-answer="D-dimensional noise vector" id="slot-1">Drop here</span>
+                <span class="gan-arrow">→</span>
+                <span class="label-slot" data-answer="Generator" id="slot-2">Drop here</span>
+                <span class="gan-arrow">→</span>
+                <span class="label-slot" data-answer="Fake images" id="slot-3">Drop here</span>
+            </div>
+            <div class="gan-diagram-row">
+                <span class="gan-box">Real images</span>
+                <span class="gan-arrow">↘</span>
+                <span class="label-slot" data-answer="Discriminator" id="slot-4">Drop here</span>
+                <span class="gan-arrow">→</span>
+                <span class="label-slot" data-answer="Real or fake?" id="slot-5">Drop here</span>
+            </div>
+        </div>
+
+        <div class="label-pool" id="labelPool"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkDiagram()">Check labels</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildDiagram()">Reset</button>
+        </div>
+        <p id="diagramScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== ACTIVITY 2: MODE COLLAPSE VS BALANCE ===== -->
+    <h2>🎯 Activity 2: Mode Collapse or Balanced Training?</h2>
+    <p>Read each scenario and decide whether it describes <strong>mode collapse</strong> or <strong>balanced training</strong>.</p>
+
+    <div class="interactive-box">
+        <div class="interactive-title">What is happening?</div>
+        <div id="mcZone"></div>
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.8rem;">
+            <button class="vocab-btn" onclick="checkMC()">Check answers</button>
+            <button class="vocab-btn" style="background:#fff; color:#1a5f87; border:1px solid #1a5f87;" onclick="buildMC()">Reset</button>
+        </div>
+        <p id="mcScore" style="font-weight:bold; margin-top:0.8rem; color:#0b2a4a;"></p>
+    </div>
+
+    <!-- ===== EXAM QUESTION ===== -->
+    <h2>🧠 Exam-Style Analysis</h2>
+    <p>Read the scenario and write a short answer. Then click <strong>Show Model Answer</strong> to compare.</p>
+
+    <div class="interactive-box" style="border-color: #b21f1f;">
+        <div class="interactive-title" style="color: #b21f1f;">Scenario</div>
+        <p style="font-size: 0.95rem; margin-bottom: 15px;">Visionary Studios wants to use a GAN to generate 50 visually distinct characters for an advertising campaign. The GAN produces sharp, realistic faces — but when the studio generates 50 characters, they all look very similar.</p>
+        <p style="font-size: 0.95rem; font-weight: bold; margin-bottom: 15px;">Explain what is happening to the GAN and why it is a problem for Visionary Studios. (6 marks)</p>
+
+        <button class="vocab-btn" style="background: #b21f1f;" onclick="toggleModelAnswer()">Show Model Answer</button>
+        <div id="modelAnswer" style="display: none; margin-top: 15px; background: #fff7f7; border-left: 4px solid #b21f1f; padding: 15px; border-radius: 0 8px 8px 0;">
+            <strong style="color: #b21f1f;">Model Answer:</strong><br>
+            <strong>What is happening (3 marks):</strong> The GAN is experiencing <strong>mode collapse</strong>. This is a specific GAN failure in which the generator produces too little variety — a narrow set of outputs repeatedly succeeds in fooling the discriminator, so the generator stops producing diverse images. The individual images may still look realistic, but the generator has not captured the full diversity of the dataset.<br><br>
+            <strong>Why it is a problem (3 marks):</strong> Visionary Studios needs <strong>50 visually distinct characters</strong> for its campaign. A mode-collapsed generator produces repetitive faces, poses, or colour schemes — so the studio cannot produce the varied campaign assets it needs. Sharpness alone is not enough: the GAN must also provide <strong>diversity</strong>.
+        </div>
+    </div>
+
+    <!-- ===== SELF-MARKING QUIZ ===== -->
+    <h2>✅ Self-Marking Quiz</h2>
+    <div class="interactive-box">
+        <div id="quizBody"></div>
+        <p id="quizScore" style="font-weight:bold; margin-top:15px; color:#0b2a4a;">Score: 0 / 8</p>
+    </div>
+
+    <hr>
+
+    <div class="lesson-nav">
+        <a href="CaseStudy2027-4.html">← Previous: CaseStudy2027-4</a>
+        <a href="CaseStudy2027-6.html">Next: CaseStudy2027-6 →</a>
+    </div>
+
+    <div class="footer-meta">
+        Case Study 2027 – GANs (HL Only) • IB Computer Science • Year 12
+    </div>
+</div>
+
+<!-- ===== MASKED PASSWORD MODAL ===== -->
+<div class="pwd-modal" id="pwdModal">
+    <div class="pwd-box">
+        <h3>🔒 Teacher Access</h3>
+        <p>Enter the teacher password to unlock the guided reading answers.</p>
+        <input type="password" id="pwdInput" placeholder="Enter password" autocomplete="off">
+        <button class="pwd-btn" onclick="submitPwd()">Unlock</button>
+        <div class="pwd-error" id="pwdError"></div>
+    </div>
+</div>
+
+<script>
+// ==================== TEACHER LOCK ====================
+const TEACHER_PASSWORD = 'Password262026';
+let answersLocked = true;
+
+function openPwdModal() {
+    document.getElementById('pwdInput').value = '';
+    document.getElementById('pwdError').textContent = '';
+    document.getElementById('pwdModal').classList.add('active');
+    document.getElementById('pwdInput').focus();
+}
+function closePwdModal() {
+    document.getElementById('pwdModal').classList.remove('active');
+}
+function submitPwd() {
+    const entered = document.getElementById('pwdInput').value.trim();
+    if (entered === TEACHER_PASSWORD) {
+        answersLocked = false;
+        document.getElementById('lockStatus').textContent = 'unlocked';
+        document.getElementById('lockStatus').classList.remove('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: lock answers';
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = false);
+        closePwdModal();
+    } else {
+        document.getElementById('pwdError').textContent = '❌ Incorrect password. Try again.';
+        document.getElementById('pwdInput').value = '';
+        document.getElementById('pwdInput').focus();
+    }
+}
+function toggleTeacherLock() {
+    if (!answersLocked) {
+        answersLocked = true;
+        document.getElementById('lockStatus').textContent = 'locked';
+        document.getElementById('lockStatus').classList.add('locked');
+        document.getElementById('teacherLockBtn').textContent = 'Teacher: unlock answers';
+        document.querySelectorAll('.answer-content').forEach(c => c.classList.remove('open'));
+        document.querySelectorAll('.answer-toggle-btn').forEach(b => {
+            b.disabled = true;
+            b.textContent = 'Show answer';
+        });
+    } else {
+        openPwdModal();
+    }
+}
+function toggleAnswer(btn) {
+    if (answersLocked) return;
+    const content = btn.nextElementSibling;
+    const isOpen = content.classList.toggle('open');
+    btn.textContent = isOpen ? 'Hide answer' : 'Show answer';
+}
+document.getElementById('pwdModal').addEventListener('click', function(e) {
+    if (e.target === this) closePwdModal();
+});
+document.getElementById('pwdInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitPwd(); }
+});
+document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = true);
+
+// ==================== ACTIVITY 1: GAN DIAGRAM LABELLING ====================
+const LABELS = ["D-dimensional noise vector", "Generator", "Fake images", "Discriminator", "Real or fake?"];
+let selectedLabel = null;
+
+function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildDiagram() {
+    const pool = document.getElementById('labelPool');
+    pool.innerHTML = '';
+    selectedLabel = null;
+    document.getElementById('diagramScore').textContent = '';
+    const shuffled = shuffle(LABELS);
+    shuffled.forEach(label => {
+        const btn = document.createElement('button');
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+            if (btn.classList.contains('placed')) return;
+            document.querySelectorAll('#labelPool button').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedLabel = btn;
+        });
+        pool.appendChild(btn);
+    });
+    document.querySelectorAll('.label-slot').forEach(slot => {
+        slot.textContent = 'Drop here';
+        slot.classList.remove('filled', 'correct', 'wrong');
+    });
+}
+
+document.querySelectorAll('.label-slot').forEach(slot => {
+    slot.addEventListener('click', () => {
+        if (!selectedLabel) return;
+        if (slot.classList.contains('filled')) return;
+        slot.textContent = selectedLabel.textContent;
+        slot.classList.add('filled');
+        slot.dataset.placed = selectedLabel.textContent;
+        selectedLabel.classList.add('placed');
+        selectedLabel.classList.remove('selected');
+        selectedLabel = null;
+    });
+});
+
+function checkDiagram() {
+    let correct = 0;
+    let total = 0;
+    document.querySelectorAll('.label-slot').forEach(slot => {
+        total++;
+        if (slot.dataset.placed === slot.dataset.answer) {
+            correct++;
+            slot.classList.add('correct');
+            slot.classList.remove('wrong');
+        } else if (slot.dataset.placed) {
+            slot.classList.add('wrong');
+        }
+    });
+    document.getElementById('diagramScore').textContent = `Score: ${correct} / ${total} labels correct`;
+}
+
+// ==================== ACTIVITY 2: MODE COLLAPSE VS BALANCE ====================
+const MC_ITEMS = [
+    { scenario: "The generator produces 50 characters that all look very similar.", answer: "Mode collapse" },
+    { scenario: "Realism and variety climb together as the two networks train.", answer: "Balanced training" },
+    { scenario: "The discriminator becomes too strong too quickly, and the generator stops improving.", answer: "Training stall" },
+    { scenario: "The generator finds one kind of image that fools the discriminator and keeps producing it.", answer: "Mode collapse" },
+    { scenario: "The two networks improve at compatible rates, producing sharp and varied outputs.", answer: "Balanced training" }
+];
+
+const MC_OPTIONS = ["Mode collapse", "Balanced training", "Training stall"];
+
+function buildMC() {
+    const zone = document.getElementById('mcZone');
+    zone.innerHTML = '';
+    document.getElementById('mcScore').textContent = '';
+    MC_ITEMS.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'mc-row';
+        row.dataset.index = i;
+        const btns = shuffle(MC_OPTIONS).map(o => `<button data-val="${o}">${o}</button>`).join('');
+        row.innerHTML = `
+            <div class="mc-scenario">${item.scenario}</div>
+            <div class="mc-buttons">${btns}</div>
+            <div class="mc-feedback"></div>
+        `;
+        row.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                row.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                row.dataset.selected = btn.dataset.val;
+            });
+        });
+        zone.appendChild(row);
+    });
+}
+
+function checkMC() {
+    let correct = 0;
+    document.querySelectorAll('#mcZone .mc-row').forEach(row => {
+        const i = +row.dataset.index;
+        const selected = row.dataset.selected;
+        const fb = row.querySelector('.mc-feedback');
+        row.classList.remove('correct', 'wrong');
+        fb.style.color = '';
+        if (!selected) { fb.textContent = 'Not answered.'; return; }
+        if (selected === MC_ITEMS[i].answer) {
+            correct++;
+            row.classList.add('correct');
+            fb.style.color = '#1a6b33';
+            fb.textContent = '✓ Correct';
+        } else {
+            row.classList.add('wrong');
+            fb.style.color = '#b21f1f';
+            fb.textContent = '✗ Not quite';
+        }
+    });
+    document.getElementById('mcScore').textContent = `Score: ${correct} / ${MC_ITEMS.length}`;
+}
+
+// ==================== EXAM MODEL ANSWER ====================
+function toggleModelAnswer() {
+    const el = document.getElementById('modelAnswer');
+    el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ==================== QUIZ ====================
+const QUIZ = [
+    {
+        q: "What are the two networks in a GAN?",
+        opts: ["Encoder and decoder", "Generator and discriminator", "Classifier and regressor", "Critic and actor"],
+        a: 1,
+        why: "A GAN contains a generator and a discriminator, trained together in a competitive framework."
+    },
+    {
+        q: "What does the generator do?",
+        opts: ["Judges whether images are real or fake", "Produces synthetic images from a D-dimensional noise vector", "Repairs corrupted images", "Stores the training data"],
+        a: 1,
+        why: "The generator produces synthetic images by transforming a D-dimensional noise vector into candidate images."
+    },
+    {
+        q: "What does the discriminator do?",
+        opts: ["Generates new images", "Compares candidates against real images and judges real or fake", "Repairs the generator's mistakes", "Stores the noise vector"],
+        a: 1,
+        why: "The discriminator compares the generator's candidates against real images from the training data and judges each as real or fake."
+    },
+    {
+        q: "What is the adversarial dynamic?",
+        opts: ["The generator and discriminator cooperate", "The generator learns to deceive the discriminator, and the discriminator learns to detect fakes", "The discriminator generates images", "The generator judges images"],
+        a: 1,
+        why: "The generator improves by learning to deceive the discriminator, and the discriminator becomes better at distinguishing real images from fake ones."
+    },
+    {
+        q: "What is mode collapse?",
+        opts: ["The model crashes", "The generator produces limited variety instead of capturing the full diversity of the dataset", "The discriminator stops working", "The training data is deleted"],
+        a: 1,
+        why: "Mode collapse occurs when the generator produces a limited range of outputs instead of capturing the full diversity of the dataset."
+    },
+    {
+        q: "What happens if the discriminator becomes too strong too quickly?",
+        opts: ["The generator produces more variety", "The generator gets no useful feedback and training stalls", "Mode collapse is prevented", "The images become sharper"],
+        a: 1,
+        why: "If the discriminator becomes too strong too quickly, the generator gets no useful feedback and training stalls."
+    },
+    {
+        q: "What happens if the generator races ahead?",
+        opts: ["Training stalls", "Mode collapse sets in", "The discriminator becomes stronger", "Realism improves indefinitely"],
+        a: 1,
+        why: "If the generator races ahead, mode collapse sets in — the generator finds a narrow set of outputs that fool the discriminator."
+    },
+    {
+        q: "Does mode collapse mean the model has crashed?",
+        opts: ["Yes — training has stopped", "No — training is still running, but the generator has lost diversity", "Yes — the discriminator has failed", "No — the model is working perfectly"],
+        a: 1,
+        why: "Mode collapse does not mean the model has crashed. Training is still running; the generator has just lost diversity."
+    }
+];
+
+let score = 0;
+const qBody = document.getElementById('quizBody');
+
+function buildQuiz() {
+    score = 0;
+    document.getElementById('quizScore').textContent = 'Score: 0 / ' + QUIZ.length;
+    qBody.innerHTML = '';
+    QUIZ.forEach((item, qi) => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '20px';
+        div.innerHTML = `<p style="font-weight:bold; color:#0b2a4a; margin-bottom:5px;">${qi + 1}. ${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'quiz-fb';
+        item.opts.forEach((opt, oi) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-opt';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                div.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+                const isRight = oi === item.a;
+                btn.classList.add(isRight ? 'correct' : 'wrong');
+                if (!isRight) {
+                    div.querySelectorAll('.quiz-opt')[item.a].classList.add('correct');
+                }
+                fb.textContent = (isRight ? '✅ Correct. ' : '❌ Not quite. ') + item.why;
+                fb.classList.add('show');
+                if (isRight) score++;
+                document.getElementById('quizScore').textContent = `Score: ${score} / ${QUIZ.length}`;
+            };
+            div.appendChild(btn);
+        });
+        div.appendChild(fb);
+        qBody.appendChild(div);
+    });
+}
+
+// ==================== INIT ====================
+buildDiagram();
+buildMC();
+buildQuiz();
+</script>
+</body>
+</html>
