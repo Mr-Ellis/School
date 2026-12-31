@@ -660,10 +660,10 @@
         <div class="interactive-title">Benefits vs risks</div>
         <div class="scale-pool" id="scalePool"></div>
         <div class="scale-grid">
-            <div class="scale-col benefit" id="benefitCol">
+            <div class="scale-col benefit" id="benefitCol" data-side="benefit">
                 <h4>✅ Benefits</h4>
             </div>
-            <div class="scale-col risk" id="riskCol">
+            <div class="scale-col risk" id="riskCol" data-side="risk">
                 <h4>❌ Risks</h4>
             </div>
         </div>
@@ -806,6 +806,15 @@ const SCALE_ITEMS = [
 
 let selectedPoolItem = null;
 
+function shuffle(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
 function buildScale() {
     const pool = document.getElementById('scalePool');
     pool.innerHTML = '';
@@ -871,30 +880,30 @@ function toggleModelAnswer() {
     el.style.display = el.style.display === 'none' ? 'block' : 'none';
 }
 
-// ==================== QUIZ ====================
+// ==================== QUIZ (correct option position varies: 1, 3, 0, 2, 1, 3, 0, 2) ====================
 const QUIZ = [
     {
         q: "What is dataset curation?",
-        opts: ["Training datasets carefully curated to avoid copyrighted material and comply with IP laws", "Deleting all data", "Adding more data", "Compressing the data"],
-        a: 0,
+        opts: ["Deleting all data", "Training datasets carefully curated to avoid copyrighted material and comply with IP laws", "Adding more data", "Compressing the data"],
+        a: 1,
         why: "Dataset curation means training datasets must be carefully curated to avoid the inclusion of copyrighted material and ensure compliance with intellectual property laws."
     },
     {
         q: "What is bias mitigation?",
-        opts: ["Adding bias to the model", "Assessing datasets for potential biases and reducing them", "Removing all data", "Increasing training time"],
-        a: 1,
+        opts: ["Adding bias to the model", "Removing all data", "Increasing training time", "Assessing datasets for potential biases and reducing them"],
+        a: 3,
         why: "Bias mitigation is assessing datasets for potential biases that could result in exclusionary or inaccurate representations, and reducing those biases."
     },
     {
         q: "Why is transparency and AI disclosure important?",
-        opts: ["To increase model speed", "To maintain trust with clients and audiences", "To reduce file size", "To avoid copyright"],
-        a: 1,
+        opts: ["To maintain trust with clients and audiences", "To increase model speed", "To reduce file size", "To avoid copyright"],
+        a: 0,
         why: "Visionary Studios should establish clear guidelines for disclosing the use of AI-generated content to maintain trust with clients and audiences."
     },
     {
         q: "What does the common trap in ethics questions say?",
-        opts: ["Always agree with the client", "A one-sided answer loses marks — you must weigh both sides", "Never mention ethics", "Only discuss the law"],
-        a: 1,
+        opts: ["Always agree with the client", "Never mention ethics", "A one-sided answer loses marks — you must weigh both sides", "Only discuss the law"],
+        a: 2,
         why: "A one-sided answer loses marks. These questions ask you to discuss and weigh, not to state a single opinion. Give both the benefit and the risk before you judge."
     },
     {
@@ -905,8 +914,8 @@ const QUIZ = [
     },
     {
         q: "Using copyrighted work without permission exposes the company to what?",
-        opts: ["Faster training", "Infringement", "Better quality", "Less bias"],
-        a: 1,
+        opts: ["Faster training", "Better quality", "Less bias", "Infringement"],
+        a: 3,
         why: "Using copyrighted work without permission exposes the company to infringement. Where the data comes from is an ethical and a legal decision."
     },
     {
@@ -917,8 +926,8 @@ const QUIZ = [
     },
     {
         q: "What is the correct structure for an ethics answer?",
-        opts: ["State one opinion only", "Weigh the gain against the risk, then reach a judgement and justify it", "Ignore the case study", "Only list the benefits"],
-        a: 1,
+        opts: ["State one opinion only", "Ignore the case study", "Weigh the gain against the risk, then reach a judgement and justify it", "Only list the benefits"],
+        a: 2,
         why: "A strong answer does not simply say yes or no. It weighs the gain against the risk, then reaches a judgement and justifies it. Give both sides before you judge."
     }
 ];
