@@ -327,6 +327,35 @@
         }
         .vocab-btn:hover { background: #134f75; }
 
+        /* Answer reveal for timed practice */
+        .answer-toggle-btn {
+            background: #fff;
+            color: #1a5f87;
+            border: 1.5px solid #1a5f87;
+            border-radius: 20px;
+            padding: 0.35rem 1.1rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        .answer-toggle-btn:hover { background: #eef4fc; }
+        .answer-toggle-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .answer-content {
+            display: none;
+            margin-top: 0.8rem;
+            background: #fff7f7;
+            border-left: 4px solid #b21f1f;
+            border-radius: 0 8px 8px 0;
+            padding: 1rem 1.2rem;
+            font-size: 0.88rem;
+            color: #1e293b;
+        }
+        .answer-content.open { display: block; }
+
         /* Command term matcher */
         .ctm-row {
             background: #f8fafc;
@@ -533,8 +562,8 @@
     <p>Write your answer in your notes, then unlock the teacher answers and click <strong>Show Model Answer</strong> to compare.</p>
 
     <div class="teacher-lock" id="teacherLock">
-        <span>🔒 Answers are <span class="lock-status" id="lockStatus">locked</span> for students.</span>
-        <button onclick="openPwdModal()" id="teacherLockBtn">Teacher: unlock answers</button>
+        <span>🔒 Answers are <span class="lock-status locked" id="lockStatus">locked</span> for students.</span>
+        <button onclick="toggleTeacherLock()" id="teacherLockBtn">Teacher: unlock answers</button>
     </div>
 
     <div class="interactive-box" style="border-color: #b21f1f;">
@@ -659,8 +688,10 @@ document.getElementById('pwdModal').addEventListener('click', function(e) {
 document.getElementById('pwdInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') { e.preventDefault(); submitPwd(); }
 });
-// Start locked for students
+
+// Start locked for students — disable all answer buttons and ensure answers are hidden
 document.querySelectorAll('.answer-toggle-btn').forEach(b => b.disabled = true);
+document.querySelectorAll('.answer-content').forEach(c => c.classList.remove('open'));
 
 // ==================== ACTIVITY 1: COMMAND TERM MATCHER ====================
 const CTM_ITEMS = [
